@@ -379,12 +379,14 @@ body {
   background:
     linear-gradient(
       180deg,
-      #bcd9ef 0%,
-      #dcebd2 46%,
-      #c8ddb9 70%,
-      #bfd6ae 100%);
+      #4e8fd0 0%,
+      #74aede 26%,
+      #a7cbe6 48%,
+      #d3e2ea 66%,
+      #dfe6cd 78%,
+      #cbd9b4 100%);
   border: 1px solid var(--ds-hairline);
-  touch-action: pan-y;
+  touch-action: none;
   user-select: none;
 }
 .farm-hills {
