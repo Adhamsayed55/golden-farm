@@ -15076,7 +15076,7 @@ void main(){
     });
     const draw = (p, t) => {
       if (lost) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const w = canvas.clientWidth, h = canvas.clientHeight;
       if (!w || !h) return;
       const pw2 = Math.round(w * dpr), ph = Math.round(h * dpr);
