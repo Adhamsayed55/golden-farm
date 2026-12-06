@@ -1867,3 +1867,37 @@ button,
     animation: none;
   }
 }
+.farm-gift {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background:
+    linear-gradient(
+      90deg,
+      #b9e33c,
+      #f2d14a);
+  color: #12200f;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  animation: farm-gift-in 0.35s ease-out;
+}
+@keyframes farm-gift-in {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .farm-gift {
+    animation: none;
+  }
+}

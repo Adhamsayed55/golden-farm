@@ -15413,6 +15413,8 @@ void main(){
       return "";
     }
   })();
+  var GIFT_KEY = "gf_gift_2000_v1";
+  var GIFT_COINS = 2e3;
   var INITIAL = {
     started: false,
     coins: 500,
@@ -15924,6 +15926,8 @@ void main(){
     const boardFetchedRef = (0, import_react2.useRef)(false);
     const weddingTapAt = (0, import_react2.useRef)(0);
     const [confirmReset, setConfirmReset] = (0, import_react2.useState)(false);
+    const [gift, setGift] = (0, import_react2.useState)(false);
+    const giftRef = (0, import_react2.useRef)(false);
     const [cam, setCam] = (0, import_react2.useState)({ rx: 58, rz: -42 });
     const sceneRef = (0, import_react2.useRef)(null);
     const glParams = (0, import_react2.useRef)({ farmer: () => null, panx: 0, pany: 0, tier: 0, plots: 4, cols: 6, gw: 760, gh: 520, gs: 0.6, rx: 58, rz: -42, tint: 0 });
@@ -16464,6 +16468,30 @@ void main(){
     const level = levelOf(state.xp);
     const season = seasonOf(state.season);
     const weather = WEATHERS[state.weather];
+    (0, import_react2.useEffect)(() => {
+      if (!saved.ready || !state.started || giftRef.current) return;
+      giftRef.current = true;
+      let already = false;
+      try {
+        already = localStorage.getItem(GIFT_KEY) === "1";
+      } catch {
+        already = true;
+      }
+      if (already) return;
+      try {
+        localStorage.setItem(GIFT_KEY, "1");
+      } catch {
+      }
+      setState((prev) => ({ ...prev, coins: prev.coins + GIFT_COINS }));
+      setGift(true);
+      try {
+        Snd.fanfare();
+        buzz(35);
+      } catch {
+      }
+      const timer = setTimeout(() => setGift(false), 9e3);
+      return () => clearTimeout(timer);
+    }, [saved.ready, state.started]);
     const commit = (next) => {
       if (!saved.ready) return;
       const res = checkAchievements(next);
@@ -17108,6 +17136,7 @@ void main(){
     return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FileCard, { lang: "ar", dir: "rtl", children: [
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)("style", { children: ":root { --ds-page: #0b120c; }" }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-app", children: [
+        gift ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "farm-gift", role: "status", children: "\u{1F381} \u0647\u062F\u064A\u0629 \u0662\u0660\u0660\u0660 \u0639\u0645\u0644\u0629 \u{1F4B0}" }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-topbar", children: [
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "farm-logo", children: "\u{1F33E} \u0627\u0644\u0645\u0632\u0631\u0639\u0629 \u0627\u0644\u0630\u0647\u0628\u064A\u0629" }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", { className: "farm-tabs", "aria-label": "\u0623\u0642\u0633\u0627\u0645 \u0627\u0644\u0644\u0639\u0628\u0629", children: TABS.map((t) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", className: `farm-tab${tab === t.id ? " is-on" : ""}`, onClick: () => {
