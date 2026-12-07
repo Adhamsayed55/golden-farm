@@ -14254,14 +14254,15 @@ Error generating stack: ` + i.message + `
 attribute vec3 aPos; attribute vec3 aNor; attribute vec3 aCol; attribute float aSway;
 uniform vec2 uView; uniform float uGs; uniform float uRz; uniform float uRx; uniform float uPersp; uniform float uTime; uniform float uTint;
 uniform float uShadow; uniform float uPlane; uniform vec2 uPan;
-uniform vec3 uSunDir; uniform vec3 uSunCol; uniform vec3 uAmbSky; uniform vec3 uAmbGnd; uniform vec2 uShDir; uniform float uShAlpha; uniform float uFogNear; uniform float uFogFar;
+uniform vec3 uSunDir; uniform vec3 uSunCol; uniform vec3 uAmbSky; uniform vec3 uAmbGnd; uniform vec2 uShDir; uniform float uShAlpha; uniform float uFogNear; uniform float uFogFar; uniform float uContact;
 varying vec3 vCol; varying float vSh; varying float vA; varying float vFog; varying vec2 vWP;
 void main(){
   vWP = aPos.xy;
-  vSh = uShadow; vA = uShAlpha * (1.0 - uTint * 0.55);
+  vSh = uShadow; vA = uShadow > 0.5 ? mix(uShAlpha * (1.0 - uTint * 0.55), aSway, uContact) : 0.0;
   vec3 q = aPos;
-  q.x += sin(uTime * 1.7 + aPos.x * 0.05 + aPos.y * 0.04) * aSway;
-  q.y += cos(uTime * 1.3 + aPos.x * 0.03) * aSway * 0.4;
+  float sw = aSway * (1.0 - uContact);
+  q.x += sin(uTime * 1.7 + aPos.x * 0.05 + aPos.y * 0.04) * sw;
+  q.y += cos(uTime * 1.3 + aPos.x * 0.03) * sw * 0.4;
   if (uShadow > 0.5) { q.x += aPos.z * uShDir.x; q.y += aPos.z * uShDir.y; q.z = uPlane; }
   vec3 p = q * uGs;
   float cz = cos(uRz); float sz = sin(uRz);
@@ -14290,13 +14291,19 @@ void main(){
   var FS2 = `
 precision mediump float;
 varying vec3 vCol; varying float vSh; varying float vA; varying float vFog; varying vec2 vWP;
-uniform vec3 uFogCol; uniform float uGrain;
+uniform vec3 uFogCol; uniform float uGrain; uniform float uClock; uniform float uWater; uniform float uWaterGlow;
 void main(){
   if (vSh > 0.5) { gl_FragColor = vec4(uFogCol * 0.06 * vA, vA); return; }
   float g1 = fract(sin(dot(floor(vWP * 0.55), vec2(12.9898, 78.233))) * 43758.5453);
   float g2 = fract(sin(dot(floor(vWP * 0.16), vec2(39.3468, 11.135))) * 24634.6345);
   float g3 = fract(sin(dot(floor(vWP * 2.1), vec2(7.13, 91.7))) * 17453.13);
   vec3 c = vCol * mix(1.0, 0.88 + g1 * 0.14 + g2 * 0.16 + g3 * 0.06, uGrain);
+  if (uWater > 0.5) {
+    float w1 = sin(vWP.x * 0.32 + uClock * 1.9) * sin(vWP.y * 0.27 - uClock * 1.3);
+    float w2 = sin(vWP.x * 0.11 - uClock * 0.7 + vWP.y * 0.09);
+    c += (vec3(0.09, 0.12, 0.15) * (0.30 + 0.55 * w1) + vec3(0.04, 0.06, 0.08) * (0.5 + 0.5 * w2)) * uWaterGlow;
+    c = mix(c, vec3(0.52, 0.70, 0.84) * (0.35 + 0.65 * uWaterGlow), (0.10 + 0.12 * w2) * uWaterGlow);
+  }
   gl_FragColor = vec4(mix(c, uFogCol, vFog * 0.94), 1.0);
 }`;
   var Mesh = class {
@@ -14397,7 +14404,9 @@ void main(){
     const h22 = Math.sin(x * 0.0113 - 0.4) * Math.sin(y * 97e-4 + 2.1) * 6;
     const h32 = Math.cos(x * 0.021 + y * 0.017) * 3;
     const taper = 1 - 0.82 * Math.min(1, Math.max(0, (d - 195) / 150)) ** 1.4;
-    return s * (30 + h1 + h22 + h32) * taper + 2;
+    const far = Math.min(1, Math.max(0, (d - 360) / 620));
+    const ridge = (Math.sin(x * 21e-4 + 0.6) * Math.cos(y * 17e-4 - 1.2) * 0.5 + 0.5) * 74 + 14;
+    return s * (30 + h1 + h22 + h32) * taper + 2 + far * far * ridge;
   }
   var terrainN = (x, y, hx2, hy) => {
     const e6 = 7;
@@ -14469,7 +14478,8 @@ void main(){
       gnd: m(gnd, 0.45 + amb * 0.8),
       fog: [sky[0] * 0.94 + 0.06, sky[1] * 0.94 + 0.07, sky[2] * 0.94 + 0.09],
       shDir: [-n[0] / Math.max(0.24, n[2]), -n[1] / Math.max(0.24, n[2])],
-      shAlpha: 0.12 + 0.26 * Math.min(1, Math.max(0, (n[2] + 0.05) / 0.55))
+      shAlpha: 0.12 + 0.26 * Math.min(1, Math.max(0, (n[2] + 0.05) / 0.55)),
+      amb: Math.min(1, amb / 0.78)
     };
   }
   function build(p, part) {
@@ -14477,15 +14487,37 @@ void main(){
     const pr2 = new Mesh();
     const { gw: gw2, gh } = p;
     const hx2 = gw2 / 2, hy = gh / 2;
-    const HX = hx2 + 345, HY = hy + 345;
-    const nx2 = Math.max(8, Math.round(HX * 2 / 34)), ny = Math.max(8, Math.round(HY * 2 / 34));
-    const cw2 = HX * 2 / nx2, chh = HY * 2 / ny;
+    const INX = hx2 + 345, INY = hy + 345, REACH = 1150;
+    const axis = (inner, cell, rings, reach) => {
+      const n02 = Math.max(6, Math.round(inner * 2 / cell));
+      const cw0 = inner * 2 / n02;
+      const core = [];
+      for (let i = 0; i <= n02; i++) core.push(-inner + i * cw0);
+      const inc = [];
+      let d = cw0, tot = 0;
+      for (let k = 0; k < rings; k++) {
+        inc.push(d);
+        tot += d;
+        d *= 1.36;
+      }
+      const sc2 = (reach - inner) / tot;
+      const right = [];
+      let x = inner;
+      for (let k = 0; k < rings; k++) {
+        x += inc[k] * sc2;
+        right.push(x);
+      }
+      const left = right.map((v) => -v).reverse();
+      return [...left, ...core, ...right];
+    };
+    const AX = axis(INX, 34, 9, REACH), AY = axis(INY, 34, 9, REACH);
+    const nx2 = AX.length - 1, ny = AY.length - 1;
     const Z = new Array((nx2 + 1) * (ny + 1));
     const NN2 = new Array((nx2 + 1) * (ny + 1));
     const CC2 = new Array((nx2 + 1) * (ny + 1));
-    for (let i = 0; i <= nx2; i++) {
-      for (let j3 = 0; j3 <= ny; j3++) {
-        const px2 = -HX + i * cw2, py = -HY + j3 * chh;
+    for (let j3 = 0; j3 <= ny; j3++) {
+      for (let i = 0; i <= nx2; i++) {
+        const px2 = AX[i], py = AY[j3];
         const z3 = terrainH(px2, py, hx2, hy);
         const id2 = j3 * (nx2 + 1) + i;
         Z[id2] = z3;
@@ -14493,25 +14525,25 @@ void main(){
         CC2[id2] = groundCol(px2, py, z3, hx2, hy);
       }
     }
-    for (let i = 0; i < nx2; i++) {
-      for (let j3 = 0; j3 < ny; j3++) {
+    for (let j3 = 0; j3 < ny; j3++) {
+      for (let i = 0; i < nx2; i++) {
         const id00 = j3 * (nx2 + 1) + i, id10 = id00 + 1, id01 = id00 + nx2 + 1, id11 = id01 + 1;
-        const x02 = -HX + i * cw2, x1 = x02 + cw2, y02 = -HY + j3 * chh, y1 = y02 + chh;
+        const x02 = AX[i], x1 = AX[i + 1], y02 = AY[j3], y1 = AY[j3 + 1];
         m.tri3([x02, y02, Z[id00]], [x1, y02, Z[id10]], [x1, y1, Z[id11]], NN2[id00], NN2[id10], NN2[id11], CC2[id00], CC2[id10], CC2[id11]);
         m.tri3([x02, y02, Z[id00]], [x1, y1, Z[id11]], [x02, y1, Z[id01]], NN2[id00], NN2[id11], NN2[id01], CC2[id00], CC2[id11], CC2[id01]);
       }
     }
     const skirt = [0.34, 0.27, 0.18];
     for (let i = 0; i < nx2; i++) {
-      const x02 = -HX + i * cw2, x1 = x02 + cw2;
-      m.quad([x02, HY, Z[ny * (nx2 + 1) + i] - 60], [x1, HY, Z[ny * (nx2 + 1) + i + 1] - 60], [x1, HY, Z[ny * (nx2 + 1) + i + 1]], [x02, HY, Z[ny * (nx2 + 1) + i]], [0, 1, 0], skirt);
+      const x02 = AX[i], x1 = AX[i + 1];
+      m.quad([x02, REACH, Z[ny * (nx2 + 1) + i] - 90], [x1, REACH, Z[ny * (nx2 + 1) + i + 1] - 90], [x1, REACH, Z[ny * (nx2 + 1) + i + 1]], [x02, REACH, Z[ny * (nx2 + 1) + i]], [0, 1, 0], skirt);
       const z02 = Z[i], z1 = Z[i + 1];
-      m.quad([x02, -HY, z02 - 60], [x1, -HY, z1 - 60], [x1, -HY, z1], [x02, -HY, z02], [0, -1, 0], skirt);
+      m.quad([x02, -REACH, z02 - 90], [x1, -REACH, z1 - 90], [x1, -REACH, z1], [x02, -REACH, z02], [0, -1, 0], skirt);
     }
     for (let j3 = 0; j3 < ny; j3++) {
-      const y02 = -HY + j3 * chh, y1 = y02 + chh;
-      m.quad([-HX, y02, Z[j3 * (nx2 + 1)] - 60], [-HX, y1, Z[(j3 + 1) * (nx2 + 1)] - 60], [-HX, y1, Z[(j3 + 1) * (nx2 + 1)]], [-HX, y02, Z[j3 * (nx2 + 1)]], [-1, 0, 0], skirt);
-      m.quad([HX, y02, Z[j3 * (nx2 + 1) + nx2] - 60], [HX, y1, Z[(j3 + 1) * (nx2 + 1) + nx2] - 60], [HX, y1, Z[(j3 + 1) * (nx2 + 1) + nx2]], [HX, y02, Z[j3 * (nx2 + 1) + nx2]], [1, 0, 0], skirt);
+      const y02 = AY[j3], y1 = AY[j3 + 1];
+      m.quad([-REACH, y02, Z[j3 * (nx2 + 1)] - 90], [-REACH, y1, Z[(j3 + 1) * (nx2 + 1)] - 90], [-REACH, y1, Z[(j3 + 1) * (nx2 + 1)]], [-REACH, y02, Z[j3 * (nx2 + 1)]], [-1, 0, 0], skirt);
+      m.quad([REACH, y02, Z[j3 * (nx2 + 1) + nx2] - 90], [REACH, y1, Z[(j3 + 1) * (nx2 + 1) + nx2] - 90], [REACH, y1, Z[(j3 + 1) * (nx2 + 1) + nx2]], [REACH, y02, Z[j3 * (nx2 + 1) + nx2]], [1, 0, 0], skirt);
     }
     for (let i = 0; i < p.plots; i++) {
       const col = i % p.cols, row = Math.floor(i / p.cols);
@@ -15018,6 +15050,42 @@ void main(){
     }
     return new Float32Array(m.data);
   }
+  function contacts(anim, p) {
+    const m = new Mesh();
+    const hx2 = p.gw / 2, hy = p.gh / 2;
+    const disc = (x, y, r, a) => {
+      const n = 9;
+      const c = [0, 0, 0];
+      for (let k = 0; k < n; k++) {
+        const a02 = k / n * Math.PI * 2, a1 = (k + 1) / n * Math.PI * 2;
+        m.tri([x, y, 0], [x + Math.cos(a02) * r, y + Math.sin(a02) * r, 0], [x + Math.cos(a1) * r, y + Math.sin(a1) * r, 0], [0, 0, 1], c, a, a * 0.04, a * 0.04);
+      }
+    };
+    for (const a of anim) {
+      const r = a.kind === "cow" || a.kind === "buffalo" ? 27 : a.kind === "ostrich" ? 15 : a.kind === "sheep" || a.kind === "goat" ? 18 : a.kind === "dog" ? 13 : 11;
+      disc(a.x - hx2, a.z - hy, r, 0.34);
+    }
+    const fm2 = p.farmer();
+    if (fm2) disc(fm2.x - hx2, fm2.z - hy, 15, 0.32);
+    const t = p.tier;
+    disc(40 + 60 - hx2, 350 + t * 96 + 50 - hy, 58, 0.34);
+    disc(620 + t * 192 + 48 - hx2, 350 + t * 96 + 47 - hy, 46, 0.3);
+    disc(p.gw * 0.82 - hx2, 170 - hy, 22, 0.3);
+    disc(24 + 48 - hx2, 24 + 48 - hy, 28, 0.3);
+    disc(p.gw * 0.62 - hx2, 190 - hy, 12, 0.26);
+    disc(p.gw * 0.4 - hx2, 300 + t * 40 - hy, 26, 0.26);
+    return new Float32Array(m.data);
+  }
+  function waterSurface(p) {
+    if (!p.flags.pond) return new Float32Array(0);
+    const m = new Mesh();
+    const hx2 = p.gw / 2, hy = p.gh / 2;
+    const cx2 = 290 + 52 - hx2, cy = 322 + p.tier * 96 + 36 - hy;
+    const w = 39, d = 23;
+    const W = [0.22, 0.48, 0.7];
+    m.quad([cx2 - w, cy - d, 4], [cx2 + w, cy - d, 4], [cx2 + w, cy + d, 4], [cx2 - w, cy + d, 4], [0, 0, 1], W);
+    return new Float32Array(m.data);
+  }
   function createFarm3D(canvas) {
     let gl2 = null;
     try {
@@ -15051,9 +15119,9 @@ void main(){
     }
     g.useProgram(prog);
     const mk = () => g.createBuffer();
-    const bufs = { fx: mk(), field: mk(), props: mk(), structs: mk(), crops: mk(), dyn: mk() };
-    if (!bufs.fx || !bufs.field || !bufs.props || !bufs.structs || !bufs.crops || !bufs.dyn) return null;
-    const counts = { fx: 0, field: 0, props: 0, structs: 0, crops: 0, dyn: 0 };
+    const bufs = { fx: mk(), field: mk(), props: mk(), structs: mk(), crops: mk(), dyn: mk(), contact: mk(), water: mk() };
+    if (!bufs.fx || !bufs.field || !bufs.props || !bufs.structs || !bufs.crops || !bufs.dyn || !bufs.contact || !bufs.water) return null;
+    const counts = { fx: 0, field: 0, props: 0, structs: 0, crops: 0, dyn: 0, contact: 0, water: 0 };
     const keys = { field: "", structs: "", crops: "" };
     const upload = (b, arr, usage) => {
       g.bindBuffer(g.ARRAY_BUFFER, b);
@@ -15062,7 +15130,7 @@ void main(){
     };
     const loc = (n) => g.getAttribLocation(prog, n);
     const uni = (n) => g.getUniformLocation(prog, n);
-    const U6 = { shadow: uni("uShadow"), plane: uni("uPlane"), pan: uni("uPan"), view: uni("uView"), gs: uni("uGs"), rz: uni("uRz"), rx: uni("uRx"), persp: uni("uPersp"), time: uni("uTime"), tint: uni("uTint"), sunDir: uni("uSunDir"), sunCol: uni("uSunCol"), ambSky: uni("uAmbSky"), ambGnd: uni("uAmbGnd"), shDir: uni("uShDir"), shAlpha: uni("uShAlpha"), fogNear: uni("uFogNear"), fogFar: uni("uFogFar"), fogCol: uni("uFogCol"), grain: uni("uGrain") };
+    const U6 = { shadow: uni("uShadow"), plane: uni("uPlane"), pan: uni("uPan"), view: uni("uView"), gs: uni("uGs"), rz: uni("uRz"), rx: uni("uRx"), persp: uni("uPersp"), time: uni("uTime"), tint: uni("uTint"), sunDir: uni("uSunDir"), sunCol: uni("uSunCol"), ambSky: uni("uAmbSky"), ambGnd: uni("uAmbGnd"), shDir: uni("uShDir"), shAlpha: uni("uShAlpha"), fogNear: uni("uFogNear"), fogFar: uni("uFogFar"), fogCol: uni("uFogCol"), grain: uni("uGrain"), contact: uni("uContact"), water: uni("uWater"), timeFs: uni("uClock"), waterGlow: uni("uWaterGlow") };
     let lost = false;
     canvas.addEventListener("webglcontextlost", (e6) => {
       e6.preventDefault();
@@ -15101,7 +15169,10 @@ void main(){
         counts.crops = upload(bufs.crops, crops(p), g.DYNAMIC_DRAW);
         keys.crops = kc2;
       }
-      counts.dyn = upload(bufs.dyn, animals(p.animals(), p, t), g.DYNAMIC_DRAW);
+      const anim = p.animals();
+      counts.dyn = upload(bufs.dyn, animals(anim, p, t), g.DYNAMIC_DRAW);
+      counts.contact = upload(bufs.contact, contacts(anim, p), g.DYNAMIC_DRAW);
+      counts.water = upload(bufs.water, waterSurface(p), g.DYNAMIC_DRAW);
       counts.fx = upload(bufs.fx, rain(p, t), g.DYNAMIC_DRAW);
       g.viewport(0, 0, pw2, ph);
       g.clearColor(0, 0, 0, 0);
@@ -15126,9 +15197,13 @@ void main(){
       g.uniform1f(U6.rz, p.rz * Math.PI / 180);
       g.uniform1f(U6.rx, p.rx * Math.PI / 180);
       g.uniform1f(U6.persp, 950);
-      g.uniform1f(U6.time, t);
-      g.uniform1f(U6.tint, p.tint);
       const sun = sunState(p.day ?? 0.22);
+      g.uniform1f(U6.time, t);
+      g.uniform1f(U6.timeFs, t);
+      g.uniform1f(U6.contact, 0);
+      g.uniform1f(U6.water, 0);
+      g.uniform1f(U6.waterGlow, sun.amb);
+      g.uniform1f(U6.tint, p.tint);
       g.uniform3f(U6.sunDir, sun.dir[0], sun.dir[1], sun.dir[2]);
       g.uniform3f(U6.sunCol, sun.sun[0], sun.sun[1], sun.sun[2]);
       g.uniform3f(U6.ambSky, sun.sky[0], sun.sky[1], sun.sky[2]);
@@ -15151,7 +15226,11 @@ void main(){
         a("aSway", 1, 36);
         g.drawArrays(g.TRIANGLES, 0, counts[name]);
       };
-      for (const name of ["field", "props", "structs", "crops", "dyn", "fx"]) drawBuf(name, name === "field" ? 1 : 0);
+      for (const name of ["field", "props", "structs", "crops", "dyn"]) drawBuf(name, name === "field" ? 1 : 0);
+      g.uniform1f(U6.water, 1);
+      drawBuf("water", 0);
+      g.uniform1f(U6.water, 0);
+      drawBuf("fx", 0);
       g.enable(g.BLEND);
       g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
       g.depthMask(false);
@@ -15165,6 +15244,10 @@ void main(){
       g.uniform1f(U6.plane, 8.9);
       drawBuf("crops", 0);
       g.disable(g.STENCIL_TEST);
+      g.uniform1f(U6.contact, 1);
+      g.uniform1f(U6.plane, 0.6);
+      drawBuf("contact", 0);
+      g.uniform1f(U6.contact, 0);
       g.disable(g.BLEND);
       g.depthMask(true);
     };
