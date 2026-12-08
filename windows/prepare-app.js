@@ -8,7 +8,8 @@ const path = require('path');
 
 const REPO = path.resolve(__dirname, '..');
 const OUT = path.join(__dirname, 'app');
-const ROLLBACK_BUNDLE = /^\d+-main\.js$/i;
+// Old bundles kept in the repo for rollback; the page no longer loads them.
+const LEGACY_BUNDLE = /-main\.js$/i;
 
 function log(msg) {
   console.log('[prepare-app] ' + msg);
@@ -59,12 +60,13 @@ function main() {
     refs.add(value.replace(/^\.?\//, ''));
   }
 
-  // Extra files at the repository root that belong to the game build:
-  // the live bundle and any split-out data files, but not the rollback bundles.
+  // Extra scripts at the repository root that the game may load on its own:
+  // the split-out data files, but not the retired bundles kept for rollback.
   const extras = fs
     .readdirSync(REPO, { withFileTypes: true })
-    .filter((e) => e.isFile() && /\.js$/i.test(e.name) && !ROLLBACK_BUNDLE.test(e.name))
-    .map((e) => e.name);
+    .filter((e) => e.isFile() && /\.js$/i.test(e.name))
+    .map((e) => e.name)
+    .filter((name) => refs.has(name) || !LEGACY_BUNDLE.test(name));
 
   const wanted = new Set(['index.html', 'main.css', 'manifest.webmanifest', 'icons', ...refs, ...extras]);
   wanted.delete('');
@@ -82,17 +84,23 @@ function main() {
     }
   }
 
-  // The main script the page actually runs has to be there, or the exe opens blank.
-  const scriptMatch = html.match(/<script[^>]*src\s*=\s*["']([^"']+)["']/i);
-  if (scriptMatch) {
-    const rel = scriptMatch[1].split('#')[0].split('?')[0].replace(/^\.?\//, '');
+  // Every script the page loads has to be in the package, or the exe opens blank.
+  const scripts = [];
+  const scriptTag = /<script[^>]*src\s*=\s*["']([^"']+)["']/gi;
+  while ((match = scriptTag.exec(html)) !== null) {
+    scripts.push(match[1].split('#')[0].split('?')[0].replace(/^\.?\//, ''));
+  }
+  if (!scripts.length) fail('index.html has no <script src=...>, nothing to run');
+
+  let scriptBytes = 0;
+  for (const rel of scripts) {
     const copiedScript = path.join(OUT, rel);
     if (!fs.existsSync(copiedScript)) fail('the page loads ' + rel + ' but it was not copied');
-    if (fs.statSync(copiedScript).size < 100 * 1024) fail(rel + ' looks too small to be the game bundle');
-    log('main script: ' + rel + ' (' + Math.round(fs.statSync(copiedScript).size / 1024) + ' KB)');
-  } else {
-    fail('index.html has no <script src=...>, nothing to run');
+    const size = fs.statSync(copiedScript).size;
+    scriptBytes += size;
+    log('script: ' + rel + ' (' + Math.round(size / 1024) + ' KB)');
   }
+  if (scriptBytes < 500 * 1024) fail('the page scripts add up to only ' + scriptBytes + ' bytes, that cannot be the game');
 
   // Window icon for the exe, taken from the game's own icons.
   const iconDir = path.join(REPO, 'icons');
