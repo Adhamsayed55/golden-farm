@@ -16921,7 +16921,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
   ];
   var DAILY_MS = 20 * 60 * 60 * 1e3;
   var STREAK_REWARDS = [50, 70, 90, 120, 150, 200, 300];
-  var dayIndex = (t) => Math.floor(t / 864e5);
+  var dayIndex = (t) => Math.floor((t - new Date(t).getTimezoneOffset() * 6e4) / 864e5);
   var QUESTS = [
     { id: "q1", name: "\u0627\u062D\u0635\u062F \u0663 \u0645\u062D\u0627\u0635\u064A\u0644", kind: "harvest", target: 3, reward: 40 },
     { id: "q2", name: "\u0627\u0643\u0633\u0628 \u0661\u0665\u0660 \u0643\u0648\u064A\u0646\u0632 \u0645\u0646 \u0627\u0644\u0628\u064A\u0639", kind: "earn", target: 150, reward: 60 },
@@ -18268,25 +18268,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
         tv: ["\u{1F399}\uFE0F \u0623\u0647\u0644\u0627 \u0628\u064A\u0643\u0645 \u0641\u064A \u0646\u0634\u0631\u0629 \u0627\u0644\u0645\u0632\u0631\u0639\u0629 \u0627\u0644\u0630\u0647\u0628\u064A\u0629. \u0627\u0644\u0637\u0642\u0633 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647 \u0645\u0639\u062A\u062F\u0644 \u0648\u0627\u0644\u0633\u0648\u0642 \u0641\u062A\u062D."]
       });
     };
-    var nextGoalOf = (s, t) => {
-  const all = plotsOf(s, "main").concat(plotsOf(s, "oasis"));
-  const ripe = all.filter((p) => p.status === "growing" && readyAtPlot(p, s) <= t).length;
-  if (ripe) return `🌾 ${ar2(ripe)} زرعة جاهزة — احصدها`;
-  const thirsty = all.filter((p) => p.status === "needsWater").length;
-  if (thirsty) return `💧 ${ar2(thirsty)} زرعة عايزة ماية — اسقيها`;
-  const empty = all.filter((p) => p.status === "empty").length;
-  if (empty) {
-    const lvl = levelOf(s.xp);
-    const seed = CROPS.filter((c) => c.level <= lvl).sort((a, b) => a.cost - b.cost)[0] ?? CROPS[0];
-    return `🌱 ${ar2(empty)} أرض فاضية — ازرع ${seed.name}`;
-  }
-  const growing = all.filter((p) => p.status === "growing").sort((a, b) => readyAtPlot(a, s) - readyAtPlot(b, s))[0];
-  if (growing) return `⏳ ${cropOf(growing.crop)?.name ?? "زرعة"} بعد ${countdown(readyAtPlot(growing, s) - t)}`;
-  const anReady = (s.animals ?? []).filter((a) => (a.readyAt || 0) <= t).length;
-  if (anReady) return `🐔 ${ar2(anReady)} حيوان مستني — لمّ المنتج`;
-  return "🚜 كمّل ترقياتك";
-};
-const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
+    const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
     const withPlots = (s, area, plots) => area === "oasis" ? { ...s, plots2: plots } : { ...s, plots };
     const plant = (i, area = "main") => {
       const s = stateRef.current;
@@ -18951,7 +18933,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
           ] }, t.id)) }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-iconbtn", onClick: toggleMute, "aria-label": "\u0627\u0644\u0635\u0648\u062A", children: state.muted ? "\u{1F507}" : "\u{1F50A}" })
         ] }),
-        tab === "home" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-panel", children: [ /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-today", style: { display: "flex", flexDirection: "column", gap: 6, padding: "8px 10px", marginBottom: 8, borderRadius: 12, background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.10)" }, children: [ /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "farm-goal", style: { fontSize: 13, fontWeight: 600 }, children: nextGoalOf(state, now) }), (() => { const gToday = dayIndex(Date.now()); const gReady = (state.lastClaimDay ?? -1) !== gToday; const gNext = (state.lastClaimDay ?? -1) === gToday - 1 ? (state.streak ?? 0) + 1 : 1; const gReward = STREAK_REWARDS[Math.min(gNext, STREAK_REWARDS.length) - 1] ?? STREAK_REWARDS[0]; return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }, children: [ /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: { fontSize: 12, opacity: .85, flex: 1, minWidth: 140 }, children: gReady ? `اليوم ${ar2(gNext)} من السلسلة — خد ${ar2(gReward)} كوينز` : `سجلت النهاردة — ارجع بكرة (${ar2(state.streak ?? 0)} يوم)` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", onClick: claimDaily, disabled: !gReady, style: { padding: "6px 12px", borderRadius: 10, border: 0, fontWeight: 700, background: gReady ? "#e8c34a" : "rgba(255,255,255,.12)", color: gReady ? "#1a1a1a" : "#99a0a8", cursor: gReady ? "pointer" : "default" }, children: gReady ? `خد ${ar2(gReward)} 💰` : "خدتها ✅" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "farm-streak", style: { display: "flex", gap: 4, width: "100%" }, children: STREAK_REWARDS.map((r, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: `farm-streak-day${i < (state.streak ?? 0) ? " is-done" : ""}${gReady && i === gNext - 1 ? " is-next" : ""}`, style: { flex: 1, textAlign: "center", fontSize: 10, padding: "2px 0", borderRadius: 6, background: i < (state.streak ?? 0) ? "rgba(232,195,74,.28)" : "rgba(255,255,255,.07)", outline: gReady && i === gNext - 1 ? "1px solid #e8c34a" : "none" }, children: [ /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: ar2(i + 1) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("i", { style: { display: "block", fontStyle: "normal", opacity: .8 }, children: ar2(r) })] }, i)) })] }); })()] }),
+        tab === "home" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-panel", children: [
           /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-stats", "aria-label": "\u062D\u0627\u0644\u0629 \u0627\u0644\u0645\u0632\u0631\u0639\u0629", children: [
             /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "farm-chip", children: [
               "\u{1F4B0} ",
