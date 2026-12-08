@@ -1,0 +1,75 @@
+name: Windows build
+
+# Packages the live web game as a portable Windows exe and refreshes the
+# download on the "windows-latest" release. It never changes the game itself.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'windows/**'
+      - '.github/workflows/windows-build.yml'
+  schedule:
+    - cron: '17 3 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: windows-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the game
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install packaging dependencies
+        working-directory: windows
+        run: npm install --no-audit --no-fund --loglevel=error
+
+      - name: Build the portable exe
+        working-directory: windows
+        run: npm run dist
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      - name: Check the exe
+        working-directory: windows
+        shell: pwsh
+        run: |
+          $exe = Get-Item 'dist\GoldenFarm-Windows.exe'
+          $mb = [math]::Round($exe.Length / 1MB, 1)
+          Write-Host "Built $($exe.Name): $mb MB"
+          if ($exe.Length -lt 30MB) { throw "exe is only $mb MB - that is too small to be a real build" }
+          "- $($exe.Name): $mb MB, from commit ${{ github.sha }}" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+
+      - name: Keep the exe as a build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GoldenFarm-Windows
+          path: windows/dist/GoldenFarm-Windows.exe
+          retention-days: 14
+
+      - name: Publish the download release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG=windows-latest
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --notes-file windows/RELEASE_NOTES.md
+          else
+            gh release create "$TAG" --title "Golden Farm for Windows" --notes-file windows/RELEASE_NOTES.md
+          fi
+          gh release upload "$TAG" windows/dist/GoldenFarm-Windows.exe --clobber
+          echo "Download: https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/GoldenFarm-Windows.exe" >> "$GITHUB_STEP_SUMMARY"
