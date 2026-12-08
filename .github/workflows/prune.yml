@@ -1,0 +1,21 @@
+name: prune
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prune approved paths only
+        run: |
+          set -e
+          git config user.name gf-prune
+          git config user.email gf-prune@users.noreply.github.com
+          ls | grep -E '^[0-9]+-main\.js$' | grep -vE '^(94|95|96)-main\.js$' | xargs -r git rm -q
+          ls | grep -E '^[A-Z0-9]{8}\.(png|jpg)$' | xargs -r git rm -q
+          git rm -q icon-1024.png icon-512.png icon-192.png icon-180.png probe2.txt probe3.txt
+          echo "removed: $(git diff --cached --name-only | wc -l)"
+          git commit -m "Prune old bundles, stray uploads and probe files"
+          git push
