@@ -1,0 +1,6 @@
+# Generated at build time - never commit the copied game or the build output.
+app/
+build/icon.png
+dist/
+node_modules/
+package-lock.json
