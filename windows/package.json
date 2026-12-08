@@ -1,0 +1,47 @@
+{
+  "name": "golden-farm-windows",
+  "productName": "Golden Farm",
+  "version": "1.0.0",
+  "private": true,
+  "description": "المزرعة الذهبية - نسخة ويندوز",
+  "author": "Adham Sayed",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "prepare-app": "node prepare-app.js",
+    "start": "node prepare-app.js && electron .",
+    "dist": "node prepare-app.js && electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.adhamsayed.goldenfarm",
+    "productName": "GoldenFarm",
+    "asar": false,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "app/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "GoldenFarm-Windows.exe"
+    }
+  }
+}
