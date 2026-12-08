@@ -19640,9 +19640,9 @@ void main(){ gl_FragColor = vec4(1.0); }`;
           /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { className: "farm-fine", children: [
             "\u0627\u0644\u0645\u0637\u0648\u0631: \u0623\u062F\u0647\u0645 \xB7 \u0643\u0644 \u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0648\u0627\u0644\u0623\u062E\u0628\u0627\u0631 \u0648\u0627\u0644\u0634\u062E\u0635\u064A\u0627\u062A \u0645\u062D\u0627\u0643\u0627\u0629 \u062F\u0627\u062E\u0644 \u0627\u0644\u0644\u0639\u0628\u0629 \xB7 \u062A\u0642\u062F\u0645\u0643 \u0645\u062D\u0641\u0648\u0638 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643. ",
             saved.message
-          ] })
-        ] }) : null
+          ] }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "farm-fine", children: "\u0635\u0648\u0631 \u0627\u0644\u0628\u0627\u0630\u0646\u062C\u0627\u0646 \u0648\u0627\u0644\u0623\u0631\u0646\u0628 \u0645\u0646 \u0648\u064A\u0643\u064A\u0645\u064A\u062F\u064A\u0627 \u0643\u0648\u0645\u0646\u0632: Solanum melongena 24 08 2012 (1).JPG \u00B7 CC BY-SA 3.0 \u00B7 Rabbit (Oryctolagus cuniculus) Skomer.jpg \u00B7 CC BY-SA 4.0" })
+        ] }) : null
       ] })
     ] });
   }
