@@ -17771,9 +17771,10 @@ void main(){ gl_FragColor = vec4(1.0); }`;
         document.head.appendChild(st);
       }
       const el = document.createElement("span");
-      el.className = `farm-float ${cls}`;
+      el.className = cls || "";
+      el.setAttribute("data-gf-float", "1");
       const off = (floatSeq++ % 3) * -20;
-      el.style.cssText = "position:absolute;left:" + Math.round(pr.x) + "px;top:" + Math.round(pr.y + off) + "px;transform:translate(-50%,-100%);font-size:15px;font-weight:800;line-height:1.1;color:#f2f7ea;background:rgba(16,30,12,0.88);border:1px solid rgba(255,255,255,0.3);border-radius:999px;padding:3px 9px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,0.5);animation:gfFloatUp 1.45s ease-out forwards";
+      el.style.cssText = "width:auto;max-width:72vw;position:absolute;left:" + Math.round(pr.x) + "px;top:" + Math.round(pr.y + off) + "px;transform:translate(-50%,-100%);font-size:15px;font-weight:800;line-height:1.1;color:#f2f7ea;background:rgba(16,30,12,0.88);border:1px solid rgba(255,255,255,0.3);border-radius:999px;padding:3px 9px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,0.5);animation:gfFloatUp 1.45s ease-out forwards";
       el.textContent = text;
       floatOv.appendChild(el);
       setTimeout(() => el.remove(), 1450);
