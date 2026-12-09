@@ -16492,8 +16492,8 @@ void main(){ gl_FragColor = vec4(1.0); }`;
         for (let li = 0; li < 4; li++) {
           GF_LAMPBUF[li * 4] = lLayout[li][0] - p.gw / 2;
           GF_LAMPBUF[li * 4 + 1] = lLayout[li][1] - p.gh / 2;
-          GF_LAMPBUF[li * 4 + 2] = (LT && LT.r) || 42;
-          GF_LAMPBUF[li * 4 + 3] = (LT && LT.i) || 0.62;
+          GF_LAMPBUF[li * 4 + 2] = (LT && LT.r) || 72;
+          GF_LAMPBUF[li * 4 + 3] = (LT && LT.i) || 1.3;
         }
         g.uniform4fv(U6.lamp, GF_LAMPBUF);
         const lOnA = Math.min(1, Math.max(0, (dayNow - 0.565) / 0.075));
