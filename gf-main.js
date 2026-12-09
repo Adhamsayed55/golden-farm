@@ -19957,7 +19957,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       var have = { c: false, t: false };
       chips.forEach(function (chip) {
         var title = chip.getAttribute("title") || "";
-        var k = title.indexOf("\u0627\u0644\u062A\u0627\u062C\u0631") >= 0 ? "t" : "c";
+        var k = title.indexOf("\u062A\u0627\u062C\u0631") >= 0 ? "t" : "c";
         var sel = k === "t" ? ".farm-trader" : ".farm-customer";
         var key = (chip.textContent || "").trim();
         have[k] = true;
