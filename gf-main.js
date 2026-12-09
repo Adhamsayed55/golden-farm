@@ -16882,7 +16882,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     { id: "mango", name: "\u0645\u0627\u0646\u062C\u0648", cost: 55, grow: 85, price: 150, season: "summer", level: 4, img: mango_default },
     { id: "eggplant", name: "\u0628\u0627\u0630\u0646\u062C\u0627\u0646", cost: 60, grow: 95, price: 165, season: "summer", level: 3, img: eggplant_default },
     { id: "carrot", name: "جزر", cost: 12, grow: 20, price: 30, season: "winter", level: 2, img: carrot_thumb },
-    { id: "molokhia", name: "ملوخية", cost: 45, grow: 40, price: 100, season: "summer", level: 4, img: molokhia_thumb }
+    { id: "molokhia", name: "ملوخية", cost: 45, grow: 40, price: 90, season: "summer", level: 4, img: molokhia_thumb }
   ];
   var SEASON_ORDER = ["spring", "summer", "autumn", "winter"];
   CROPS.sort((a, b) => (a.level - b.level) || (a.cost - b.cost));
