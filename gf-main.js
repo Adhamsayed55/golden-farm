@@ -17065,6 +17065,10 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     xp: 0,
     harvests: 0,
     deals: 0,
+    qslots: [],
+    qprog: {},
+    qnext: 0,
+    qtier: 1,
     plots: [{ status: "empty" }, { status: "empty" }, { status: "empty" }, { status: "empty" }],
     inv: {},
     animals: [],
@@ -17124,14 +17128,63 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     managerAt: 0
   };
   var questOf = (s) => QUESTS[(s.questIndex ?? 0) % QUESTS.length];
-  function bumpQuest(s, kind, amount) {
-    const q = questOf(s);
-    if (q.kind !== kind) return s;
-    const progress = (s.questProgress ?? 0) + amount;
-    if (progress >= q.target) {
-      return { ...s, questIndex: (s.questIndex ?? 0) + 1, questProgress: 0, coins: s.coins + q.reward, msg: `\u0645\u0647\u0645\u0629 \u0643\u0627\u0645\u0644\u0629: ${q.name} \u{1F3AF} (+${ar2(q.reward)} \u0643\u0648\u064A\u0646\u0632)` };
+  var QPOOL = [
+    { kind: "harvest", target: (t) => 50 * t, reward: (t) => 200 * t, name: (t) => `\u0627\u062D\u0635\u062F ${ar2(50 * t)} \u0645\u062D\u0635\u0648\u0644` },
+    { kind: "earn", target: (t) => 1e3 * t, reward: (t) => 250 * t, name: (t) => `\u0627\u0643\u0633\u0628 ${ar2(1e3 * t)} \u0643\u0648\u064A\u0646\u0632 \u0645\u0646 \u0627\u0644\u0628\u064A\u0639` },
+    { kind: "sold", target: (t) => 20 * t, reward: (t) => 220 * t, name: (t) => `\u0628\u064A\u0639 ${ar2(20 * t)} \u062D\u0627\u062C\u0629 \u0645\u0646 \u0627\u0644\u0645\u062E\u0632\u0646` }
+  ];
+  var qDef = (id, tier) => {
+    if (typeof id !== "string") return null;
+    if (id.indexOf("r:") === 0) {
+      const kind = id.split(":")[1];
+      const p = QPOOL.find((x) => x.kind === kind);
+      if (!p) return null;
+      const t = Math.max(1, tier || 1);
+      return { id, kind, name: p.name(t), target: p.target(t), reward: p.reward(t) };
     }
-    return { ...s, questProgress: progress };
+    return QUESTS.find((q) => q.id === id) || null;
+  };
+  function qFill(s) {
+    const slots = Array.isArray(s.qslots) ? s.qslots.slice(0, 3) : [];
+    let next = Math.max(s.qnext ?? 0, s.questIndex ?? 0);
+    const tier = Math.max(1, s.qtier ?? 1);
+    const prog = { ...(s.qprog || {}) };
+    while (slots.length < 3) {
+      if (next < QUESTS.length) { slots.push(QUESTS[next].id); next++; continue; }
+      const used = slots.map((id) => (qDef(id, tier) || {}).kind);
+      const p = QPOOL.find((x) => used.indexOf(x.kind) < 0) || QPOOL[slots.length % QPOOL.length];
+      slots.push(`r:${p.kind}:${tier}`);
+    }
+    return { ...s, qslots: slots, qnext: next, qtier: tier, qprog: prog };
+  }
+  function questRows(s) {
+    const f = qFill(s);
+    return f.qslots.map((id) => {
+      const q = qDef(id, f.qtier);
+      return q ? { id, name: q.name, reward: q.reward, target: q.target, done: Math.min(f.qprog[id] ?? 0, q.target) } : null;
+    }).filter(Boolean);
+  }
+  function bumpQuest(s, kind, amount) {
+    let out = qFill(s);
+    let paid = 0;
+    let last = "";
+    const ids = out.qslots.slice();
+    for (let i = 0; i < ids.length; i++) {
+      const id = ids[i];
+      const q = qDef(id, out.qtier);
+      if (!q || q.kind !== kind) continue;
+      const prog = (out.qprog[id] ?? 0) + amount;
+      if (prog < q.target) { out = { ...out, qprog: { ...out.qprog, [id]: prog } }; continue; }
+      const slots = out.qslots.filter((x) => x !== id);
+      const prog2 = { ...out.qprog };
+      delete prog2[id];
+      const tier = id.indexOf("r:") === 0 ? (out.qtier ?? 1) + 1 : (out.qtier ?? 1);
+      out = qFill({ ...out, qslots: slots, qprog: prog2, qtier: tier, coins: out.coins + q.reward });
+      paid += q.reward;
+      last = q.name;
+    }
+    if (paid) out = { ...out, msg: `\u0645\u0647\u0645\u0629 \u0643\u0627\u0645\u0644\u0629: ${last} \u{1F3AF} (+${ar2(paid)} \u0643\u0648\u064A\u0646\u0632)` };
+    return out;
   }
   var DAY_MS = 4 * 60 * 1e3;
   var clockFrac = () => { const d = new Date(); return (d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds()) / 86400; };
@@ -18581,7 +18634,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       const count = state.inv[id2] ?? 0;
       if (!count) return;
       const total = count * sellPriceOf(state, id2, now) + (hasDecor(state, "flowerbed") ? 1 : 0);
-      commit(bumpQuest({ ...state, coins: state.coins + total, inv: { ...state.inv, [id2]: 0 }, msg: `\u0628\u0639\u062A ${ar2(count)} ${itemName(id2)} \u0628\u0640 ${ar2(total)} \u0643\u0648\u064A\u0646\u0632 \u{1F4B0}` }, "earn", total));
+      commit(bumpQuest(bumpQuest({ ...state, coins: state.coins + total, inv: { ...state.inv, [id2]: 0 }, msg: `\u0628\u0639\u062A ${ar2(count)} ${itemName(id2)} \u0628\u0640 ${ar2(total)} \u0643\u0648\u064A\u0646\u0632 \u{1F4B0}` }, "earn", total), "sold", count));
       Snd.coin();
       spawnFloat(518, 380, `+${ar2(total)} \u0643\u0648\u064A\u0646\u0632 \u{1F4B0}`, "is-coin");
       spawnRef.current(518, 380, "coin", 10);
@@ -18612,7 +18665,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       [...CROPS, ...PRODUCTS].forEach((it2) => {
         if (it2.id !== p.blockedId && (inv[it2.id] ?? 0) > 0) inv[it2.id] = 0;
       });
-      commit(bumpQuest({ ...state, coins: state.coins + p.total, inv, msg: `\u0628\u0639\u062A ${ar2(p.units)} \u062D\u0627\u062C\u0629 \u0628\u0640 ${ar2(p.total)} \u0643\u0648\u064A\u0646\u0632 \u{1F4B0}` }, "earn", p.total));
+      commit(bumpQuest(bumpQuest({ ...state, coins: state.coins + p.total, inv, msg: `\u0628\u0639\u062A ${ar2(p.units)} \u062D\u0627\u062C\u0629 \u0628\u0640 ${ar2(p.total)} \u0643\u0648\u064A\u0646\u0632 \u{1F4B0}` }, "earn", p.total), "sold", p.units));
       Snd.coin();
       spawnFloat(518, 380, `+${ar2(p.total)} \u0643\u0648\u064A\u0646\u0632 \u{1F4B0}`, "is-coin");
       spawnRef.current(518, 380, "coin", 10);
@@ -19271,16 +19324,20 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
               "\u{1F3C1} ",
               state.coins >= state.rival ? "\u0643\u0627\u0633\u0628" : "\u0648\u0631\u0627 \u062D\u0646\u0641\u064A"
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "farm-chip farm-quest", title: quest.name, children: [
-              "\u{1F3AF} ",
-              quest.name,
-              " (",
-              ar2(questDone),
-              "/",
-              ar2(quest.target),
-              ")"
-            ] })
+
           ] }),
+          (() => {
+            const rows = questRows(state);
+            if (!rows.length) return null;
+            return (0, import_jsx_runtime.jsxs)("div", { className: "farm-customer farm-quests", style: { display: "block" }, children: [
+              (0, import_jsx_runtime.jsx)("div", { className: "farm-customer-text", children: (0, import_jsx_runtime.jsx)("b", { children: "\u{1F3AF} \u0645\u0647\u0627\u0645\u0643" }) }),
+              rows.map((q) => (0, import_jsx_runtime.jsxs)("div", { className: "farm-quest-row", style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: "5px 0", fontSize: 13, lineHeight: 1.35 }, children: [
+                (0, import_jsx_runtime.jsx)("span", { style: { flex: "1 1 auto", minWidth: 0 }, children: q.name }),
+                (0, import_jsx_runtime.jsxs)("span", { style: { color: "#f0b429", fontWeight: 800, whiteSpace: "nowrap" }, children: ["+", ar2(q.reward), " \u{1F4B0}"] }),
+                (0, import_jsx_runtime.jsxs)("span", { style: { opacity: 0.65, whiteSpace: "nowrap" }, children: [ar2(q.done), "/", ar2(q.target)] })
+              ] }, q.id))
+            ] });
+          })(),
           state.msg ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { role: "status", className: "farm-msg", children: state.msg }) : null,
           state.customer ? (() => {
             const c = state.customer;
