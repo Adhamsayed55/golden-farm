@@ -16895,6 +16895,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     { id: "catfish", name: "\u0642\u0631\u0627\u0645\u064A\u0637", price: 90, emoji: "\u{1F41F}" },
     { id: "honey", name: "\u0639\u0633\u0644 \u0646\u062D\u0644", price: 140, emoji: "\u{1F36F}" },
     { id: "cheese", name: "\u062C\u0628\u0646\u0629 \u0628\u0644\u062F\u064A", price: 120, emoji: "\u{1F9C0}" },
+    { id: "cake", name: "كيك عسل", price: 320, emoji: "\u{1F370}" },
     { id: "fur", name: "\u0641\u0631\u0627\u0621", price: 55, emoji: "\u{1F407}" }
   ];
   var ANIMALS = [
@@ -16991,6 +16992,8 @@ void main(){ gl_FragColor = vec4(1.0); }`;
   var BAKERY_COST = 250;
   var BAKE_WHEAT = 3;
   var BAKE_COOLDOWN = 45 * 1e3;
+  var CAKE_WHEAT = 4;
+  var CAKE_HONEY = 1;
   var POND_COST = 300;
   var FISH_COOLDOWN = 60 * 1e3;
   var HIVE_COST = 350;
@@ -18791,6 +18794,31 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       spawnFloat(66, 306, "+1 \u0639\u064A\u0634 \u0628\u0644\u062F\u064A \u{1F35E}", "is-good");
       buzz(20);
     };
+    const bakeCake = () => {
+      const cur = stateRef.current;
+      if (!cur.bakery) return;
+      const t = Date.now();
+      const left = (cur.bakeAt ?? 0) - t;
+      if (left > 0) {
+        spawnFloat(66, 306, `الفرن مشغول، استنى ${countdown(left)} \u{1F525}`);
+        return;
+      }
+      const wheat = cur.inv.wheat ?? 0;
+      const honey = cur.inv.honey ?? 0;
+      if (wheat < CAKE_WHEAT || honey < CAKE_HONEY) {
+        spawnFloat(66, 306, `محتاج ${ar2(CAKE_WHEAT)} قمح و${ar2(CAKE_HONEY)} عسل \u{1F370}`);
+        return;
+      }
+      commit({
+        ...cur,
+        inv: { ...cur.inv, wheat: wheat - CAKE_WHEAT, honey: honey - CAKE_HONEY, cake: (cur.inv.cake ?? 0) + 1 },
+        bakeAt: t + BAKE_COOLDOWN,
+        msg: "عملت كيكة عسل \u{1F370} بيعها في السوق بسعر أحلى من العسل لوحده."
+      });
+      Snd.coin();
+      spawnFloat(66, 306, "+1 كيكة عسل \u{1F370}", "is-good");
+      buzz(20);
+    };
     const buyPond = () => {
       if (state.pond || state.coins < POND_COST || level < 3) return;
       commit({
@@ -19277,6 +19305,14 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
             (() => {
               const p = sellPlanOf(state, now);
               return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-sell", disabled: !p.kinds, title: p.blockedId ? "\u0627\u0644\u062A\u0627\u062C\u0631 \u0648\u0627\u0642\u0641 \u0648\u0639\u0627\u064A\u0632 \u0627\u0644\u0646\u0648\u0639 \u062F\u0647 \u0628\u0633\u0639\u0631 \u0623\u0639\u0644\u0649" : void 0, "aria-label": "\u0628\u064A\u0639 \u0643\u0644 \u0627\u0644\u0645\u062D\u0635\u0648\u0644", onClick: sellAll, children: p.kinds ? `\u{1F6D2} \u0628\u064A\u0639 \u0627\u0644\u0643\u0644 \u00B7 ${ar2(p.total)} \u{1F4B0}` : "\u{1F6D2} \u0627\u0644\u0645\u062E\u0632\u0646 \u0641\u0627\u0636\u064A" });
+            })(),
+            (() => {
+              if (!state.bakery) return null;
+              const w4 = state.inv.wheat ?? 0;
+              const h1 = state.inv.honey ?? 0;
+              if (w4 < CAKE_WHEAT || h1 < CAKE_HONEY) return null;
+              if ((state.bakeAt ?? 0) - now > 0) return null;
+              return (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-sell", style: { background: "#d98f4a", borderColor: "#d98f4a", color: "#20140a", boxShadow: "0 2px 8px rgba(217,143,74,.3)" }, "aria-label": "اخبز كيكة عسل", onClick: bakeCake, children: `\u{1F370} اعمل كيكة · ${ar2(CAKE_WHEAT)} قمح + ${ar2(CAKE_HONEY)} عسل` });
             })(),
             (() => {
               const n = ripeAll(state, now);
