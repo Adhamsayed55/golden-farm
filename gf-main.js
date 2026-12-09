@@ -18966,6 +18966,15 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       { id: "perf30", perf: 30, pay: 400 }
     ];
     var fTotalFish = (s) => FISH_TABLE.reduce((a, f) => a + ((s.flog ?? {})[f.id] ?? 0), 0);
+    var fNext = (s) => {
+      const paid = s.flogP ?? {};
+      for (const m of FLOG) {
+        if (paid[m.id]) continue;
+        const label = m.fish ? `${productOf(m.fish)?.name ?? m.fish} ${ar2(m.n)} سمكة` : `صيد مثالي ${ar2(m.perf)}`;
+        return { label, pay: m.pay };
+      }
+      return null;
+    };
     const fish = () => {
       const cur = stateRef.current;
       if (!cur.pond) return;
@@ -20039,26 +20048,15 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         ] }) : null,
         tab === "barn" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-panel", children: [
           state.pond ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Group, { label: "🐟 البركة", heading: `صيدك (${ar2(fTotalFish(state))} سمكة)`, children: [
-            FISH_TABLE.map((f) => {
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: { display: "flex", flexWrap: "wrap", gap: 6 }, children: FISH_TABLE.map((f) => {
               const c = (state.flog ?? {})[f.id] ?? 0;
-              const nx = FLOG.find((m) => m.fish === f.id && c < m.n);
-              return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-upgrade", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "farm-upgrade-text", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("b", { children: [f.name, " × ", ar2(c)] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: nx ? `بعد ${ar2(nx.n - c)} سمكة: +${ar2(nx.pay)} كوينز` : "المرحلة خلصت ✅" })
-                ] })
-              ] }, f.id);
-            }),
-            (() => {
-              const p = state.fperf ?? 0;
-              const nx = FLOG.find((m) => m.perf && p < m.perf);
-              return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-upgrade", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "farm-upgrade-text", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("b", { children: ["🎯 صيد مثالي × ", ar2(p)] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: nx ? `بعد ${ar2(nx.perf - p)}: +${ar2(nx.pay)} كوينز` : "المرحلة خلصت ✅" })
-                ] })
-              ] });
-            })()
+              const done = !FLOG.some((m) => m.fish === f.id && c < m.n);
+              return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { style: { display: "inline-flex", alignItems: "center", gap: 4, padding: "4px 9px", borderRadius: 10, fontSize: 13, fontWeight: 700, background: done ? "rgba(143,208,106,.16)" : "rgba(255,255,255,.07)", border: `1px solid ${done ? "rgba(143,208,106,.55)" : "rgba(255,255,255,.16)"}`, color: "#eaf3e2" }, children: [f.name, " ", ar2(c), done ? " ✅" : ""] }, f.id);
+            }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: { marginTop: 8, fontSize: 13, lineHeight: 1.5, color: "#d6ecc9" }, children: (() => {
+              const nx = fNext(state);
+              return nx ? `الجاي: ${nx.label} · +${ar2(nx.pay)} كوينز 🎯` : "كل مراحل السجل خلصت ✅";
+            })() })
           ] }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Group, { label: "\u0627\u0644\u062D\u0638\u064A\u0631\u0629", heading: `\u062D\u064A\u0648\u0627\u0646\u0627\u062A\u0643 (${ar2(state.animals.length)} \u0645\u0646 ${ar2(barnCap)})`, children: [
             state.animals.length ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "farm-animals", children: state.animals.map((a, i) => {
