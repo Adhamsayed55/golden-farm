@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>المزرعة الذهبية</title>
+    <meta name="description" content="لعبة مزرعة متكاملة: ازرع واسقِ واحصد وبيع، ربّي حيوانات، ونافس جارك عم حنفي." />
+
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="المزرعة الذهبية" />
+    <meta name="application-name" content="المزرعة الذهبية" />
+    <meta name="theme-color" content="#0e170f" />
+
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+
+    <link rel="stylesheet" href="main.css" />
+    <style>
+        :root {
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --safe-left: env(safe-area-inset-left, 0px);
+            --safe-right: env(safe-area-inset-right, 0px);
+        }
+        html, body { margin: 0; height: 100%; }
+        body {
+            background: var(--ds-page, #f4efec);
+            padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+            box-sizing: border-box;
+            -webkit-text-size-adjust: 100%;
+            overscroll-behavior: none;
+        }
+        #root { min-height: 100%; }
+        /* The game box takes the real screen height, not the viewer's frame height. */
+        .farm-app { height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 96px); }
+        @media (orientation: landscape) and (max-height: 520px) {
+            .farm-app { height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 70px); }
+        }
+    </style>
+
+    <style>
+        /* شاشات الموبايل بالعرض: الساحة الأول وبعدها الكروت */
+        @media (orientation: landscape) and (max-height: 520px) {
+            .farm-app { height: calc(100dvh - 10px); padding: 0 8px 6px; }
+            .farm-panel .farm-scene {
+                order: -1;
+                flex: 0 0 auto;
+                height: calc(100dvh - 132px);
+                min-height: 180px;
+                margin-bottom: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="gf-data1.js"></script>
+<script type="module" src="gf-data2.js"></script>
+<script type="module" src="gf-data3.js"></script>
+<script type="module" src="gf-main.js?v=10"></script>
+</body>
+</html>
