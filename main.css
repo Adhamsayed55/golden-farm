@@ -509,7 +509,7 @@ body {
   border-radius: 6px;
   padding: 1px 6px;
   text-align: center;
-  color: var(--ds-ink);
+  color: #22301c;
   white-space: nowrap;
 }
 .farm-scene .farm-progress {
