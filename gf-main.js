@@ -16882,6 +16882,8 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     { id: "eggplant", name: "\u0628\u0627\u0630\u0646\u062C\u0627\u0646", cost: 60, grow: 95, price: 165, season: "summer", level: 3, img: eggplant_default },
     { id: "carrot", name: "جزر", cost: 12, grow: 20, price: 30, season: "winter", level: 2, img: carrot_thumb }
   ];
+  var SEASON_ORDER = ["spring", "summer", "autumn", "winter"];
+  CROPS.sort((a, b) => (SEASON_ORDER.indexOf(a.season) - SEASON_ORDER.indexOf(b.season)) || (a.level - b.level) || (a.cost - b.cost));
   var PRODUCTS = [
     { id: "egg", name: "\u0628\u064A\u0636", price: 9, emoji: "\u{1F95A}" },
     { id: "goatmilk", name: "\u0644\u0628\u0646 \u0645\u0627\u0639\u0632", price: 18, emoji: "\u{1F95B}" },
@@ -19386,7 +19388,9 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
                   const rr = r.done / Math.max(1, r.target);
                   if (rr > bestR) { bestR = rr; best = r; }
                 }
-                out.unshift((0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-chip farm-jump", title: `مهامك — ${best.name}`, style: { maxWidth: 148, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, onClick: () => { const el = document.querySelector(".farm-quests"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, children: `\u{1F3AF} ${ar2(best.done)}/${ar2(best.target)} · ${best.name}` }, "jq"));
+                const qkKind = (qDef(best.id, Math.max(1, state.qtier ?? 1)) || {}).kind || "";
+                const qkShort = { harvest: "احصد", earn: "بيع", sold: "بيع", animals: "حيوانات", upgrades: "ترقيات" }[qkKind] || "";
+                out.unshift((0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-chip farm-jump", title: `مهامك — ${best.name}`, style: { maxWidth: 148, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, onClick: () => { const el = document.querySelector(".farm-quests"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, children: `\u{1F3AF} ${ar2(best.done)}/${ar2(best.target)}${qkShort ? " \u00B7 " + qkShort : ""}` }, "jq"));
               })();
               return out;
             })(),
