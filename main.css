@@ -1903,3 +1903,12 @@ button,
     animation: none;
   }
 }
+
+/* yard sits directly under the action row; cards follow it in the scroll */
+.farm-panel > * { order: 5; }
+.farm-panel > .farm-today { order: 1; }
+.farm-panel > .farm-stats { order: 2; }
+.farm-panel > .farm-scene { order: 3; }
+.farm-panel > .farm-actionbar { order: 4; }
+.farm-jump { cursor: pointer; border: 1px solid rgba(185,227,60,.55); background: rgba(185,227,60,.16); color: inherit; font: inherit; border-radius: 12px; }
+.farm-jump:active { transform: scale(.97); }
