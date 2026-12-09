@@ -14357,9 +14357,9 @@ void main(){
           float aa = 1.0 - smoothstep(LP.z * 0.10, LP.z, dd);
           float ff = 0.93 + 0.07 * sin(uClock * 2.3 + float(i) * 1.9);
           float hm = (1.0 - smoothstep(5.0, 13.0, dd)) * kM * 1.7;
-          float ww = 1.0 - smoothstep(LP.z * 0.06, LP.z * 0.62, dd);
+          float ww = 1.0 - smoothstep(LP.z * 0.06, LP.z * 0.72, dd);
           float face = max(0.0, dot(nxy, toL / max(dd, 0.001)));
-          float wall = ww * ww * wM * face * 0.55;
+          float wall = ww * ww * wM * face * 0.85;
           ladd += vec3(1.0, 0.70, 0.36) * (LP.w * ff * (aa * aa * hM + hm + wall));
         }
       }
