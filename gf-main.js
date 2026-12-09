@@ -19913,7 +19913,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
     var first = true, hideT = 0, el = null;
     var SUF = " \u2014 \u0627\u0636\u063A\u0637 \u062A\u0646\u0632\u0644 \u2B07";
     function inView(node) { if (!node) return false; var r = node.getBoundingClientRect(); return r.top < window.innerHeight - 30 && r.bottom > 30; }
-    function headline(node, sel) { if (!node) return ""; var b = node.querySelector(sel); var t = b ? (b.textContent || "") : (node.textContent || ""); t = t.replace(/\s+/g, " ").trim(); return t.length > 44 ? t.slice(0, 44) + "\u2026" : t; }
+    function headline(node, sel) { if (!node) return ""; var b = node.querySelector(sel); var t = b ? (b.textContent || "") : (node.textContent || ""); t = t.replace(/\s+/g, " ").trim(); return t.length > 34 ? t.slice(0, 34) + "\u2026" : t; }
     function hide() { if (!el) return; el.style.opacity = "0"; el.style.transform = "translate(-50%,10px)"; }
     function show(text, sel) {
       if (!el) {
@@ -19944,11 +19944,13 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         var key = (chip.textContent || "").trim();
         have[k] = true;
         if (seen[k] === key) return;
-        seen[k] = key;
-        if (first) return;
+        if (first) { seen[k] = key; return; }
         var node = document.querySelector(sel);
+        if (!node) return;
+        seen[k] = key;
         if (inView(node)) return;
-        show(headline(node, k === "t" ? ".farm-trader-text b" : ".farm-customer-text b") + SUF, sel);
+        var head = headline(node, k === "t" ? ".farm-trader-text b" : ".farm-customer-text b") || key;
+        show(head + SUF, sel);
       });
       if (!have.c) seen.c = null;
       if (!have.t) seen.t = null;
