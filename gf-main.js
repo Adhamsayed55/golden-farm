@@ -18717,6 +18717,30 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       spawnRef.current(72, 66, "water", 16);
       buzz(20);
     };
+    const collectAllAnimals = () => {
+      const nowMs = Date.now();
+      let s = stateRef.current;
+      let n = 0;
+      (s.animals || []).forEach((a, idx) => {
+        const def = animalOf(a && a.type);
+        if (!def) return;
+        const cur = s.animals[idx];
+        if (!cur || nowMs < cur.readyAt) return;
+        const wheat = s.inv.wheat ?? 0;
+        if (wheat < def.feed) return;
+        const pile = Math.min(GF_PILE_CAP, 1 + Math.floor(Math.max(0, nowMs - cur.readyAt) / ((def.every || 120) * 1e3)));
+        const take = Math.max(1, Math.min(pile, Math.floor(wheat / def.feed)));
+        const animals2 = s.animals.map((x, j) => j === idx ? { ...x, readyAt: nowMs + def.every * 1e3 } : x);
+        const inv = { ...s.inv, wheat: wheat - def.feed * take, [def.product]: (s.inv[def.product] ?? 0) + take };
+        s = { ...s, animals: animals2, inv };
+        n++;
+      });
+      if (!n) return 0;
+      commit({ ...s, msg: `\u0644\u0645\u064A\u062A \u0645\u0646 ${ar2(n)} \u062D\u064A\u0648\u0627\u0646 \u{1F9FA}` });
+      Snd.harvest();
+      buzz(20);
+      return n;
+    };
     const tapAnimal = (idx) => {
       const s = stateRef.current;
       const a = s.animals[idx];
@@ -19050,6 +19074,17 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
               if (!th) return null;
               return (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-sell", style: { background: "#4aa3df", borderColor: "#4aa3df", color: "#08161f", boxShadow: "0 2px 8px rgba(74,163,223,.3)" }, "aria-label": "\u0627\u0633\u0642\u064A \u0643\u0644 \u0627\u0644\u0623\u0631\u0636", onClick: waterAll, children: `\u{1F4A7} \u0627\u0633\u0642\u064A \u0627\u0644\u0643\u0644 \u00B7 ${ar2(th)}` });
             })(),
+            (() => {
+              const nowMs2 = Date.now();
+              const wheat = state.inv.wheat ?? 0;
+              const readyN = (state.animals || []).filter((a) => {
+                const d = animalOf(a && a.type);
+                return d && a.readyAt <= nowMs2 && wheat >= d.feed;
+              }).length;
+              if (!readyN) return null;
+              return (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-sell", style: { background: "#b07de0", borderColor: "#b07de0", color: "#180d24", boxShadow: "0 2px 8px rgba(176,125,224,.3)" }, "aria-label": "\u0644\u0645\u0651 \u0645\u0646 \u0643\u0644 \u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A", onClick: collectAllAnimals, children: `\u{1F9FA} \u0644\u0645\u0651 \u0627\u0644\u0643\u0644 \u00B7 ${ar2(readyN)}` });
+            })(),
+
 
 
 
