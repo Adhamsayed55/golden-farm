@@ -18324,6 +18324,27 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         msg: doubleUp ? `\u062D\u0635\u062F\u062A ${crop.name} \u0645\u0632\u062F\u0648\u062C! \u{1F389}` : `\u062D\u0635\u062F\u062A ${crop.name}\u060C \u0631\u0648\u062D \u0628\u064A\u0639\u0647 \u0641\u064A \u0627\u0644\u0633\u0648\u0642.`
       }, "harvest", 1);
     };
+    const ripeAll = (s, t) => plotsOf(s, "main").concat(plotsOf(s, "oasis")).filter((p) => p.status === "growing" && readyAtPlot(p, s) <= t).length;
+    const harvestAllRipe = () => {
+      const t = Date.now();
+      let s2 = stateRef.current;
+      let n = 0;
+      ["main", "oasis"].forEach((area) => {
+        const list = plotsOf(s2, area);
+        for (let i = 0; i < list.length; i++) {
+          const p = list[i];
+          if (p && p.status === "growing" && readyAtPlot(p, s2) <= t) {
+            s2 = harvestOne(s2, i, area);
+            n++;
+          }
+        }
+      });
+      if (!n) return 0;
+      commit(s2);
+      Snd.coin();
+      buzz(12);
+      return n;
+    };
     const tapPlot = (i, area = "main") => {
       if (!saved.ready) return;
       const cur = stateRef.current;
@@ -18963,6 +18984,12 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
               const p = sellPlanOf(state, now);
               return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-sell", disabled: !p.kinds, title: p.blockedId ? "\u0627\u0644\u062A\u0627\u062C\u0631 \u0648\u0627\u0642\u0641 \u0648\u0639\u0627\u064A\u0632 \u0627\u0644\u0646\u0648\u0639 \u062F\u0647 \u0628\u0633\u0639\u0631 \u0623\u0639\u0644\u0649" : void 0, "aria-label": "\u0628\u064A\u0639 \u0643\u0644 \u0627\u0644\u0645\u062D\u0635\u0648\u0644", onClick: sellAll, children: p.kinds ? `\u{1F6D2} \u0628\u064A\u0639 \u0627\u0644\u0643\u0644 \u00B7 ${ar2(p.total)} \u{1F4B0}` : "\u{1F6D2} \u0627\u0644\u0645\u062E\u0632\u0646 \u0641\u0627\u0636\u064A" });
             })(),
+            (() => {
+              const n = ripeAll(state, now);
+              if (!n) return null;
+              return (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-sell", style: { background: "#f0b429", borderColor: "#f0b429", color: "#241a05", boxShadow: "0 2px 8px rgba(240,180,41,.3)" }, "aria-label": "\u0627\u062D\u0635\u062F \u0643\u0644 \u0627\u0644\u062C\u0627\u0647\u0632", onClick: harvestAllRipe, children: `\u{1F33E} \u0627\u062D\u0635\u062F \u0627\u0644\u0643\u0644 \u00B7 ${ar2(n)}` });
+            })(),
+
             /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "farm-chip", children: [
               "\u2B50 ",
               ar2(level)
