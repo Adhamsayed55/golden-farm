@@ -16884,6 +16884,15 @@ void main(){ gl_FragColor = vec4(1.0); }`;
   ];
   var SEASON_ORDER = ["spring", "summer", "autumn", "winter"];
   CROPS.sort((a, b) => (SEASON_ORDER.indexOf(a.season) - SEASON_ORDER.indexOf(b.season)) || (a.level - b.level) || (a.cost - b.cost));
+  var cropsNow = (s) => {
+    const i0 = SEASON_ORDER.indexOf(seasonOf(s.season).id);
+    const base = i0 < 0 ? 0 : i0;
+    return CROPS.slice().sort((a, b) => {
+      const ra = ((SEASON_ORDER.indexOf(a.season) - base) % 4 + 4) % 4;
+      const rb = ((SEASON_ORDER.indexOf(b.season) - base) % 4 + 4) % 4;
+      return (ra - rb) || (a.level - b.level) || (a.cost - b.cost);
+    });
+  };
   var PRODUCTS = [
     { id: "egg", name: "\u0628\u064A\u0636", price: 9, emoji: "\u{1F95A}" },
     { id: "goatmilk", name: "\u0644\u0628\u0646 \u0645\u0627\u0639\u0632", price: 18, emoji: "\u{1F95B}" },
@@ -19598,7 +19607,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
               e6.preventDefault();
             }
           }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "farm-toolbar", role: "group", "aria-label": "\u0627\u062E\u062A\u0627\u0631 \u0627\u0644\u0628\u0630\u0631\u0629", children: CROPS.map((crop) => {
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "farm-toolbar", role: "group", "aria-label": "\u0627\u062E\u062A\u0627\u0631 \u0627\u0644\u0628\u0630\u0631\u0629", children: cropsNow(state).map((crop) => {
               const locked = level < crop.level;
               const active = seed === crop.id;
               return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", className: "farm-tool", "data-active": active ? "true" : void 0, disabled: locked, "aria-pressed": active, "aria-label": locked ? `${crop.name} \u0628\u062A\u062A\u0641\u062A\u062D \u0641\u064A \u0627\u0644\u0645\u0633\u062A\u0648\u0649 ${ar2(crop.level)}` : `${crop.name}\u060C \u0627\u0644\u0632\u0631\u0639 \u0628\u0640 ${ar2(crop.cost)} \u0643\u0648\u064A\u0646\u0632`, onClick: (e6) => {
