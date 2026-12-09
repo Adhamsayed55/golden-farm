@@ -18978,7 +18978,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         return;
       }
       const hitMs = Math.max(0, t - GF_FISH.biteAt);
-      const perfect = hitMs <= 300;
+      const perfect = hitMs <= 450;
       gfFishStop();
       const roll = Math.random();
       let acc = 0;
@@ -19520,6 +19520,11 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
               if (milkN < BUTTER_MILK) return null;
               if ((state.dairyAt ?? 0) - now > 0) return null;
               return (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-sell", style: { background: "#e8d9a0", borderColor: "#e8d9a0", color: "#241d06", boxShadow: "0 2px 8px rgba(232,217,160,.3)" }, "aria-label": "اعمل زبدة", onClick: makeButter, children: `\u{1F9C8} اعمل زبدة · ${ar2(BUTTER_MILK)} لبن` });
+            })(),
+            (() => {
+              if (state.pond) return null;
+              if (levelOf(state.xp) < 3) return null;
+              return (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-sell", style: { background: "#8fd0ea", borderColor: "#8fd0ea", color: "#06202b", boxShadow: "0 2px 8px rgba(143,208,234,.3)" }, "aria-label": "اعمل حوض صيد", onClick: buyPond, disabled: state.coins < POND_COST, children: `🎣 اعمل حوض صيد · ${ar2(POND_COST)}` });
             })(),
             (() => {
               if (!state.bakery) return null;
