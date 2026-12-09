@@ -17138,7 +17138,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     const buyCount = 3 + Math.floor(Math.random() * 4);
     const sellPrice = Math.max(1, Math.round(sellPriceOf(s, sellId, now) * 1.8 * sellCount));
     const buyCost = Math.max(1, Math.round((basePrices[buyId] ?? 10) * 0.55 * buyCount));
-    return { until: now + 150 * 1e3, sellId, sellCount, sellPrice, buyId, buyCount, buyCost, sellTaken: false, buyTaken: false };
+    return { until: now + 7200e3, sellId, sellCount, sellPrice, buyId, buyCount, buyCost, sellTaken: false, buyTaken: false };
   }
   var ORDER_KEY = "gf_order_v1";
   var ORDER_GAP = 120 * 1e3;
@@ -17286,9 +17286,13 @@ void main(){ gl_FragColor = vec4(1.0); }`;
         pushFeed({ who: RIVAL, text: `\u0633\u0645\u0639\u062A \u0625\u0646 \u0641\u064A \u0632\u0628\u0648\u0646 \u0648\u0627\u0642\u0641 \u0639\u0646\u062F \u0628\u0627\u0628\u0643\u060C \u0645\u062A\u0633\u062A\u0639\u062C\u0644\u0634 \u0641\u064A \u0627\u0644\u0628\u064A\u0639` });
       }
     }
+    if (next.trader && document.visibilityState === "visible" && next.trader.until - now < 3600e3) {
+      next.trader = { ...next.trader, until: now + 7200e3 };
+      changed = true;
+    }
     if (next.trader && now >= next.trader.until) {
       next.trader = null;
-      next.traderNextAt = now + (120 + Math.random() * 90) * 1e3;
+      next.traderNextAt = now + 20e3;
       changed = true;
       pushFeed({ who: pick(TRADER_NAMES), text: "\u0623\u0646\u0627 \u0645\u0627\u0634\u064A \u0628\u0636\u0627\u0639\u062A\u064A \u062E\u0644\u0635\u062A\u060C \u0647\u0631\u062C\u0639 \u0644\u064A\u0643\u0645 \u062A\u0627\u0646\u064A \u0628\u0639\u062F \u0634\u0648\u064A\u0629" });
     }
@@ -19184,10 +19188,11 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
             return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-trader", children: [
               /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-trader-head", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: "\u{1F9FA} \u062A\u0627\u062C\u0631 \u0645\u062A\u062C\u0648\u0644 \u0639\u0646\u062F \u0628\u0627\u0628 \u0627\u0644\u0645\u0632\u0631\u0639\u0629" }),
-                /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-                  "\u0647\u064A\u0645\u0634\u064A \u0628\u0639\u062F ",
+                (t.until - now > 600e3 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "مستنيك، خد وقتك" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+                  "هيمشي بعد ",
                   /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { dir: "ltr", children: countdown(t.until - now) })
-                ] })
+                ] })),
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", onClick: () => commit({ ...state, trader: null, traderNextAt: Date.now() + 6e4, msg: "قلت للتاجر يمشي، هيرجع بعد شوية" }), style: { marginInlineStart: "auto", fontSize: 11, fontWeight: 700, padding: "4px 8px", borderRadius: 8, border: "1px solid rgba(255,255,255,.28)", background: "transparent", color: "inherit", cursor: "pointer", flex: "none" }, children: "سيبه يمشي" })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-trader-row", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "farm-trader-text", children: [
