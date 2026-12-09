@@ -18414,9 +18414,12 @@ void main(){ gl_FragColor = vec4(1.0); }`;
         };
         Snd.fanfare();
       }
-      if ((final.questIndex ?? 0) > (state.questIndex ?? 0)) {
+      if ((final.msg ?? "").indexOf("\u0645\u0647\u0645\u0629 \u0643\u0627\u0645\u0644\u0629") === 0) {
         Snd.fanfare();
         buzz(35);
+        try {
+          spawnFloat(518, 380, "\u{1F3AF} " + final.msg.slice(final.msg.indexOf("(+") + 1).replace(")", ""), "is-coin");
+        } catch (e) {}
       }
       setState(final);
     };
