@@ -17777,6 +17777,11 @@ void main(){ gl_FragColor = vec4(1.0); }`;
       el.style.cssText = "width:auto;max-width:72vw;position:absolute;left:" + Math.round(pr.x) + "px;top:" + Math.round(pr.y + off) + "px;transform:translate(-50%,-100%);font-size:15px;font-weight:800;line-height:1.1;color:#f2f7ea;background:rgba(16,30,12,0.88);border:1px solid rgba(255,255,255,0.3);border-radius:999px;padding:3px 9px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,0.5);animation:gfFloatUp 1.45s ease-out forwards";
       el.textContent = text;
       floatOv.appendChild(el);
+      const rr = el.getBoundingClientRect();
+      let dx = 0;
+      if (rr.x < 4) dx = 4 - rr.x;
+      else if (rr.x + rr.width > window.innerWidth - 4) dx = window.innerWidth - 4 - (rr.x + rr.width);
+      if (dx) el.style.left = Math.round(pr.x + dx) + "px";
       setTimeout(() => el.remove(), 1450);
     };
     (0, import_react2.useEffect)(() => {
