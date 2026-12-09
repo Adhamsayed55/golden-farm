@@ -17286,6 +17286,12 @@ void main(){ gl_FragColor = vec4(1.0); }`;
         pushFeed({ who: RIVAL, text: `\u0633\u0645\u0639\u062A \u0625\u0646 \u0641\u064A \u0632\u0628\u0648\u0646 \u0648\u0627\u0642\u0641 \u0639\u0646\u062F \u0628\u0627\u0628\u0643\u060C \u0645\u062A\u0633\u062A\u0639\u062C\u0644\u0634 \u0641\u064A \u0627\u0644\u0628\u064A\u0639` });
       }
     }
+    if (next.trader && next.trader.sellTaken && next.trader.buyTaken) {
+      next.trader = null;
+      next.traderNextAt = now + 45e3;
+      changed = true;
+      pushFeed({ who: pick(TRADER_NAMES), text: "خلصت بضاعتي، هرجع ليكم تاني" });
+    }
     if (next.trader && document.visibilityState === "visible" && next.trader.until - now < 3600e3) {
       next.trader = { ...next.trader, until: now + 7200e3 };
       changed = true;
@@ -17296,7 +17302,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
       changed = true;
       pushFeed({ who: pick(TRADER_NAMES), text: "\u0623\u0646\u0627 \u0645\u0627\u0634\u064A \u0628\u0636\u0627\u0639\u062A\u064A \u062E\u0644\u0635\u062A\u060C \u0647\u0631\u062C\u0639 \u0644\u064A\u0643\u0645 \u062A\u0627\u0646\u064A \u0628\u0639\u062F \u0634\u0648\u064A\u0629" });
     }
-    if (!next.trader && now >= (s.traderNextAt ?? 0)) {
+    if (!next.trader && now >= (next.traderNextAt ?? 0)) {
       next.trader = rollTrader(next, now);
       changed = true;
       msg = "\u062A\u0627\u062C\u0631 \u0645\u062A\u062C\u0648\u0644 \u0648\u0642\u0641 \u0639\u0646\u062F \u0628\u0627\u0628 \u0627\u0644\u0645\u0632\u0631\u0639\u0629 \u{1F9FA} \u0639\u0646\u062F\u0647 \u0639\u0631\u0636 \u0628\u064A\u0639 \u0648\u0639\u0631\u0636 \u0634\u0631\u0627";
