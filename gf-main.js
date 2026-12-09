@@ -15615,7 +15615,10 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     beans: [0.3, 0.6, 0.2],
     peas: [0.5, 0.75, 0.3],
     wheat: [0.9, 0.75, 0.3],
-    sugarcane: [0.55, 0.6, 0.3]
+    sugarcane: [0.55, 0.6, 0.3],
+    carrot: [0.95, 0.55, 0.12],
+    eggplant: [0.3, 0.13, 0.36],
+    molokhia: [0.24, 0.55, 0.2]
   };
   function crops(p) { try { window.__gfPhase = "crops"; } catch (e) {}
     const m = new Mesh();
@@ -15670,6 +15673,16 @@ void main(){ gl_FragColor = vec4(1.0); }`;
         const hh = 8 + pr2 * 14, r = 10 + pr2 * 14;
         m.box(cx2, cy, z02 + hh, r * 2, r * 2, 8 + pr2 * 8, greenA, sh(greenA, 0.85), 1.3);
         if (ripe) for (let k = 0; k < 6; k++) m.box(cx2 + Math.cos(k * 1.05) * r * 0.9, cy + Math.sin(k * 1.05) * r * 0.9, z02 + hh + 4, 5, 5, 5, fr, fr, 1.2);
+      } else if (c.crop === "molokhia") {
+        for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
+          const s22 = 5 + pr2 * 7;
+          m.box(cx2 + a * 22, cy + b * 22, z02, s22 * 1.7, s22 * 1.7, 3 + pr2 * 6, greenA, sh(greenA, 0.8), 1.1);
+          for (let q = 0; q < 5; q++) {
+            const ang = q * 1.257 + a * 0.4 + b * 0.4 + c.i * 0.31;
+            m.blade(cx2 + a * 22, cy + b * 22, z02 + 2 + pr2 * 5, ang, 8 + pr2 * 13, 2.6, [0.22, 0.55, 0.2], 1.5);
+            m.blade(cx2 + a * 22, cy + b * 22, z02 + 2 + pr2 * 5, ang + 0.5, 6 + pr2 * 10, 2.2, [0.26, 0.6, 0.22], 1.2);
+          }
+        }
       } else if (vine) {
         for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
           m.box(cx2 + a * 22, cy + b * 22, z02, 18, 18, 1.5, greenA, greenA);
