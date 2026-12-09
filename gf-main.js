@@ -18345,6 +18345,32 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       buzz(12);
       return n;
     };
+    const plantAll = () => {
+      const s0 = stateRef.current;
+      const crop = cropOf(seed);
+      if (!crop) return 0;
+      const cost = seedCostOf(s0, crop);
+      if (levelOf(s0.xp) < crop.level) return 0;
+      const auto = s0.upgrades.irrigation >= 1;
+      let s = s0;
+      let n = 0;
+      ["main", "oasis"].forEach((area) => {
+        const list = plotsOf(s, area).slice();
+        for (let i = 0; i < list.length; i++) {
+          if (!list[i] || list[i].status !== "empty") continue;
+          if (s.coins < cost) break;
+          const plots = plotsOf(s, area).slice();
+          const fast = area === "oasis" ? true : void 0;
+          plots[i] = auto ? { status: "growing", crop: crop.id, wateredAt: Date.now(), fast } : { status: "needsWater", crop: crop.id, fast };
+          s = { ...withPlots(s, area, plots), coins: s.coins - cost };
+          n++;
+        }
+      });
+      if (!n) return 0;
+      commit({ ...s, msg: `\u0632\u0631\u0639\u062A ${crop.name} \u0641\u064A ${ar2(n)} \u0623\u0631\u0636 \u{1F331}` });
+      Snd.plant();
+      return n;
+    };
     const tapPlot = (i, area = "main") => {
       if (!saved.ready) return;
       const cur = stateRef.current;
@@ -18989,6 +19015,17 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
               if (!n) return null;
               return (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-sell", style: { background: "#f0b429", borderColor: "#f0b429", color: "#241a05", boxShadow: "0 2px 8px rgba(240,180,41,.3)" }, "aria-label": "\u0627\u062D\u0635\u062F \u0643\u0644 \u0627\u0644\u062C\u0627\u0647\u0632", onClick: harvestAllRipe, children: `\u{1F33E} \u0627\u062D\u0635\u062F \u0627\u0644\u0643\u0644 \u00B7 ${ar2(n)}` });
             })(),
+            (() => {
+              const crop = cropOf(seed);
+              if (!crop) return null;
+              const emptyN = plotsOf(state, "main").concat(plotsOf(state, "oasis")).filter((p) => p.status === "empty").length;
+              if (!emptyN) return null;
+              const cost = seedCostOf(state, crop);
+              const can = Math.min(emptyN, Math.floor(state.coins / Math.max(1, cost)));
+              if (!can) return null;
+              return (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-sell", style: { background: "#7ac74f", borderColor: "#7ac74f", color: "#12200b", boxShadow: "0 2px 8px rgba(122,199,79,.3)" }, "aria-label": "\u0627\u0632\u0631\u0639 \u0643\u0644 \u0627\u0644\u0623\u0631\u0636 \u0627\u0644\u0641\u0627\u0636\u064A\u0629", onClick: plantAll, children: `\u{1F331} \u0627\u0632\u0631\u0639 \u0627\u0644\u0643\u0644 \u00B7 ${ar2(can * cost)} \u{1F4B0}` });
+            })(),
+
 
             /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "farm-chip", children: [
               "\u2B50 ",
