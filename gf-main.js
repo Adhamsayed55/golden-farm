@@ -17268,6 +17268,10 @@ void main(){ gl_FragColor = vec4(1.0); }`;
       rolled.headlines.forEach(pushNews);
       rolled.feed.forEach(pushFeed);
     }
+    if (next.customer && document.visibilityState === "visible" && next.customer.expiresAt - now < 3600e3) {
+      next.customer = { ...next.customer, expiresAt: now + 7200e3 };
+      changed = true;
+    }
     if (next.customer && now >= next.customer.expiresAt) {
       pushFeed({ who: next.customer.name, text: "\u062E\u0644\u0627\u0635 \u0639\u062F\u064A\u062A\u060C \u064A\u0645\u0643\u0646 \u0627\u0644\u0645\u0631\u0629 \u0627\u0644\u062C\u0627\u064A\u0629 \u0646\u062A\u0641\u0642" });
       next.customer = null;
@@ -17280,7 +17284,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
       const def = animalOf(want);
       if (def) {
         const offer = Math.round(def.cost * (1.4 + Math.random()));
-        next.customer = { name: pick(CUSTOMER_NAMES), want, offer, expiresAt: now + 90 * 1e3 };
+        next.customer = { name: pick(CUSTOMER_NAMES), want, offer, expiresAt: now + 7200e3 };
         changed = true;
         msg = `\u062C\u0627\u0644\u0643 \u0632\u0628\u0648\u0646 \u0639\u0627\u064A\u0632 \u064A\u0634\u062A\u0631\u064A ${def.name} \u{1F91D}`;
         pushFeed({ who: RIVAL, text: `\u0633\u0645\u0639\u062A \u0625\u0646 \u0641\u064A \u0632\u0628\u0648\u0646 \u0648\u0627\u0642\u0641 \u0639\u0646\u062F \u0628\u0627\u0628\u0643\u060C \u0645\u062A\u0633\u062A\u0639\u062C\u0644\u0634 \u0641\u064A \u0627\u0644\u0628\u064A\u0639` });
@@ -19176,8 +19180,8 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
                   ] }),
                   " \xB7 \u0639\u0646\u062F\u0643 ",
                   ar2(owned),
-                  " \xB7 \u0647\u064A\u0645\u0634\u064A \u0628\u0639\u062F ",
-                  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { dir: "ltr", children: countdown(c.expiresAt - now) })
+                  (c.expiresAt - now > 600e3 ? " · مستنيك" : " · هيمشي بعد "),
+                  (c.expiresAt - now > 600e3 ? null : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { dir: "ltr", children: countdown(c.expiresAt - now) }))
                 ] })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-customer-actions", children: [
