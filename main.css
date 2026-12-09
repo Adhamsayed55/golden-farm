@@ -934,7 +934,7 @@ body {
   background: rgba(255, 255, 255, 0.85);
   cursor: pointer;
   font: inherit;
-  color: var(--ds-ink);
+  color: #22301c;
 }
 .farm-tool img {
   width: 40px;
