@@ -14254,14 +14254,14 @@ Error generating stack: ` + i.message + `
   // src/gl3d.ts
   var VS2 = `
 attribute vec3 aPos; attribute vec3 aNor; attribute vec3 aCol; attribute float aSway;
-varying float vUp; varying float vHh;
+varying float vUp; varying float vHh; varying vec3 vNor;
 uniform vec2 uView; uniform float uGs; uniform float uRz; uniform float uRx; uniform float uPersp; uniform float uTime; uniform float uTint;
 uniform float uShadow; uniform float uPlane; uniform vec2 uPan;
 uniform vec3 uSunDir; uniform vec3 uSunCol; uniform vec3 uAmbSky; uniform vec3 uAmbGnd; uniform vec2 uShDir; uniform float uShAlpha; uniform float uFogNear; uniform float uFogFar; uniform float uContact; uniform mat4 uLightVP;
 varying vec3 vCol; varying float vSh; varying float vA; varying float vFog; varying vec2 vWP; varying mediump vec2 vNDC; varying mediump vec4 vSC;
 void main(){
   vWP = aPos.xy;
-  vUp = aNor.z; vHh = aPos.z;
+  vUp = aNor.z; vHh = aPos.z; vNor = aNor;
   vSh = uShadow; vA = uShadow > 0.5 ? mix(uShAlpha * (1.0 - uTint * 0.55), aSway, uContact) : 0.0;
   vec3 q = aPos;
   float sw = aSway * (1.0 - uContact);
@@ -14307,7 +14307,7 @@ void main(){
 }`;
   var FS2 = `
 precision mediump float;
-varying vec3 vCol; varying float vSh; varying float vA; varying float vFog; varying vec2 vWP; varying mediump vec2 vNDC; varying mediump vec4 vSC; varying float vUp; varying float vHh;
+varying vec3 vCol; varying float vSh; varying float vA; varying float vFog; varying vec2 vWP; varying mediump vec2 vNDC; varying mediump vec4 vSC; varying float vUp; varying float vHh; varying vec3 vNor;
 uniform vec4 uLamp[4]; uniform float uLampOn;
 uniform vec3 uFogCol; uniform float uGrain; uniform float uClock; uniform float uWater; uniform float uWaterGlow; uniform sampler2D uShadowMap; uniform float uShadowOn;
 void main(){
@@ -14345,16 +14345,22 @@ void main(){
   if (uLampOn > 0.002) {
     float hM = (vUp > 0.4 ? 1.0 : 0.0) * (1.0 - smoothstep(2.5, 13.0, vHh));
     float kM = smoothstep(38.0, 44.0, vHh) * (1.0 - smoothstep(54.0, 60.0, vHh));
-    if (hM + kM > 0.001) {
+    float wM = (1.0 - vUp) * (1.0 - smoothstep(8.0, 34.0, vHh));
+    if (hM + kM + wM > 0.001) {
       vec3 ladd = vec3(0.0);
+      vec2 nxy = normalize(vNor.xy + vec2(0.0001));
       for (int i = 0; i < 4; i++) {
         vec4 LP = uLamp[i];
         if (LP.w > 0.001) {
-          float dd = length(vWP - LP.xy);
+          vec2 toL = LP.xy - vWP;
+          float dd = length(toL);
           float aa = 1.0 - smoothstep(LP.z * 0.10, LP.z, dd);
           float ff = 0.93 + 0.07 * sin(uClock * 2.3 + float(i) * 1.9);
           float hm = (1.0 - smoothstep(5.0, 13.0, dd)) * kM * 1.7;
-          ladd += vec3(1.0, 0.70, 0.36) * (LP.w * ff * (aa * aa * hM + hm));
+          float ww = 1.0 - smoothstep(LP.z * 0.06, LP.z * 0.62, dd);
+          float face = max(0.0, dot(nxy, toL / max(dd, 0.001)));
+          float wall = ww * ww * wM * face * 0.55;
+          ladd += vec3(1.0, 0.70, 0.36) * (LP.w * ff * (aa * aa * hM + hm + wall));
         }
       }
       c += ladd * uLampOn;
