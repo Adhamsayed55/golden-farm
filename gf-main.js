@@ -19907,6 +19907,55 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
     }, 1500);
   })();
 
+  // gf arrival nudge: a trader or customer below the fold calls him down
+  (function () {
+    var seen = { c: null, t: null };
+    var first = true, hideT = 0, el = null;
+    var SUF = " \u2014 \u0627\u0636\u063A\u0637 \u062A\u0646\u0632\u0644 \u2B07";
+    function inView(node) { if (!node) return false; var r = node.getBoundingClientRect(); return r.top < window.innerHeight - 30 && r.bottom > 30; }
+    function headline(node, sel) { if (!node) return ""; var b = node.querySelector(sel); var t = b ? (b.textContent || "") : (node.textContent || ""); t = t.replace(/\s+/g, " ").trim(); return t.length > 44 ? t.slice(0, 44) + "\u2026" : t; }
+    function hide() { if (!el) return; el.style.opacity = "0"; el.style.transform = "translate(-50%,10px)"; }
+    function show(text, sel) {
+      if (!el) {
+        el = document.createElement("button");
+        el.type = "button";
+        el.id = "gf-call";
+        el.style.cssText = "position:fixed;left:50%;bottom:26px;transform:translate(-50%,10px);z-index:99998;max-width:82vw;background:linear-gradient(180deg,#3a6f2f,#1e3d18);color:#fff;border:2px solid #b9e33c;border-radius:14px;padding:10px 16px;font:700 14px/1.35 system-ui,sans-serif;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.45);opacity:0;transition:opacity .22s,transform .22s;cursor:pointer";
+        el.addEventListener("click", function () {
+          var target = document.querySelector(el.getAttribute("data-sel") || "");
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+          hide();
+        });
+        document.body.appendChild(el);
+      }
+      el.setAttribute("data-sel", sel);
+      el.textContent = text;
+      requestAnimationFrame(function () { el.style.opacity = "1"; el.style.transform = "translate(-50%,0)"; });
+      if (hideT) clearTimeout(hideT);
+      hideT = setTimeout(hide, 9000);
+    }
+    function poll() {
+      var chips = [].slice.call(document.querySelectorAll(".farm-jump"));
+      var have = { c: false, t: false };
+      chips.forEach(function (chip) {
+        var title = chip.getAttribute("title") || "";
+        var k = title.indexOf("\u0627\u0644\u062A\u0627\u062C\u0631") >= 0 ? "t" : "c";
+        var sel = k === "t" ? ".farm-trader" : ".farm-customer";
+        var key = (chip.textContent || "").trim();
+        have[k] = true;
+        if (seen[k] === key) return;
+        seen[k] = key;
+        if (first) return;
+        var node = document.querySelector(sel);
+        if (inView(node)) return;
+        show(headline(node, k === "t" ? ".farm-trader-text b" : ".farm-customer-text b") + SUF, sel);
+      });
+      if (!have.c) seen.c = null;
+      if (!have.t) seen.t = null;
+      first = false;
+    }
+    setTimeout(function () { poll(); setInterval(poll, 900); }, 1600);
+  })();
   var import_jsx_runtime2 = __toESM(require_jsx_runtime());
   (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime2.jsx)(App, {}));
 })();
