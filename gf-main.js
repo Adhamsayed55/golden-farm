@@ -14342,19 +14342,23 @@ void main(){
     vec3 shC = c * vec3(0.60, 0.66, 0.80);
     c = mix(shC, c, lit);
   }
-  if (uLampOn > 0.002 && vUp > 0.4 && vHh < 14.0) {
-    float hM = 1.0 - smoothstep(2.5, 13.0, vHh);
-    vec3 ladd = vec3(0.0);
-    for (int i = 0; i < 4; i++) {
-      vec4 LP = uLamp[i];
-      if (LP.w > 0.001) {
-        float dd = length(vWP - LP.xy);
-        float aa = 1.0 - smoothstep(LP.z * 0.10, LP.z, dd);
-        float ff = 0.93 + 0.07 * sin(uClock * 2.3 + float(i) * 1.9);
-        ladd += vec3(1.0, 0.70, 0.36) * (aa * aa * LP.w * ff);
+  if (uLampOn > 0.002) {
+    float hM = (vUp > 0.4 ? 1.0 : 0.0) * (1.0 - smoothstep(2.5, 13.0, vHh));
+    float kM = smoothstep(38.0, 44.0, vHh) * (1.0 - smoothstep(54.0, 60.0, vHh));
+    if (hM + kM > 0.001) {
+      vec3 ladd = vec3(0.0);
+      for (int i = 0; i < 4; i++) {
+        vec4 LP = uLamp[i];
+        if (LP.w > 0.001) {
+          float dd = length(vWP - LP.xy);
+          float aa = 1.0 - smoothstep(LP.z * 0.10, LP.z, dd);
+          float ff = 0.93 + 0.07 * sin(uClock * 2.3 + float(i) * 1.9);
+          float hm = (1.0 - smoothstep(5.0, 13.0, dd)) * kM * 1.7;
+          ladd += vec3(1.0, 0.70, 0.36) * (LP.w * ff * (aa * aa * hM + hm));
+        }
       }
+      c += ladd * uLampOn;
     }
-    c += ladd * uLampOn * vUp * hM;
   }
   if (uWater > 0.5) {
     float w1 = sin(vWP.x * 0.32 + uClock * 1.9) * sin(vWP.y * 0.27 - uClock * 1.3);
