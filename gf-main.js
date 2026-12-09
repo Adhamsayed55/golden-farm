@@ -19375,6 +19375,17 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
                 const have = state.inv[d.id] ?? 0;
                 out.unshift((0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-chip farm-jump", title: `طلب اليوم: ${ar2(d.qty)} ${d.name}`, onClick: claimDailyOrder, children: `${have >= d.qty ? "\u{1F3AF}" : "\u23F3"} ${ar2(d.qty)} ${d.name} · +${ar2(d.bonus)}` }, "jd"));
               })();
+              (() => {
+                const rows = questRows(state);
+                if (!rows.length) return;
+                let best = rows[0];
+                let bestR = -1;
+                for (const r of rows) {
+                  const rr = r.done / Math.max(1, r.target);
+                  if (rr > bestR) { bestR = rr; best = r; }
+                }
+                out.unshift((0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-chip farm-jump", title: `مهامك — ${best.name}`, onClick: () => { const el = document.querySelector(".farm-quests"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, children: `\u{1F3AF} ${best.name} · ${ar2(best.done)}/${ar2(best.target)}` }, "jq"));
+              })();
               return out;
             })(),
 
