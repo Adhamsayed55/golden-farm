@@ -18875,6 +18875,89 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       Snd.fanfare();
       buzz(25);
     };
+    var GF_FISH = typeof window === "undefined" ? { phase: "idle", biteAt: 0, until: 0, t1: 0, t2: 0, raf: 0 } : (window.__gfFish = window.__gfFish || { phase: "idle", biteAt: 0, until: 0, t1: 0, t2: 0, raf: 0 });
+    function gfFishBox() {
+      if (typeof document === "undefined" || !document.body) return null;
+      var w = document.getElementById("gf-fish");
+      if (w) return w;
+      var st = document.createElement("style");
+      st.id = "gf-fish-css";
+      st.textContent = "#gf-fish{position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:9001}" +
+        "#gf-fish .p{position:absolute;transform:translate(-50%,-50%);display:none;align-items:center;justify-content:center;" +
+        "font:800 13px/1.15 system-ui,-apple-system,'Segoe UI',sans-serif;padding:7px 11px;border-radius:14px;white-space:nowrap;" +
+        "background:rgba(20,32,24,.9);color:#eaf3e2;border:1.5px solid rgba(255,255,255,.26);box-shadow:0 3px 10px rgba(0,0,0,.4)}" +
+        "#gf-fish .p.bite{background:#ffd23f;color:#20180a;border-color:#fff6c9;font-size:15px;padding:9px 14px;animation:gff .34s ease-in-out infinite alternate}" +
+        "#gf-fish .bar{position:absolute;transform:translate(-50%,-50%);display:none;height:5px;border-radius:3px;background:rgba(0,0,0,.5);overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.4)}" +
+        "#gf-fish .bar i{display:block;height:100%;width:100%;background:#ffd23f}" +
+        "@keyframes gff{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-50%) scale(1.1)}}";
+      document.head.appendChild(st);
+      w = document.createElement("div");
+      w.id = "gf-fish";
+      w.innerHTML = '<div class="p wait"></div><div class="p bite"></div><div class="bar"><i></i></div>';
+      document.body.appendChild(w);
+      return w;
+    }
+    function gfFishPos() {
+      var img = document.querySelector(".is-pond");
+      if (!img) return null;
+      var r = img.getBoundingClientRect();
+      if (!r.width || !r.height) return null;
+      return { x: r.left + r.width / 2, y: r.top + r.height * 0.45, w: Math.max(80, Math.min(150, r.width * 0.72)) };
+    }
+    function gfFishPaint() {
+      var w = gfFishBox();
+      if (!w) return;
+      var pw = w.querySelector(".p.wait"), pb = w.querySelector(".p.bite"), bar = w.querySelector(".bar");
+      var pos = gfFishPos();
+      if (!pos || GF_FISH.phase === "idle") {
+        pw.style.display = "none"; pb.style.display = "none"; bar.style.display = "none";
+        return;
+      }
+      pw.style.left = pos.x + "px"; pw.style.top = (pos.y - 32) + "px";
+      pb.style.left = pos.x + "px"; pb.style.top = (pos.y - 34) + "px";
+      bar.style.left = pos.x + "px"; bar.style.top = (pos.y + 2) + "px"; bar.style.width = pos.w + "px";
+      if (GF_FISH.phase === "bite") {
+        pw.style.display = "none";
+        pb.textContent = "\u2757 \u0627\u0633\u062D\u0628 \u062F\u0644\u0648\u0642\u062A\u064A";
+        pb.style.display = "flex"; bar.style.display = "block";
+        var k = Math.max(0, (GF_FISH.until - Date.now()) / Math.max(1, GF_FISH.until - GF_FISH.biteAt));
+        bar.querySelector("i").style.width = (k * 100).toFixed(1) + "%";
+      } else {
+        pb.style.display = "none"; bar.style.display = "none";
+        pw.textContent = GF_FISH.phase === "miss" ? "\u{1F41F} \u0641\u0627\u062A\u062A! \u0627\u0631\u0645\u064A \u062A\u0627\u0646\u064A" : "\u{1F3A3} \u0627\u0633\u062A\u0646\u0649 \u0627\u0644\u0639\u0636\u0651\u0629...";
+        pw.style.display = "flex";
+      }
+    }
+    function gfFishLoop() {
+      GF_FISH.raf = 0;
+      if (GF_FISH.phase === "idle") { gfFishPaint(); return; }
+      gfFishPaint();
+      GF_FISH.raf = requestAnimationFrame(gfFishLoop);
+    }
+    function gfFishStop() {
+      GF_FISH.phase = "idle";
+      clearTimeout(GF_FISH.t1); clearTimeout(GF_FISH.t2);
+      gfFishPaint();
+    }
+    function gfFishStart() {
+      var p = GF_FISH;
+      p.phase = "wait"; p.biteAt = Date.now() + 1200 + Math.random() * 2600; p.until = 0;
+      try { Snd.tone(300, .06, "sine", .04); } catch (e) {}
+      clearTimeout(p.t1); clearTimeout(p.t2);
+      p.t1 = setTimeout(function () {
+        if (p.phase !== "wait") return;
+        p.phase = "bite"; p.biteAt = Date.now(); p.until = p.biteAt + 1050;
+        try { Snd.tone(900, .09, "square", .06); } catch (e) {}
+        try { if (navigator.vibrate) navigator.vibrate(20); } catch (e) {}
+        p.t2 = setTimeout(function () {
+          if (p.phase !== "bite") return;
+          p.phase = "miss";
+          try { Snd.tone(180, .12, "sawtooth", .05); } catch (e) {}
+          p.t1 = setTimeout(function () { if (p.phase === "miss") { p.phase = "idle"; gfFishPaint(); } }, 850);
+        }, 1060);
+      }, p.biteAt - Date.now());
+      if (!p.raf) p.raf = requestAnimationFrame(gfFishLoop);
+    }
     const fish = () => {
       const cur = stateRef.current;
       if (!cur.pond) return;
@@ -18884,6 +18967,19 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         spawnFloat(380, 350, `\u0627\u0644\u0635\u0646\u0627\u0631\u0629 \u0641\u064A \u0627\u0644\u0645\u064A\u0629\u060C \u0627\u0633\u062A\u0646\u0649 ${countdown(left)} \u{1F3A3}`);
         return;
       }
+      if (GF_FISH.phase === "wait") {
+        gfFishStop();
+        Snd.error();
+        spawnFloat(380, 350, "\u0627\u0633\u062A\u0639\u062C\u0644\u062A! \u0627\u0644\u0633\u0645\u0643\u0629 \u062C\u0631\u064A\u062A \u{1F41F}");
+        return;
+      }
+      if (GF_FISH.phase !== "bite") {
+        gfFishStart();
+        return;
+      }
+      const hitMs = Math.max(0, t - GF_FISH.biteAt);
+      const perfect = hitMs <= 300;
+      gfFishStop();
       const roll = Math.random();
       let acc = 0;
       let catch_ = FISH_TABLE[0];
@@ -18894,6 +18990,8 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
           break;
         }
       }
+      const cIdx = FISH_TABLE.indexOf(catch_);
+      if (perfect && cIdx >= 0 && cIdx < FISH_TABLE.length - 1) catch_ = FISH_TABLE[cIdx + 1];
       commit({
         ...cur,
         inv: { ...cur.inv, [catch_.id]: (cur.inv[catch_.id] ?? 0) + 1 },
@@ -18901,6 +18999,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         msg: catch_.id === "catfish" ? `\u0635\u064A\u062F \u062B\u0642\u064A\u0644! \u0642\u0631\u0627\u0645\u064A\u0637 \u0643\u0628\u064A\u0631\u0629 \u{1F41F} \u0628\u064A\u0639\u0647\u0627 \u0641\u064A \u0627\u0644\u0633\u0648\u0642 \u0628\u0633\u0639\u0631 \u062D\u0644\u0648.` : `\u0635\u062F\u062A ${catch_.name} \u{1F3A3} \u0628\u064A\u0639\u0647 \u0641\u064A \u0627\u0644\u0633\u0648\u0642 \u0623\u0648 \u0645\u0646 \u0627\u0644\u0643\u0634\u0643.`
       });
       Snd.coin();
+      if (perfect) { spawnFloat(380, 296, "\u0635\u064A\u062F \u0645\u062B\u0627\u0644\u064A \u2728", "is-good"); Snd.fanfare(); }
       spawnFloat(380, 350, `+1 ${catch_.name} \u{1F41F}`, "is-good");
       buzz(20);
     };
