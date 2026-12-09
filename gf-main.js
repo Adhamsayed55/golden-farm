@@ -19722,6 +19722,37 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
   }
 
   // src/main.tsx
+  // gf level-up toast
+  (function () {
+    var AR = "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669";
+    function num(s) { var n = 0, seen = false; for (var i = 0; i < s.length; i++) { var c = AR.indexOf(s.charAt(i)); if (c >= 0) { n = n * 10 + c; seen = true; } } return seen ? n : null; }
+    function levelNow() { var el = document.querySelector(".farm-level b"); return el ? num(el.textContent || "") : null; }
+    function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR.charAt(+d); }); }
+    var last = null, hideT = 0;
+    function toast(n) {
+      var d = document.getElementById("gf-lvl");
+      if (!d) {
+        d = document.createElement("div");
+        d.id = "gf-lvl";
+        d.style.cssText = "position:fixed;left:50%;top:18%;transform:translate(-50%,-50%) scale(.9);z-index:99999;background:linear-gradient(180deg,#3a6f2f,#1e3d18);color:#fff;border:2px solid #b9e33c;border-radius:18px;padding:14px 22px;font:800 19px/1.4 system-ui,sans-serif;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.5);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none";
+        document.body.appendChild(d);
+      }
+      d.textContent = "\uD83C\uDF89 \u0627\u0644\u0645\u0633\u062A\u0648\u0649 " + ar(n);
+      requestAnimationFrame(function () { d.style.opacity = "1"; d.style.transform = "translate(-50%,-50%) scale(1)"; });
+      if (hideT) clearTimeout(hideT);
+      hideT = setTimeout(function () { d.style.opacity = "0"; d.style.transform = "translate(-50%,-50%) scale(.9)"; }, 3200);
+    }
+    setTimeout(function () {
+      last = levelNow();
+      setInterval(function () {
+        var n = levelNow();
+        if (n === null) return;
+        if (last !== null && n > last) toast(n);
+        last = n;
+      }, 700);
+    }, 1500);
+  })();
+
   var import_jsx_runtime2 = __toESM(require_jsx_runtime());
   (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime2.jsx)(App, {}));
 })();
