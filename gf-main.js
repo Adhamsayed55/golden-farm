@@ -18294,7 +18294,8 @@ void main(){ gl_FragColor = vec4(1.0); }`;
   if (empty) {
     const lvl = levelOf(s.xp);
     const seed = CROPS.filter((c) => c.level <= lvl).sort((a, b) => a.cost - b.cost)[0] ?? CROPS[0];
-    return `🌱 ${ar2(empty)} أرض فاضية — ازرع ${selName || seed.name}`;
+    const chosen = (selName && CROPS.find((c) => c.name === selName && c.level <= lvl)) || seed;
+    return `🌱 ${ar2(empty)} أرض فاضية — ازرع ${selName || seed.name} · ${ar2(seedCostOf(s, chosen) * empty)} 💰`;
   }
   const growing = all.filter((p) => p.status === "growing").sort((a, b) => readyAtPlot(a, s) - readyAtPlot(b, s))[0];
   if (growing) return `⏳ ${cropOf(growing.crop)?.name ?? "زرعة"} بعد ${countdown(readyAtPlot(growing, s) - t)}`;
