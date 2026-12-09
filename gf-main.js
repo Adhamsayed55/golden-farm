@@ -16300,7 +16300,8 @@ void main(){ gl_FragColor = vec4(1.0); }`;
           card.style.display = "block";
           card.style.left = Math.round(r.left + 10) + "px";
           card.style.top = Math.round(top) + "px";
-          card.textContent = wait > 0 ? `\u0637\u0644\u0628 \u062C\u062F\u064A\u062F \u0628\u0639\u062F ${wait}\u062B` : `\u{1F4E6} \u0637\u0644\u0628: ${o.n} ${it ? it.nm : ""} ${it ? it.ic : ""} \u2190 ${o.pay} \u{1FA99}`;
+          const ea = (v) => String(v).replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[+d]);
+          card.textContent = wait > 0 ? `\u0637\u0644\u0628 \u062C\u062F\u064A\u062F \u0628\u0639\u062F ${ea(wait)}\u062B` : `\u{1F4E6} \u0637\u0644\u0628: ${ea(o.n)} ${it ? it.nm : ""} ${it ? it.ic : ""} \u2190 ${ea(o.pay)} \u{1FA99}`;
         } catch (e) {}
       };
       setInterval(upd, 700);
