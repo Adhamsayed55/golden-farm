@@ -18429,6 +18429,19 @@ void main(){ gl_FragColor = vec4(1.0); }`;
         };
         Snd.fanfare();
       }
+      const lvNow = levelOf(final.xp ?? 0);
+      const lvPaid = final.lvReward ?? lvNow;
+      if (lvNow > lvPaid) {
+        const lvBonus = Math.min(300, 40 * lvNow);
+        final = { ...final, coins: final.coins + lvBonus, lvReward: lvNow, msg: `مستوى جديد ${ar2(lvNow)} \u{1F389} (+${ar2(lvBonus)} كوينز)` };
+        Snd.fanfare();
+        buzz(30);
+        try {
+          spawnFloat(518, 380, `+${ar2(lvBonus)} كوينز \u{1F389}`, "is-coin");
+        } catch (e) {}
+      } else if (final.lvReward == null) {
+        final = { ...final, lvReward: lvNow };
+      }
       if ((final.msg ?? "").indexOf("\u0645\u0647\u0645\u0629 \u0643\u0627\u0645\u0644\u0629") === 0) {
         Snd.fanfare();
         buzz(35);
