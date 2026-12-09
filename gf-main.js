@@ -19384,7 +19384,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
                   const rr = r.done / Math.max(1, r.target);
                   if (rr > bestR) { bestR = rr; best = r; }
                 }
-                out.unshift((0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-chip farm-jump", title: `مهامك — ${best.name}`, onClick: () => { const el = document.querySelector(".farm-quests"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, children: `\u{1F3AF} ${best.name} · ${ar2(best.done)}/${ar2(best.target)}` }, "jq"));
+                out.unshift((0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-chip farm-jump", title: `مهامك — ${best.name}`, style: { maxWidth: 148, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, onClick: () => { const el = document.querySelector(".farm-quests"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, children: `\u{1F3AF} ${best.name} · ${ar2(best.done)}/${ar2(best.target)}` }, "jq"));
               })();
               return out;
             })(),
