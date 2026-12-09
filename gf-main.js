@@ -14254,12 +14254,14 @@ Error generating stack: ` + i.message + `
   // src/gl3d.ts
   var VS2 = `
 attribute vec3 aPos; attribute vec3 aNor; attribute vec3 aCol; attribute float aSway;
+varying float vUp; varying float vHh;
 uniform vec2 uView; uniform float uGs; uniform float uRz; uniform float uRx; uniform float uPersp; uniform float uTime; uniform float uTint;
 uniform float uShadow; uniform float uPlane; uniform vec2 uPan;
 uniform vec3 uSunDir; uniform vec3 uSunCol; uniform vec3 uAmbSky; uniform vec3 uAmbGnd; uniform vec2 uShDir; uniform float uShAlpha; uniform float uFogNear; uniform float uFogFar; uniform float uContact; uniform mat4 uLightVP;
 varying vec3 vCol; varying float vSh; varying float vA; varying float vFog; varying vec2 vWP; varying mediump vec2 vNDC; varying mediump vec4 vSC;
 void main(){
   vWP = aPos.xy;
+  vUp = aNor.z; vHh = aPos.z;
   vSh = uShadow; vA = uShadow > 0.5 ? mix(uShAlpha * (1.0 - uTint * 0.55), aSway, uContact) : 0.0;
   vec3 q = aPos;
   float sw = aSway * (1.0 - uContact);
@@ -14305,7 +14307,8 @@ void main(){
 }`;
   var FS2 = `
 precision mediump float;
-varying vec3 vCol; varying float vSh; varying float vA; varying float vFog; varying vec2 vWP; varying mediump vec2 vNDC; varying mediump vec4 vSC;
+varying vec3 vCol; varying float vSh; varying float vA; varying float vFog; varying vec2 vWP; varying mediump vec2 vNDC; varying mediump vec4 vSC; varying float vUp; varying float vHh;
+uniform vec4 uLamp[4]; uniform float uLampOn;
 uniform vec3 uFogCol; uniform float uGrain; uniform float uClock; uniform float uWater; uniform float uWaterGlow; uniform sampler2D uShadowMap; uniform float uShadowOn;
 void main(){
   if (vSh > 0.5) { gl_FragColor = vec4(uFogCol * 0.18 * vA, vA); return; }
@@ -14339,6 +14342,20 @@ void main(){
     vec3 shC = c * vec3(0.60, 0.66, 0.80);
     c = mix(shC, c, lit);
   }
+  if (uLampOn > 0.002 && vUp > 0.4 && vHh < 14.0) {
+    float hM = 1.0 - smoothstep(2.5, 13.0, vHh);
+    vec3 ladd = vec3(0.0);
+    for (int i = 0; i < 4; i++) {
+      vec4 LP = uLamp[i];
+      if (LP.w > 0.001) {
+        float dd = length(vWP - LP.xy);
+        float aa = 1.0 - smoothstep(LP.z * 0.10, LP.z, dd);
+        float ff = 0.93 + 0.07 * sin(uClock * 2.3 + float(i) * 1.9);
+        ladd += vec3(1.0, 0.70, 0.36) * (aa * aa * LP.w * ff);
+      }
+    }
+    c += ladd * uLampOn * vUp * hM;
+  }
   if (uWater > 0.5) {
     float w1 = sin(vWP.x * 0.32 + uClock * 1.9) * sin(vWP.y * 0.27 - uClock * 1.3);
     float w2 = sin(vWP.x * 0.11 - uClock * 0.7 + vWP.y * 0.09);
@@ -14362,6 +14379,7 @@ void main(){
   c *= 1.0 - 0.27 * cloudM;
   gl_FragColor = vec4(mix(c, uFogCol, vFog * 0.94), 1.0);
 }`;
+  var GF_LAMPBUF = new Float32Array(16);
   var VS_D = `
 attribute vec3 aPos; attribute float aSway;
 uniform mat4 uLightVP; uniform float uGs; uniform float uRz; uniform float uRx; uniform float uTime;
@@ -16384,7 +16402,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     };
     const loc = (n) => g.getAttribLocation(prog, n);
     const uni = (n) => g.getUniformLocation(prog, n);
-    const U6 = { shadow: uni("uShadow"), plane: uni("uPlane"), pan: uni("uPan"), view: uni("uView"), gs: uni("uGs"), rz: uni("uRz"), rx: uni("uRx"), persp: uni("uPersp"), time: uni("uTime"), tint: uni("uTint"), sunDir: uni("uSunDir"), sunCol: uni("uSunCol"), ambSky: uni("uAmbSky"), ambGnd: uni("uAmbGnd"), shDir: uni("uShDir"), shAlpha: uni("uShAlpha"), fogNear: uni("uFogNear"), fogFar: uni("uFogFar"), fogCol: uni("uFogCol"), grain: uni("uGrain"), contact: uni("uContact"), water: uni("uWater"), timeFs: uni("uClock"), waterGlow: uni("uWaterGlow"), shadowMap: uni("uShadowMap"), shadowOn: uni("uShadowOn") };
+    const U6 = { shadow: uni("uShadow"), plane: uni("uPlane"), pan: uni("uPan"), view: uni("uView"), gs: uni("uGs"), rz: uni("uRz"), rx: uni("uRx"), persp: uni("uPersp"), time: uni("uTime"), tint: uni("uTint"), sunDir: uni("uSunDir"), sunCol: uni("uSunCol"), ambSky: uni("uAmbSky"), ambGnd: uni("uAmbGnd"), shDir: uni("uShDir"), shAlpha: uni("uShAlpha"), fogNear: uni("uFogNear"), fogFar: uni("uFogFar"), fogCol: uni("uFogCol"), grain: uni("uGrain"), contact: uni("uContact"), water: uni("uWater"), timeFs: uni("uClock"), waterGlow: uni("uWaterGlow"), shadowMap: uni("uShadowMap"), shadowOn: uni("uShadowOn"), lamp: uni("uLamp[0]"), lampOn: uni("uLampOn") };
     let lost = false;
     canvas.addEventListener("webglcontextlost", (e6) => {
       e6.preventDefault();
@@ -16468,6 +16486,20 @@ void main(){ gl_FragColor = vec4(1.0); }`;
       g.uniform3f(U6.fogCol, sun.fog[0], sun.fog[1], sun.fog[2]);
       g.uniform2f(U6.shDir, sun.shDir[0], sun.shDir[1]);
       g.uniform1f(U6.shAlpha, sun.shAlpha);
+      if (U6.lamp) {
+        const LT = window.__gfLampTune || null;
+        const lLayout = [[370, 175], [215, 355], [600, 300], [505, 452]];
+        for (let li = 0; li < 4; li++) {
+          GF_LAMPBUF[li * 4] = lLayout[li][0] - p.gw / 2;
+          GF_LAMPBUF[li * 4 + 1] = lLayout[li][1] - p.gh / 2;
+          GF_LAMPBUF[li * 4 + 2] = (LT && LT.r) || 42;
+          GF_LAMPBUF[li * 4 + 3] = (LT && LT.i) || 0.62;
+        }
+        g.uniform4fv(U6.lamp, GF_LAMPBUF);
+        const lOnA = Math.min(1, Math.max(0, (dayNow - 0.565) / 0.075));
+        const lOnB = 1 - Math.min(1, Math.max(0, (dayNow - 0.865) / 0.06));
+        g.uniform1f(U6.lampOn, Math.min(lOnA, lOnB));
+      }
       g.uniform1f(U6.fogNear, 1100);
       g.uniform1f(U6.fogFar, 1900);
       g.uniform2f(U6.pan, p.panx, p.pany);
