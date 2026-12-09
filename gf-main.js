@@ -19068,6 +19068,18 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { className: "farm-bump", children: ar2(state.coins) }, state.coins)
             ] }),
             (() => {
+              const out = [];
+              if (state.customer) {
+                out.push((0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-chip farm-jump", title: "\u0631\u0648\u062D \u0644\u0644\u0632\u0628\u0648\u0646", onClick: () => { const el = document.querySelector(".farm-customer"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, children: `\u{1F64B} ${state.customer.name}` }, "jc"));
+              }
+              if (state.trader && state.trader.until > now && !state.trader.sellTaken) {
+                const tname = (cropOf(state.trader.sellId) || productOf(state.trader.sellId) || {}).name || "\u0627\u0644\u062A\u0627\u062C\u0631";
+                out.push((0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-chip farm-jump", title: "\u0631\u0648\u062D \u0644\u0644\u062A\u0627\u062C\u0631", onClick: () => { const el = document.querySelector(".farm-trader"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, children: `\u{1F6D2} ${tname}` }, "jt"));
+              }
+              return out;
+            })(),
+
+            (() => {
               const p = sellPlanOf(state, now);
               return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-sell", disabled: !p.kinds, title: p.blockedId ? "\u0627\u0644\u062A\u0627\u062C\u0631 \u0648\u0627\u0642\u0641 \u0648\u0639\u0627\u064A\u0632 \u0627\u0644\u0646\u0648\u0639 \u062F\u0647 \u0628\u0633\u0639\u0631 \u0623\u0639\u0644\u0649" : void 0, "aria-label": "\u0628\u064A\u0639 \u0643\u0644 \u0627\u0644\u0645\u062D\u0635\u0648\u0644", onClick: sellAll, children: p.kinds ? `\u{1F6D2} \u0628\u064A\u0639 \u0627\u0644\u0643\u0644 \u00B7 ${ar2(p.total)} \u{1F4B0}` : "\u{1F6D2} \u0627\u0644\u0645\u062E\u0632\u0646 \u0641\u0627\u0636\u064A" });
             })(),
