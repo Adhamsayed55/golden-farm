@@ -18958,6 +18958,14 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       }, p.biteAt - Date.now());
       if (!p.raf) p.raf = requestAnimationFrame(gfFishLoop);
     }
+    var FLOG = [
+      { id: "tilapia5", fish: "tilapia", n: 5, pay: 80 },
+      { id: "mullet5", fish: "mullet", n: 5, pay: 120 },
+      { id: "catfish5", fish: "catfish", n: 5, pay: 200 },
+      { id: "perf10", perf: 10, pay: 150 },
+      { id: "perf30", perf: 30, pay: 400 }
+    ];
+    var fTotalFish = (s) => FISH_TABLE.reduce((a, f) => a + ((s.flog ?? {})[f.id] ?? 0), 0);
     const fish = () => {
       const cur = stateRef.current;
       if (!cur.pond) return;
@@ -18992,14 +19000,30 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       }
       const cIdx = FISH_TABLE.indexOf(catch_);
       if (perfect && cIdx >= 0 && cIdx < FISH_TABLE.length - 1) catch_ = FISH_TABLE[cIdx + 1];
+      const fLog = { ...(cur.flog ?? {}) };
+      fLog[catch_.id] = (fLog[catch_.id] ?? 0) + 1;
+      const fPerf = (cur.fperf ?? 0) + (perfect ? 1 : 0);
+      const fTotal = FISH_TABLE.reduce((a, f) => a + (fLog[f.id] ?? 0), 0);
+      const fPaid = { ...(cur.flogP ?? {}) };
+      let fPay = 0;
+      for (const m of FLOG) {
+        if (fPaid[m.id]) continue;
+        const hit = m.fish ? (fLog[m.fish] ?? 0) >= m.n : m.perf ? fPerf >= m.perf : fTotal >= m.total;
+        if (hit) { fPaid[m.id] = 1; fPay += m.pay; }
+      }
       commit({
         ...cur,
+        coins: cur.coins + fPay,
+        flog: fLog,
+        fperf: fPerf,
+        flogP: fPaid,
         inv: { ...cur.inv, [catch_.id]: (cur.inv[catch_.id] ?? 0) + 1 },
         fishAt: t + FISH_COOLDOWN,
         msg: catch_.id === "catfish" ? `\u0635\u064A\u062F \u062B\u0642\u064A\u0644! \u0642\u0631\u0627\u0645\u064A\u0637 \u0643\u0628\u064A\u0631\u0629 \u{1F41F} \u0628\u064A\u0639\u0647\u0627 \u0641\u064A \u0627\u0644\u0633\u0648\u0642 \u0628\u0633\u0639\u0631 \u062D\u0644\u0648.` : `\u0635\u062F\u062A ${catch_.name} \u{1F3A3} \u0628\u064A\u0639\u0647 \u0641\u064A \u0627\u0644\u0633\u0648\u0642 \u0623\u0648 \u0645\u0646 \u0627\u0644\u0643\u0634\u0643.`
       });
       Snd.coin();
       if (perfect) { spawnFloat(380, 296, "\u0635\u064A\u062F \u0645\u062B\u0627\u0644\u064A \u2728", "is-good"); Snd.fanfare(); }
+      if (fPay) { spawnFloat(380, 340, `+${ar2(fPay)} كوينز 🎣`, "is-coin"); Snd.fanfare(); }
       spawnFloat(380, 350, `+1 ${catch_.name} \u{1F41F}`, "is-good");
       buzz(20);
     };
@@ -20014,6 +20038,28 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
           ] })
         ] }) : null,
         tab === "barn" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-panel", children: [
+          state.pond ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Group, { label: "🐟 البركة", heading: `صيدك (${ar2(fTotalFish(state))} سمكة)`, children: [
+            FISH_TABLE.map((f) => {
+              const c = (state.flog ?? {})[f.id] ?? 0;
+              const nx = FLOG.find((m) => m.fish === f.id && c < m.n);
+              return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-upgrade", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "farm-upgrade-text", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("b", { children: [f.name, " × ", ar2(c)] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: nx ? `بعد ${ar2(nx.n - c)} سمكة: +${ar2(nx.pay)} كوينز` : "المرحلة خلصت ✅" })
+                ] })
+              ] }, f.id);
+            }),
+            (() => {
+              const p = state.fperf ?? 0;
+              const nx = FLOG.find((m) => m.perf && p < m.perf);
+              return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-upgrade", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "farm-upgrade-text", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("b", { children: ["🎯 صيد مثالي × ", ar2(p)] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: nx ? `بعد ${ar2(nx.perf - p)}: +${ar2(nx.pay)} كوينز` : "المرحلة خلصت ✅" })
+                ] })
+              ] });
+            })()
+          ] }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Group, { label: "\u0627\u0644\u062D\u0638\u064A\u0631\u0629", heading: `\u062D\u064A\u0648\u0627\u0646\u0627\u062A\u0643 (${ar2(state.animals.length)} \u0645\u0646 ${ar2(barnCap)})`, children: [
             state.animals.length ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "farm-animals", children: state.animals.map((a, i) => {
               const def = animalOf(a.type);
