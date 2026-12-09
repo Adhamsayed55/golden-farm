@@ -14390,6 +14390,41 @@ void main(){
   gl_FragColor = vec4(mix(c, uFogCol, vFog * 0.94), 1.0);
 }`;
   var GF_LAMPBUF = new Float32Array(16);
+  var GF_GLOW = null;
+  var GF_GLOWN = 0;
+  var GF_GLOWAT = 0;
+  function gfSyncGlow(on) {
+    try {
+      if (!GF_GLOW) {
+        GF_GLOW = document.createElement("div");
+        GF_GLOW.style.cssText = "position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:70;transition:opacity .8s linear";
+        document.body.appendChild(GF_GLOW);
+      }
+      GF_GLOW.style.opacity = String(Math.round(on * 100) / 100);
+      if (on <= 0.01) return;
+      const t = performance.now();
+      if (t - GF_GLOWAT < 150) return;
+      GF_GLOWAT = t;
+      const st = document.querySelectorAll(".farm-struct");
+      while (GF_GLOWN < st.length) {
+        const d = document.createElement("div");
+        d.style.cssText = "position:absolute;width:0;height:0;border-radius:50%;mix-blend-mode:screen;background:radial-gradient(circle, rgba(255,196,110,0.50) 0%, rgba(255,170,80,0.26) 38%, rgba(255,150,60,0.08) 62%, rgba(255,150,60,0) 74%)";
+        GF_GLOW.appendChild(d);
+        GF_GLOWN++;
+      }
+      for (let i = 0; i < GF_GLOWN; i++) {
+        const d = GF_GLOW.children[i];
+        if (i >= st.length) { d.style.display = "none"; continue; }
+        const r = st[i].getBoundingClientRect();
+        const w = Math.max(90, r.width * 1.5);
+        d.style.display = "block";
+        d.style.width = w + "px";
+        d.style.height = w + "px";
+        d.style.left = (r.x + r.width / 2 - w / 2) + "px";
+        d.style.top = (r.y + r.height * 0.85 - w / 2) + "px";
+      }
+    } catch (e) {}
+  }
   var VS_D = `
 attribute vec3 aPos; attribute float aSway;
 uniform mat4 uLightVP; uniform float uGs; uniform float uRz; uniform float uRx; uniform float uTime;
@@ -16508,7 +16543,9 @@ void main(){ gl_FragColor = vec4(1.0); }`;
         g.uniform4fv(U6.lamp, GF_LAMPBUF);
         const lOnA = Math.min(1, Math.max(0, (dayNow - 0.565) / 0.075));
         const lOnB = 1 - Math.min(1, Math.max(0, (dayNow - 0.865) / 0.06));
-        g.uniform1f(U6.lampOn, Math.min(lOnA, lOnB));
+        const lOnG = Math.min(lOnA, lOnB);
+        g.uniform1f(U6.lampOn, lOnG);
+        gfSyncGlow(lOnG);
       }
       g.uniform1f(U6.fogNear, 1100);
       g.uniform1f(U6.fogFar, 1900);
