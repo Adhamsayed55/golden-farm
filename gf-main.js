@@ -17750,18 +17750,32 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     };
     const spawnRef = (0, import_react2.useRef)(spawnParticles);
     spawnRef.current = spawnParticles;
+    let floatOv = null;
+    let floatSeq = 0;
     const spawnFloat = (x, z3, text, cls = "") => {
       const layer = fxLayerRef.current;
       if (!layer) return;
+      const c = camLive.current;
+      const probe = document.createElement("span");
+      probe.style.cssText = "position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none";
+      probe.style.transform = `translate3d(${x}px, ${z3}px, 56px) rotateZ(${-c.rz}deg) rotateX(${-c.rx}deg)`;
+      layer.appendChild(probe);
+      const pr = probe.getBoundingClientRect();
+      probe.remove();
+      if (!floatOv || !floatOv.isConnected) {
+        floatOv = document.createElement("div");
+        floatOv.style.cssText = "position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:80;overflow:hidden";
+        document.body.appendChild(floatOv);
+        const st = document.createElement("style");
+        st.textContent = "@keyframes gfFloatUp{0%{opacity:0;transform:translate(-50%,-85%)}15%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-165%)}}";
+        document.head.appendChild(st);
+      }
       const el = document.createElement("span");
       el.className = `farm-float ${cls}`;
-      const inner = document.createElement("span");
-      inner.className = "farm-float-in";
-      inner.textContent = text;
-      el.appendChild(inner);
-      const c = camLive.current;
-      el.style.transform = `translate3d(${x}px, ${z3}px, 56px) rotateZ(${-c.rz}deg) rotateX(${-c.rx}deg)`;
-      layer.appendChild(el);
+      const off = (floatSeq++ % 3) * -20;
+      el.style.cssText = "position:absolute;left:" + Math.round(pr.x) + "px;top:" + Math.round(pr.y + off) + "px;transform:translate(-50%,-100%);font-size:15px;font-weight:800;line-height:1.1;color:#f2f7ea;background:rgba(16,30,12,0.88);border:1px solid rgba(255,255,255,0.3);border-radius:999px;padding:3px 9px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,0.5);animation:gfFloatUp 1.45s ease-out forwards";
+      el.textContent = text;
+      floatOv.appendChild(el);
       setTimeout(() => el.remove(), 1450);
     };
     (0, import_react2.useEffect)(() => {
