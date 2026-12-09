@@ -19330,6 +19330,32 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       Snd.coin();
       buzz(20);
     };
+    const haggleTrader = () => {
+      const cur = stateRef.current;
+      const t = cur.trader;
+      if (!t || t.haggle || t.sellTaken) return;
+      if ((cur.inv[t.sellId] ?? 0) < t.sellCount) return;
+      if (Math.random() < 0.6) {
+        const up = Math.max(t.sellPrice + 1, Math.round(t.sellPrice * 1.15));
+        commit({
+          ...cur,
+          trader: { ...t, sellPrice: up, haggle: 1 },
+          msg: `فاصلت التاجر وزوّد السعر لـ ${ar2(up)} كوينز 🤝`
+        });
+        Snd.coin();
+        spawnFloat(380, 330, `+${ar2(up - t.sellPrice)} 💰`, "is-coin");
+        buzz(15);
+      } else {
+        commit({
+          ...cur,
+          trader: null,
+          traderNextAt: Date.now() + 45e3,
+          msg: "التاجر زعل من الفصال ومشي، هييجي تاني بعد شوية"
+        });
+        Snd.error();
+        buzz(10);
+      }
+    };
     const traderAcceptBuy = () => {
       const cur = stateRef.current;
       const t = cur.trader;
@@ -19693,6 +19719,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
                     ar2(owned)
                   ] })
                 ] }),
+                !t.sellTaken && !t.haggle ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-mgr-btn", style: { marginInlineEnd: 6, background: "rgba(255,209,102,.18)", borderColor: "rgba(255,209,102,.6)", color: "#ffe9b0" }, onClick: haggleTrader, children: "فاصل 🤝" }) : null,
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-mgr-btn", disabled: owned < t.sellCount || t.sellTaken, onClick: traderAcceptSell, children: t.sellTaken ? "\u0627\u062A\u0641\u0642\u0646\u0627 \u2705" : "\u0628\u064A\u0639\u0647" })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-trader-row", children: [
