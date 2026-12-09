@@ -18371,6 +18371,26 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       Snd.plant();
       return n;
     };
+    const waterAll = () => {
+      const s0 = stateRef.current;
+      const t = Date.now();
+      let s = s0;
+      let n = 0;
+      ["main", "oasis"].forEach((area) => {
+        const list = plotsOf(s, area).slice();
+        for (let i = 0; i < list.length; i++) {
+          const p = list[i];
+          if (!p || p.status !== "needsWater") continue;
+          const plots = plotsOf(s, area).slice();
+          plots[i] = { ...p, status: "growing", wateredAt: t };
+          s = withPlots(s, area, plots);
+          n++;
+        }
+      });
+      if (!n) return 0;
+      commit({ ...s, msg: `\u0633\u0642\u064A\u062A ${ar2(n)} \u0623\u0631\u0636 \u{1F4A7}` });
+      return n;
+    };
     const tapPlot = (i, area = "main") => {
       if (!saved.ready) return;
       const cur = stateRef.current;
@@ -19025,6 +19045,12 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
               if (!can) return null;
               return (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-sell", style: { background: "#7ac74f", borderColor: "#7ac74f", color: "#12200b", boxShadow: "0 2px 8px rgba(122,199,79,.3)" }, "aria-label": "\u0627\u0632\u0631\u0639 \u0643\u0644 \u0627\u0644\u0623\u0631\u0636 \u0627\u0644\u0641\u0627\u0636\u064A\u0629", onClick: plantAll, children: `\u{1F331} \u0627\u0632\u0631\u0639 \u0627\u0644\u0643\u0644 \u00B7 ${ar2(can * cost)} \u{1F4B0}` });
             })(),
+            (() => {
+              const th = plotsOf(state, "main").concat(plotsOf(state, "oasis")).filter((p) => p.status === "needsWater").length;
+              if (!th) return null;
+              return (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-sell", style: { background: "#4aa3df", borderColor: "#4aa3df", color: "#08161f", boxShadow: "0 2px 8px rgba(74,163,223,.3)" }, "aria-label": "\u0627\u0633\u0642\u064A \u0643\u0644 \u0627\u0644\u0623\u0631\u0636", onClick: waterAll, children: `\u{1F4A7} \u0627\u0633\u0642\u064A \u0627\u0644\u0643\u0644 \u00B7 ${ar2(th)}` });
+            })(),
+
 
 
             /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "farm-chip", children: [
