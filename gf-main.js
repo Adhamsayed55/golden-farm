@@ -18386,11 +18386,13 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       const t = Date.now();
       let s2 = stateRef.current;
       let n = 0;
+      const got = [];
       ["main", "oasis"].forEach((area) => {
         const list = plotsOf(s2, area);
         for (let i = 0; i < list.length; i++) {
           const p = list[i];
           if (p && p.status === "growing" && readyAtPlot(p, s2) <= t) {
+            if (area === "main") got.push({ i, crop: p.crop });
             s2 = harvestOne(s2, i, area);
             n++;
           }
@@ -18398,6 +18400,13 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       });
       if (!n) return 0;
       commit(s2);
+      got.slice(0, 6).forEach((g) => {
+        try {
+          const c = plotCenter(g.i);
+          spawnRef.current(c.x, c.z, "harvest", 15);
+          spawnFloat(c.x, c.z, `+1 ${cropOf(g.crop)?.name ?? ""} \u{1F33E}`, "is-good");
+        } catch (e) {}
+      });
       Snd.coin();
       buzz(12);
       return n;
@@ -18494,13 +18503,22 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
     const harvestAll = () => {
       let s = state;
       let count = 0;
+      const got2 = [];
       s.plots.forEach((plot, i) => {
         if (plot.status === "growing" && readyAtPlot(plot, s) <= now) {
+          got2.push({ i, crop: plot.crop });
           s = harvestOne(s, i);
           count++;
         }
       });
       if (count) commit({ ...s, msg: `\u0627\u0644\u062C\u0631\u0627\u0631 \u062D\u0635\u062F ${ar2(count)} \u0632\u0631\u0639\u0629 \u062F\u0641\u0639\u0629 \u0648\u0627\u062D\u062F\u0629 \u{1F69C}` });
+      got2.slice(0, 6).forEach((g) => {
+        try {
+          const c = plotCenter(g.i);
+          spawnRef.current(c.x, c.z, "harvest", 15);
+          spawnFloat(c.x, c.z, `+1 ${cropOf(g.crop)?.name ?? ""} \u{1F33E}`, "is-good");
+        } catch (e) {}
+      });
     };
     const sell = (id2) => {
       const count = state.inv[id2] ?? 0;
