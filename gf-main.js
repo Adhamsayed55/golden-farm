@@ -19073,7 +19073,10 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
                 out.push((0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-chip farm-jump", title: "\u0631\u0648\u062D \u0644\u0644\u0632\u0628\u0648\u0646", onClick: () => { const el = document.querySelector(".farm-customer"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, children: `\u{1F64B} ${state.customer.name}` }, "jc"));
               }
               if (state.trader && state.trader.until > now && !state.trader.sellTaken) {
-                const tname = (cropOf(state.trader.sellId) || productOf(state.trader.sellId) || {}).name || "\u0627\u0644\u062A\u0627\u062C\u0631";
+                const tHave = state.inv[state.trader.sellId] ?? 0;
+                const tWanted = (cropOf(state.trader.sellId) || productOf(state.trader.sellId) || {}).name || "\u0627\u0644\u062A\u0627\u062C\u0631";
+                const tCheap = (cropOf(state.trader.buyId) || productOf(state.trader.buyId) || {}).name || "\u0627\u0644\u062A\u0627\u062C\u0631";
+                const tname = tHave >= (state.trader.sellCount || 0) ? tWanted : (tCheap + " \u0631\u062E\u064A\u0635");
                 out.push((0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-chip farm-jump", title: "\u0631\u0648\u062D \u0644\u0644\u062A\u0627\u062C\u0631", onClick: () => { const el = document.querySelector(".farm-trader"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, children: `\u{1F6D2} ${tname}` }, "jt"));
               }
               return out;
@@ -19914,6 +19917,21 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
     var SUF = " \u2014 \u0627\u0636\u063A\u0637 \u062A\u0646\u0632\u0644 \u2B07";
     function inView(node) { if (!node) return false; var r = node.getBoundingClientRect(); return r.top < window.innerHeight - 30 && r.bottom > 30; }
     function headline(node, sel) { if (!node) return ""; var b = node.querySelector(sel); var t = b ? (b.textContent || "") : (node.textContent || ""); t = t.replace(/\s+/g, " ").trim(); return t.length > 34 ? t.slice(0, 34) + "\u2026" : t; }
+    function traderHead(node) {
+      var rows = node.querySelectorAll(".farm-trader-row");
+      var use = rows[0];
+      try {
+        var st = JSON.parse(localStorage.getItem("golden-farm.v1") || "{}");
+        var tr = st.trader;
+        if (tr && rows.length > 1) {
+          var have = (st.inv && st.inv[tr.sellId]) || 0;
+          if (have < (tr.sellCount || 0)) use = rows[1];
+        }
+      } catch (e) {}
+      var b = use ? use.querySelector("b") : null;
+      var txt = ((b ? b.textContent : "") || "").replace(/\s+/g, " ").trim();
+      return txt.length > 34 ? txt.slice(0, 34) + "\u2026" : txt;
+    }
     function hide() { if (!el) return; el.style.opacity = "0"; el.style.transform = "translate(-50%,10px)"; }
     function show(text, sel) {
       if (!el) {
@@ -19949,7 +19967,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         if (!node) return;
         seen[k] = key;
         if (inView(node)) return;
-        var head = headline(node, k === "t" ? ".farm-trader-text b" : ".farm-customer-text b") || key;
+        var head = (k === "t" ? traderHead(node) : headline(node, ".farm-customer-text b")) || key;
         show(head + SUF, sel);
       });
       if (!have.c) seen.c = null;
