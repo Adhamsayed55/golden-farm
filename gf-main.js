@@ -16896,6 +16896,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     { id: "honey", name: "\u0639\u0633\u0644 \u0646\u062D\u0644", price: 140, emoji: "\u{1F36F}" },
     { id: "cheese", name: "\u062C\u0628\u0646\u0629 \u0628\u0644\u062F\u064A", price: 120, emoji: "\u{1F9C0}" },
     { id: "cake", name: "كيك عسل", price: 320, emoji: "\u{1F370}" },
+    { id: "butter", name: "زبدة بلدي", price: 70, emoji: "\u{1F9C8}" },
     { id: "fur", name: "\u0641\u0631\u0627\u0621", price: 55, emoji: "\u{1F407}" }
   ];
   var ANIMALS = [
@@ -16994,6 +16995,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
   var BAKE_COOLDOWN = 45 * 1e3;
   var CAKE_WHEAT = 4;
   var CAKE_HONEY = 1;
+  var BUTTER_MILK = 2;
   var POND_COST = 300;
   var FISH_COOLDOWN = 60 * 1e3;
   var HIVE_COST = 350;
@@ -19094,6 +19096,33 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       Snd.coin();
       buzz(20);
     };
+    const makeButter = () => {
+      const cur = stateRef.current;
+      if (!cur.dairy) return;
+      const t = Date.now();
+      if ((cur.dairyAt ?? 0) - t > 0) return;
+      const inv = { ...cur.inv };
+      let need = BUTTER_MILK;
+      for (const id2 of MILK_IDS) {
+        const take = Math.min(need, inv[id2] ?? 0);
+        if (take) {
+          inv[id2] = (inv[id2] ?? 0) - take;
+          need -= take;
+        }
+        if (!need) break;
+      }
+      if (need > 0) return;
+      inv.butter = (inv.butter ?? 0) + 1;
+      commit({
+        ...cur,
+        inv,
+        dairyAt: t + DAIRY_COOLDOWN,
+        msg: "طلعت زبدة بلدي \u{1F9C8} خدها للسوق أو حطها مع الكيك."
+      });
+      Snd.coin();
+      spawnFloat(66, 306, "+1 زبدة بلدي \u{1F9C8}", "is-good");
+      buzz(20);
+    };
     const traderAcceptSell = () => {
       const cur = stateRef.current;
       const t = cur.trader;
@@ -19305,6 +19334,13 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
             (() => {
               const p = sellPlanOf(state, now);
               return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-sell", disabled: !p.kinds, title: p.blockedId ? "\u0627\u0644\u062A\u0627\u062C\u0631 \u0648\u0627\u0642\u0641 \u0648\u0639\u0627\u064A\u0632 \u0627\u0644\u0646\u0648\u0639 \u062F\u0647 \u0628\u0633\u0639\u0631 \u0623\u0639\u0644\u0649" : void 0, "aria-label": "\u0628\u064A\u0639 \u0643\u0644 \u0627\u0644\u0645\u062D\u0635\u0648\u0644", onClick: sellAll, children: p.kinds ? `\u{1F6D2} \u0628\u064A\u0639 \u0627\u0644\u0643\u0644 \u00B7 ${ar2(p.total)} \u{1F4B0}` : "\u{1F6D2} \u0627\u0644\u0645\u062E\u0632\u0646 \u0641\u0627\u0636\u064A" });
+            })(),
+            (() => {
+              if (!state.dairy) return null;
+              const milkN = MILK_IDS.reduce((sum, id2) => sum + (state.inv[id2] ?? 0), 0);
+              if (milkN < BUTTER_MILK) return null;
+              if ((state.dairyAt ?? 0) - now > 0) return null;
+              return (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-sell", style: { background: "#e8d9a0", borderColor: "#e8d9a0", color: "#241d06", boxShadow: "0 2px 8px rgba(232,217,160,.3)" }, "aria-label": "اعمل زبدة", onClick: makeButter, children: `\u{1F9C8} اعمل زبدة · ${ar2(BUTTER_MILK)} لبن` });
             })(),
             (() => {
               if (!state.bakery) return null;
