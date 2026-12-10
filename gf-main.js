@@ -15821,7 +15821,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
         m.box(bx2 + Math.sin(a * 5 + i) * 3 + a * 14, by + Math.cos(i * 2) * 2, 58 + a * 55, sz, sz, sz * 0.8, col, col);
       }
     }
-    const lv = WX_LEVEL(p.weather);
+    const lv = p.weather === "rain" ? 1 : 0;
     if (lv <= 0.01) return new Float32Array(m.data);
     const n = Math.round(240 * lv);
     const hx2 = p.gw / 2 + 40, hy = p.gh / 2 + 40;
