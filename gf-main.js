@@ -16318,7 +16318,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
       "@media (max-width:480px){#gf-bub .b{width:18px!important;height:18px!important;font-size:11px!important;border-width:1.5px!important}#gf-bub .b.pile{width:auto!important;min-width:18px!important;height:16px!important;font-size:9px!important;padding:0 4px!important}#gf-bub .b.cd{width:18px!important;height:18px!important;font-size:9px!important}.farm-app .farm-scene.gl-on,.farm-scene{height:300px!important;min-height:300px!important;flex:0 0 300px!important}.farm-actionbar{flex-wrap:wrap!important;gap:8px!important}.farm-actionbar .farm-big{flex:1 1 100%!important;width:100%!important;height:auto!important;min-height:42px!important;white-space:normal!important;line-height:1.35!important;padding:8px 10px!important}.farm-actionbar .farm-big2,.farm-actionbar .farm-landbtn{flex:1 1 calc(50% - 4px)!important;width:auto!important;height:auto!important;min-height:54px!important;white-space:normal!important;line-height:1.3!important}}" +
       "#gf-bub .b.wool{background:#fffaf0;border-color:#d8c9a8;box-shadow:0 0 0 2px rgba(255,250,240,.55),0 2px 6px rgba(0,0,0,.22)}" +
       "#gf-bub .b.cd{width:20px;height:20px;font-size:9px;background:rgba(26,36,30,.74);border-color:rgba(255,255,255,.22);color:#e6efe2;font-size:10px;font-weight:700}" +
-      "@keyframes gfb{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,-118%)}}.farm-tool-season{position:absolute;top:2px;right:2px;font-size:11px;line-height:1;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.55))}";
+      "@keyframes gfb{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,-118%)}}.farm-tool-season{position:absolute;top:2px;right:2px;font-size:11px;line-height:1;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.55))}.gf-pud{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}.gf-pud i{position:absolute;border-radius:50%;background:radial-gradient(ellipse at 42% 34%,rgba(178,208,228,.40),rgba(52,86,112,.32) 58%,rgba(28,48,66,.05) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 1px 3px rgba(0,0,0,.16);opacity:.85}";
     document.head.appendChild(st);
     const st2 = document.createElement("style");
     st2.id = "gf-sell-css";
@@ -16334,6 +16334,33 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     wrap.id = "gf-bub";
     document.body.appendChild(wrap);
     window.__gfBub = wrap;
+    try {
+      (function () {
+        var GP = { el: null, spots: [[14,78,54,17],[36,84,44,14],[58,76,50,16],[76,86,32,11],[26,90,36,12]] };
+        function gfPudSync() {
+          try {
+            var scene = document.querySelector(".farm-scene");
+            var rain = window.__gfWx === "rain";
+            if (!scene || !rain) { if (GP.el && GP.el.parentNode) GP.el.parentNode.removeChild(GP.el); return; }
+            if (!GP.el) {
+              var d = document.createElement("div");
+              d.className = "gf-pud";
+              d.setAttribute("aria-hidden", "true");
+              var h = "";
+              for (var i = 0; i < GP.spots.length; i++) {
+                var s = GP.spots[i];
+                h += '<i style="left:' + s[0] + '%;top:' + s[1] + '%;width:' + s[2] + 'px;height:' + s[3] + 'px"></i>';
+              }
+              d.innerHTML = h;
+              GP.el = d;
+            }
+            if (GP.el.parentNode !== scene) scene.appendChild(GP.el);
+          } catch (e) {}
+        }
+        setInterval(gfPudSync, 1000);
+        gfPudSync();
+      })();
+    } catch (e) {}
     try {
       setInterval(function () {
         var w2 = window.__gfBub;
@@ -19537,6 +19564,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
     const streakReward = STREAK_REWARDS[Math.min(streakNext, STREAK_REWARDS.length) - 1] ?? STREAK_REWARDS[0];
     const dayPhase = phaseOfSun(typeof window.__gfDay === "number" ? window.__gfDay : sunPhaseNow());
     try { WX_NOW = WX_OVR ?? state.weather; farmAudioTick(typeof window.__gfDay === "number" ? window.__gfDay : sunPhaseNow()); } catch (e) {}
+    try { window.__gfWx = WX_OVR ?? state.weather; } catch (e) {}
     glParams.current = {
       tier,
       plots: state.plots.length,
