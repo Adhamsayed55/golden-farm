@@ -18327,7 +18327,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
           }
           if (!crops && !piles) return;
           const st3 = document.createElement("style");
-          st3.textContent = "#gf-back{position:fixed;z-index:9500;left:50%;top:50%;transform:translate(-50%,-50%);max-width:86vw;display:flex;align-items:center;gap:10px;background:rgba(28,40,32,.95);border:1px solid rgba(255,225,150,.45);border-radius:12px;padding:8px 12px;color:#f6eed6;font:700 12px/1.4 system-ui,-apple-system,sans-serif;direction:rtl;box-shadow:0 6px 18px rgba(0,0,0,.35)}#gf-back b{color:#ffe08a}#gf-back button{background:#ffe08a;color:#25301f;border:0;border-radius:8px;padding:3px 10px;font:700 12px system-ui;cursor:pointer}";
+          st3.textContent = "#gf-back{position:fixed;z-index:9500;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:86vw;display:flex;align-items:center;gap:10px;background:rgba(28,40,32,.95);border:1px solid rgba(255,225,150,.45);border-radius:12px;padding:8px 12px;color:#f6eed6;font:700 12px/1.4 system-ui,-apple-system,sans-serif;direction:rtl;box-shadow:0 6px 18px rgba(0,0,0,.35)}#gf-back b{color:#ffe08a}#gf-back button{background:#ffe08a;color:#25301f;border:0;border-radius:8px;padding:3px 10px;font:700 12px system-ui;cursor:pointer}";
           document.head.appendChild(st3);
           const card = document.createElement("div");
           card.id = "gf-back";
