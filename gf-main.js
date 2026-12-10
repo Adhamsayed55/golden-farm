@@ -16334,6 +16334,13 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     wrap.id = "gf-bub";
     document.body.appendChild(wrap);
     window.__gfBub = wrap;
+    try {
+      setInterval(function () {
+        var w2 = window.__gfBub;
+        if (!w2 || !w2.children.length) return;
+        if (!document.querySelector(".farm-scene")) w2.replaceChildren();
+      }, 800);
+    } catch (e) {}
     if (!document.getElementById("gf-ord")) {
       const st2 = document.createElement("style");
       st2.textContent = "#gf-ord{position:fixed;z-index:9000;pointer-events:none;display:none;background:rgba(26,36,30,.84);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:4px 9px;color:#f4ecd8;font:700 11px/1.35 system-ui,-apple-system,sans-serif;direction:rtl;box-shadow:0 2px 8px rgba(0,0,0,.25)}";
