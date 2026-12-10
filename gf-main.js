@@ -16318,7 +16318,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
       "@media (max-width:480px){#gf-bub .b{width:18px!important;height:18px!important;font-size:11px!important;border-width:1.5px!important}#gf-bub .b.pile{width:auto!important;min-width:18px!important;height:16px!important;font-size:9px!important;padding:0 4px!important}#gf-bub .b.cd{width:18px!important;height:18px!important;font-size:9px!important}.farm-app .farm-scene.gl-on,.farm-scene{height:300px!important;min-height:300px!important;flex:0 0 300px!important}.farm-actionbar{flex-wrap:wrap!important;gap:8px!important}.farm-actionbar .farm-big{flex:1 1 100%!important;width:100%!important;height:auto!important;min-height:42px!important;white-space:normal!important;line-height:1.35!important;padding:8px 10px!important}.farm-actionbar .farm-big2,.farm-actionbar .farm-landbtn{flex:1 1 calc(50% - 4px)!important;width:auto!important;height:auto!important;min-height:54px!important;white-space:normal!important;line-height:1.3!important}}" +
       "#gf-bub .b.wool{background:#fffaf0;border-color:#d8c9a8;box-shadow:0 0 0 2px rgba(255,250,240,.55),0 2px 6px rgba(0,0,0,.22)}" +
       "#gf-bub .b.cd{width:20px;height:20px;font-size:9px;background:rgba(26,36,30,.74);border-color:rgba(255,255,255,.22);color:#e6efe2;font-size:10px;font-weight:700}" +
-      "@keyframes gfb{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,-118%)}}.farm-tool-season{position:absolute;top:2px;right:2px;font-size:11px;line-height:1;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.55))}.gf-pud{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}.gf-pud i{position:absolute;border-radius:50%;background:radial-gradient(ellipse at 50% 42%,rgba(18,30,42,.60),rgba(26,44,60,.50) 58%,rgba(30,50,66,.16) 88%,rgba(30,50,66,0) 100%);box-shadow:inset 0 2px 5px rgba(150,196,224,.34),inset 0 -3px 5px rgba(0,0,0,.34);opacity:.9}";
+      "@keyframes gfb{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,-118%)}}.farm-tool-season{position:absolute;top:2px;right:2px;font-size:11px;line-height:1;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.55))}";
     document.head.appendChild(st);
     const st2 = document.createElement("style");
     st2.id = "gf-sell-css";
@@ -16334,33 +16334,6 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     wrap.id = "gf-bub";
     document.body.appendChild(wrap);
     window.__gfBub = wrap;
-    try {
-      (function () {
-        var GP = { el: null, spots: [[24,58,44,13],[44,66,36,11],[62,60,46,14],[78,69,26,9]] };
-        function gfPudSync() {
-          try {
-            var scene = document.querySelector(".farm-scene");
-            var rain = window.__gfWx === "rain";
-            if (!scene || !rain) { if (GP.el && GP.el.parentNode) GP.el.parentNode.removeChild(GP.el); return; }
-            if (!GP.el) {
-              var d = document.createElement("div");
-              d.className = "gf-pud";
-              d.setAttribute("aria-hidden", "true");
-              var h = "";
-              for (var i = 0; i < GP.spots.length; i++) {
-                var s = GP.spots[i];
-                h += '<i style="left:' + s[0] + '%;top:' + s[1] + '%;width:' + s[2] + 'px;height:' + s[3] + 'px"></i>';
-              }
-              d.innerHTML = h;
-              GP.el = d;
-            }
-            if (GP.el.parentNode !== scene) scene.appendChild(GP.el);
-          } catch (e) {}
-        }
-        setInterval(gfPudSync, 1000);
-        gfPudSync();
-      })();
-    } catch (e) {}
     try {
       setInterval(function () {
         var w2 = window.__gfBub;
