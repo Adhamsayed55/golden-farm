@@ -14628,6 +14628,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
   })();
   var SEASON_NOW = 1;
   var WET_NOW = 0;
+  var WX_NOW = "sunny";
   var seasonTint = (c, s) => {
     const k = ((s | 0) % 4 + 4) % 4;
     if (k === 2) return [Math.min(1, c[0] * 1.17), Math.min(1, c[1] * 0.97), Math.min(1, c[2] * 0.7)];
@@ -16092,7 +16093,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     }
     return new Float32Array(m.data);
   }
-  var FA = { ctx: null, master: null, wind: null, cricket: null, birdGain: null, started: false, on: true, nextOne: 0, nextBird: 0, night: 0, btn: null };
+  var FA = { ctx: null, master: null, wind: null, cricket: null, birdGain: null, started: false, on: true, nextOne: 0, nextBird: 0, night: 0, rainG: 0, rain: null, btn: null };
   function faNoise(sec) {
     const c = FA.ctx, n = Math.floor(c.sampleRate * sec);
     const b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
@@ -16112,6 +16113,12 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     const wg = c.createGain(); wg.gain.value = 0.16;
     src.connect(lp); lp.connect(wg); wg.connect(FA.master); src.start();
     FA.wind = { src, lp, wg };
+    const rs = c.createBufferSource(); rs.buffer = faNoise(5); rs.loop = true;
+    const rhp = c.createBiquadFilter(); rhp.type = "highpass"; rhp.frequency.value = 700; rhp.Q.value = 0.6;
+    const rlp = c.createBiquadFilter(); rlp.type = "lowpass"; rlp.frequency.value = 4200;
+    const rg = c.createGain(); rg.gain.value = 0;
+    rs.connect(rhp); rhp.connect(rlp); rlp.connect(rg); rg.connect(FA.master); rs.start();
+    FA.rain = { src: rs, hp: rhp, lp: rlp, g: rg };
     const cr = c.createOscillator(); cr.type = "sine"; cr.frequency.value = 4300;
     const cg = c.createGain(); cg.gain.value = 0;
     const lfo = c.createOscillator(); lfo.type = "square"; lfo.frequency.value = 13;
@@ -16212,10 +16219,20 @@ void main(){ gl_FragColor = vec4(1.0); }`;
       FA.cricket.cr.frequency.setTargetAtTime(4100 + 400 * nf, t, 1);
       FA.wind.wg.gain.setTargetAtTime(0.13 + 0.05 * (1 - nf), t, 1.2);
       FA.wind.lp.frequency.setTargetAtTime(340 + 220 * (1 - nf), t, 1.5);
+      const rainT = WX_NOW === "rain" ? 1 : 0;
+      FA.rainG += (rainT - FA.rainG) * 0.02;
+      if (FA.rain) {
+        FA.rain.g.gain.setTargetAtTime(0.085 * FA.rainG, t, 1.2);
+        FA.rain.lp.frequency.setTargetAtTime(3400 + 1600 * FA.rainG, t, 1.5);
+      }
+      if (FA.rainG > 0.02) {
+        FA.cricket.cg.gain.setTargetAtTime(0.05 * nf * (1 - 0.85 * FA.rainG), t, 0.6);
+        FA.wind.wg.gain.setTargetAtTime((0.13 + 0.05 * (1 - nf)) * (1 - 0.45 * FA.rainG), t, 1.2);
+      }
     } catch (e) {}
     if (t > FA.nextBird) {
       FA.nextBird = t + (nf > 0.5 ? 6 + Math.random() * 10 : 1.4 + Math.random() * 4.5);
-      if (nf < 0.6) faBird(t + 0.05);
+      if (nf < 0.6 && FA.rainG < 0.5) faBird(t + 0.05);
     }
     if (t > FA.nextOne) {
       FA.nextOne = t + 9 + Math.random() * 14;
@@ -19480,7 +19497,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
     const streakNext = (state.lastClaimDay ?? -1) === todayDay - 1 ? (state.streak ?? 0) + 1 : 1;
     const streakReward = STREAK_REWARDS[Math.min(streakNext, STREAK_REWARDS.length) - 1] ?? STREAK_REWARDS[0];
     const dayPhase = phaseOfSun(typeof window.__gfDay === "number" ? window.__gfDay : sunPhaseNow());
-    try { farmAudioTick(typeof window.__gfDay === "number" ? window.__gfDay : sunPhaseNow()); } catch (e) {}
+    try { WX_NOW = WX_OVR ?? state.weather; farmAudioTick(typeof window.__gfDay === "number" ? window.__gfDay : sunPhaseNow()); } catch (e) {}
     glParams.current = {
       tier,
       plots: state.plots.length,
