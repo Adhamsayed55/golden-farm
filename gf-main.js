@@ -19693,7 +19693,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
               season.name
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "farm-chip", title: weather.name, children: `${weather.emoji} ${countdown(Math.max(0, (state.weatherUntil ?? 0) - now))}` }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "farm-chip", children: dayPhase.emoji }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "farm-chip", children: dayPhase.emoji + " " + dayPhase.name }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "farm-chip", children: [
               "\u{1F3C1} ",
               state.coins >= state.rival ? "\u0643\u0627\u0633\u0628" : "\u0648\u0631\u0627 \u062D\u0646\u0641\u064A"
