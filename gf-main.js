@@ -14735,7 +14735,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     const dnEl = host.querySelector(".farm-daynight");
     const nightAmt = dnEl ? Math.min(1, Math.max(0, (parseFloat(getComputedStyle(dnEl).opacity) || 0) / 0.46)) : 0;
     const dawn = (() => { const d = ((day % 1) + 1) % 1; if (d <= 0.05 || d >= 0.26) return 0; if (d < 0.1) return (d - 0.05) / 0.05; if (d > 0.16) return (0.26 - d) / 0.1; return 1; })();
-    const csh = (() => { const d = ((day % 1) + 1) % 1; if (d <= 0.12 || d >= 0.46) return 0; if (d < 0.19) return (d - 0.12) / 0.07; if (d > 0.37) return (0.46 - d) / 0.09; return 1; })() * (WX_NOW === "cloudy" ? 0 : 1);
+    const csh = (() => { const d = ((day % 1) + 1) % 1; if (d <= 0.12 || d >= 0.53) return 0; if (d < 0.19) return (d - 0.12) / 0.07; if (d > 0.44) return (0.53 - d) / 0.09; return 1; })() * (WX_NOW === "cloudy" ? 0 : 1);
     const key = [xp.toFixed(1), yp.toFixed(1), night.toFixed(2), sun.sky.map((c) => Math.round(c * 50)).join("."), sun.fog.map((c) => Math.round(c * 50)).join("."), WET_NOW ? "wet" : "dry", WX_NOW, nightF.toFixed(2), nightAmt.toFixed(2), dawn.toFixed(2), csh.toFixed(2)].join("|");
     if (key === skyFxKey) return;
     skyFxKey = key;
