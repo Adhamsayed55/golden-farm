@@ -20041,8 +20041,8 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
               hasDecor(state, "flowerbed") ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "farm-decor", style: { insetInlineStart: 250, top: 400 + tier * 96 }, title: "\u062D\u0648\u0636 \u0648\u0631\u062F: +\u0661 \u0643\u0648\u064A\u0646\u0632 \u0645\u0639 \u0643\u0644 \u0628\u064A\u0639\u0629", children: "\u{1F33B}" }) : null,
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { ref: fxLayerRef, className: "farm-fx", "aria-hidden": "true" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "farm-daynight", style: { opacity: Math.min(0.26, dayPhase.tint) }, "aria-hidden": "true" }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "farm-sun", style: { opacity: Math.max(0.12, 1 - dayPhase.tint * 1.6) } }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "farm-daynight", style: { opacity: Math.min(0.46, dayPhase.tint * 3.9) }, "aria-hidden": "true" }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "farm-sun", style: { opacity: Math.max(0, 1 - dayPhase.tint * 8.5) } }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "farm-vignette" }),
             sellOpen ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-kiosk", role: "dialog", "aria-label": "\u0643\u0634\u0643 \u0627\u0644\u0628\u064A\u0639", children: [
               /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-kiosk-head", children: [
