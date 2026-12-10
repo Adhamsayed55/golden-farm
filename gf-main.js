@@ -17287,11 +17287,13 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     return { name: "\u0627\u0644\u0644\u064A\u0644", emoji: "\u{1F319}", tint: 0.12 };
   };
   var dayPhaseOf = (t) => {
-    const p = t % DAY_MS / DAY_MS;
-    if (p < 0.45) return { name: "\u0627\u0644\u0646\u0647\u0627\u0631", emoji: "\u2600\uFE0F", tint: 0 };
-    if (p < 0.6) return { name: "\u0627\u0644\u0639\u0635\u0631", emoji: "\u{1F307}", tint: 0.22 };
-    if (p < 0.85) return { name: "\u0627\u0644\u0644\u064A\u0644", emoji: "\u{1F319}", tint: 0.52 };
-    return { name: "\u0627\u0644\u0641\u062C\u0631", emoji: "\u{1F305}", tint: 0.28 };
+    const p = ((t % DAY_MS) + DAY_MS) % DAY_MS / DAY_MS;
+    const se = sunState(p).dir[2];
+    const dark = Math.min(1, Math.max(0, (0.30 - se) / 0.36));
+    const tint = dark * 0.12;
+    if (dark < 0.08) return { name: "\u0627\u0644\u0646\u0647\u0627\u0631", emoji: "\u2600\uFE0F", tint };
+    if (dark < 0.45) return { name: "\u0627\u0644\u0639\u0635\u0631", emoji: "\u{1F307}", tint };
+    return { name: "\u0627\u0644\u0644\u064A\u0644", emoji: "\u{1F319}", tint };
   };
   var SAKIA_MS = 3 * 60 * 1e3;
   var LB_URL = "https://golden-farm-leaderboard.onrender.com";
