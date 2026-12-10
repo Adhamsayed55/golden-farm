@@ -17278,16 +17278,13 @@ void main(){ gl_FragColor = vec4(1.0); }`;
   };
   var clockFrac = () => { const d = new Date(); return (d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds()) / 86400; };
   var sunPhaseNow = () => { const c = clockFrac(); return ((c - 0.25) % 1 + 1) % 1; };
-  var SUN_SE_RANGE = (() => { let mn = 1, mx = -1; for (let i = 0; i <= 100; i++) { const v = sunState(i / 100).dir[2]; if (v < mn) mn = v; if (v > mx) mx = v; } return { mn, mx }; })();
   var phaseOfSun = (p) => {
     const d = ((p % 1) + 1) % 1;
-    const norm = Math.min(1, Math.max(0, (sunState(d).dir[2] - SUN_SE_RANGE.mn) / Math.max(1e-6, SUN_SE_RANGE.mx - SUN_SE_RANGE.mn)));
-    const tint = Math.min(1, Math.max(0, (0.42 - norm) / 0.42)) * 0.12;
-    if (d < 0.03 || d >= 0.95) return { name: "\u0627\u0644\u0641\u062C\u0631", emoji: "\u{1F305}", tint };
-    if (d < 0.13) return { name: "\u0627\u0644\u0635\u0628\u062D", emoji: "\u2600\uFE0F", tint };
-    if (d < 0.4) return { name: "\u0627\u0644\u0646\u0647\u0627\u0631", emoji: "\u2600\uFE0F", tint };
-    if (d < 0.6) return { name: "\u0627\u0644\u0639\u0635\u0631", emoji: "\u{1F307}", tint };
-    return { name: "\u0627\u0644\u0644\u064A\u0644", emoji: "\u{1F319}", tint };
+    if (d < 0.03 || d >= 0.95) return { name: "\u0627\u0644\u0641\u062C\u0631", emoji: "\u{1F305}", tint: 0.1 };
+    if (d < 0.13) return { name: "\u0627\u0644\u0635\u0628\u062D", emoji: "\u2600\uFE0F", tint: 0.06 };
+    if (d < 0.4) return { name: "\u0627\u0644\u0646\u0647\u0627\u0631", emoji: "\u2600\uFE0F", tint: 0 };
+    if (d < 0.6) return { name: "\u0627\u0644\u0639\u0635\u0631", emoji: "\u{1F307}", tint: 0.1 };
+    return { name: "\u0627\u0644\u0644\u064A\u0644", emoji: "\u{1F319}", tint: 0.12 };
   };
   var dayPhaseOf = (t) => {
     const p = t % DAY_MS / DAY_MS;
