@@ -14736,7 +14736,8 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     const nightAmt = dnEl ? Math.min(1, Math.max(0, (parseFloat(getComputedStyle(dnEl).opacity) || 0) / 0.46)) : 0;
     const dawn = (() => { const d = ((day % 1) + 1) % 1; if (d <= 0.05 || d >= 0.26) return 0; if (d < 0.1) return (d - 0.05) / 0.05; if (d > 0.16) return (0.26 - d) / 0.1; return 1; })();
     const csh = (() => { const d = ((day % 1) + 1) % 1; if (d <= 0.12 || d >= 0.46) return 0; if (d < 0.19) return (d - 0.12) / 0.07; if (d > 0.37) return (0.46 - d) / 0.09; return 1; })() * (WX_NOW === "cloudy" ? 0 : 1);
-    const key = [xp.toFixed(1), yp.toFixed(1), night.toFixed(2), sun.sky.map((c) => Math.round(c * 50)).join("."), sun.fog.map((c) => Math.round(c * 50)).join("."), WET_NOW ? "wet" : "dry", WX_NOW, nightF.toFixed(2), nightAmt.toFixed(2), dawn.toFixed(2), csh.toFixed(2)].join("|");
+    const warm = (() => { const e = el; if (e <= 0.02 || e >= 0.30) return 0; if (e < 0.09) return (e - 0.02) / 0.07; if (e > 0.22) return (0.30 - e) / 0.08; return 1; })();
+    const key = [xp.toFixed(1), yp.toFixed(1), night.toFixed(2), sun.sky.map((c) => Math.round(c * 50)).join("."), sun.fog.map((c) => Math.round(c * 50)).join("."), WET_NOW ? "wet" : "dry", WX_NOW, nightF.toFixed(2), nightAmt.toFixed(2), dawn.toFixed(2), csh.toFixed(2), warm.toFixed(2)].join("|");
     if (key === skyFxKey) return;
     skyFxKey = key;
     if (skyFxRain) skyFxRain.style.opacity = WET_NOW ? "1" : "0";
@@ -14751,6 +14752,8 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     if (!document.getElementById("gf-cs-kf")) { const st3 = document.createElement("style"); st3.id = "gf-cs-kf"; st3.textContent = "@keyframes gfcs1{0%{transform:translate3d(-6%,-4%,0)}100%{transform:translate3d(7%,5%,0)}}"; document.head.appendChild(st3); }
     if (!host.__cs) { const cs = document.createElement("div"); cs.setAttribute("aria-hidden", "true"); cs.style.cssText = "position:absolute;inset:-14%;pointer-events:none;z-index:1;opacity:0;transition:opacity 2.6s ease;backdrop-filter:brightness(.78) saturate(1.05);-webkit-backdrop-filter:brightness(.78) saturate(1.05);-webkit-mask-image:radial-gradient(46% 38% at 36% 46%,rgba(0,0,0,1) 0%,rgba(0,0,0,.97) 50%,rgba(0,0,0,0) 82%),radial-gradient(34% 30% at 72% 64%,rgba(0,0,0,.9) 0%,rgba(0,0,0,.7) 50%,rgba(0,0,0,0) 82%);mask-image:radial-gradient(46% 38% at 36% 46%,rgba(0,0,0,1) 0%,rgba(0,0,0,.97) 50%,rgba(0,0,0,0) 82%),radial-gradient(34% 30% at 72% 64%,rgba(0,0,0,.9) 0%,rgba(0,0,0,.7) 50%,rgba(0,0,0,0) 82%);animation:gfcs1 138s ease-in-out infinite alternate"; host.appendChild(cs); host.__cs = cs; }
     if (host.__cs) { host.__cs.style.display = csh > 0.02 ? "block" : "none"; host.__cs.style.opacity = (csh * 0.95).toFixed(2); }
+    if (!host.__wl) { const wl = document.createElement("div"); wl.setAttribute("aria-hidden", "true"); wl.style.cssText = "position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity 3s ease;backdrop-filter:brightness(1.07) saturate(1.08);-webkit-backdrop-filter:brightness(1.07) saturate(1.08);-webkit-mask-image:linear-gradient(158deg,rgba(0,0,0,1) 0%,rgba(0,0,0,.6) 42%,rgba(0,0,0,0) 80%);mask-image:linear-gradient(158deg,rgba(0,0,0,1) 0%,rgba(0,0,0,.6) 42%,rgba(0,0,0,0) 80%);background:linear-gradient(158deg,rgba(255,196,118,.30) 0%,rgba(255,203,140,.15) 44%,rgba(255,210,150,0) 80%)"; host.appendChild(wl); host.__wl = wl; }
+    if (host.__wl) { host.__wl.style.display = warm > 0.03 ? "block" : "none"; host.__wl.style.opacity = (warm * 0.95).toFixed(2); }
     const sc = sun.sun.map((c) => Math.round(Math.min(1, c) * 255));
     const skyTop = sun.sky.map((c) => Math.round(Math.min(1, c * 1.02) * 235));
     const fog = sun.fog.map((c) => Math.round(Math.min(1, c) * 255));
