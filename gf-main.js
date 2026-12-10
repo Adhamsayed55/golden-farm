@@ -20080,7 +20080,10 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
               const done = !FLOG.some((m) => m.fish === f.id && c < m.n);
               return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { style: { display: "inline-flex", alignItems: "center", gap: 4, padding: "4px 9px", borderRadius: 10, fontSize: 13, fontWeight: 700, background: done ? "rgba(143,208,106,.16)" : "rgba(255,255,255,.07)", border: `1px solid ${done ? "rgba(143,208,106,.55)" : "rgba(255,255,255,.16)"}`, color: "#eaf3e2" }, children: [f.name, " ", ar2(c), done ? " ✅" : ""] }, f.id);
             }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-mgr-btn", style: { marginTop: 10, width: "100%" }, onClick: () => { setTab("home"); setTimeout(() => { try { fish(); } catch (e) {} }, 280); }, children: "🎣 ارمي الصنارة" }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-mgr-btn", style: { marginTop: 10, width: "100%" }, onClick: () => { setTab("home"); setTimeout(() => { try { fish(); } catch (e) {} }, 280); }, children: (() => {
+              const left = (state.fishAt ?? 0) - Date.now();
+              return left > 0 ? `\u23F3 \u0627\u0633\u062A\u0646\u0649 ${countdown(left)}` : "\u{1F3A3} \u0627\u0631\u0645\u064A \u0627\u0644\u0635\u0646\u0627\u0631\u0629";
+            })() }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: { marginTop: 8, fontSize: 13, lineHeight: 1.5, color: "#d6ecc9" }, children: (() => {
               const nx = fNext(state);
               return nx ? `الجاي: ${nx.label} · +${ar2(nx.pay)} كوينز 🎯` : "كل مراحل السجل خلصت ✅";
@@ -20365,7 +20368,17 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
                 " \u0645\u0646 ",
                 ar2(ACHIEVEMENTS.length),
                 " \u0625\u0646\u062C\u0627\u0632"
-              ] })
+              ] }),
+              state.pond ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+                "\u{1F3A3} ",
+                ar2(fTotalFish(state)),
+                " \u0633\u0645\u0643\u0629"
+              ] }) : null,
+              (state.fperf ?? 0) > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+                "\u2728 ",
+                ar2(state.fperf),
+                " \u0635\u064A\u062F \u0645\u062B\u0627\u0644\u064A"
+              ] }) : null,
             ] })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Group, { label: "\u0625\u0632\u0627\u064A \u062A\u0644\u0639\u0628", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NumberedList, { items: [
