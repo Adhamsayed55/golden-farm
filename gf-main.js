@@ -16318,7 +16318,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
       "@media (max-width:480px){#gf-bub .b{width:18px!important;height:18px!important;font-size:11px!important;border-width:1.5px!important}#gf-bub .b.pile{width:auto!important;min-width:18px!important;height:16px!important;font-size:9px!important;padding:0 4px!important}#gf-bub .b.cd{width:18px!important;height:18px!important;font-size:9px!important}.farm-app .farm-scene.gl-on,.farm-scene{height:300px!important;min-height:300px!important;flex:0 0 300px!important}.farm-actionbar{flex-wrap:wrap!important;gap:8px!important}.farm-actionbar .farm-big{flex:1 1 100%!important;width:100%!important;height:auto!important;min-height:42px!important;white-space:normal!important;line-height:1.35!important;padding:8px 10px!important}.farm-actionbar .farm-big2,.farm-actionbar .farm-landbtn{flex:1 1 calc(50% - 4px)!important;width:auto!important;height:auto!important;min-height:54px!important;white-space:normal!important;line-height:1.3!important}}" +
       "#gf-bub .b.wool{background:#fffaf0;border-color:#d8c9a8;box-shadow:0 0 0 2px rgba(255,250,240,.55),0 2px 6px rgba(0,0,0,.22)}" +
       "#gf-bub .b.cd{width:20px;height:20px;font-size:9px;background:rgba(26,36,30,.74);border-color:rgba(255,255,255,.22);color:#e6efe2;font-size:10px;font-weight:700}" +
-      "@keyframes gfb{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,-118%)}}.farm-tool-season{position:absolute;top:2px;right:2px;font-size:11px;line-height:1;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.55))}.gf-pud{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}.gf-pud i{position:absolute;border-radius:50%;background:radial-gradient(ellipse at 42% 34%,rgba(178,208,228,.40),rgba(52,86,112,.32) 58%,rgba(28,48,66,.05) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 1px 3px rgba(0,0,0,.16);opacity:.85}";
+      "@keyframes gfb{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,-118%)}}.farm-tool-season{position:absolute;top:2px;right:2px;font-size:11px;line-height:1;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.55))}.gf-pud{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}.gf-pud i{position:absolute;border-radius:50%;background:radial-gradient(ellipse at 38% 28%,rgba(206,232,248,.62),rgba(96,140,170,.50) 52%,rgba(38,64,84,.22) 100%);box-shadow:inset 0 0 0 1px rgba(214,238,255,.22),inset 0 2px 4px rgba(255,255,255,.16),0 1px 2px rgba(0,0,0,.22);opacity:.92}";
     document.head.appendChild(st);
     const st2 = document.createElement("style");
     st2.id = "gf-sell-css";
@@ -16336,7 +16336,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     window.__gfBub = wrap;
     try {
       (function () {
-        var GP = { el: null, spots: [[14,78,54,17],[36,84,44,14],[58,76,50,16],[76,86,32,11],[26,90,36,12]] };
+        var GP = { el: null, spots: [[24,58,44,13],[44,66,36,11],[62,60,46,14],[78,69,26,9]] };
         function gfPudSync() {
           try {
             var scene = document.querySelector(".farm-scene");
