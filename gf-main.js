@@ -20080,6 +20080,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
               const done = !FLOG.some((m) => m.fish === f.id && c < m.n);
               return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { style: { display: "inline-flex", alignItems: "center", gap: 4, padding: "4px 9px", borderRadius: 10, fontSize: 13, fontWeight: 700, background: done ? "rgba(143,208,106,.16)" : "rgba(255,255,255,.07)", border: `1px solid ${done ? "rgba(143,208,106,.55)" : "rgba(255,255,255,.16)"}`, color: "#eaf3e2" }, children: [f.name, " ", ar2(c), done ? " ✅" : ""] }, f.id);
             }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-mgr-btn", style: { marginTop: 10, width: "100%" }, onClick: () => { setTab("home"); setTimeout(() => { try { fish(); } catch (e) {} }, 280); }, children: "🎣 ارمي الصنارة" }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: { marginTop: 8, fontSize: 13, lineHeight: 1.5, color: "#d6ecc9" }, children: (() => {
               const nx = fNext(state);
               return nx ? `الجاي: ${nx.label} · +${ar2(nx.pay)} كوينز 🎯` : "كل مراحل السجل خلصت ✅";
