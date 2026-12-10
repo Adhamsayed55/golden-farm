@@ -20165,6 +20165,10 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         ] }) : null,
         tab === "market" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "farm-panel", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Group, { label: "\u0627\u0644\u0633\u0648\u0642", heading: "\u0644\u0648\u062D\u0629 \u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0648\u0627\u0644\u0628\u064A\u0639", children: [
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Caption, { children: "\u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0628\u062A\u062A\u062D\u0631\u0643 \u0643\u0644 \u0634\u0648\u064A\u0629\u060C \u0648\u062F\u064A \u0645\u062D\u0627\u0643\u0627\u0629 \u062C\u0648\u0647 \u0627\u0644\u0644\u0639\u0628\u0629 \u0645\u0634 \u0623\u0633\u0639\u0627\u0631 \u062D\u0642\u064A\u0642\u064A\u0629." }),
+          (() => {
+            const p = sellPlanOf(state, now);
+            return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-sell", style: { width: "100%", marginBottom: 10 }, disabled: !p.kinds, title: p.blockedId ? "\u0627\u0644\u062A\u0627\u062C\u0631 \u0648\u0627\u0642\u0641 \u0648\u0639\u0627\u064A\u0632 \u0627\u0644\u0646\u0648\u0639 \u062F\u0647 \u0628\u0633\u0639\u0631 \u0623\u0639\u0644\u0649" : void 0, "aria-label": "\u0628\u064A\u0639 \u0643\u0644 \u0627\u0644\u0645\u062D\u0635\u0648\u0644", onClick: sellAll, children: p.kinds ? `\u{1F6D2} \u0628\u064A\u0639 \u0627\u0644\u0643\u0644 \u00B7 ${ar2(p.total)} \u{1F4B0}` : "\u{1F6D2} \u0627\u0644\u0645\u062E\u0632\u0646 \u0641\u0627\u0636\u064A" });
+          })(),
           marketItems.map((item) => {
             const count = state.inv[item.id] ?? 0;
             const price = sellPriceOf(state, item.id, now);
