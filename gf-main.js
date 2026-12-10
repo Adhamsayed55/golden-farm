@@ -17280,12 +17280,11 @@ void main(){ gl_FragColor = vec4(1.0); }`;
   var sunPhaseNow = () => { const c = clockFrac(); return ((c - 0.25) % 1 + 1) % 1; };
   var phaseOfSun = (p) => {
     const d = ((p % 1) + 1) % 1;
-    const se = sunState(d).dir[2];
-    const dark = Math.min(1, Math.max(0, (0.30 - se) / 0.36));
-    const tint = dark * 0.12;
-    if (dark < 0.08) return { name: "\u0627\u0644\u0646\u0647\u0627\u0631", emoji: "\u2600\uFE0F", tint };
-    if (dark < 0.45) return { name: "\u0627\u0644\u0639\u0635\u0631", emoji: "\u{1F307}", tint };
-    return { name: "\u0627\u0644\u0644\u064A\u0644", emoji: "\u{1F319}", tint };
+    if (d < 0.03 || d >= 0.95) return { name: "\u0627\u0644\u0641\u062C\u0631", emoji: "\u{1F305}", tint: 0.1 };
+    if (d < 0.13) return { name: "\u0627\u0644\u0635\u0628\u062D", emoji: "\u2600\uFE0F", tint: 0.06 };
+    if (d < 0.4) return { name: "\u0627\u0644\u0646\u0647\u0627\u0631", emoji: "\u2600\uFE0F", tint: 0 };
+    if (d < 0.6) return { name: "\u0627\u0644\u0639\u0635\u0631", emoji: "\u{1F307}", tint: 0.1 };
+    return { name: "\u0627\u0644\u0644\u064A\u0644", emoji: "\u{1F319}", tint: 0.12 };
   };
   var dayPhaseOf = (t) => {
     const p = t % DAY_MS / DAY_MS;
