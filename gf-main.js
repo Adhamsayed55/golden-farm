@@ -18726,7 +18726,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         buzz(30);
       } else {
         Snd.error();
-        if (inScene) spawnFloat(c.x, c.z, "\u0644\u0633\u0647 \u0628\u064A\u0643\u0628\u0631 \u{1F331}");
+        if (inScene) spawnFloat(c.x, c.z, `${cropOf(p.crop)?.name ?? ""} \u0644\u0633\u0647 \u0628\u064A\u0643\u0628\u0631 \u2014 \u0628\u0627\u0642\u064A ${countdown(readyAtPlot(p, cur) - Date.now())} \u23F3`);
       }
     };
     const harvestAll = () => {
@@ -19907,7 +19907,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
                     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "farm-bill-label", children: "\u062C\u0627\u0647\u0632! \u2728" })
                   ] }) }, i);
                 }
-                return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", className: "farm-tile", disabled: true, style: pos, onClick: () => tapPlot(i), "aria-label": `${crop?.name ?? ""} \u0628\u064A\u0643\u0628\u0631`, children: [
+                return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", className: "farm-tile", style: pos, onClick: () => tapPlot(i), "aria-label": `${crop?.name ?? ""} \u0628\u064A\u0643\u0628\u0631`, children: [
                   /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "farm-bill", children: [
                     crop ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", { src: crop.img, alt: "" }) : null,
                     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "farm-bill-label", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { dir: "ltr", children: countdown(readyAtPlot(plot, state) - now) }) })
