@@ -17286,7 +17286,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     }
     if (d < 0.13) return { name: "\u0627\u0644\u0641\u062C\u0631", emoji: "\u{1F305}", tint: 0.12 * (1 - (d + 0.07) / 0.2) };
     if (d < 0.4) return { name: "\u0627\u0644\u0646\u0647\u0627\u0631", emoji: "\u2600\uFE0F", tint: 0 };
-    return { name: "\u0627\u0644\u0639\u0635\u0631", emoji: "\u{1F307}", tint: 0.12 * ((d - 0.4) / 0.2) };
+    return { name: "\u0627\u0644\u0639\u0635\u0631", emoji: "\u{1F307}", tint: 0.12 * Math.pow((d - 0.4) / 0.2, 1.7) };
   };
   var dayPhaseOf = (t) => {
     const p = t % DAY_MS / DAY_MS;
