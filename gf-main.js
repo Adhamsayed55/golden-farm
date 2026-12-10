@@ -18075,7 +18075,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
         raf = requestAnimationFrame(loop);
       };
       raf = requestAnimationFrame(loop);
-      return () => cancelAnimationFrame(raf);
+      return () => { cancelAnimationFrame(raf); try { const bb = document.getElementById("gf-bub"); if (bb) bb.replaceChildren(); } catch (e) {} };
     }, []);
     (0, import_react2.useEffect)(() => {
       const w = W.current;
