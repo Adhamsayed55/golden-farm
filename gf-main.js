@@ -16848,7 +16848,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
   var ar2 = (n) => String(Math.round(n)).replace(/\d/g, (d) => EASTERN[+d] ?? d);
   var countdown = (ms) => {
     const s = Math.max(0, Math.ceil(ms / 1e3));
-    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`.replace(/\d/g, (d) => EASTERN[+d] ?? d);
   };
   var growLabel = (sec) => {
     if (sec < 60) return `${ar2(sec)} \u062B\u0627\u0646\u064A\u0629`;
