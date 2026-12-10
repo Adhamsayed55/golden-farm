@@ -14678,7 +14678,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     { p: 0.93, el: 0.14, az: 0.1, col: [1, 0.6, 0.44], sky: [0.64, 0.5, 0.62], gnd: [0.3, 0.24, 0.24], amb: 0.46 },
     { p: 1, el: 0.55, az: 0.5, col: [1, 0.86, 0.64], sky: [0.6, 0.74, 0.92], gnd: [0.3, 0.3, 0.26], amb: 0.62 }
   ];
-  var skyFxEl = null, skyFxSun = null, skyFxStars = null, skyFxKey = "";
+  var skyFxEl = null, skyFxSun = null, skyFxStars = null, skyFxRain = null, skyFxKey = "";
   var STAR_LAYERS = (() => {
     const out = [];
     for (let i = 0; i < 64; i++) {
@@ -14704,6 +14704,17 @@ void main(){ gl_FragColor = vec4(1.0); }`;
       skyFxEl.appendChild(skyFxStars);
       skyFxEl.appendChild(skyFxSun);
       host.insertBefore(skyFxEl, host.firstChild);
+      if (!document.getElementById("gf-rain-css")) {
+        var rs = document.createElement("style");
+        rs.id = "gf-rain-css";
+        rs.textContent = "@keyframes gfra{from{transform:translateY(0)}to{transform:translateY(91.4px)}}@keyframes gfrb{from{transform:translateY(0)}to{transform:translateY(74.9px)}}";
+        document.head.appendChild(rs);
+      }
+      skyFxRain = document.createElement("div");
+      skyFxRain.setAttribute("aria-hidden", "true");
+      skyFxRain.style.cssText = "position:absolute;inset:0;z-index:5;opacity:0;overflow:hidden;pointer-events:none;transition:opacity .7s linear";
+      skyFxRain.innerHTML = '<div style="position:absolute;left:-30%;right:-30%;top:-70%;height:240%;will-change:transform;background-image:repeating-linear-gradient(102deg,rgba(200,228,255,0) 0 17px,rgba(206,232,255,.55) 17px 19px);animation:gfra .45s linear infinite"></div><div style="position:absolute;left:-30%;right:-30%;top:-70%;height:240%;will-change:transform;background-image:repeating-linear-gradient(100deg,rgba(220,242,255,0) 0 11px,rgba(222,242,255,.34) 11px 13px);animation:gfrb .34s linear infinite"></div><div style="position:absolute;inset:0;background:rgba(16,32,48,.18)"></div>';
+      host.appendChild(skyFxRain);
       skyFxKey = "";
     }
     const el = sun.dir[2];
@@ -14711,9 +14722,10 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     const xp = 11 + Math.sin(az) * 3.5;
     const yp = 12.5 - Math.min(1, Math.max(0, el / 0.95)) * 7;
     const night = Math.min(1, Math.max(0, (0.05 - el) / 0.16));
-    const key = [xp.toFixed(1), yp.toFixed(1), night.toFixed(2), sun.sky.map((c) => Math.round(c * 50)).join("."), sun.fog.map((c) => Math.round(c * 50)).join(".")].join("|");
+    const key = [xp.toFixed(1), yp.toFixed(1), night.toFixed(2), sun.sky.map((c) => Math.round(c * 50)).join("."), sun.fog.map((c) => Math.round(c * 50)).join("."), WET_NOW ? "wet" : "dry"].join("|");
     if (key === skyFxKey) return;
     skyFxKey = key;
+    if (skyFxRain) skyFxRain.style.opacity = WET_NOW ? "1" : "0";
     const sc = sun.sun.map((c) => Math.round(Math.min(1, c) * 255));
     const skyTop = sun.sky.map((c) => Math.round(Math.min(1, c * 1.02) * 235));
     const fog = sun.fog.map((c) => Math.round(Math.min(1, c) * 255));
