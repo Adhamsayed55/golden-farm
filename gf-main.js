@@ -16318,7 +16318,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
       "@media (max-width:480px){#gf-bub .b{width:18px!important;height:18px!important;font-size:11px!important;border-width:1.5px!important}#gf-bub .b.pile{width:auto!important;min-width:18px!important;height:16px!important;font-size:9px!important;padding:0 4px!important}#gf-bub .b.cd{width:18px!important;height:18px!important;font-size:9px!important}.farm-app .farm-scene.gl-on,.farm-scene{height:300px!important;min-height:300px!important;flex:0 0 300px!important}.farm-actionbar{flex-wrap:wrap!important;gap:8px!important}.farm-actionbar .farm-big{flex:1 1 100%!important;width:100%!important;height:auto!important;min-height:42px!important;white-space:normal!important;line-height:1.35!important;padding:8px 10px!important}.farm-actionbar .farm-big2,.farm-actionbar .farm-landbtn{flex:1 1 calc(50% - 4px)!important;width:auto!important;height:auto!important;min-height:54px!important;white-space:normal!important;line-height:1.3!important}}" +
       "#gf-bub .b.wool{background:#fffaf0;border-color:#d8c9a8;box-shadow:0 0 0 2px rgba(255,250,240,.55),0 2px 6px rgba(0,0,0,.22)}" +
       "#gf-bub .b.cd{width:20px;height:20px;font-size:9px;background:rgba(26,36,30,.74);border-color:rgba(255,255,255,.22);color:#e6efe2;font-size:10px;font-weight:700}" +
-      "@keyframes gfb{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,-118%)}}";
+      "@keyframes gfb{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,-118%)}}.farm-tool-season{position:absolute;top:-5px;right:-3px;font-size:10px;line-height:1;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.55))}";
     document.head.appendChild(st);
     const st2 = document.createElement("style");
     st2.id = "gf-sell-css";
@@ -19858,7 +19858,8 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
               }, children: [
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", { src: crop.img, alt: "" }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: locked ? "\u{1F512}" : `${ar2(seedCostOf(state, crop))} \u{1F4B0}` }),
-                crop.id === featuredCrop.id ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { className: "farm-tool-hot", children: "\u{1F525}" }) : null
+                crop.id === featuredCrop.id ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { className: "farm-tool-hot", children: "\u{1F525}" }) : null,
+                !locked && crop.season === seasonOf(state.season).id ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { className: "farm-tool-season", title: "\u0641\u064A \u0645\u0648\u0633\u0645\u0647 \u062F\u0644\u0648\u0642\u062A\u064A\u060C \u0628\u064A\u0646\u0645\u0648 \u0623\u0633\u0631\u0639 \u0662\u0665\u066A", children: seasonOf(state.season).emoji }) : null
               ] }, crop.id);
             }) }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "farm-hills", style: { backgroundImage: `url(${hero_default})`, transform: `translateX(${cam.rz * 0.55}px)` } }),
