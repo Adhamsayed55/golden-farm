@@ -14738,6 +14738,9 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     if (skyFxRain) skyFxRain.style.opacity = WET_NOW ? "1" : "0";
     if (skyFxCloud) skyFxCloud.style.opacity = WX_NOW === "cloudy" ? "0.3" : "0";
     if (skyFxHeat) skyFxHeat.style.opacity = WX_NOW === "heat" ? (0.42 * (1 - nightF * 0.9)).toFixed(2) : "0";
+    if (!document.getElementById("gf-ff-kf")) { const st = document.createElement("style"); st.id = "gf-ff-kf"; st.textContent = "@keyframes gfff{0%{transform:translate3d(0,0,0);opacity:.2}15%{opacity:1}50%{transform:translate3d(9px,-13px,0);opacity:.65}85%{opacity:1}100%{transform:translate3d(-7px,-26px,0);opacity:.2}}"; document.head.appendChild(st); }
+    if (!host.__ff) { const ff = document.createElement("div"); ff.setAttribute("aria-hidden", "true"); ff.style.cssText = "position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity 1.4s ease"; const parts = []; for (let i = 0; i < 16; i++) { const l = (4 + Math.random() * 88).toFixed(1); const t = (22 + Math.random() * 66).toFixed(1); const du = (4.5 + Math.random() * 5).toFixed(1); const de = (-Math.random() * 9).toFixed(1); const sz = (2.6 + Math.random() * 1.4).toFixed(1); parts.push('<span style="position:absolute;left:' + l + '%;top:' + t + '%;width:' + sz + 'px;height:' + sz + 'px;border-radius:50%;background:radial-gradient(circle,#ffffff 0 34%,#ffe98f 52%,rgba(255,214,90,0) 76%);box-shadow:0 0 7px 2px rgba(255,238,160,.75);animation:gfff ' + du + 's ease-in-out ' + de + 's infinite"></span>'); } ff.innerHTML = parts.join(""); host.appendChild(ff); host.__ff = ff; }
+    if (host.__ff) { host.__ff.style.display = nightF > 0.02 ? "block" : "none"; host.__ff.style.opacity = (nightF * 0.92).toFixed(2); }
     const sc = sun.sun.map((c) => Math.round(Math.min(1, c) * 255));
     const skyTop = sun.sky.map((c) => Math.round(Math.min(1, c * 1.02) * 235));
     const fog = sun.fog.map((c) => Math.round(Math.min(1, c) * 255));
