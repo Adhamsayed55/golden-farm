@@ -18331,7 +18331,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
           document.head.appendChild(st3);
           const card = document.createElement("div");
           card.id = "gf-back";
-          card.innerHTML = "<b>\u0648\u062D\u0634\u062A\u0646\u0627 \u{1F9FA}</b><span>\u0645\u062D\u0627\u0635\u064A\u0644 \u062C\u0627\u0647\u0632\u0629: " + ar2(crops) + " \u00B7 \u062D\u064A\u0648\u0627\u0646\u0627\u062A \u0645\u0633\u062A\u0646\u064A\u0629: " + ar2(piles) + "</span><button type=\"button\">\u062A\u0645\u0627\u0645</button>";
+          card.innerHTML = "<b>\u0648\u062D\u0634\u062A\u0646\u0627 \u{1F9FA}</b><span>\u0645\u062D\u0627\u0635\u064A\u0644 \u062C\u0627\u0647\u0632\u0629: " + ar2(crops) + " \u00B7 \u0645\u0646\u062A\u062C\u0627\u062A \u062C\u0627\u0647\u0632\u0629: " + ar2(piles) + "</span><button type=\"button\">\u062A\u0645\u0627\u0645</button>";
           document.body.appendChild(card);
           const close = () => { try { card.remove(); } catch (e) {} };
           card.querySelector("button").addEventListener("click", close);
