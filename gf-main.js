@@ -14679,7 +14679,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     { p: 0.93, el: 0.14, az: 0.1, col: [1, 0.6, 0.44], sky: [0.64, 0.5, 0.62], gnd: [0.3, 0.24, 0.24], amb: 0.46 },
     { p: 1, el: 0.55, az: 0.5, col: [1, 0.86, 0.64], sky: [0.6, 0.74, 0.92], gnd: [0.3, 0.3, 0.26], amb: 0.62 }
   ];
-  var skyFxEl = null, skyFxSun = null, skyFxStars = null, skyFxRain = null, skyFxCloud = null, skyFxKey = "";
+  var skyFxEl = null, skyFxSun = null, skyFxStars = null, skyFxRain = null, skyFxCloud = null, skyFxHeat = null, skyFxKey = "";
   var STAR_LAYERS = (() => {
     const out = [];
     for (let i = 0; i < 64; i++) {
@@ -14708,13 +14708,17 @@ void main(){ gl_FragColor = vec4(1.0); }`;
       if (!document.getElementById("gf-rain-css")) {
         var rs = document.createElement("style");
         rs.id = "gf-rain-css";
-        rs.textContent = "@keyframes gfra{from{transform:translateY(0)}to{transform:translateY(139.5px)}}@keyframes gfrb{from{transform:translateY(0)}to{transform:translateY(109.4px)}}@keyframes gfcld{from{transform:translate3d(-5%,-3%,0) scale(1.05)}to{transform:translate3d(6%,4%,0) scale(1.13)}}";
+        rs.textContent = "@keyframes gfra{from{transform:translateY(0)}to{transform:translateY(139.5px)}}@keyframes gfrb{from{transform:translateY(0)}to{transform:translateY(109.4px)}}@keyframes gfcld{from{transform:translate3d(-5%,-3%,0) scale(1.05)}to{transform:translate3d(6%,4%,0) scale(1.13)}}@keyframes gfheat{from{transform:translate3d(0,0,0) scale(1.02)}to{transform:translate3d(-1.5%,1.2%,0) scale(1.07)}}";
         document.head.appendChild(rs);
       }
       skyFxCloud = document.createElement("div");
       skyFxCloud.setAttribute("aria-hidden", "true");
       skyFxCloud.style.cssText = "position:absolute;inset:-25%;z-index:4;opacity:0;pointer-events:none;transition:opacity 1.8s linear;will-change:transform;animation:gfcld 72s ease-in-out infinite alternate;background-repeat:no-repeat;background-image:radial-gradient(40% 32% at 20% 28%,rgba(16,26,42,.5) 0%,rgba(16,26,42,0) 70%),radial-gradient(44% 36% at 66% 20%,rgba(16,26,42,.42) 0%,rgba(16,26,42,0) 72%),radial-gradient(48% 38% at 44% 74%,rgba(16,26,42,.46) 0%,rgba(16,26,42,0) 74%),radial-gradient(42% 32% at 84% 64%,rgba(16,26,42,.38) 0%,rgba(16,26,42,0) 72%)";
       host.appendChild(skyFxCloud);
+      skyFxHeat = document.createElement("div");
+      skyFxHeat.setAttribute("aria-hidden", "true");
+      skyFxHeat.style.cssText = "position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;transition:opacity 1.8s linear;will-change:transform;animation:gfheat 11s ease-in-out infinite alternate;background-image:radial-gradient(62% 46% at 80% 6%,rgba(255,196,92,.5) 0%,rgba(255,190,80,0) 72%),linear-gradient(to bottom,rgba(255,188,104,.2) 0%,rgba(255,206,132,0) 48%)";
+      host.appendChild(skyFxHeat);
       skyFxRain = document.createElement("div");
       skyFxRain.setAttribute("aria-hidden", "true");
       skyFxRain.style.cssText = "position:absolute;inset:0;z-index:5;opacity:0;overflow:hidden;pointer-events:none;transition:opacity .7s linear";
@@ -14732,6 +14736,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     skyFxKey = key;
     if (skyFxRain) skyFxRain.style.opacity = WET_NOW ? "1" : "0";
     if (skyFxCloud) skyFxCloud.style.opacity = WX_NOW === "cloudy" ? "0.18" : "0";
+    if (skyFxHeat) skyFxHeat.style.opacity = WX_NOW === "heat" ? "0.16" : "0";
     const sc = sun.sun.map((c) => Math.round(Math.min(1, c) * 255));
     const skyTop = sun.sky.map((c) => Math.round(Math.min(1, c * 1.02) * 235));
     const fog = sun.fog.map((c) => Math.round(Math.min(1, c) * 255));
