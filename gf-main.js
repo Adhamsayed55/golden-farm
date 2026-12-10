@@ -16221,6 +16221,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
       FA.wind.lp.frequency.setTargetAtTime(340 + 220 * (1 - nf), t, 1.5);
       const rainT = WX_NOW === "rain" ? 1 : 0;
       FA.rainG += (rainT - FA.rainG) * 0.02;
+      window.__gfRain = +FA.rainG.toFixed(3);
       if (FA.rain) {
         FA.rain.g.gain.setTargetAtTime(0.085 * FA.rainG, t, 1.2);
         FA.rain.lp.frequency.setTargetAtTime(3400 + 1600 * FA.rainG, t, 1.5);
