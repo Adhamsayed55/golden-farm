@@ -14735,7 +14735,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     if (key === skyFxKey) return;
     skyFxKey = key;
     if (skyFxRain) skyFxRain.style.opacity = WET_NOW ? "1" : "0";
-    if (skyFxCloud) skyFxCloud.style.opacity = WX_NOW === "cloudy" ? "0.18" : "0";
+    if (skyFxCloud) skyFxCloud.style.opacity = WX_NOW === "cloudy" ? "0.3" : "0";
     if (skyFxHeat) skyFxHeat.style.opacity = WX_NOW === "heat" ? "0.42" : "0";
     const sc = sun.sun.map((c) => Math.round(Math.min(1, c) * 255));
     const skyTop = sun.sky.map((c) => Math.round(Math.min(1, c * 1.02) * 235));
