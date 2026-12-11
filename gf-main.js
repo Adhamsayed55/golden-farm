@@ -17399,9 +17399,20 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
   };
   var TRADER_NAMES = ["\u0639\u0645 \u0635\u0627\u0628\u0631 \u0627\u0644\u062A\u0627\u062C\u0631", "\u0627\u0644\u0645\u0639\u0644\u0645 \u0634\u0644\u0628\u064A", "\u0639\u0645 \u0639\u0648\u0636", "\u0627\u0644\u062D\u0627\u062C \u0631\u062C\u0628", "\u0633\u062A \u0623\u0645\u064A\u0646\u0629"];
   function rollTrader(s, now) {
-    const pool = [...CROPS.map((c) => c.id), ...PRODUCTS.map((p) => p.id)];
+    const _gfCrops = CROPS.map((c) => c.id);
+    const _gfSrc = new Set();
+    for (const _a of s.animals || []) { const _d = animalOf(_a.type); if (_d && _d.product) _gfSrc.add(_d.product); }
+    if (s.pond) { _gfSrc.add("tilapia"); _gfSrc.add("mullet"); _gfSrc.add("catfish"); }
+    if (s.hive) { _gfSrc.add("honey"); }
+    if (s.bakery) { _gfSrc.add("bread"); }
+    if (s.hive && s.bakery) { _gfSrc.add("cake"); }
+    const _gfMilk = _gfSrc.has("milk") || _gfSrc.has("buffalomilk") || _gfSrc.has("goatmilk") || ((s.inv.milk ?? 0) + (s.inv.buffalomilk ?? 0) + (s.inv.goatmilk ?? 0)) >= 3;
+    if (s.dairy && _gfMilk) { _gfSrc.add("cheese"); _gfSrc.add("butter"); }
+    const _gfAll = [..._gfCrops, ...PRODUCTS.map((p) => p.id)];
+    const _gfPool = _gfAll.filter((_id) => _gfCrops.indexOf(_id) >= 0 || _gfSrc.has(_id) || (s.inv[_id] ?? 0) >= 2);
+    const pool = _gfPool.length ? _gfPool : _gfCrops;
     const sellId = pick(pool);
-    const rest = pool.filter((id2) => id2 !== sellId);
+    const rest = _gfAll.filter((id2) => id2 !== sellId);
     const buyId = rest.length ? pick(rest) : sellId;
     const sellCount = 2 + Math.floor(Math.random() * 4);
     const buyCount = 3 + Math.floor(Math.random() * 4);
