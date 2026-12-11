@@ -17300,6 +17300,9 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     if (d < 0.4) return { name: "\u0627\u0644\u0646\u0647\u0627\u0631", emoji: "\u2600\uFE0F", tint: 0 };
     return { name: "\u0627\u0644\u0639\u0635\u0631", emoji: "\u{1F307}", tint: 0.12 * Math.pow((d - 0.4) / 0.2, 1.7) };
   };
+  var phaseEndFrac = (p) => { const d = ((p % 1) + 1) % 1; if (d >= 0.6) return d < 0.93 ? 0.93 : 1.13; if (d < 0.13) return 0.13; if (d < 0.4) return 0.4; return 0.6; };
+  var phaseLeftMs = (p) => { const d = ((p % 1) + 1) % 1; return Math.max(0, phaseEndFrac(p) - d) * 864e5; };
+  var hmLabel = (ms) => { const m = Math.max(0, Math.round(ms / 6e4)); const h = Math.floor(m / 60); const r = m % 60; return h > 0 ? ar2(h) + "\u0633 " + ar2(r) + "\u062F" : ar2(r) + "\u062F"; };
   var dayPhaseOf = (t) => {
     const p = t % DAY_MS / DAY_MS;
     if (p < 0.45) return { name: "\u0627\u0644\u0646\u0647\u0627\u0631", emoji: "\u2600\uFE0F", tint: 0 };
@@ -19713,7 +19716,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
               countdown(Math.max(0, (state.seasonUntil ?? 0) - now))
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "farm-chip", title: weather.name, children: `${weather.emoji} ${weather.name} \u00B7 ${countdown(Math.max(0, (state.weatherUntil ?? 0) - now))}` }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "farm-chip", children: dayPhase.emoji + " " + dayPhase.name }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "farm-chip", children: dayPhase.emoji + " " + dayPhase.name + " \u00B7 " + hmLabel(phaseLeftMs(typeof window.__gfDay === "number" ? window.__gfDay : sunPhaseNow())) }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "farm-chip", children: [
               "\u{1F3C1} ",
               state.coins >= state.rival ? "\u0643\u0627\u0633\u0628" : "\u0648\u0631\u0627 \u062D\u0646\u0641\u064A"
