@@ -20628,6 +20628,8 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       }
       el.setAttribute("data-sel", sel);
       el.textContent = text;
+      var fbar = document.getElementById("gf-focusbar");
+      el.style.bottom = (fbar && document.body.classList.contains("gf-focus") ? Math.round(fbar.getBoundingClientRect().height) + 20 : 26) + "px";
       requestAnimationFrame(function () { el.style.opacity = "1"; el.style.transform = "translate(-50%,0)"; });
       if (hideT) clearTimeout(hideT);
       hideT = setTimeout(hide, 9000);
@@ -20638,6 +20640,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         var fcust = null, fcards = [].slice.call(document.querySelectorAll(".farm-customer"));
         for (var fi = 0; fi < fcards.length; fi++) { if (String(fcards[fi].className).indexOf("farm-quests") < 0) { fcust = fcards[fi]; break; } }
         var ftrad = document.querySelector(".farm-trader");
+        chips.forEach(function (c3) { var t3 = c3.getAttribute("title") || ""; var k3 = t3.indexOf("\u062A\u0627\u062C\u0631") >= 0 ? "t" : "c"; seen[k3] = (c3.textContent || "").trim(); });
         var fchip = null;
         chips.forEach(function (c2) { if ((c2.getAttribute("title") || "").indexOf("\u0631\u0648\u062D \u0644\u0644\u0632\u0628\u0648\u0646") >= 0) fchip = c2; });
         var fkey = (fcust ? "c" : "") + (ftrad ? "t" : "");
