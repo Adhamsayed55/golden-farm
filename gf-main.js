@@ -14687,7 +14687,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     { p: 0.93, el: 0.14, az: 0.1, col: [1, 0.6, 0.44], sky: [0.64, 0.5, 0.62], gnd: [0.3, 0.24, 0.24], amb: 0.46 },
     { p: 1, el: 0.55, az: 0.5, col: [1, 0.86, 0.64], sky: [0.6, 0.74, 0.92], gnd: [0.3, 0.3, 0.26], amb: 0.62 }
   ];
-  var skyFxEl = null, skyFxSun = null, skyFxStars = null, skyFxRain = null, skyFxCloud = null, skyFxHeat = null, skyFxGold = null, skyFxMoon = null, skyFxDrift = null, skyFxKey = "";
+  var skyFxEl = null, skyFxSun = null, skyFxStars = null, skyFxRain = null, skyFxCloud = null, skyFxHeat = null, skyFxGold = null, skyFxMoon = null, skyFxDrift = null, skyFxSplash = null, skyFxKey = "";
   var STAR_LAYERS = (() => {
     const out = [];
     for (let i = 0; i < 64; i++) {
@@ -14740,6 +14740,12 @@ void main(){ gl_FragColor = vec4(1.0); }`;
       skyFxDrift.setAttribute("aria-hidden", "true");
       skyFxDrift.style.cssText = "position:absolute;inset:-10%;z-index:4;opacity:0;pointer-events:none;transition:opacity 2.6s linear;will-change:transform;animation:gfdrift 44s ease-in-out infinite alternate;background-image:radial-gradient(58% 52% at 30% 44%,rgba(12,22,14,.62) 0%,rgba(12,22,14,.34) 46%,rgba(12,22,14,0) 78%),radial-gradient(38% 34% at 66% 62%,rgba(12,22,14,.5) 0%,rgba(12,22,14,0) 78%)";
       host.appendChild(skyFxDrift);
+      if (!document.getElementById("gf-splash-kf")) { const ss = document.createElement("style"); ss.id = "gf-splash-kf"; ss.textContent = "@keyframes gfsplash{0%{transform:scale(.35);opacity:0}18%{opacity:.6}100%{transform:scale(1.7);opacity:0}}"; document.head.appendChild(ss); }
+      skyFxSplash = document.createElement("div");
+      skyFxSplash.setAttribute("aria-hidden", "true");
+      skyFxSplash.style.cssText = "position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;transition:opacity .6s linear";
+      (() => { const parts = []; for (let i = 0; i < 12; i++) { const l = (6 + Math.random() * 84).toFixed(1); const t = (38 + Math.random() * 54).toFixed(1); const du = (1 + Math.random() * 0.5).toFixed(2); const de = (-Math.random() * 3).toFixed(2); parts.push("<span style=\"position:absolute;left:" + l + "%;top:" + t + "%;width:10px;height:4px;border-radius:50%;border:1px solid rgba(206,232,255,.85);animation:gfsplash " + du + "s ease-out " + de + "s infinite\"></span>"); } skyFxSplash.innerHTML = parts.join(""); })();
+      host.appendChild(skyFxSplash);
       skyFxRain = document.createElement("div");
       skyFxRain.setAttribute("aria-hidden", "true");
       skyFxRain.style.cssText = "position:absolute;inset:0;z-index:5;opacity:0;overflow:hidden;pointer-events:none;transition:opacity .7s linear";
@@ -14768,6 +14774,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     if (skyFxGold) skyFxGold.style.opacity = (gold * 0.55 * (1 - nightAmt * 0.45)).toFixed(2);
     if (skyFxMoon) skyFxMoon.style.opacity = (MOON_OVR !== null ? MOON_OVR : nightAmt * 0.3 * (WX_NOW === "rain" ? 0.5 : WX_NOW === "cloudy" ? 0.7 : 1)).toFixed(2);
     if (skyFxDrift) skyFxDrift.style.opacity = (WX_NOW === "sunny" && nightAmt < 0.35 ? 0.4 : 0).toFixed(2);
+    if (skyFxSplash) skyFxSplash.style.opacity = (WET_NOW ? 0.55 : 0).toFixed(2);
     if (!document.getElementById("gf-ff-kf")) { const st = document.createElement("style"); st.id = "gf-ff-kf"; st.textContent = "@keyframes gfff{0%{transform:translate3d(0,0,0);opacity:.2}15%{opacity:1}50%{transform:translate3d(9px,-13px,0);opacity:.65}85%{opacity:1}100%{transform:translate3d(-7px,-26px,0);opacity:.2}}"; document.head.appendChild(st); }
     if (!host.__ff) { const ff = document.createElement("div"); ff.setAttribute("aria-hidden", "true"); ff.style.cssText = "position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity 1.4s ease"; const parts = []; for (let i = 0; i < 16; i++) { const l = (4 + Math.random() * 88).toFixed(1); const t = (22 + Math.random() * 66).toFixed(1); const du = (4.5 + Math.random() * 5).toFixed(1); const de = (-Math.random() * 9).toFixed(1); const sz = (2.6 + Math.random() * 1.4).toFixed(1); parts.push('<span style="position:absolute;left:' + l + '%;top:' + t + '%;width:' + sz + 'px;height:' + sz + 'px;border-radius:50%;background:radial-gradient(circle,#ffffff 0 34%,#ffe98f 52%,rgba(255,214,90,0) 76%);box-shadow:0 0 7px 2px rgba(255,238,160,.75);animation:gfff ' + du + 's ease-in-out ' + de + 's infinite"></span>'); } ff.innerHTML = parts.join(""); host.appendChild(ff); host.__ff = ff; }
     if (host.__ff) { host.__ff.style.display = nightAmt > 0.05 ? "block" : "none"; host.__ff.style.opacity = (nightAmt * 0.92).toFixed(2); }
