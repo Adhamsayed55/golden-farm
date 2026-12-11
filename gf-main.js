@@ -17408,13 +17408,18 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     if (s.hive && s.bakery) { _gfSrc.add("cake"); }
     const _gfMilk = _gfSrc.has("milk") || _gfSrc.has("buffalomilk") || _gfSrc.has("goatmilk") || ((s.inv.milk ?? 0) + (s.inv.buffalomilk ?? 0) + (s.inv.goatmilk ?? 0)) >= 3;
     if (s.dairy && _gfMilk) { _gfSrc.add("cheese"); _gfSrc.add("butter"); }
+    const _gfLvl = levelOf(s.xp || 0);
+    const _gfCount = 2 + Math.floor(Math.random() * 4);
     const _gfAll = [..._gfCrops, ...PRODUCTS.map((p) => p.id)];
-    const _gfPool = _gfAll.filter((_id) => _gfCrops.indexOf(_id) >= 0 || _gfSrc.has(_id) || (s.inv[_id] ?? 0) >= 2);
-    const pool = _gfPool.length ? _gfPool : _gfCrops;
+    const _gfPlantable = (_id) => { const _c = CROPS.find((x) => x.id === _id); return !!_c && _gfLvl >= (_c.level || 0); };
+    const _gfCan = (_id) => (s.inv[_id] ?? 0) >= _gfCount || (_gfCrops.indexOf(_id) >= 0 ? _gfPlantable(_id) : _gfSrc.has(_id));
+    const _gfPool = _gfAll.filter(_gfCan);
+    const _gfStock = _gfAll.filter((_id) => (s.inv[_id] ?? 0) >= _gfCount);
+    const pool = _gfPool.length ? _gfPool : (_gfStock.length ? _gfStock : _gfCrops.filter(_gfPlantable));
     const sellId = pick(pool);
     const rest = _gfAll.filter((id2) => id2 !== sellId);
     const buyId = rest.length ? pick(rest) : sellId;
-    const sellCount = 2 + Math.floor(Math.random() * 4);
+    const sellCount = _gfCount;
     const buyCount = 3 + Math.floor(Math.random() * 4);
     const sellPrice = Math.max(1, Math.round(sellPriceOf(s, sellId, now) * 1.8 * sellCount));
     const buyCost = Math.max(1, Math.round((basePrices[buyId] ?? 10) * 0.55 * buyCount));
