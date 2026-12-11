@@ -19515,6 +19515,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
     const selectedCrop = cropOf(seed) ?? CROPS[0];
     const featuredCrop = featuredCropOf(state);
     const anyReady = state.plots.some((p) => p.status === "growing" && readyAtPlot(p, state) <= now);
+    const tabDot = anyReady || (state.animals || []).some((a) => (a.readyAt || 0) <= now);
     const barnCap = barnCapOf(state);
     const breedables = ANIMALS.filter((a) => state.animals.filter((x) => x.type === a.id).length >= 2);
     const breedReady = !!state.breedType && (state.breedAt ?? 0) <= now;
@@ -19592,7 +19593,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
             t.emoji,
             " ",
             t.name,
-            t.id === "home" && anyReady ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("i", { className: "farm-dot", "aria-hidden": "true" }) : null
+            t.id === "home" && tabDot ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("i", { className: "farm-dot", "aria-hidden": "true" }) : null
           ] }, t.id)) }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-iconbtn", onClick: toggleMute, "aria-label": "\u0627\u0644\u0635\u0648\u062A", children: state.muted ? "\u{1F507}" : "\u{1F50A}" })
         ] }),
