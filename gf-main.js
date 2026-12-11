@@ -14769,20 +14769,18 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     skyFxSun.style.left = xp.toFixed(2) + "%";
     skyFxSun.style.top = yp.toFixed(2) + "%";
     skyFxSun.style.backgroundImage = "radial-gradient(circle, rgba(255,255,248,0.99) 0 " + (100 / 9).toFixed(1) + "%, rgba(" + sc.join(",") + ",0.62) " + (100 / 9).toFixed(1) + "% " + (200 / 9).toFixed(1) + "%, rgba(" + sc.join(",") + ",0.2) " + (200 / 9).toFixed(1) + "% " + (400 / 9).toFixed(1) + "%, rgba(" + sc.join(",") + ",0) " + (460 / 9).toFixed(1) + "%)";
-    skyFxSun.style.opacity = String(Math.max(0, 1 - night * 1.6));
     let mo = skyFxEl.querySelector(".gf-moon");
     if (!mo) { mo = document.createElement("div"); mo.className = "gf-moon"; mo.setAttribute("aria-hidden", "true"); mo.style.cssText = "position:absolute;width:0;height:0;opacity:0;transform:translate(-50%,-50%);pointer-events:none;will-change:opacity,left,top;background-repeat:no-repeat;"; skyFxEl.appendChild(mo); }
-    const mel = -el;
-    const mxp = 89 - Math.sin(az) * 3.5;
-    const myp = 20.5 - Math.min(1, Math.max(0, mel / 0.95)) * 7;
+    const mdd = ((day % 1) + 1) % 1;
+    const mt = Math.min(1, Math.max(0, (mdd - 0.6) / 0.33));
     const mBox = Math.max(48, Math.round(host.clientHeight * 0.2));
-    const mW = WX_NOW === "rain" ? 0.3 : WX_NOW === "cloudy" ? 0.55 : 1;
+    const mW = WX_NOW === "rain" ? 0.28 : WX_NOW === "cloudy" ? 0.55 : 1;
     mo.style.width = mBox + "px";
     mo.style.height = mBox + "px";
-    mo.style.left = mxp.toFixed(2) + "%";
-    mo.style.top = myp.toFixed(2) + "%";
-    mo.style.backgroundImage = "radial-gradient(circle at 46% 43%, rgba(184,196,220,.5) 0 2.1%, rgba(184,196,220,0) 2.6%), radial-gradient(circle at 55% 56%, rgba(184,196,220,.4) 0 1.6%, rgba(184,196,220,0) 2.1%), radial-gradient(circle at 52% 47%, rgba(184,196,220,.32) 0 1.1%, rgba(184,196,220,0) 1.6%), radial-gradient(circle at 50% 50%, #ffffff 0 21.5%, #f4f7ff 21.5% 23.5%, #dbe4f6 23.5% 28.5%, rgba(219,228,246,0) 29.5%), radial-gradient(circle at 50% 50%, rgba(226,236,255,0) 0 29%, rgba(220,232,255,.13) 34%, rgba(206,222,255,0) 64%)";
-    mo.style.opacity = (night * mW).toFixed(2);
+    mo.style.left = (18 + mt * 64).toFixed(2) + "%";
+    mo.style.top = (31 - Math.sin(mt * Math.PI) * 10).toFixed(2) + "%";
+    mo.style.backgroundImage = "radial-gradient(circle at 46% 43%, rgba(178,192,218,.45) 0 2.1%, rgba(178,192,218,0) 2.6%), radial-gradient(circle at 55% 56%, rgba(178,192,218,.36) 0 1.6%, rgba(178,192,218,0) 2.1%), radial-gradient(circle at 52% 47%, rgba(178,192,218,.3) 0 1.1%, rgba(178,192,218,0) 1.6%), radial-gradient(circle at 50% 50%, #ffffff 0 21.5%, #f4f7ff 21.5% 23.5%, #dbe4f6 23.5% 28.5%, rgba(219,228,246,0) 29.5%), radial-gradient(circle at 50% 50%, rgba(226,236,255,0) 0 29%, rgba(220,232,255,.13) 34%, rgba(206,222,255,0) 64%)";
+    mo.style.opacity = (nightF * mW).toFixed(2);
     skyFxStars.style.opacity = String(night * 0.92);
   }
   function sunState(day) {
