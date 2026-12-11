@@ -20590,7 +20590,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
   // gf arrival nudge: a trader or customer below the fold calls him down
   (function () {
     var seen = { c: null, t: null, f: null };
-    var first = true, hideT = 0, el = null;
+    var first = true, hideT = 0, el = null, quietUntil = 0;
     var SUF = " \u2014 \u0627\u0636\u063A\u0637 \u062A\u0646\u0632\u0644 \u2B07";
     var FSUF = " \u2014 \u0627\u0636\u063A\u0637 \u062A\u0641\u062A\u062D";
     function inView(node) { if (!node) return false; var r = node.getBoundingClientRect(); return r.top < window.innerHeight - 30 && r.bottom > 30; }
@@ -20621,6 +20621,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
           var wasFocus = document.body.classList.contains("gf-focus");
           if (wasFocus && typeof window.__gfFocusSet === "function") { try { window.__gfFocusSet(false); } catch (e) {} }
           var sel2 = el.getAttribute("data-sel") || "";
+          quietUntil = Date.now() + 4500;
           hide();
           setTimeout(function () { var t2 = document.querySelector(sel2); if (t2) t2.scrollIntoView({ behavior: "smooth", block: "center" }); }, wasFocus ? 420 : 0);
         });
@@ -20664,6 +20665,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         var node = document.querySelector(sel);
         if (!node) return;
         seen[k] = key;
+        if (Date.now() < quietUntil) return;
         if (inView(node)) return;
         var head = (k === "t" ? traderHead(node) : headline(node, ".farm-customer-text b")) || key;
         show(head + SUF, sel);
