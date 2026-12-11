@@ -20589,9 +20589,10 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
 
   // gf arrival nudge: a trader or customer below the fold calls him down
   (function () {
-    var seen = { c: null, t: null };
+    var seen = { c: null, t: null, f: null };
     var first = true, hideT = 0, el = null;
     var SUF = " \u2014 \u0627\u0636\u063A\u0637 \u062A\u0646\u0632\u0644 \u2B07";
+    var FSUF = " \u2014 \u0627\u0636\u063A\u0637 \u062A\u0641\u062A\u062D";
     function inView(node) { if (!node) return false; var r = node.getBoundingClientRect(); return r.top < window.innerHeight - 30 && r.bottom > 30; }
     function headline(node, sel) { if (!node) return ""; var b = node.querySelector(sel); var t = b ? (b.textContent || "") : (node.textContent || ""); t = t.replace(/\s+/g, " ").trim(); return t.length > 34 ? t.slice(0, 34) + "\u2026" : t; }
     function traderHead(node) {
@@ -20618,11 +20619,10 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         el.style.cssText = "position:fixed;left:50%;bottom:26px;transform:translate(-50%,10px);z-index:99998;max-width:82vw;background:linear-gradient(180deg,#3a6f2f,#1e3d18);color:#fff;border:2px solid #b9e33c;border-radius:14px;padding:10px 16px;font:700 14px/1.35 system-ui,sans-serif;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.45);opacity:0;transition:opacity .22s,transform .22s;cursor:pointer";
         el.addEventListener("click", function () {
           var wasFocus = document.body.classList.contains("gf-focus");
-          var back = document.querySelector(".farm-viewreset");
-          if (wasFocus && back) back.click();
+          if (wasFocus && typeof window.__gfFocusSet === "function") { try { window.__gfFocusSet(false); } catch (e) {} }
           var sel2 = el.getAttribute("data-sel") || "";
           hide();
-          setTimeout(function () { var t2 = document.querySelector(sel2); if (t2) t2.scrollIntoView({ behavior: "smooth", block: "center" }); }, wasFocus ? 340 : 0);
+          setTimeout(function () { var t2 = document.querySelector(sel2); if (t2) t2.scrollIntoView({ behavior: "smooth", block: "center" }); }, wasFocus ? 420 : 0);
         });
         document.body.appendChild(el);
       }
@@ -20634,6 +20634,21 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
     }
     function poll() {
       var chips = [].slice.call(document.querySelectorAll(".farm-jump"));
+      if (document.body.classList.contains("gf-focus")) {
+        var fcust = null, fcards = [].slice.call(document.querySelectorAll(".farm-customer"));
+        for (var fi = 0; fi < fcards.length; fi++) { if (String(fcards[fi].className).indexOf("farm-quests") < 0) { fcust = fcards[fi]; break; } }
+        var ftrad = document.querySelector(".farm-trader");
+        var fchip = null;
+        chips.forEach(function (c2) { if ((c2.getAttribute("title") || "").indexOf("\u0631\u0648\u062D \u0644\u0644\u0632\u0628\u0648\u0646") >= 0) fchip = c2; });
+        var fkey = (fcust ? "c" : "") + (ftrad ? "t" : "");
+        if (fkey !== seen.f) {
+          seen.f = fkey;
+          if (fcust) show(((fchip && (fchip.textContent || "").trim()) || "\u{1F64B} \u0632\u0628\u0648\u0646") + FSUF, ".farm-customer:not(.farm-quests)");
+          else if (ftrad) show((traderHead(ftrad) || "\u{1F9FA} \u062A\u0627\u062C\u0631") + FSUF, ".farm-trader");
+        }
+        first = false;
+        return;
+      }
       var have = { c: false, t: false };
       chips.forEach(function (chip) {
         var title = chip.getAttribute("title") || "";
@@ -20652,6 +20667,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       });
       if (!have.c) seen.c = null;
       if (!have.t) seen.t = null;
+      seen.f = null;
       first = false;
     }
     setTimeout(function () { poll(); setInterval(poll, 900); }, 1600);
