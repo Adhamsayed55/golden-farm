@@ -20594,7 +20594,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
 
   // gf arrival nudge: a trader or customer below the fold calls him down
   (function () {
-    var seen = { c: null, t: null, f: null };
+    var seen = { f: null };
     var first = true, hideT = 0, el = null, quietUntil = 0;
     var SUF = " \u2014 \u0627\u0636\u063A\u0637 \u062A\u0646\u0632\u0644 \u2B07";
     var FSUF = " \u2014 \u0627\u0636\u063A\u0637 \u062A\u0641\u062A\u062D";
@@ -20646,7 +20646,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         var fcust = null, fcards = [].slice.call(document.querySelectorAll(".farm-customer"));
         for (var fi = 0; fi < fcards.length; fi++) { if (String(fcards[fi].className).indexOf("farm-quests") < 0) { fcust = fcards[fi]; break; } }
         var ftrad = document.querySelector(".farm-trader");
-        chips.forEach(function (c3) { var t3 = c3.getAttribute("title") || ""; var k3 = t3.indexOf("\u062A\u0627\u062C\u0631") >= 0 ? "t" : "c"; seen[k3] = (c3.textContent || "").trim(); });
+        chips.forEach(function (c3) { var t3 = c3.getAttribute("title") || ""; seen[t3] = (c3.textContent || "").trim(); });
         var fchip = null;
         chips.forEach(function (c2) { if ((c2.getAttribute("title") || "").indexOf("\u0631\u0648\u062D \u0644\u0644\u0632\u0628\u0648\u0646") >= 0) fchip = c2; });
         var fkey = (fcust ? "c" : "") + (ftrad ? "t" : "");
@@ -20658,26 +20658,26 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         first = false;
         return;
       }
-      var have = { c: false, t: false };
+      var present = {};
       chips.forEach(function (chip) {
         var title = chip.getAttribute("title") || "";
+        var isOffer = title.indexOf("\u0631\u0648\u062D \u0644") === 0 || title.indexOf("\u0637\u0644\u0628 \u0627\u0644\u064A\u0648\u0645") === 0;
+        if (!isOffer) return;
         var k = title.indexOf("\u062A\u0627\u062C\u0631") >= 0 ? "t" : "c";
-        var sel = k === "t" ? ".farm-trader" : ".farm-customer";
+        var sel = k === "t" ? ".farm-trader" : ".farm-customer:not(.farm-quests)";
         var key = (chip.textContent || "").trim();
-        have[k] = true;
-        if (seen[k] === key) return;
-        if (first) { seen[k] = key; if (!document.body.classList.contains("gf-focus")) return; }
+        present[title] = true;
+        if (seen[title] === key) return;
+        seen[title] = key;
+        if (first) return;
         var node = document.querySelector(sel);
         if (!node) return;
-        seen[k] = key;
         if (Date.now() < quietUntil) return;
         if (inView(node)) return;
         var head = (k === "t" ? traderHead(node) : headline(node, ".farm-customer-text b")) || key;
         show(head + SUF, sel);
       });
-      if (!have.c) seen.c = null;
-      if (!have.t) seen.t = null;
-      seen.f = null;
+      Object.keys(seen).forEach(function (kk) { if (kk !== "f" && !present[kk]) delete seen[kk]; });
       first = false;
     }
     setTimeout(function () { poll(); setInterval(poll, 900); }, 1600);
