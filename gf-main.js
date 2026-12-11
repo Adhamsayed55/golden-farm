@@ -18316,6 +18316,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     }, [setState]);
     (0, import_react2.useEffect)(() => {
       let away = 0;
+      let hiddenAt = 0;
       const mark = () => { try { localStorage.setItem("gf_last_seen_v1", String(Date.now())); } catch (e) {} };
       try {
         const lv = Number(localStorage.getItem("gf_last_seen_v1") || 0);
@@ -18324,8 +18325,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
       mark();
       const iv = setInterval(mark, 2e4);
       window.addEventListener("pagehide", mark);
-      if (away < 6e5) return () => { clearInterval(iv); window.removeEventListener("pagehide", mark); };
-      const tm = setTimeout(() => {
+      const showBack = () => {
         try {
           if (document.getElementById("gf-back")) return;
           const s = stateRef.current;
@@ -18350,8 +18350,18 @@ void main(){ gl_FragColor = vec4(1.0); }`;
           card.querySelector("button").addEventListener("click", close);
           setTimeout(close, 14e3);
         } catch (e) {}
-      }, 1600);
-      return () => { clearInterval(iv); clearTimeout(tm); window.removeEventListener("pagehide", mark); };
+      };
+      let tm = 0;
+      if (away >= 6e5) tm = setTimeout(showBack, 1600);
+      const onVis = () => {
+        if (document.hidden) { hiddenAt = Date.now(); return; }
+        const gap = hiddenAt ? Date.now() - hiddenAt : 0;
+        hiddenAt = 0;
+        mark();
+        if (gap >= 6e5) setTimeout(showBack, 600);
+      };
+      document.addEventListener("visibilitychange", onVis);
+      return () => { clearInterval(iv); clearTimeout(tm); document.removeEventListener("visibilitychange", onVis); window.removeEventListener("pagehide", mark); };
     }, []);
     (0, import_react2.useEffect)(() => {
       const check = () => {
