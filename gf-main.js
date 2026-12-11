@@ -14622,6 +14622,10 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     return m ? m[1] : null;
   })();
   var WX_LEVEL = (w) => w === "rain" ? 1 : w === "cloudy" ? 0.5 : 0;
+  var MOON_OVR = (() => {
+    const m = /[?&]moon=([01](?:\.\d+)?)/.exec(typeof location !== "undefined" ? location.search : "");
+    return m ? +m[1] : null;
+  })();
   var GOLD_OVR = (() => {
     const m = /[?&]gold=([01](?:\.\d+)?)/.exec(typeof location !== "undefined" ? location.search : "");
     return m ? +m[1] : null;
@@ -14683,7 +14687,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     { p: 0.93, el: 0.14, az: 0.1, col: [1, 0.6, 0.44], sky: [0.64, 0.5, 0.62], gnd: [0.3, 0.24, 0.24], amb: 0.46 },
     { p: 1, el: 0.55, az: 0.5, col: [1, 0.86, 0.64], sky: [0.6, 0.74, 0.92], gnd: [0.3, 0.3, 0.26], amb: 0.62 }
   ];
-  var skyFxEl = null, skyFxSun = null, skyFxStars = null, skyFxRain = null, skyFxCloud = null, skyFxHeat = null, skyFxGold = null, skyFxKey = "";
+  var skyFxEl = null, skyFxSun = null, skyFxStars = null, skyFxRain = null, skyFxCloud = null, skyFxHeat = null, skyFxGold = null, skyFxMoon = null, skyFxKey = "";
   var STAR_LAYERS = (() => {
     const out = [];
     for (let i = 0; i < 64; i++) {
@@ -14727,6 +14731,10 @@ void main(){ gl_FragColor = vec4(1.0); }`;
       skyFxGold.setAttribute("aria-hidden", "true");
       skyFxGold.style.cssText = "position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;transition:opacity 2.4s linear;background-image:radial-gradient(122% 66% at 14% -8%,rgba(255,146,56,.62) 0%,rgba(255,158,76,0) 64%),linear-gradient(to bottom,rgba(255,150,62,.26) 0%,rgba(255,178,102,.1) 44%,rgba(255,192,126,0) 74%)";
       host.appendChild(skyFxGold);
+      skyFxMoon = document.createElement("div");
+      skyFxMoon.setAttribute("aria-hidden", "true");
+      skyFxMoon.style.cssText = "position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;transition:opacity 3s linear;background-image:radial-gradient(120% 70% at 16% -6%,rgba(150,192,255,.5) 0%,rgba(140,180,255,0) 66%),linear-gradient(to bottom,rgba(120,160,235,.16) 0%,rgba(110,150,225,.06) 46%,rgba(110,150,225,0) 76%)";
+      host.appendChild(skyFxMoon);
       skyFxRain = document.createElement("div");
       skyFxRain.setAttribute("aria-hidden", "true");
       skyFxRain.style.cssText = "position:absolute;inset:0;z-index:5;opacity:0;overflow:hidden;pointer-events:none;transition:opacity .7s linear";
@@ -14753,6 +14761,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     if (skyFxCloud) skyFxCloud.style.opacity = WX_NOW === "cloudy" ? "0.3" : "0";
     if (skyFxHeat) skyFxHeat.style.opacity = WX_NOW === "heat" ? (0.42 * (1 - nightAmt * 0.9)).toFixed(2) : "0";
     if (skyFxGold) skyFxGold.style.opacity = (gold * 0.55 * (1 - nightAmt * 0.45)).toFixed(2);
+    if (skyFxMoon) skyFxMoon.style.opacity = (MOON_OVR !== null ? MOON_OVR : nightAmt * 0.3 * (WX_NOW === "rain" ? 0.5 : WX_NOW === "cloudy" ? 0.7 : 1)).toFixed(2);
     if (!document.getElementById("gf-ff-kf")) { const st = document.createElement("style"); st.id = "gf-ff-kf"; st.textContent = "@keyframes gfff{0%{transform:translate3d(0,0,0);opacity:.2}15%{opacity:1}50%{transform:translate3d(9px,-13px,0);opacity:.65}85%{opacity:1}100%{transform:translate3d(-7px,-26px,0);opacity:.2}}"; document.head.appendChild(st); }
     if (!host.__ff) { const ff = document.createElement("div"); ff.setAttribute("aria-hidden", "true"); ff.style.cssText = "position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity 1.4s ease"; const parts = []; for (let i = 0; i < 16; i++) { const l = (4 + Math.random() * 88).toFixed(1); const t = (22 + Math.random() * 66).toFixed(1); const du = (4.5 + Math.random() * 5).toFixed(1); const de = (-Math.random() * 9).toFixed(1); const sz = (2.6 + Math.random() * 1.4).toFixed(1); parts.push('<span style="position:absolute;left:' + l + '%;top:' + t + '%;width:' + sz + 'px;height:' + sz + 'px;border-radius:50%;background:radial-gradient(circle,#ffffff 0 34%,#ffe98f 52%,rgba(255,214,90,0) 76%);box-shadow:0 0 7px 2px rgba(255,238,160,.75);animation:gfff ' + du + 's ease-in-out ' + de + 's infinite"></span>'); } ff.innerHTML = parts.join(""); host.appendChild(ff); host.__ff = ff; }
     if (host.__ff) { host.__ff.style.display = nightAmt > 0.05 ? "block" : "none"; host.__ff.style.opacity = (nightAmt * 0.92).toFixed(2); }
