@@ -17904,10 +17904,11 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       };
     }, []);
     const dragRef2 = (0, import_react2.useRef)(null);
-    const gfHome = () => (typeof window !== "undefined" && window.innerWidth <= 480) ? (() => { try { const q = new URLSearchParams(location.search).get("hv"); if (q) { const a = q.split(",").map(Number); return { zoom: a[0], px: a[1] || 0, py: a[2] || 0 }; } } catch (e) {} return { zoom: 1.3, px: 0, py: 0 }; })() : { zoom: 1, px: 0, py: 0 };
+    const gfHome = () => (typeof window !== "undefined" && window.innerWidth <= 480) ? (() => { try { const q = new URLSearchParams(location.search).get("hv"); if (q) { const a = q.split(",").map(Number); return { zoom: a[0], px: a[1] || 0, py: a[2] || 0 }; } } catch (e) {} try { const _vr = localStorage.getItem("gf_view_v1"); if (_vr) { const _v = JSON.parse(_vr); if (_v && isFinite(_v.zoom) && _v.zoom >= 1 && _v.zoom <= 3.5) return { zoom: _v.zoom, px: +_v.px || 0, py: +_v.py || 0 }; } } catch (e) {} return { zoom: 1.3, px: 0, py: 0 }; })() : { zoom: 1, px: 0, py: 0 };
     const [view, setView] = (0, import_react2.useState)(gfHome);
     const viewLive = (0, import_react2.useRef)(view);
     viewLive.current = view;
+    (0, import_react2.useEffect)(() => { const _vid = setTimeout(() => { try { localStorage.setItem("gf_view_v1", JSON.stringify({ zoom: view.zoom, px: view.px, py: view.py })); } catch (e) {} }, 400); return () => clearTimeout(_vid); }, [view]);
     const ptrs = (0, import_react2.useRef)(/* @__PURE__ */ new Map());
     const pinch0 = (0, import_react2.useRef)(null);
     const clampView = (v, w, h) => {
