@@ -15241,7 +15241,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         cone(pr2, x, y, 40 * s2, 15 * s2, 30 * s2, 7, [0.25, 0.49 + hash(i, 505) * 0.1, 0.26], 3 * s2);
         pr2.lift(st3, HZ(x, y));
       }
-      for (let i = 0; i < 180; i++) {
+      for (let i = 0; i < 240; i++) {
         const a = hash(i, 521) * Math.PI * 2;
         const rr = 300 + hash(i, 522) * 680;
         const x = Math.cos(a) * rr, y = Math.sin(a) * rr * 0.8;
@@ -15253,15 +15253,15 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         pr2.box(x + 7 * s2, y + 4 * s2, 0, 11 * s2, 10 * s2, 12 * s2, [gb + 0.11, 0.5 + gb * 0.5, gb + 0.04], [gb, 0.4 + gb * 0.4, gb + 0.01]);
         pr2.lift(st4, HZ(x, y));
       }
-      for (let i = 0; i < 110; i++) {
+      for (let i = 0; i < 46; i++) {
         const a = hash(i, 531) * Math.PI * 2;
-        const rr = 280 + hash(i, 532) * 760;
+        const rr = 300 + hash(i, 532) * 720;
         const x = Math.cos(a) * rr, y = Math.sin(a) * rr * 0.8;
-        if (Math.abs(x) < hx2 + 24 && Math.abs(y) < hy + 24) continue;
-        const s2 = 0.6 + hash(i, 533) * 1.4;
-        const gg = 0.42 + hash(i, 534) * 0.14;
+        if (Math.abs(x) < hx2 + 60 && Math.abs(y) < hy + 60) continue;
+        const s2 = 0.35 + hash(i, 533) * 0.5;
+        const gg = 0.3 + hash(i, 534) * 0.1;
         const st5 = pr2.data.length;
-        pr2.box(x, y, 0, 16 * s2, 12 * s2, 9 * s2, [gg, gg * 1.02, gg * 0.92], [gg * 0.82, gg * 0.84, gg * 0.76]);
+        pr2.box(x, y, 0, 13 * s2, 10 * s2, 7 * s2, [gg, gg * 0.98, gg * 0.9], [gg * 0.8, gg * 0.8, gg * 0.74]);
         pr2.lift(st5, HZ(x, y));
       }
       const TCOL = [0.6, 0.52, 0.38], TRUT = [0.47, 0.4, 0.28];
