@@ -450,7 +450,7 @@ body {
 /* ---------- immersive phone layout: the farm fills the screen ---------- */
 .farm-app { padding: 0 !important; }
 .farm-panel { padding: 0 !important; margin: 0 !important; }
-.farm-app .farm-panel .farm-scene {
+html body .farm-app .farm-panel .farm-scene {
   position: fixed !important;
   inset: 0 !important;
   width: 100vw !important;
