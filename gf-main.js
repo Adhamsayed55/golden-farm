@@ -15798,10 +15798,37 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
           if (c.crop === "sugarcane") for (let nn = 1; nn < 5; nn++) m.box(px2, py2, z02 + h * nn / 5, 4.2, 4.2, 1.2, [0.75, 0.8, 0.5], [0.7, 0.75, 0.45], 1.6);
         }
       } else if (tree) {
-        m.box(cx2, cy, z02, 5, 5, 8 + pr2 * 14, [0.45, 0.32, 0.2], [0.4, 0.28, 0.18]);
-        const hh = 8 + pr2 * 14, r = 10 + pr2 * 14;
-        m.box(cx2, cy, z02 + hh, r * 2, r * 2, 8 + pr2 * 8, greenA, sh(greenA, 0.85), 1.3);
-        if (ripe) for (let k = 0; k < 6; k++) m.box(cx2 + Math.cos(k * 1.05) * r * 0.9, cy + Math.sin(k * 1.05) * r * 0.9, z02 + hh + 4, 5, 5, 5, fr, fr, 1.2);
+        // شجرة: جذع مدوّر مايل + فرعين + تاج من 5 كتل مختلفة الحجم واللون + ثمر متوزّع
+        const tk = hash(c.i, 71);
+        const lean = (tk - 0.5) * 5;
+        const trunkH = 10 + pr2 * 15;
+        const bark = [0.44, 0.31, 0.19], bark2 = [0.36, 0.25, 0.15];
+        m.prism(cx2, cy, z02, 3.6, 2.6, trunkH, 7, bark, 0);
+        m.prism(cx2 + lean * 0.5, cy + lean * 0.2, z02 + trunkH - 1, 2.4, 1.7, 6, 6, bark2, 0.15);
+        const tx2 = cx2 + lean * 0.9, ty2 = cy + lean * 0.35, hh = trunkH + 5;
+        m.box(tx2 + 7, ty2 - 5, z02 + trunkH - 4, 11, 2.6, 2.6, bark2, bark2, 0.3);
+        m.box(tx2 - 6, ty2 + 6, z02 + trunkH - 2, 2.6, 10, 2.6, bark2, bark2, 0.3);
+        const r = 9 + pr2 * 13;
+        const clumps = [[0, 0, 1, 0], [0.95, 0.3, 0.72, 0.1], [-0.9, 0.42, 0.68, 0.06], [0.12, -0.95, 0.7, 0.08], [-0.35, -0.4, 0.82, 0.16]];
+        for (let k = 0; k < clumps.length; k++) {
+          const ox = clumps[k][0], oy = clumps[k][1], cs = clumps[k][2], dz = clumps[k][3];
+          const ck = 0.86 + hash(c.i * 5 + k, 13) * 0.28;
+          const gTop = [greenA[0] * ck * 1.12, greenA[1] * ck * 1.06, greenA[2] * ck * 1.1];
+          const gSide = [greenA[0] * ck * 0.78, greenA[1] * ck * 0.74, greenA[2] * ck * 0.78];
+          const cw = r * 1.7 * cs;
+          m.box(tx2 + ox * r * 0.62, ty2 + oy * r * 0.62, z02 + hh + dz * r, cw, cw, r * (0.95 + cs * 0.35), gTop, gSide, 1.1 + k * 0.15);
+        }
+        if (ripe) {
+          const nf = c.crop === "mango" ? 5 : c.crop === "grapes" ? 4 : 8;
+          const fs = c.crop === "mango" ? 7 : c.crop === "grapes" ? 3.2 : 4.6;
+          for (let k = 0; k < nf; k++) {
+            const a2 = k * 2.399 + c.i * 0.7, rr = r * (0.55 + hash(k, c.i + 3) * 0.5);
+            const fx = tx2 + Math.cos(a2) * rr, fy = ty2 + Math.sin(a2) * rr;
+            const fz = z02 + hh + (hash(k + 9, c.i) - 0.35) * r * 0.9;
+            if (c.crop === "grapes") { for (let q = 0; q < 3; q++) m.box(fx + (q - 1) * 1.9, fy + (q % 2) * 1.4, fz - q * fs * 1.15, fs, fs, fs, fr, sh(fr, 0.85), 1.1); }
+            else m.box(fx, fy, fz, fs, fs, fs, fr, sh(fr, 0.82), 1.2);
+          }
+        }
       } else if (c.crop === "molokhia") {
         for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
           const s22 = 5 + pr2 * 7;
