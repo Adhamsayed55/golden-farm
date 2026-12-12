@@ -15782,13 +15782,20 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         }
       } else if (tall) {
         for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
-          const h = 8 + pr2 * 40;
-          m.box(cx2 + a * 20, cy + b * 20, z02, 3.4, 3.4, h, greenA, sh(greenA, 0.85), 1.6);
-          m.box(cx2 + a * 20 + 5, cy + b * 20, z02 + h * 0.55, 8, 2, 2, greenA, greenA, 1.8);
-          if (ripe && c.crop === "corn") m.box(cx2 + a * 20, cy + b * 20 + 3, z02 + h * 0.5, 4, 4, 11, fr, fr, 1.4);
-          m.blade(cx2 + a * 20, cy + b * 20, z02 + h * 0.4, 0.6 + a, 9 + pr2 * 6, 1.8, [0.25, 0.62, 0.22], 1.6);
-          m.blade(cx2 + a * 20, cy + b * 20, z02 + h * 0.65, 3.6 + b, 8 + pr2 * 6, 1.8, [0.25, 0.62, 0.22], 1.8);
-          if (c.crop === "sugarcane") for (let nn = 1; nn < 5; nn++) m.box(cx2 + a * 20, cy + b * 20, z02 + h * nn / 5, 4.2, 4.2, 1.2, [0.75, 0.8, 0.5], [0.7, 0.75, 0.45], 1.6);
+          const t1 = hash(a * 7 + c.i * 3, b * 11 + 5) - 0.5;
+          const t2 = hash(a * 17 + c.i * 5, b * 19 + 7) - 0.5;
+          const th = hash(a * 23 + c.i, b * 29 + 3);
+          const px2 = cx2 + a * 20 + t1 * 6, py2 = cy + b * 20 + t2 * 6;
+          const h = 8 + pr2 * (34 + th * 12);
+          const ww = 3.0 + th * 1.2;
+          const gA = [greenA[0] * (0.88 + th * 0.24), greenA[1] * (0.92 + th * 0.16), greenA[2] * (0.88 + th * 0.24)];
+          m.box(px2, py2, z02, ww, ww, h, gA, sh(gA, 0.85), 1.6);
+          m.box(px2 + 5, py2, z02 + h * 0.55, 8, 2, 2, gA, gA, 1.8);
+          if (ripe && c.crop === "corn") m.box(px2, py2 + 3, z02 + h * 0.5, 4, 4, 11, fr, fr, 1.4);
+          m.blade(px2, py2, z02 + h * 0.4, 0.6 + a + t1, 9 + pr2 * 6, 1.8, [0.25, 0.62, 0.22], 1.6);
+          m.blade(px2, py2, z02 + h * 0.65, 3.6 + b + t2, 8 + pr2 * 6, 1.8, [0.25, 0.62, 0.22], 1.8);
+          m.blade(px2, py2, z02 + h * 0.5, 2.1 + t2 * 2, 7 + pr2 * 5, 1.6, [0.22, 0.58, 0.2], 1.5);
+          if (c.crop === "sugarcane") for (let nn = 1; nn < 5; nn++) m.box(px2, py2, z02 + h * nn / 5, 4.2, 4.2, 1.2, [0.75, 0.8, 0.5], [0.7, 0.75, 0.45], 1.6);
         }
       } else if (tree) {
         m.box(cx2, cy, z02, 5, 5, 8 + pr2 * 14, [0.45, 0.32, 0.2], [0.4, 0.28, 0.18]);
