@@ -15826,8 +15826,8 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
             const fx = tx2 + Math.cos(a2) * rr, fy = ty2 + Math.sin(a2) * rr;
             const fz = z02 + hh + r * (0.72 + hash(k + 9, c.i) * 0.34);
             if (c.crop === "grapes") {
-              const gx = tx2 + Math.cos(a2) * r * 0.92, gy = ty2 + Math.sin(a2) * r * 0.92;
-              for (let q = 0; q < 3; q++) m.box(gx + (q - 1) * 2.1, gy + (q % 2) * 1.5, z02 + hh + r * 0.62 - q * fs * 1.2, fs, fs, fs, fr, sh(fr, 0.85), 1.1);
+              const gx = tx2 + Math.cos(a2) * r * 1.02, gy = ty2 + Math.sin(a2) * r * 1.02;
+              for (let q = 0; q < 3; q++) m.box(gx + (q - 1) * 2.1, gy + (q % 2) * 1.5, z02 + hh - 1.5 - q * fs * 1.2, fs, fs, fs, fr, sh(fr, 0.85), 1.1);
             } else m.box(fx, fy, fz, fs, fs, fs, fr, sh(fr, 0.82), 1.2);
           }
         }
