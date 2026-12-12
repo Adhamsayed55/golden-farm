@@ -18584,6 +18584,16 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       }
     }, [saved.ready]);
     (0, import_react2.useEffect)(() => {
+      try {
+        const tb = document.querySelector(".farm-toolbar");
+        const el = tb && tb.querySelector('[data-active="true"]');
+        if (!tb || !el) return;
+        const rb = el.getBoundingClientRect(), nb = tb.getBoundingClientRect();
+        if (rb.left < nb.left || rb.right > nb.right) el.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+      } catch (e) {
+      }
+    }, [seed]);
+    (0, import_react2.useEffect)(() => {
       if (!saved.ready || !state.started || giftRef.current) return;
       giftRef.current = true;
       let already = false;
