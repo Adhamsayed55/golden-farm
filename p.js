@@ -16743,11 +16743,27 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     }
   }
   try { setTimeout(gfBubbleInit, 900); } catch (e) {}
+  function gfGlNote() {
+    try {
+      if (document.getElementById("gf-gl-note")) return;
+      const d = document.createElement("div");
+      d.id = "gf-gl-note";
+      d.setAttribute("style", "position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(6,12,9,.86);");
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = "\u0627\u0644\u0645\u0632\u0631\u0639\u0629 \u0645\u0634 \u0638\u0627\u0647\u0631\u0629 \u00B7 \u0627\u0636\u063A\u0637 \u062A\u062D\u0645\u0651\u0644 \u062A\u0627\u0646\u064A";
+      b.setAttribute("style", "padding:16px 22px;border-radius:16px;border:2px solid #e2c15a;background:#1d3b26;color:#f6e9b8;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer;");
+      b.onclick = function () { try { sessionStorage.removeItem("gf_glrevive_v1"); } catch (e) {} try { location.reload(); } catch (e) {} };
+      d.appendChild(b);
+      (document.body || document.documentElement).appendChild(d);
+    } catch (e) {}
+  }
+  try { window.__gfGlNote = gfGlNote; } catch (e) {}
   function gfGlRevive() {
     try {
       const k = "gf_glrevive_v1";
       const last = +(sessionStorage.getItem(k) || 0);
-      if (Date.now() - last < 120000) return;
+      if (Date.now() - last < 120000) { gfGlNote(); return; }
       sessionStorage.setItem(k, String(Date.now()));
     } catch (e) {}
     try { location.reload(); } catch (e) {}
