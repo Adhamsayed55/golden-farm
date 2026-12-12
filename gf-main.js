@@ -14745,12 +14745,12 @@ void main(){ gl_FragColor = vec4(1.0); }`;
       skyFxRain.style.cssText = "position:absolute;inset:0;z-index:5;opacity:0;overflow:hidden;pointer-events:none;transition:opacity .7s linear";
       skyFxRain.innerHTML = (function () {
         var out = "";
-        for (var ri = 0; ri < 54; ri++) {
+        for (var ri = 0; ri < 84; ri++) {
           var rl = (hash(ri, 401) * 100).toFixed(2);
-          var rlen = Math.round(9 + hash(ri, 402) * 16);
-          var rdur = (0.5 + hash(ri, 403) * 0.5).toFixed(2);
+          var rlen = Math.round(14 + hash(ri, 402) * 20);
+          var rdur = (0.42 + hash(ri, 403) * 0.45).toFixed(2);
           var rdel = (-(hash(ri, 404) * 1.6)).toFixed(2);
-          var rop = (0.14 + hash(ri, 405) * 0.22).toFixed(2);
+          var rop = (0.2 + hash(ri, 405) * 0.26).toFixed(2);
           out += '<i style="position:absolute;top:0;left:' + rl + '%;width:1.5px;height:' + rlen + 'px;border-radius:1px;background:linear-gradient(rgba(212,236,255,0),rgba(212,236,255,' + rop + ')) ;animation:gfrl ' + rdur + 's linear ' + rdel + 's infinite"></i>';
         }
         return out + '<div style="position:absolute;inset:0;background:rgba(16,32,48,.14)"></div>';
