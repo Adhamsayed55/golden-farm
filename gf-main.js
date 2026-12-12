@@ -15005,20 +15005,20 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         const c1 = [gc[0] + (PALE[0] - gc[0]) * 0.4, gc[1] + (PALE[1] - gc[1]) * 0.4, gc[2] + (PALE[2] - gc[2]) * 0.4];
         m.tri3([wx2 + Math.cos(a0) * r0, wy2 + Math.sin(a0) * r0, PZ], [wx2 + Math.cos(a1) * r0, wy2 + Math.sin(a1) * r0, PZ], [ex, ey, PZ], NRM, NRM, NRM, c0, c0, c1);
       }
-      // تراب مدعوك حوالين المباني WORN_BLD2: حلقة تراب أضيق حوالين كل مبنى
+      // تراب مدعوك حوالين المباني WORN_BLD3: حلقة تراب مع حصى حوالين كل مبنى
       {
         const WT = p.tier;
         const WZ = PZ - 0.1;
         const wear = [
-          [100, 400 + WT * 96, 32, 50],
-          [400, 432, 26, 42],
-          [p.gw * 0.62, 190, 10, 22],
-          [-40, 205, 34, 48],
-          [16 + 50, 268 + WT * 96 + 42, 28, 42],
-          [652 + WT * 192 + 50, 24 + 38, 36, 54],
-          [620 + WT * 192 + 48, 350 + WT * 96 + 47, 34, 48],
-          [650 + WT * 192 + 41, 250 + 31, 22, 34],
-          [190 + 39, 415 + WT * 96 + 48, 16, 26]
+          [100, 400 + WT * 96, 35, 58],
+          [400, 432, 30, 49],
+          [p.gw * 0.62, 190, 11, 25],
+          [-40, 205, 37, 53],
+          [16 + 50, 268 + WT * 96 + 42, 32, 47],
+          [652 + WT * 192 + 50, 24 + 38, 40, 60],
+          [620 + WT * 192 + 48, 350 + WT * 96 + 47, 37, 53],
+          [650 + WT * 192 + 41, 250 + 31, 25, 39],
+          [190 + 39, 415 + WT * 96 + 48, 17, 29]
         ];
         for (let zi = 0; zi < wear.length; zi++) {
           const wx3 = wear[zi][0] - hx2, wy3 = wear[zi][1] - hy;
@@ -15038,6 +15038,15 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
             const cOut = [gx[0] + (PALE[0] - gx[0]) * 0.24, gx[1] + (PALE[1] - gx[1]) * 0.24, gx[2] + (PALE[2] - gx[2]) * 0.24];
             m.tri3([ax0, ay0, WZ], [ax1, ay1, WZ], [bx1, by1, WZ], NRM, NRM, NRM, cIn, cIn, cOut);
             m.tri3([ax0, ay0, WZ], [bx1, by1, WZ], [bx0, by0, WZ], NRM, NRM, NRM, cIn, cOut, cOut);
+          }
+          const ng = 5 + Math.floor(hash(zi, 91) * 4);
+          for (let q = 0; q < ng; q++) {
+            const aq = hash(zi * 5.7, q) * Math.PI * 2;
+            const rq = rb * (0.7 + hash(zi * 9.1, q) * 0.36);
+            const qx = wx3 + Math.cos(aq) * rq, qy = wy3 + Math.sin(aq) * rq;
+            const sq = 1.8 + hash(zi * 2.3, q) * 2.8;
+            const gg = 0.4 + hash(zi * 4.1, q) * 0.2;
+            m.box(qx, qy, 2.3, sq, sq * 0.9, sq * 0.6, [gg, gg * 0.95, gg * 0.84], [gg * 0.8, gg * 0.76, gg * 0.68]);
           }
         }
       }
