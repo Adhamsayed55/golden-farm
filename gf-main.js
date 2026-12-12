@@ -18576,6 +18576,14 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     const season = seasonOf(state.season);
     const weather = WEATHERS[state.weather];
     (0, import_react2.useEffect)(() => {
+      if (!saved.ready) return;
+      try {
+        const v = localStorage.getItem("gf_seed_v1");
+        if (v && CROPS.some((c) => c.id === v && c.level <= level)) setSeed(v);
+      } catch (e) {
+      }
+    }, [saved.ready]);
+    (0, import_react2.useEffect)(() => {
       if (!saved.ready || !state.started || giftRef.current) return;
       giftRef.current = true;
       let already = false;
@@ -19957,6 +19965,9 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
               return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", className: "farm-tool", "data-active": active ? "true" : void 0, disabled: locked, "aria-pressed": active, "aria-label": locked ? `${crop.name} \u0628\u062A\u062A\u0641\u062A\u062D \u0641\u064A \u0627\u0644\u0645\u0633\u062A\u0648\u0649 ${ar2(crop.level)}` : `${crop.name}\u060C \u0627\u0644\u0632\u0631\u0639 \u0628\u0640 ${ar2(crop.cost)} \u0643\u0648\u064A\u0646\u0632`, onClick: (e6) => {
                 e6.stopPropagation();
                 setSeed(crop.id);
+                try {
+                  localStorage.setItem("gf_seed_v1", crop.id);
+                } catch (e) {}
                 Snd.step();
               }, children: [
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", { src: crop.img, alt: "" }),
