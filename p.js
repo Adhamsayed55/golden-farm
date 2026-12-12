@@ -15213,7 +15213,9 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       if (Math.abs(x) < hx2 + 8 && Math.abs(y) < hy + 8) continue;
       const st2 = pr2.data.length;
       pr2.box(x, y, -2, 14 + hash(i, 5) * 10, 12, 8, [0.5, 0.5, 0.46], [0.4, 0.4, 0.37]);
-      pr2.box(x + 18, y + 6, -2, 16, 16, 10, seasonTint([0.22, 0.5, 0.2], SEASON_NOW), seasonTint([0.16, 0.38, 0.15], SEASON_NOW));
+      pr2.prism(x + 18, y + 6, -2, 9, 8, 6, 9, seasonTint([0.17, 0.37, 0.15], SEASON_NOW), 0.6);
+      pr2.prism(x + 18, y + 6, 3, 7.4, 6, 5, 9, seasonTint([0.22, 0.5, 0.2], SEASON_NOW), 0.6);
+      pr2.prism(x + 18.6, y + 6.6, 7.4, 4.8, 2, 4, 8, seasonTint([0.28, 0.58, 0.24], SEASON_NOW), 0.6);
       pr2.lift(st2, terrainH(x, y, hx2, hy));
     }
     for (let i = 0; i < 300 + p.tier * 80; i++) {
@@ -15421,8 +15423,11 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         const x = Math.cos(a) * rr, y = Math.sin(a) * rr;
         const s2 = 0.9 + hash(i, 423) * 1.1;
         const st3 = pr2.data.length;
-        pr2.box(x, y, 0, 16 * s2, 14 * s2, 12 * s2, [0.22, 0.48, 0.2], [0.16, 0.36, 0.15]);
-        pr2.box(x + 8 * s2, y + 4 * s2, 0, 10 * s2, 9 * s2, 8 * s2, [0.25, 0.52, 0.22], [0.18, 0.38, 0.16]);
+        pr2.prism(x, y, 0, 9.2 * s2, 8.2 * s2, 6.2 * s2, 9, [0.17, 0.37, 0.15], 0.6);
+        pr2.prism(x, y, 5 * s2, 7.6 * s2, 6.2 * s2, 5.2 * s2, 9, [0.22, 0.48, 0.2], 0.6);
+        pr2.prism(x + 0.6 * s2, y + 0.6 * s2, 9.4 * s2, 5 * s2, 2.2 * s2, 4.2 * s2, 8, [0.28, 0.56, 0.24], 0.6);
+        pr2.prism(x - 6.4 * s2, y + 4.2 * s2, 0, 4.2 * s2, 3.2 * s2, 4.4 * s2, 7, [0.22, 0.48, 0.2], 0.6);
+        pr2.prism(x + 6.2 * s2, y - 4 * s2, 0, 3.8 * s2, 2.8 * s2, 4 * s2, 7, [0.17, 0.37, 0.15], 0.6);
         pr2.lift(st3, HZ(x, y));
       }
       for (let i = 0; i < 12; i++) {
