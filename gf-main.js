@@ -16339,17 +16339,10 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     };
     for (const a of anim) {
       const r = a.kind === "cow" || a.kind === "buffalo" ? 30 : a.kind === "ostrich" ? 17 : a.kind === "sheep" || a.kind === "goat" ? 20 : a.kind === "dog" ? 14 : 13;
-      disc(a.x - hx2, a.z - hy, r, 0.5);
-    }
-    // SHADOW1: ظل ناعم تحت المباني
-    {
-      const bt = p.tier;
-      const bld = [[100, 400 + bt * 96, 58, 0.5], [400, 432, 50, 0.5], [-40, 205, 50, 0.46], [16 + 50, 268 + bt * 96 + 42, 40, 0.46], [652 + bt * 192 + 50, 24 + 38, 58, 0.5], [620 + bt * 192 + 48, 350 + bt * 96 + 47, 52, 0.46], [650 + bt * 192 + 41, 250 + 31, 36, 0.42], [190 + 39, 415 + bt * 96 + 48, 28, 0.42], [p.gw * 0.62, 190, 26, 0.42], [505, 452, 46, 0.42]];
-      for (const b of bld) disc(b[0] - hx2, b[1] - hy, b[2], b[3]);
     }
     const fm2 = p.farmer();
     const t = p.tier;
-    m.lift(0, 2.5);
+    m.lift(0, 2.45);
     return new Float32Array(m.data);
   }
   var POND_PALMS = [[-150, 72, 0.92], [98, -58, 0.86]];
