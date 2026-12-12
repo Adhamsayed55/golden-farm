@@ -20742,7 +20742,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         el = document.createElement("button");
         el.type = "button";
         el.id = "gf-call";
-        el.style.cssText = "position:fixed;left:50%;bottom:26px;transform:translate(-50%,10px);z-index:99998;max-width:82vw;background:linear-gradient(180deg,#3a6f2f,#1e3d18);color:#fff;border:2px solid #b9e33c;border-radius:14px;padding:10px 16px;font:700 14px/1.35 system-ui,sans-serif;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.45);opacity:0;transition:opacity .22s,transform .22s;cursor:pointer";
+        el.style.cssText = "position:fixed;left:50%;bottom:" + (window.innerWidth > window.innerHeight && window.innerHeight < 560 ? 92 : 26) + "px;transform:translate(-50%,10px);z-index:99998;max-width:82vw;background:linear-gradient(180deg,#3a6f2f,#1e3d18);color:#fff;border:2px solid #b9e33c;border-radius:14px;padding:10px 16px;font:700 14px/1.35 system-ui,sans-serif;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.45);opacity:0;transition:opacity .22s,transform .22s;cursor:pointer";
         el.addEventListener("click", function () {
           var wasFocus = document.body.classList.contains("gf-focus");
           if (wasFocus && typeof window.__gfFocusSet === "function") { try { window.__gfFocusSet(false); } catch (e) {} }
