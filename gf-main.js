@@ -15271,12 +15271,16 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         }
         pr2.lift(st6, gz);
       }
-      // YARD_MID: دنيا زيادة في وسط الحوش
-      for (let i = 0; i < 26; i++) {
-        const a2 = hash(i, 701) * Math.PI * 2, rr = 0.1 + hash(i, 702) * 0.42;
+      // YARD_MID2: دنيا زيادة موزعة على الحوش
+      const BLD = [[100, 400 + p.tier * 96, 60], [400, 432, 55], [-40, 205, 55], [16 + 50, 268 + p.tier * 96 + 42, 46], [652 + p.tier * 192 + 50, 24 + 38, 62], [620 + p.tier * 192 + 48, 350 + p.tier * 96 + 47, 58], [650 + p.tier * 192 + 41, 250 + 31, 42], [190 + 39, 415 + p.tier * 96 + 48, 32], [p.gw * 0.62, 190, 30], [505, 452, 52], [290 + 52, 322 + p.tier * 96 + 36, 46]];
+      for (let i = 0; i < 60; i++) {
+        const a2 = hash(i, 701) * Math.PI * 2, rr = Math.sqrt(hash(i, 702)) * 0.94;
         const x = Math.cos(a2) * rr * gw2 / 2, y = Math.sin(a2) * rr * gh / 2;
         const gx2 = x + hx2, gy = y + hy;
         if (gx2 > 96 && gx2 < 124 + p.cols * 96 && gy > 10 && gy < 30 + (Math.floor(p.plots / p.cols) + 1) * 96) continue;
+        let bad = false;
+        for (let bi = 0; bi < BLD.length; bi++) if (Math.hypot(gx2 - BLD[bi][0], gy - BLD[bi][1]) < BLD[bi][2]) bad = true;
+        if (bad) continue;
         const gz = terrainH(x, y, hx2, hy);
         const st7 = pr2.data.length;
         const k3 = i % 4;
