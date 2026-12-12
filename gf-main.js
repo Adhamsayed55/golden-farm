@@ -19677,7 +19677,10 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
             setTab(t.id);
             Snd.step();
             try {
-              ev.currentTarget.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+              const nv = ev.currentTarget.parentElement;
+              const rb = ev.currentTarget.getBoundingClientRect();
+              const nb = nv.getBoundingClientRect();
+              if (rb.left < nb.left || rb.right > nb.right) ev.currentTarget.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
             } catch (e) {}
           }, children: [
             t.emoji,
