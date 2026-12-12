@@ -14401,6 +14401,14 @@ void main(){
         document.body.appendChild(GF_GLOW);
       }
       GF_GLOW.style.opacity = String(Math.round(on * 100) / 100);
+      try {
+        const _cv = document.querySelector("canvas");
+        if (_cv) {
+          const _c = _cv.getBoundingClientRect();
+          GF_GLOW.style.clipPath = "inset(" + Math.round(_c.top) + "px " + Math.round(Math.max(0, window.innerWidth - _c.right)) + "px " + Math.round(Math.max(0, window.innerHeight - _c.bottom)) + "px " + Math.round(Math.max(0, _c.left)) + "px)";
+        }
+      } catch (e) {}
+
       if (on <= 0.01) return;
       const t = performance.now();
       if (t - GF_GLOWAT < 150) return;
