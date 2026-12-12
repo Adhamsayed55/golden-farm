@@ -16743,6 +16743,15 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     }
   }
   try { setTimeout(gfBubbleInit, 900); } catch (e) {}
+  function gfGlRevive() {
+    try {
+      const k = "gf_glrevive_v1";
+      const last = +(sessionStorage.getItem(k) || 0);
+      if (Date.now() - last < 120000) return;
+      sessionStorage.setItem(k, String(Date.now()));
+    } catch (e) {}
+    try { location.reload(); } catch (e) {}
+  }
   function createFarm3D(canvas) {
     let gl2 = null;
     try {
@@ -16804,7 +16813,8 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       try {
         smTex = g.createTexture();
         g.bindTexture(g.TEXTURE_2D, smTex);
-        g.texImage2D(g.TEXTURE_2D, 0, g.DEPTH_COMPONENT, 2048, 2048, 0, g.DEPTH_COMPONENT, g.UNSIGNED_INT, null);
+        const SMSZ = (window.innerWidth <= 480 || /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) ? 1024 : 2048;
+        g.texImage2D(g.TEXTURE_2D, 0, g.DEPTH_COMPONENT, SMSZ, SMSZ, 0, g.DEPTH_COMPONENT, g.UNSIGNED_INT, null);
         g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.NEAREST);
         g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.NEAREST);
         g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE);
@@ -16857,16 +16867,20 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     const loc = (n) => g.getAttribLocation(prog, n);
     const uni = (n) => g.getUniformLocation(prog, n);
     const U6 = { shadow: uni("uShadow"), plane: uni("uPlane"), pan: uni("uPan"), view: uni("uView"), gs: uni("uGs"), rz: uni("uRz"), rx: uni("uRx"), persp: uni("uPersp"), time: uni("uTime"), tint: uni("uTint"), sunDir: uni("uSunDir"), sunCol: uni("uSunCol"), ambSky: uni("uAmbSky"), ambGnd: uni("uAmbGnd"), shDir: uni("uShDir"), shAlpha: uni("uShAlpha"), fogNear: uni("uFogNear"), fogFar: uni("uFogFar"), fogCol: uni("uFogCol"), grain: uni("uGrain"), contact: uni("uContact"), water: uni("uWater"), timeFs: uni("uClock"), waterGlow: uni("uWaterGlow"), shadowMap: uni("uShadowMap"), shadowOn: uni("uShadowOn"), lamp: uni("uLamp[0]"), lampOn: uni("uLampOn") };
-    let lost = false;
+    let lost = false, lostT = 0;
     canvas.addEventListener("webglcontextlost", (e6) => {
       e6.preventDefault();
       lost = true;
+      clearTimeout(lostT);
+      lostT = setTimeout(() => { if (lost) gfGlRevive(); }, 2500);
     });
     canvas.addEventListener("webglcontextrestored", () => {
       lost = false;
+      clearTimeout(lostT);
       keys.field = "";
       keys.structs = "";
       keys.crops = "";
+      gfGlRevive();
     });
     const draw = (p, t) => {
       if (lost) return;
@@ -18124,6 +18138,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       const inst = createFarm3D(el);
       if (!inst) {
         setGlOn(false);
+        setTimeout(gfGlRevive, 9000);
         return;
       }
       let raf = 0;
@@ -18137,6 +18152,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
           glParams.current.day = typeof ov === "number" ? ov : Date.now() % 24e4 / 24e4;
           try {
             inst.draw(glParams.current, now2 / 1e3);
+            window.__gfDrawn = (window.__gfDrawn || 0) + 1;
           } catch {
           }
         }
@@ -18144,6 +18160,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       };
       raf = requestAnimationFrame(loop);
       setGlOn(true);
+      setTimeout(() => { try { if (document.visibilityState === "visible" && !(window.__gfDrawn > 0)) gfGlRevive(); } catch (e) {} }, 9000);
       const obs = new MutationObserver(() => {
         if (!el.isConnected) {
           alive = false;
