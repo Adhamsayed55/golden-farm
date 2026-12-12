@@ -20756,7 +20756,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       el.setAttribute("data-sel", sel);
       el.textContent = text;
       var fbar = document.getElementById("gf-focusbar");
-      el.style.bottom = (fbar && document.body.classList.contains("gf-focus") ? Math.round(fbar.getBoundingClientRect().height) + 20 : 26) + "px";
+      el.style.bottom = ((fbar && document.body.classList.contains("gf-focus") ? Math.round(fbar.getBoundingClientRect().height) + 20 : 26) + (window.innerWidth > window.innerHeight && window.innerHeight < 560 ? 46 : 0)) + "px";
       requestAnimationFrame(function () { el.style.opacity = "1"; el.style.transform = "translate(-50%,0)"; });
       if (hideT) clearTimeout(hideT);
       hideT = setTimeout(hide, 9000);
