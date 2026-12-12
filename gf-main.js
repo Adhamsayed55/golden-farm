@@ -14716,7 +14716,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
       if (!document.getElementById("gf-rain-css")) {
         var rs = document.createElement("style");
         rs.id = "gf-rain-css";
-        rs.textContent = "@keyframes gfra{from{transform:translateY(0)}to{transform:translateY(139.5px)}}@keyframes gfrb{from{transform:translateY(0)}to{transform:translateY(109.4px)}}@keyframes gfcld{from{transform:translate3d(-5%,-3%,0) scale(1.05)}to{transform:translate3d(6%,4%,0) scale(1.13)}}@keyframes gfheat{from{transform:translate3d(0,0,0) scale(1.02)}to{transform:translate3d(-1.5%,1.2%,0) scale(1.07)}}";
+        rs.textContent = "@keyframes gfra{from{transform:translateY(0)}to{transform:translateY(139.5px)}}@keyframes gfrb{from{transform:translateY(0)}to{transform:translateY(109.4px)}}@keyframes gfcld{from{transform:translate3d(-5%,-3%,0) scale(1.05)}to{transform:translate3d(6%,4%,0) scale(1.13)}}@keyframes gfheat{from{transform:translate3d(0,0,0) scale(1.02)}to{transform:translate3d(-1.5%,1.2%,0) scale(1.07)}}@keyframes gfrl{from{transform:translateY(-40px)}to{transform:translateY(900px)}}";
         document.head.appendChild(rs);
       }
       skyFxCloud = document.createElement("div");
@@ -14743,7 +14743,18 @@ void main(){ gl_FragColor = vec4(1.0); }`;
       skyFxRain = document.createElement("div");
       skyFxRain.setAttribute("aria-hidden", "true");
       skyFxRain.style.cssText = "position:absolute;inset:0;z-index:5;opacity:0;overflow:hidden;pointer-events:none;transition:opacity .7s linear";
-      skyFxRain.innerHTML = '<div style="position:absolute;left:-30%;right:-30%;top:-70%;height:240%;will-change:transform;background-image:repeating-linear-gradient(102deg,rgba(200,228,255,0) 0 27px,rgba(206,232,255,.34) 27px 29px);animation:gfra .55s linear infinite"></div><div style="position:absolute;left:-30%;right:-30%;top:-70%;height:240%;will-change:transform;background-image:repeating-linear-gradient(100deg,rgba(220,242,255,0) 0 17px,rgba(222,242,255,.2) 17px 19px);animation:gfrb .42s linear infinite"></div><div style="position:absolute;inset:0;background:rgba(16,32,48,.12)"></div>';
+      skyFxRain.innerHTML = (function () {
+        var out = "";
+        for (var ri = 0; ri < 54; ri++) {
+          var rl = (hash(ri, 401) * 100).toFixed(2);
+          var rlen = Math.round(9 + hash(ri, 402) * 16);
+          var rdur = (0.5 + hash(ri, 403) * 0.5).toFixed(2);
+          var rdel = (-(hash(ri, 404) * 1.6)).toFixed(2);
+          var rop = (0.14 + hash(ri, 405) * 0.22).toFixed(2);
+          out += '<i style="position:absolute;top:0;left:' + rl + '%;width:1.5px;height:' + rlen + 'px;border-radius:1px;background:linear-gradient(rgba(212,236,255,0),rgba(212,236,255,' + rop + ')) ;animation:gfrl ' + rdur + 's linear ' + rdel + 's infinite"></i>';
+        }
+        return out + '<div style="position:absolute;inset:0;background:rgba(16,32,48,.14)"></div>';
+      })();
       host.appendChild(skyFxRain);
       skyFxKey = "";
     }
