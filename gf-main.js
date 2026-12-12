@@ -15769,11 +15769,16 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         continue;
       }
       if (grain) {
-        for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) {
-          const h = 6 + pr2 * 22 + hash(a + c.i, b) * 3;
-          const col2 = lerp([0.3, 0.6, 0.2], fr, pr2);
-          m.box(cx2 + a * 12, cy + b * 12, z02, 2.2, 2.2, h, col2, col2, 1.2 * pr2);
-          if (pr2 > 0.6) m.box(cx2 + a * 12, cy + b * 12, z02 + h, 3, 3, 6, fr, fr, 1.4);
+        for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) {
+          const j1 = hash(a * 13 + c.i * 7, b * 17 + 3) - 0.5;
+          const j2 = hash(a * 19 + c.i * 5, b * 23 + 11) - 0.5;
+          const hj = hash(a * 29 + c.i, b * 31 + 7);
+          const px2 = cx2 + a * 8.6 + j1 * 3.2, py2 = cy + b * 8.6 + j2 * 3.2;
+          const h = 5 + pr2 * 22 + hj * 5;
+          const wj = 1.5 + hj * 1.1;
+          const col2 = lerp([0.3, 0.6, 0.2], fr, Math.min(1, pr2 * (0.85 + hj * 0.3)));
+          m.box(px2, py2, z02, wj, wj, h, col2, col2, 1.2 * pr2);
+          if (pr2 > 0.6) m.box(px2, py2, z02 + h, wj + 1.4, wj + 1.4, 5 + hj * 2.5, fr, fr, 1.4);
         }
       } else if (tall) {
         for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
