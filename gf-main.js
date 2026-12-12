@@ -15873,14 +15873,15 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     }
     const lv = p.weather === "rain" ? 1 : 0;
     if (lv <= 0.01) return new Float32Array(m.data);
-    const n = Math.round(240 * lv);
+    const n = Math.round(420 * lv);
     const hx2 = p.gw / 2 + 40, hy = p.gh / 2 + 40;
-    const c = [0.9, 0.95, 1];
+    const c = [0.68, 0.76, 0.86];
     for (let i = 0; i < n; i++) {
       const x = (hash(i, 1) * 2 - 1) * hx2, y = (hash(i, 2) * 2 - 1) * hy;
-      const sp2 = 190 + hash(i, 3) * 60;
+      const sp2 = 240 + hash(i, 3) * 80;
       const z3 = 150 - (t * sp2 + hash(i, 4) * 150) % 150;
-      m.box(x - z3 * 0.08, y, z3, 1.3, 1.3, 16, c, c);
+      const ln = 5 + hash(i, 5) * 3.5;
+      m.box(x - z3 * 0.08, y, z3, 0.8, 0.8, ln, c, c);
       if (z3 < 12) m.box(x - z3 * 0.08, y, 0.4, 5 - z3 * 0.2, 5 - z3 * 0.2, 0.3, [0.85, 0.92, 1], [0.85, 0.92, 1]);
     }
     return new Float32Array(m.data);
