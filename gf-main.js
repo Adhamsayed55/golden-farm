@@ -19673,9 +19673,12 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         gift ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "farm-gift", role: "status", children: "\u{1F381} \u0647\u062F\u064A\u0629 \u0662\u0660\u0660\u0660 \u0639\u0645\u0644\u0629 \u{1F4B0}" }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-topbar", children: [
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "farm-logo", children: "\u{1F33E} \u0627\u0644\u0645\u0632\u0631\u0639\u0629 \u0627\u0644\u0630\u0647\u0628\u064A\u0629" }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", { className: "farm-tabs", "aria-label": "\u0623\u0642\u0633\u0627\u0645 \u0627\u0644\u0644\u0639\u0628\u0629", children: TABS.map((t) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", className: `farm-tab${tab === t.id ? " is-on" : ""}`, onClick: () => {
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", { className: "farm-tabs", "aria-label": "\u0623\u0642\u0633\u0627\u0645 \u0627\u0644\u0644\u0639\u0628\u0629", children: TABS.map((t) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", className: `farm-tab${tab === t.id ? " is-on" : ""}`, onClick: (ev) => {
             setTab(t.id);
             Snd.step();
+            try {
+              ev.currentTarget.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+            } catch (e) {}
           }, children: [
             t.emoji,
             " ",
