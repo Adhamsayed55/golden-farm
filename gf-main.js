@@ -15194,8 +15194,8 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
           const rw2 = 18 + hash(i, 313) * 22;
           pr2.box(x, y, 0.4, rw2, rw2 * 0.7, 0.5, [0.29, 0.25, 0.2], [0.26, 0.22, 0.18]);
         }
-      for (let i = 0; i < 20; i++) {
-        const a2 = hash(i, 601) * Math.PI * 2, rr = 0.6 + hash(i, 602) * 0.34;
+      for (let i = 0; i < 40; i++) {
+        const a2 = hash(i, 601) * Math.PI * 2, rr = 0.22 + hash(i, 602) * 0.73;
         const x = Math.cos(a2) * rr * gw2 / 2, y = Math.sin(a2) * rr * gh / 2;
         const gx2 = x + hx2, gy = y + hy;
         if (gx2 > 96 && gx2 < 124 + p.cols * 96 && gy > 10 && gy < 30 + (Math.floor(p.plots / p.cols) + 1) * 96) continue;
