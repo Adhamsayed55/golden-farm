@@ -557,7 +557,7 @@ html body .farm-app .farm-panel .farm-scene {
   white-space: normal !important;
   overflow: hidden !important;
 }
-.farm-scene .farm-toolbar { bottom: 72px !important; top: auto !important; }
+.farm-scene .farm-toolbar { bottom: 112px !important; top: auto !important; }
 
 /* field texture: soft sun and shade across the grass, fine grain, darker rim */
 .farm-ground::before {
