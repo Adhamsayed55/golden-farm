@@ -17451,7 +17451,9 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     try { localStorage.setItem(ORDER_KEY, JSON.stringify(o)); } catch (e) {}
   }
   function rollOrder(s, now) {
-    const it = ORDER_ITEMS[Math.floor(Math.random() * ORDER_ITEMS.length)];
+    const _okOrders = ORDER_ITEMS.filter((x) => (s.inv[x.kind] ?? 0) >= x.n || (s.animals || []).some((a) => { const _d = animalOf(a.type); return !!_d && _d.product === x.kind; }));
+    if (!_okOrders.length) return null;
+    const it = _okOrders[Math.floor(Math.random() * _okOrders.length)];
     const unit = sellPriceOf(s, it.kind, now);
     return { kind: it.kind, n: it.n, pay: Math.max(1, Math.round(unit * it.n * 1.15)), at: now };
   }
@@ -18358,14 +18360,13 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
           if (!readyRef.current || !cur) return;
           const now = Date.now();
           let o = readOrder();
-          if (!o || !o.kind) { writeOrder(rollOrder(cur, now)); return; }
+          if (!o || !o.kind) { const _o1 = rollOrder(cur, now); if (_o1) writeOrder(_o1); return; }
           if (now < (o.at || 0)) return;
           const have = cur.inv[o.kind] ?? 0;
           if (have < o.n) return;
           const next = { ...cur, coins: cur.coins + o.pay, inv: { ...cur.inv, [o.kind]: have - o.n } };
           const o2 = rollOrder(next, now);
-          o2.at = now + ORDER_GAP;
-          writeOrder(o2);
+          if (o2) { o2.at = now + ORDER_GAP; writeOrder(o2); }
           const it = ORDER_ITEMS.find((x) => x.kind === o.kind);
           commitRef.current({ ...next, msg: `\u0627\u062A\u0633\u0644\u0645 \u0637\u0644\u0628 ${ar2(o.n)} ${it ? it.nm : ""} \u0648\u062E\u062F\u062A ${ar2(o.pay)} \u0643\u0648\u064A\u0646\u0632 \u{1F4E6}` });
           try { spawnFloat(210, 300, `+${o.pay} \u{1FA99}`, "is-good"); } catch (e) {}
