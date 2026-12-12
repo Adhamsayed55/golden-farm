@@ -558,6 +558,13 @@ html body .farm-app .farm-panel .farm-scene {
   overflow: hidden !important;
 }
 .farm-scene .farm-toolbar { bottom: 112px !important; top: auto !important; }
+body.gf-focus #gf-focusbar { left: 8px !important; right: 8px !important; max-width: none !important; gap: 5px !important; }
+body.gf-focus #gf-focusbar button { flex: 0 0 auto !important; }
+@media (max-height: 700px) {
+  body.gf-focus #gf-focusbar button { font-size: 10px !important; padding: 6px 8px !important; }
+  body.gf-focus .farm-scene .farm-toolbar { bottom: 96px !important; }
+}
+
 
 /* field texture: soft sun and shade across the grass, fine grain, darker rim */
 .farm-ground::before {
