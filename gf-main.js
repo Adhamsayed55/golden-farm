@@ -15005,20 +15005,20 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         const c1 = [gc[0] + (PALE[0] - gc[0]) * 0.4, gc[1] + (PALE[1] - gc[1]) * 0.4, gc[2] + (PALE[2] - gc[2]) * 0.4];
         m.tri3([wx2 + Math.cos(a0) * r0, wy2 + Math.sin(a0) * r0, PZ], [wx2 + Math.cos(a1) * r0, wy2 + Math.sin(a1) * r0, PZ], [ex, ey, PZ], NRM, NRM, NRM, c0, c0, c1);
       }
-      // تراب مدعوك حوالين المباني WORN_BLD: حلقة تراب حوالين كل مبنى
+      // تراب مدعوك حوالين المباني WORN_BLD2: حلقة تراب أضيق حوالين كل مبنى
       {
         const WT = p.tier;
         const WZ = PZ - 0.1;
         const wear = [
-          [100, 400 + WT * 96, 40, 66],
-          [400, 432, 34, 56],
-          [p.gw * 0.62, 190, 12, 28],
-          [-40, 205, 42, 60],
-          [16 + 50, 268 + WT * 96 + 42, 36, 54],
-          [652 + WT * 192 + 50, 24 + 38, 46, 68],
-          [620 + WT * 192 + 48, 350 + WT * 96 + 47, 42, 60],
-          [650 + WT * 192 + 41, 250 + 31, 28, 44],
-          [190 + 39, 415 + WT * 96 + 48, 18, 32]
+          [100, 400 + WT * 96, 32, 50],
+          [400, 432, 26, 42],
+          [p.gw * 0.62, 190, 10, 22],
+          [-40, 205, 34, 48],
+          [16 + 50, 268 + WT * 96 + 42, 28, 42],
+          [652 + WT * 192 + 50, 24 + 38, 36, 54],
+          [620 + WT * 192 + 48, 350 + WT * 96 + 47, 34, 48],
+          [650 + WT * 192 + 41, 250 + 31, 22, 34],
+          [190 + 39, 415 + WT * 96 + 48, 16, 26]
         ];
         for (let zi = 0; zi < wear.length; zi++) {
           const wx3 = wear[zi][0] - hx2, wy3 = wear[zi][1] - hy;
@@ -15035,7 +15035,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
             const v0 = 0.88 + hash(zi * 3.1, i * 2.3) * 0.18;
             const cIn = [PALE[0] * v0, PALE[1] * v0 * 0.97, PALE[2] * v0 * 0.95];
             const gx = groundCol(bx1, by1, 2, hx2, hy);
-            const cOut = [gx[0] + (PALE[0] - gx[0]) * 0.32, gx[1] + (PALE[1] - gx[1]) * 0.32, gx[2] + (PALE[2] - gx[2]) * 0.32];
+            const cOut = [gx[0] + (PALE[0] - gx[0]) * 0.24, gx[1] + (PALE[1] - gx[1]) * 0.24, gx[2] + (PALE[2] - gx[2]) * 0.24];
             m.tri3([ax0, ay0, WZ], [ax1, ay1, WZ], [bx1, by1, WZ], NRM, NRM, NRM, cIn, cIn, cOut);
             m.tri3([ax0, ay0, WZ], [bx1, by1, WZ], [bx0, by0, WZ], NRM, NRM, NRM, cIn, cOut, cOut);
           }
