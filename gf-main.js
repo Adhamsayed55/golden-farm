@@ -17437,6 +17437,10 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     const buyCost = Math.max(1, Math.round((basePrices[buyId] ?? 10) * 0.55 * buyCount));
     return { until: now + 7200e3, sellId, sellCount, sellPrice, buyId, buyCount, buyCost, sellTaken: false, buyTaken: false };
   }
+  function orderCanSupply(s, kind, n) {
+    if ((s.inv[kind] ?? 0) >= n) return true;
+    return (s.animals || []).some((a) => { const d = animalOf(a.type); return !!d && d.product === kind; });
+  }
   var ORDER_KEY = "gf_order_v1";
   var ORDER_GAP = 120 * 1e3;
   var ORDER_ITEMS = [
@@ -18361,6 +18365,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
           const now = Date.now();
           let o = readOrder();
           if (!o || !o.kind) { const _o1 = rollOrder(cur, now); if (_o1) writeOrder(_o1); return; }
+          if (!orderCanSupply(cur, o.kind, o.n)) { const _o5 = rollOrder(cur, now); if (_o5) writeOrder(_o5); else writeOrder(null); return; }
           if (now < (o.at || 0)) return;
           const have = cur.inv[o.kind] ?? 0;
           if (have < o.n) return;
