@@ -15046,6 +15046,19 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         m.quad([cx2 - 31, fy - 1.9, 7.03], [cx2 + 31, fy - 1.9, 7.03], [cx2 + 31, fy + 1.9, 7.03], [cx2 - 31, fy + 1.9, 7.03], [0, 0, 1], groove);
         m.quad([cx2 - 31, fy + 2.6, 7.05], [cx2 + 31, fy + 2.6, 7.05], [cx2 + 31, fy + 4.2, 7.05], [cx2 - 31, fy + 4.2, 7.05], [0, 0, 1], [0.50, 0.35, 0.20]);
       }
+      // حبيبات تراب دقيقة: شبكة خلايا بلون متغير خفيف فوق سطح الحوض
+      {
+        const GR = 10, cw = 74 / GR, bx0 = cx2 - 37, by0 = cy - 37;
+        for (let gx = 0; gx < GR; gx++) {
+          for (let gy = 0; gy < GR; gy++) {
+            const n0 = hash(i * 131 + gx * 17 + gy * 7, 907) - 0.5;
+            const k0 = n0 * 0.07;
+            const cc = [soilTop[0] + k0, soilTop[1] + k0 * 0.75, soilTop[2] + k0 * 0.5];
+            const x0 = bx0 + gx * cw, y0 = by0 + gy * cw;
+            m.quad([x0, y0, 7.01], [x0 + cw, y0, 7.01], [x0 + cw, y0 + cw, 7.01], [x0, y0 + cw, 7.01], [0, 0, 1], cc);
+          }
+        }
+      }
       // كتل تراب مكسّرة على السطح
       for (let k = 0; k < 10; k++) {
         const ox = (hash(i * 13 + k, 101) - 0.5) * 54;
