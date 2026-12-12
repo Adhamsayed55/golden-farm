@@ -16193,6 +16193,13 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       yawState[idx] = yaw;
       const bob = a.moving ? Math.sin(t * 9 + idx) : Math.sin(t * 1.6 + idx) * 0.25;
       const z3 = sp2.leg + 2.1 + Math.abs(bob) * 1.2 + (a.float ? 5.4 : 0);
+      // SHADOWA: بقعة أرض غامقة تحت الحيوان
+      if (!a.float) {
+        const gcs = groundCol(x, y, 2, hx2, hy);
+        const rr2 = Math.max(11, sp2.l * 0.62);
+        m.prism(x + 1.5, y + 1.5, 2.06, rr2, rr2 * 0.72, 0.3, 12, [gcs[0] * 0.78, gcs[1] * 0.8, gcs[2] * 0.78], 0);
+        m.prism(x + 1.5, y + 1.5, 2.3, rr2 * 0.62, rr2 * 0.45, 0.28, 12, [gcs[0] * 0.7, gcs[1] * 0.72, gcs[2] * 0.7], 0);
+      }
       const sq = a.moving ? 1 - Math.abs(bob) * 0.07 : 1;
       const dropK = a.kind === "cow" ? 0.42 : a.kind === "sheep" ? 0.24 : a.kind === "goat" ? 0.2 : 0;
       const headLag = (a.graze ? -(sp2.h * 0.5 + sp2.leg * 0.5) + Math.sin(t * 1.1 + idx) * 0.5 : a.moving ? Math.sin(t * 9 + idx - 0.85) * 1.1 : Math.sin(t * 1.6 + idx - 0.5) * 0.3) - sp2.h * dropK;
