@@ -15194,6 +15194,38 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
           const rw2 = 18 + hash(i, 313) * 22;
           pr2.box(x, y, 0.4, rw2, rw2 * 0.7, 0.5, [0.29, 0.25, 0.2], [0.26, 0.22, 0.18]);
         }
+      for (let i = 0; i < 20; i++) {
+        const a2 = hash(i, 601) * Math.PI * 2, rr = 0.6 + hash(i, 602) * 0.34;
+        const x = Math.cos(a2) * rr * gw2 / 2, y = Math.sin(a2) * rr * gh / 2;
+        const gx2 = x + hx2, gy = y + hy;
+        if (gx2 > 96 && gx2 < 124 + p.cols * 96 && gy > 10 && gy < 30 + (Math.floor(p.plots / p.cols) + 1) * 96) continue;
+        const gz = terrainH(x, y, hx2, hy);
+        const st6 = pr2.data.length;
+        const k2 = i % 5;
+        if (k2 === 0) {
+          const s3 = 0.9 + hash(i, 603) * 0.5;
+          pr2.box(x, y, gz, 22 * s3, 14 * s3, 11 * s3, [0.86, 0.74, 0.4], [0.7, 0.58, 0.3]);
+          pr2.box(x, y, gz + 11 * s3, 22 * s3, 14 * s3, 1.6 * s3, [0.72, 0.6, 0.32], [0.6, 0.5, 0.26]);
+          pr2.box(x + 6 * s3, y, gz, 2 * s3, 14.4 * s3, 11.2 * s3, [0.55, 0.45, 0.24], [0.48, 0.4, 0.2]);
+        } else if (k2 === 1) {
+          const s3 = 0.85 + hash(i, 604) * 0.5;
+          pr2.box(x, y, gz, 14 * s3, 14 * s3, 13 * s3, [0.6, 0.45, 0.26], [0.5, 0.37, 0.21]);
+          pr2.box(x, y, gz + 13 * s3, 14.6 * s3, 14.6 * s3, 1.6 * s3, [0.5, 0.37, 0.21], [0.44, 0.32, 0.18]);
+        } else if (k2 === 2) {
+          const s3 = 0.8 + hash(i, 605) * 0.4;
+          pr2.box(x, y, gz, 11 * s3, 11 * s3, 15 * s3, [0.5, 0.36, 0.22], [0.42, 0.3, 0.18]);
+          pr2.box(x, y, gz + 4 * s3, 12 * s3, 12 * s3, 1.4 * s3, [0.34, 0.32, 0.3], [0.28, 0.26, 0.24]);
+          pr2.box(x, y, gz + 10 * s3, 12 * s3, 12 * s3, 1.4 * s3, [0.34, 0.32, 0.3], [0.28, 0.26, 0.24]);
+        } else if (k2 === 3) {
+          const s3 = 0.85 + hash(i, 606) * 0.4;
+          for (let q = 0; q < 4; q++) pr2.box(x + (q % 2 ? 5 : -5) * s3, y + (q < 2 ? -4 : 4) * s3, gz + (q < 2 ? 0 : 4.4) * s3, 22 * s3, 4.4 * s3, 4.2 * s3, [0.52, 0.38, 0.23], [0.44, 0.32, 0.19]);
+        } else {
+          const s3 = 0.85 + hash(i, 607) * 0.35;
+          pr2.box(x, y, gz, 26 * s3, 13 * s3, 8 * s3, [0.56, 0.45, 0.3], [0.47, 0.37, 0.24]);
+          pr2.box(x, y, gz + 5 * s3, 21 * s3, 9 * s3, 3 * s3, [0.3, 0.52, 0.62], [0.24, 0.44, 0.54]);
+        }
+        pr2.lift(st6, gz);
+      }
       }
     }
     if (p.weather === "rain") {
