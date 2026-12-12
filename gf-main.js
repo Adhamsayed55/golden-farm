@@ -15039,6 +15039,30 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
             m.tri3([ax0, ay0, WZ], [ax1, ay1, WZ], [bx1, by1, WZ], NRM, NRM, NRM, cIn, cIn, cOut);
             m.tri3([ax0, ay0, WZ], [bx1, by1, WZ], [bx0, by0, WZ], NRM, NRM, NRM, cIn, cOut, cOut);
           }
+          // SHADOWQ: ظل أرضي غامق تحت المبنى
+          {
+            const sb = [[100, 400 + WT * 96, 40, 62], [400, 432, 34, 52], [-40, 205, 36, 52], [16 + 50, 268 + WT * 96 + 42, 28, 44], [652 + WT * 192 + 50, 24 + 38, 40, 62], [620 + WT * 192 + 48, 350 + WT * 96 + 47, 38, 56], [650 + WT * 192 + 41, 250 + 31, 24, 38], [190 + 39, 415 + WT * 96 + 48, 16, 28], [p.gw * 0.62, 190, 14, 26], [505, 452, 34, 50]];
+            const SZ = PZ - 0.04;
+            for (let zi2 = 0; zi2 < sb.length; zi2++) {
+              const bx = sb[zi2][0] - hx2, by = sb[zi2][1] - hy, ri = sb[zi2][2], ro = sb[zi2][3], SN2 = 22;
+              for (let i = 0; i < SN2; i++) {
+                const a0 = i / SN2 * Math.PI * 2, a1 = (i + 1) / SN2 * Math.PI * 2;
+                const j0 = hash(zi2 * 11.3, i), j1 = hash(zi2 * 11.3, i + 1);
+                const r0i = ri * (0.9 + j0 * 0.2), r1i = ri * (0.9 + j1 * 0.2);
+                const r0o = ro * (0.85 + j0 * 0.3), r1o = ro * (0.85 + j1 * 0.3);
+                const ax0 = bx + Math.cos(a0) * r0i, ay0 = by + Math.sin(a0) * r0i;
+                const ax1 = bx + Math.cos(a1) * r1i, ay1 = by + Math.sin(a1) * r1i;
+                const bx0 = bx + Math.cos(a0) * r0o, by0 = by + Math.sin(a0) * r0o;
+                const bx1 = bx + Math.cos(a1) * r1o, by1 = by + Math.sin(a1) * r1o;
+                const gc0 = groundCol(ax0, ay0, 2, hx2, hy);
+                const gc1 = groundCol(bx1, by1, 2, hx2, hy);
+                const c0 = [gc0[0] * 0.74, gc0[1] * 0.75, gc0[2] * 0.74];
+                const c1 = [gc1[0] * 0.97, gc1[1] * 0.97, gc1[2] * 0.97];
+                m.tri3([ax0, ay0, SZ], [ax1, ay1, SZ], [bx1, by1, SZ], NRM, NRM, NRM, c0, c0, c1);
+                m.tri3([ax0, ay0, SZ], [bx1, by1, SZ], [bx0, by0, SZ], NRM, NRM, NRM, c0, c1, c1);
+              }
+            }
+          }
           const ng = 5 + Math.floor(hash(zi, 91) * 4);
           for (let q = 0; q < ng; q++) {
             const aq = hash(zi * 5.7, q) * Math.PI * 2;
