@@ -15043,19 +15043,28 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       for (let k = -2; k <= 2; k++) {
         const fy = cy + k * 12.5;
         const groove = k % 2 ? [0.30, 0.20, 0.11] : [0.27, 0.18, 0.10];
-        m.quad([cx2 - 31, fy - 1.9, 7.03], [cx2 + 31, fy - 1.9, 7.03], [cx2 + 31, fy + 1.9, 7.03], [cx2 - 31, fy + 1.9, 7.03], [0, 0, 1], groove);
-        m.quad([cx2 - 31, fy + 2.6, 7.05], [cx2 + 31, fy + 2.6, 7.05], [cx2 + 31, fy + 4.2, 7.05], [cx2 - 31, fy + 4.2, 7.05], [0, 0, 1], [0.50, 0.35, 0.20]);
+        m.quad([cx2 - 31, fy - 1.9, 7.83], [cx2 + 31, fy - 1.9, 7.83], [cx2 + 31, fy + 1.9, 7.83], [cx2 - 31, fy + 1.9, 7.83], [0, 0, 1], groove);
+        m.quad([cx2 - 31, fy + 2.6, 7.85], [cx2 + 31, fy + 2.6, 7.85], [cx2 + 31, fy + 4.2, 7.85], [cx2 - 31, fy + 4.2, 7.85], [0, 0, 1], [0.50, 0.35, 0.20]);
+      }
+      // حرف مشطوف حوالين سطح الحوض: يعطي السماكة منظور
+      {
+        const rimC = [soilTop[0] + 0.12, soilTop[1] + 0.09, soilTop[2] + 0.06];
+        const o2 = 37, i2 = 33, z0 = 7, z1 = 7.8;
+        m.quad([cx2 - o2, cy - o2, z0], [cx2 + o2, cy - o2, z0], [cx2 + i2, cy - i2, z1], [cx2 - i2, cy - i2, z1], [0, -0.7, 0.7], rimC);
+        m.quad([cx2 + o2, cy + o2, z0], [cx2 - o2, cy + o2, z0], [cx2 - i2, cy + i2, z1], [cx2 + i2, cy + i2, z1], [0, 0.7, 0.7], rimC);
+        m.quad([cx2 - o2, cy + o2, z0], [cx2 - o2, cy - o2, z0], [cx2 - i2, cy - i2, z1], [cx2 - i2, cy + i2, z1], [-0.7, 0, 0.7], rimC);
+        m.quad([cx2 + o2, cy - o2, z0], [cx2 + o2, cy + o2, z0], [cx2 + i2, cy + i2, z1], [cx2 + i2, cy - i2, z1], [0.7, 0, 0.7], rimC);
       }
       // حبيبات تراب دقيقة: شبكة خلايا بلون متغير خفيف فوق سطح الحوض
       {
-        const GR = 9, cw = 74 / GR, bx0 = cx2 - 37, by0 = cy - 37;
+        const GR = 9, cw = 66 / GR, bx0 = cx2 - 33, by0 = cy - 33;
         for (let gx = 0; gx < GR; gx++) {
           for (let gy = 0; gy < GR; gy++) {
             const n0 = hash(i * 131 + gx * 17 + gy * 7, 907) - 0.5;
             const k0 = n0 * 0.30 + (gy % 3 === 0 ? -0.035 : 0);
             const cc = [soilTop[0] + k0, soilTop[1] + k0 * 0.75, soilTop[2] + k0 * 0.5];
             const x0 = bx0 + gx * cw, y0 = by0 + gy * cw;
-            m.quad([x0, y0, 7.01], [x0 + cw, y0, 7.01], [x0 + cw, y0 + cw, 7.01], [x0, y0 + cw, 7.01], [0, 0, 1], cc);
+            m.quad([x0, y0, 7.82], [x0 + cw, y0, 7.82], [x0 + cw, y0 + cw, 7.82], [x0, y0 + cw, 7.82], [0, 0, 1], cc);
           }
         }
       }
@@ -15065,7 +15074,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         const oy = (hash(i * 13 + k, 103) - 0.5) * 54;
         const s3 = 2 + hash(i * 13 + k, 107) * 3;
         const t3 = 0.26 + hash(i * 13 + k, 109) * 0.14;
-        m.box(cx2 + ox, cy + oy, 7, s3, s3 * 0.9, 0.9 + hash(i * 13 + k, 113) * 1.3, [t3 + 0.10, t3 * 0.74, t3 * 0.46], [t3, t3 * 0.68, t3 * 0.42]);
+        m.box(cx2 + ox, cy + oy, 7.8, s3, s3 * 0.9, 0.9 + hash(i * 13 + k, 113) * 1.3, [t3 + 0.10, t3 * 0.74, t3 * 0.46], [t3, t3 * 0.68, t3 * 0.42]);
       }
     }
     const wood = [0.62, 0.44, 0.26], rail = [0.72, 0.54, 0.32];
