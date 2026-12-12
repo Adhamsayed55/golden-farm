@@ -15005,6 +15005,42 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         const c1 = [gc[0] + (PALE[0] - gc[0]) * 0.4, gc[1] + (PALE[1] - gc[1]) * 0.4, gc[2] + (PALE[2] - gc[2]) * 0.4];
         m.tri3([wx2 + Math.cos(a0) * r0, wy2 + Math.sin(a0) * r0, PZ], [wx2 + Math.cos(a1) * r0, wy2 + Math.sin(a1) * r0, PZ], [ex, ey, PZ], NRM, NRM, NRM, c0, c0, c1);
       }
+      // تراب مدعوك حوالين المباني WORN_BLD: حلقة تراب حوالين كل مبنى
+      {
+        const WT = p.tier;
+        const WZ = PZ - 0.1;
+        const wear = [
+          [100, 400 + WT * 96, 40, 66],
+          [400, 432, 34, 56],
+          [p.gw * 0.62, 190, 12, 28],
+          [-40, 205, 42, 60],
+          [16 + 50, 268 + WT * 96 + 42, 36, 54],
+          [652 + WT * 192 + 50, 24 + 38, 46, 68],
+          [620 + WT * 192 + 48, 350 + WT * 96 + 47, 42, 60],
+          [650 + WT * 192 + 41, 250 + 31, 28, 44],
+          [190 + 39, 415 + WT * 96 + 48, 18, 32]
+        ];
+        for (let zi = 0; zi < wear.length; zi++) {
+          const wx3 = wear[zi][0] - hx2, wy3 = wear[zi][1] - hy;
+          const r0 = wear[zi][2], rb = wear[zi][3], SN = 26;
+          for (let i = 0; i < SN; i++) {
+            const a0 = i / SN * Math.PI * 2, a1 = (i + 1) / SN * Math.PI * 2;
+            const j0 = hash(zi * 7.3, i), j1 = hash(zi * 7.3, i + 1);
+            const o0 = rb * (0.84 + j0 * 0.34), o1 = rb * (0.84 + j1 * 0.34);
+            const i0 = r0 * (0.92 + j0 * 0.16), i1 = r0 * (0.92 + j1 * 0.16);
+            const ax0 = wx3 + Math.cos(a0) * i0, ay0 = wy3 + Math.sin(a0) * i0;
+            const ax1 = wx3 + Math.cos(a1) * i1, ay1 = wy3 + Math.sin(a1) * i1;
+            const bx0 = wx3 + Math.cos(a0) * o0, by0 = wy3 + Math.sin(a0) * o0;
+            const bx1 = wx3 + Math.cos(a1) * o1, by1 = wy3 + Math.sin(a1) * o1;
+            const v0 = 0.88 + hash(zi * 3.1, i * 2.3) * 0.18;
+            const cIn = [PALE[0] * v0, PALE[1] * v0 * 0.97, PALE[2] * v0 * 0.95];
+            const gx = groundCol(bx1, by1, 2, hx2, hy);
+            const cOut = [gx[0] + (PALE[0] - gx[0]) * 0.32, gx[1] + (PALE[1] - gx[1]) * 0.32, gx[2] + (PALE[2] - gx[2]) * 0.32];
+            m.tri3([ax0, ay0, WZ], [ax1, ay1, WZ], [bx1, by1, WZ], NRM, NRM, NRM, cIn, cIn, cOut);
+            m.tri3([ax0, ay0, WZ], [bx1, by1, WZ], [bx0, by0, WZ], NRM, NRM, NRM, cIn, cOut, cOut);
+          }
+        }
+      }
     }
     const skirt = [0.34, 0.27, 0.18];
     for (let i = 0; i < nx2; i++) {
