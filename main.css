@@ -447,6 +447,118 @@ body {
   cursor: pointer;
 }
 
+/* ---------- immersive phone layout: the farm fills the screen ---------- */
+.farm-app { padding: 0 !important; }
+.farm-panel { padding: 0 !important; margin: 0 !important; }
+.farm-app .farm-panel .farm-scene.gl-on {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  min-height: 100vh !important;
+  max-height: 100vh !important;
+  border-radius: 0 !important;
+  z-index: 0 !important;
+  margin: 0 !important;
+}
+.farm-topbar {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40 !important;
+  padding: 4px 6px !important;
+  background: linear-gradient(180deg, rgba(8, 16, 10, 0.86), rgba(8, 16, 10, 0)) !important;
+}
+.farm-logo { display: none !important; }
+.farm-tab { padding: 4px 8px !important; font-size: 11px !important; }
+.farm-gift {
+  position: fixed !important;
+  top: 46px;
+  left: 6px;
+  right: 6px;
+  z-index: 39 !important;
+  height: 34px !important;
+  overflow: hidden !important;
+  padding: 2px 8px !important;
+  font-size: 11px !important;
+}
+.farm-today {
+  position: fixed !important;
+  top: 82px;
+  left: 6px;
+  right: 6px;
+  height: 78px !important;
+  overflow: hidden !important;
+  z-index: 38 !important;
+  padding: 4px 8px !important;
+  border-radius: 14px !important;
+  background: rgba(10, 20, 12, 0.55) !important;
+  backdrop-filter: blur(6px) !important;
+}
+.farm-stats {
+  display: flex !important;
+  position: fixed !important;
+  top: 166px;
+  left: 6px;
+  right: 6px;
+  height: 38px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  flex-wrap: nowrap !important;
+  gap: 6px !important;
+  z-index: 37 !important;
+  background: rgba(10, 20, 12, 0.5) !important;
+  border-radius: 12px !important;
+  padding: 4px 8px !important;
+}
+.farm-stats > * { flex: 0 0 auto !important; }
+.farm-customer {
+  position: fixed !important;
+  top: 210px;
+  left: 6px;
+  right: 6px;
+  height: 46px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  flex-wrap: nowrap !important;
+  z-index: 37 !important;
+  background: rgba(10, 20, 12, 0.5) !important;
+  border-radius: 12px !important;
+  padding: 4px 8px !important;
+  display: flex !important;
+  gap: 6px !important;
+}
+.farm-customer > * { flex: 0 0 auto !important; }
+.farm-msg, .farm-boost, .farm-manager, .farm-oasis { display: none !important; }
+.farm-actionbar {
+  position: fixed !important;
+  left: 6px;
+  right: 6px;
+  bottom: 8px !important;
+  z-index: 40 !important;
+  height: auto !important;
+  margin: 0 !important;
+  background: none !important;
+  padding: 0 !important;
+  display: flex !important;
+  gap: 6px !important;
+  align-items: stretch !important;
+}
+.farm-actionbar .farm-big,
+.farm-actionbar .farm-big2 {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  height: 56px !important;
+  padding: 2px !important;
+  font-size: 11px !important;
+  line-height: 1.15 !important;
+  border-radius: 16px !important;
+  white-space: normal !important;
+  overflow: hidden !important;
+}
+.farm-scene .farm-toolbar { bottom: 72px !important; top: auto !important; }
+
 /* field texture: soft sun and shade across the grass, fine grain, darker rim */
 .farm-ground::before {
   content: "";
