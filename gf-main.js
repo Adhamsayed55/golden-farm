@@ -17975,8 +17975,6 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     (0, import_react2.useEffect)(() => { const isL = () => window.innerWidth > window.innerHeight && window.innerHeight < 560; window.__gfLand = isL(); const h = () => { const l = isL(); if (l !== window.__gfLand) { window.__gfLand = l; setView(gfHome()); } }; window.addEventListener("resize", h); window.addEventListener("orientationchange", h); return () => { window.removeEventListener("resize", h); window.removeEventListener("orientationchange", h); }; }, []);
     const ptrs = (0, import_react2.useRef)(/* @__PURE__ */ new Map());
     const pinch0 = (0, import_react2.useRef)(null);
-    const panV = (0, import_react2.useRef)({ x: 0, y: 0 });
-    const panRaf = (0, import_react2.useRef)(0);
     const clampView = (v, w, h) => {
       const zoom = Math.min(3.5, Math.max(1, v.zoom));
       const mx2 = (zoom - 1) * w * 0.6, my = (zoom - 1) * h * 0.6;
@@ -17989,13 +17987,11 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       setView(clampView({ zoom: z22, px: mx2 - (mx2 - v.px) * k, py: my - (my - v.py) * k }, w, h));
     };
     const camStart = (e6) => {
-      glideStop();
-      panV.current = { x: 0, y: 0 };
       ptrs.current.set(e6.pointerId, { x: e6.clientX, y: e6.clientY });
       if (ptrs.current.size === 2) {
         const [a1, b1] = [...ptrs.current.values()];
         const r = e6.currentTarget.getBoundingClientRect();
-        pinch0.current = { d: Math.hypot(a1.x - b1.x, a1.y - b1.y), zoom: viewLive.current.zoom, mx: (a1.x + b1.x) / 2 - r.left - r.width / 2, my: (a1.y + b1.y) / 2 - r.top - r.height / 2, a: Math.atan2(b1.y - a1.y, b1.x - a1.x) };
+        pinch0.current = { d: Math.hypot(a1.x - b1.x, a1.y - b1.y), zoom: viewLive.current.zoom, mx: (a1.x + b1.x) / 2 - r.left - r.width / 2, my: (a1.y + b1.y) / 2 - r.top - r.height / 2 };
         dragMovedRef.current = true;
       }
     };
@@ -18012,19 +18008,6 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         const mx2 = (a1.x + b1.x) / 2 - r.left - w / 2, my = (a1.y + b1.y) / 2 - r.top - h / 2;
         dragMovedRef.current = true;
         zoomAt(pinch0.current.zoom * (d / Math.max(10, pinch0.current.d)), mx2, my, w, h);
-        {
-          const ang = Math.atan2(b1.y - a1.y, b1.x - a1.x);
-          if (pinch0.current.a !== void 0) {
-            let da = ang - pinch0.current.a;
-            while (da > Math.PI) da -= Math.PI * 2;
-            while (da < -Math.PI) da += Math.PI * 2;
-            const ct2 = camT.current;
-            ct2.rz -= da * 57.29578;
-            if (ct2.rz > 180) ct2.rz -= 360;
-            if (ct2.rz < -180) ct2.rz += 360;
-          }
-          pinch0.current.a = ang;
-        }
         if (pinch0.current.mx !== void 0 && pinch0.current.my !== void 0) {
           const v = viewLive.current;
           const pdx = mx2 - pinch0.current.mx, pdy = my - pinch0.current.my;
@@ -18038,55 +18021,18 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       if (!dragMovedRef.current && Math.abs(dx2) + Math.abs(dy) < 5) return;
       ptrs.current.set(e6.pointerId, { x: e6.clientX, y: e6.clientY });
       dragMovedRef.current = true;
-      const v0 = viewLive.current;
-      const nv = clampView({ zoom: v0.zoom, px: v0.px + dx2, py: v0.py + dy }, w, h);
-      const ax2 = nv.px - v0.px, ay2 = nv.py - v0.py;
-      setView(nv);
-      panV.current = { x: dx2, y: dy };
-      const ox2 = dx2 - ax2, oy2 = dy - ay2;
-      if (Math.abs(ox2) + Math.abs(oy2) > 0.01) {
-        const ct2 = camT.current;
-        ct2.rz -= ox2 * 0.45;
-        if (ct2.rz > 180) ct2.rz -= 360;
-        if (ct2.rz < -180) ct2.rz += 360;
-        ct2.rx = Math.max(32, Math.min(76, ct2.rx + oy2 * 0.25));
-      }
+      const ct2 = camT.current;
+      ct2.rz -= dx2 * 0.5;
+      ct2.rx = Math.max(32, Math.min(76, ct2.rx + dy * 0.3));
+      if (window.innerWidth <= 480) { ct2.rz = Math.max(-42 - 14, Math.min(-42 + 14, ct2.rz)); ct2.rx = Math.max(50, Math.min(66, ct2.rx)); }
     };
     const camEnd = (e6) => {
-      const el = e6 && e6.currentTarget ? e6.currentTarget : null;
       if (e6) ptrs.current.delete(e6.pointerId);
       else ptrs.current.clear();
       if (ptrs.current.size < 2) pinch0.current = null;
-      if (ptrs.current.size === 0) {
-        if (el && Math.abs(panV.current.x) + Math.abs(panV.current.y) > 1.5) glide(el);
-        else panV.current = { x: 0, y: 0 };
-      }
       if (ptrs.current.size === 0 && dragMovedRef.current) setTimeout(() => {
         dragMovedRef.current = false;
       }, 250);
-    };
-    const glideStop = () => {
-      if (panRaf.current) {
-        cancelAnimationFrame(panRaf.current);
-        panRaf.current = 0;
-      }
-    };
-    const glide = (el) => {
-      glideStop();
-      const step = () => {
-        const v0 = viewLive.current;
-        if (Math.abs(panV.current.x) + Math.abs(panV.current.y) < 0.4) {
-          panRaf.current = 0;
-          panV.current = { x: 0, y: 0 };
-          return;
-        }
-        const rr = el.getBoundingClientRect();
-        const nv = clampView({ zoom: v0.zoom, px: v0.px + panV.current.x, py: v0.py + panV.current.y }, rr.width, rr.height);
-        setView(nv);
-        panV.current = { x: panV.current.x * 0.92, y: panV.current.y * 0.92 };
-        panRaf.current = requestAnimationFrame(step);
-      };
-      panRaf.current = requestAnimationFrame(step);
     };
     const camWheel = (e6) => {
       const r = e6.currentTarget.getBoundingClientRect();
