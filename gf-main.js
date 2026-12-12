@@ -14405,6 +14405,9 @@ void main(){
         const _cv = document.querySelector("canvas");
         if (_cv) {
           const _c = _cv.getBoundingClientRect();
+          const _cb = Math.round(_c.bottom);
+          GF_GLOW.style.maskImage = "linear-gradient(to bottom, #000 " + (_cb - 34) + "px, rgba(0,0,0,0) " + _cb + "px)";
+          GF_GLOW.style.webkitMaskImage = GF_GLOW.style.maskImage;
           GF_GLOW.style.clipPath = "inset(" + Math.round(_c.top) + "px " + Math.round(Math.max(0, window.innerWidth - _c.right)) + "px " + Math.round(Math.max(0, window.innerHeight - _c.bottom)) + "px " + Math.round(Math.max(0, _c.left)) + "px)";
         }
       } catch (e) {}
