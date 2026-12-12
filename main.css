@@ -446,6 +446,22 @@ body {
   transform: translate(-50%, -50%) rotateX(var(--rx)) rotateZ(var(--rz)) scale(var(--gs, 1));
   cursor: pointer;
 }
+
+/* field texture: soft sun and shade across the grass, fine grain, darker rim */
+.farm-ground::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(42% 34% at 24% 20%, rgba(226, 242, 190, 0.72) 0%, rgba(226, 242, 190, 0) 72%),
+    radial-gradient(46% 38% at 78% 74%, rgba(48, 80, 36, 0.55) 0%, rgba(48, 80, 36, 0) 74%),
+    radial-gradient(30% 26% at 62% 26%, rgba(44, 74, 34, 0.3) 0%, rgba(44, 74, 34, 0) 76%),
+    radial-gradient(rgba(255, 255, 255, 0.1) 1px, rgba(255, 255, 255, 0) 1.3px) 0 0 / 6px 6px,
+    radial-gradient(rgba(28, 50, 22, 0.14) 1px, rgba(28, 50, 22, 0) 1.3px) 3px 3px / 7px 7px,
+    radial-gradient(126% 96% at 50% 44%, rgba(20, 40, 16, 0) 52%, rgba(20, 40, 16, 0.3) 100%);
+}
 .farm-tile {
   position: absolute;
   width: 72px;
