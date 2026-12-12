@@ -1335,8 +1335,14 @@ body {
 }
 .farm-board-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: 10px;
+}
+.farm-board-actions .farm-nameinput {
+  flex: 1 1 100%;
+  min-width: 0;
+  width: auto;
 }
 .farm-walker img.is-dog {
   height: 48px;
