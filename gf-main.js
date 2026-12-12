@@ -18032,7 +18032,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       const ct2 = camT.current;
       ct2.rz -= dx2 * 0.5;
       ct2.rx = Math.max(32, Math.min(76, ct2.rx + dy * 0.3));
-      if (window.innerWidth <= 480) { ct2.rz = Math.max(-42 - 14, Math.min(-42 + 14, ct2.rz)); ct2.rx = Math.max(50, Math.min(66, ct2.rx)); }
+      if (window.innerWidth <= 480) { ct2.rx = Math.max(50, Math.min(66, ct2.rx)); }
       rotV.current = { x: dx2, y: dy };
     };
     const camEnd = (e6) => {
@@ -18062,7 +18062,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         const ct2 = camT.current;
         ct2.rz -= k.x * 0.5;
         ct2.rx = Math.max(32, Math.min(76, ct2.rx + k.y * 0.3));
-        if (window.innerWidth <= 480) { ct2.rz = Math.max(-42 - 14, Math.min(-42 + 14, ct2.rz)); ct2.rx = Math.max(50, Math.min(66, ct2.rx)); }
+        if (window.innerWidth <= 480) { ct2.rx = Math.max(50, Math.min(66, ct2.rx)); }
         rotV.current = { x: k.x * 0.9, y: k.y * 0.9 };
         rotRaf.current = requestAnimationFrame(step);
       };
