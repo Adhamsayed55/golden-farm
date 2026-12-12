@@ -15271,6 +15271,40 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         }
         pr2.lift(st6, gz);
       }
+      // YARD_MID: دنيا زيادة في وسط الحوش
+      for (let i = 0; i < 26; i++) {
+        const a2 = hash(i, 701) * Math.PI * 2, rr = 0.1 + hash(i, 702) * 0.42;
+        const x = Math.cos(a2) * rr * gw2 / 2, y = Math.sin(a2) * rr * gh / 2;
+        const gx2 = x + hx2, gy = y + hy;
+        if (gx2 > 96 && gx2 < 124 + p.cols * 96 && gy > 10 && gy < 30 + (Math.floor(p.plots / p.cols) + 1) * 96) continue;
+        const gz = terrainH(x, y, hx2, hy);
+        const st7 = pr2.data.length;
+        const k3 = i % 4;
+        if (k3 === 0) {
+          const s3 = 0.9 + hash(i, 703) * 0.3;
+          pr2.box(x, y, gz, 30 * s3, 16 * s3, 7 * s3, [0.55, 0.39, 0.23], [0.46, 0.32, 0.19]);
+          for (const sx of [-11, 11]) {
+            pr2.prism(x + sx * s3, y + 9.5 * s3, gz, 8 * s3, 8 * s3, 2.6 * s3, 10, [0.32, 0.24, 0.15], 0);
+            pr2.prism(x + sx * s3, y - 9.5 * s3, gz, 8 * s3, 8 * s3, 2.6 * s3, 10, [0.32, 0.24, 0.15], 0);
+          }
+          pr2.box(x - 20 * s3, y, gz + 2 * s3, 14 * s3, 3 * s3, 3 * s3, [0.42, 0.3, 0.18], [0.36, 0.25, 0.15]);
+        } else if (k3 === 1) {
+          const s3 = 0.85 + hash(i, 704) * 0.3;
+          for (let q = 0; q < 4; q++) {
+            pr2.box(x + (q % 2 ? 6 : -6) * s3, y + (q < 2 ? -5 : 5) * s3, gz + (q < 2 ? 0 : 8) * s3, 12 * s3, 9 * s3, 8 * s3, [0.78, 0.7, 0.52], [0.66, 0.58, 0.42]);
+          }
+        } else if (k3 === 2) {
+          const s3 = 0.9 + hash(i, 705) * 0.3;
+          pr2.prism(x, y, gz, 20 * s3, 20 * s3, 5 * s3, 12, [0.85, 0.73, 0.4], 0);
+          pr2.prism(x, y, gz + 5 * s3, 14 * s3, 14 * s3, 4 * s3, 12, [0.9, 0.79, 0.46], 0);
+          pr2.prism(x, y, gz + 9 * s3, 7 * s3, 7 * s3, 3 * s3, 12, [0.82, 0.7, 0.38], 0);
+        } else {
+          for (const [dx2, dy] of [[-14, -14], [14, -14], [-14, 14]]) pr2.box(x + dx2, y + dy, gz, 3, 3, 16, [0.5, 0.36, 0.22], [0.42, 0.3, 0.18]);
+          pr2.box(x, y - 14, gz + 11, 31, 2.4, 3, [0.55, 0.4, 0.24], [0.46, 0.33, 0.2]);
+          pr2.box(x - 14, y, gz + 11, 2.4, 31, 3, [0.55, 0.4, 0.24], [0.46, 0.33, 0.2]);
+        }
+        pr2.lift(st7, gz);
+      }
       }
     }
     if (p.weather === "rain") {
