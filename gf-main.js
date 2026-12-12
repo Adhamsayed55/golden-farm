@@ -16066,7 +16066,9 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         m.box(lx, ly, 0, 3.8, 3.8, sp2.leg + 2.1, legCol, legCol);
         m.box(lx, ly, 0, 4.6, 4.6, 1.5, sh(legCol, 0.72), sh(legCol, 0.66));
       }
-      m.box(x, y, z3, sp2.l, sp2.w, sp2.h * sq, bodyCol, sh(bodyCol, 0.85));
+      m.box(x, y, z3, sp2.l * 0.9, sp2.w * 0.84, sp2.h * sq * 0.3, bodyCol, sh(bodyCol, 0.85));
+      m.box(x, y, z3 + sp2.h * sq * 0.26, sp2.l, sp2.w, sp2.h * sq * 0.46, bodyCol, sh(bodyCol, 0.88));
+      m.box(x, y, z3 + sp2.h * sq * 0.68, sp2.l * 0.9, sp2.w * 0.84, sp2.h * sq * 0.34, sh(bodyCol, 1.04), sh(bodyCol, 0.92));
       if (!sp2.patch) m.box(x - 2 * f, y, z3 + sp2.h * sq - 0.2, sp2.l * 0.46, sp2.w * 0.62, 0.9, sh(bodyCol, 1.22), sh(bodyCol, 1.18));
       if (sp2.patch) m.box(x - 3 * f, y, z3 + sp2.h - 0.2, 8, sp2.w * 0.7, 1, sp2.patch, sp2.patch);
       const hz = z3 + sp2.h * sq * 0.08 + (sp2.neck ?? 0) + headLag - 1.4;
