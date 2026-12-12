@@ -15819,14 +15819,16 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
           m.box(tx2 + ox * r * 0.62, ty2 + oy * r * 0.62, z02 + hh + dz * r, cw, cw, r * (0.95 + cs * 0.35), gTop, gSide, 1.1 + k * 0.15);
         }
         if (ripe) {
-          const nf = c.crop === "mango" ? 5 : c.crop === "grapes" ? 4 : 8;
-          const fs = c.crop === "mango" ? 7 : c.crop === "grapes" ? 3.2 : 4.6;
+          const nf = c.crop === "mango" ? 6 : c.crop === "grapes" ? 5 : 9;
+          const fs = c.crop === "mango" ? 8 : c.crop === "grapes" ? 3.6 : 5.4;
           for (let k = 0; k < nf; k++) {
-            const a2 = k * 2.399 + c.i * 0.7, rr = r * (0.55 + hash(k, c.i + 3) * 0.5);
+            const a2 = k * 2.399 + c.i * 0.7, rr = r * (0.42 + hash(k, c.i + 3) * 0.42);
             const fx = tx2 + Math.cos(a2) * rr, fy = ty2 + Math.sin(a2) * rr;
-            const fz = z02 + hh + (hash(k + 9, c.i) - 0.35) * r * 0.9;
-            if (c.crop === "grapes") { for (let q = 0; q < 3; q++) m.box(fx + (q - 1) * 1.9, fy + (q % 2) * 1.4, fz - q * fs * 1.15, fs, fs, fs, fr, sh(fr, 0.85), 1.1); }
-            else m.box(fx, fy, fz, fs, fs, fs, fr, sh(fr, 0.82), 1.2);
+            const fz = z02 + hh + r * (0.72 + hash(k + 9, c.i) * 0.34);
+            if (c.crop === "grapes") {
+              const gx = tx2 + Math.cos(a2) * r * 0.92, gy = ty2 + Math.sin(a2) * r * 0.92;
+              for (let q = 0; q < 3; q++) m.box(gx + (q - 1) * 2.1, gy + (q % 2) * 1.5, z02 + hh + r * 0.62 - q * fs * 1.2, fs, fs, fs, fr, sh(fr, 0.85), 1.1);
+            } else m.box(fx, fy, fz, fs, fs, fs, fr, sh(fr, 0.82), 1.2);
           }
         }
       } else if (c.crop === "molokhia") {
