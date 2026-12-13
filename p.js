@@ -14278,7 +14278,7 @@ void main(){
   p = vec3(p.x * cz - p.y * sz, p.x * sz + p.y * cz, p.z);
   float cx = cos(uRx); float sx = sin(uRx);
   p = vec3(p.x, p.y * cx - p.z * sx, p.y * sx + p.z * cx);
-  float f = uPersp / (uPersp - p.z);
+  float f = uPersp / max(90.0, uPersp - p.z);
   vec2 s = p.xy * f + uPan;
   vSC = uLightVP * vec4(p, 1.0);
   gl_Position = vec4(s.x / (uView.x * 0.5), -s.y / (uView.y * 0.5), -p.z / 3000.0, 1.0);
