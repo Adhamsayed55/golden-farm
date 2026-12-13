@@ -15191,10 +15191,12 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       post(-hx2, y);
       post(hx2, y);
     }
-    pr2.box(0, -hy, 14, gw2, 3, 3, rail, rail);
-    pr2.box(0, hy, 14, gw2, 3, 3, rail, rail);
-    pr2.box(-hx2, 0, 14, 3, gh, 3, rail, rail);
-    pr2.box(hx2, 0, 14, 3, gh, 3, rail, rail);
+    for (const rz of [6.5, 13, 19.5]) {
+      pr2.box(0, -hy, rz, gw2, 4.6, 4.6, rail, rail);
+      pr2.box(0, hy, rz, gw2, 4.6, 4.6, rail, rail);
+      pr2.box(-hx2, 0, rz, 4.6, gh, 4.6, rail, rail);
+      pr2.box(hx2, 0, rz, 4.6, gh, 4.6, rail, rail);
+    }
     const nPalms = 8 + p.tier * 3;
     for (let i = 0; i < nPalms; i++) {
       const side = i % 4;
