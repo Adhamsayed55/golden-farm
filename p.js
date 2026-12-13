@@ -14266,9 +14266,7 @@ void main(){
   vec3 q = aPos;
   float sw = aSway * (1.0 - uContact);
   float hgt = clamp(aPos.z / 26.0, 0.0, 1.3);
-  float gwv = sin((aPos.x * 0.010 + aPos.y * 0.0075) - uTime * 0.62);
-  float gpk = max(0.0, gwv); gpk = gpk * gpk;
-  float gust = 0.5 + 0.3 * sin(uTime * 0.37 + aPos.x * 0.010 + aPos.y * 0.008) + 1.25 * gpk;
+  float gust = 0.58 + 0.42 * sin(uTime * 0.37 + aPos.x * 0.010 + aPos.y * 0.008);
   float wv1 = sin(uTime * 1.55 + aPos.x * 0.045 + aPos.y * 0.035);
   float wv2 = sin(uTime * 3.1 + aPos.x * 0.12 + aPos.y * 0.08) * 0.34;
   float amp = sw * (wv1 + wv2) * gust * hgt;
@@ -14450,9 +14448,7 @@ uniform mat4 uLightVP; uniform float uGs; uniform float uRz; uniform float uRx; 
 void main(){
   vec3 q = aPos;
   float hgt2 = clamp(aPos.z / 26.0, 0.0, 1.3);
-  float gwv2 = sin((aPos.x * 0.010 + aPos.y * 0.0075) - uTime * 0.62);
-  float gpk2 = max(0.0, gwv2); gpk2 = gpk2 * gpk2;
-  float gust2 = 0.5 + 0.3 * sin(uTime * 0.37 + aPos.x * 0.010 + aPos.y * 0.008) + 1.25 * gpk2;
+  float gust2 = 0.58 + 0.42 * sin(uTime * 0.37 + aPos.x * 0.010 + aPos.y * 0.008);
   float wv12 = sin(uTime * 1.55 + aPos.x * 0.045 + aPos.y * 0.035);
   float wv22 = sin(uTime * 3.1 + aPos.x * 0.12 + aPos.y * 0.08) * 0.34;
   float amp2 = aSway * (wv12 + wv22) * gust2 * hgt2;
@@ -14689,9 +14685,13 @@ void main(){ gl_FragColor = vec4(1.0); }`;
       const worn = Math.min(1, Math.max(0, 0.56 + (n1 - 0.5) * 0.34 + (n3 - 0.5) * 0.2));
       const edge = Math.min(1, Math.max(0, 1 - Math.max(0, dd2) / 30));
       const k = Math.min(1, worn + edge * 0.3);
-      r = r * (1 - k) + 0.44 * k;
-      g = g * (1 - k) + 0.34 * k;
-      b = b * (1 - k) + 0.22 * k;
+      const er = 0.545 + (n1 - 0.5) * 0.15 + (n2 - 0.5) * 0.07;
+      const eg = 0.365 + (n1 - 0.5) * 0.11 + (n2 - 0.5) * 0.055;
+      const eb = 0.215 + (n1 - 0.5) * 0.07 + (n2 - 0.5) * 0.045;
+      const kk = Math.min(1, Math.max(0, k * 0.94 + (n2 - 0.5) * 0.18));
+      r = r * (1 - kk) + er * kk;
+      g = g * (1 - kk) + eg * kk;
+      b = b * (1 - kk) + eb * kk;
     }
     const sc2 = seasonTint([r, g, b], SEASON_NOW);
     if (!WET_NOW) return sc2;
