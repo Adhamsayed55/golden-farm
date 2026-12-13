@@ -14266,7 +14266,9 @@ void main(){
   vec3 q = aPos;
   float sw = aSway * (1.0 - uContact);
   float hgt = clamp(aPos.z / 26.0, 0.0, 1.3);
-  float gust = 0.58 + 0.42 * sin(uTime * 0.37 + aPos.x * 0.010 + aPos.y * 0.008);
+  float gwv = sin((aPos.x * 0.010 + aPos.y * 0.0075) - uTime * 0.62);
+  float gpk = max(0.0, gwv); gpk = gpk * gpk;
+  float gust = 0.5 + 0.3 * sin(uTime * 0.37 + aPos.x * 0.010 + aPos.y * 0.008) + 1.25 * gpk;
   float wv1 = sin(uTime * 1.55 + aPos.x * 0.045 + aPos.y * 0.035);
   float wv2 = sin(uTime * 3.1 + aPos.x * 0.12 + aPos.y * 0.08) * 0.34;
   float amp = sw * (wv1 + wv2) * gust * hgt;
@@ -14448,7 +14450,9 @@ uniform mat4 uLightVP; uniform float uGs; uniform float uRz; uniform float uRx; 
 void main(){
   vec3 q = aPos;
   float hgt2 = clamp(aPos.z / 26.0, 0.0, 1.3);
-  float gust2 = 0.58 + 0.42 * sin(uTime * 0.37 + aPos.x * 0.010 + aPos.y * 0.008);
+  float gwv2 = sin((aPos.x * 0.010 + aPos.y * 0.0075) - uTime * 0.62);
+  float gpk2 = max(0.0, gwv2); gpk2 = gpk2 * gpk2;
+  float gust2 = 0.5 + 0.3 * sin(uTime * 0.37 + aPos.x * 0.010 + aPos.y * 0.008) + 1.25 * gpk2;
   float wv12 = sin(uTime * 1.55 + aPos.x * 0.045 + aPos.y * 0.035);
   float wv22 = sin(uTime * 3.1 + aPos.x * 0.12 + aPos.y * 0.08) * 0.34;
   float amp2 = aSway * (wv12 + wv22) * gust2 * hgt2;
@@ -16147,7 +16151,8 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
           tomato: [2.0, 1.0, 1.15, 4, 0, [1, 1, 1]],
           strawberry: [0.42, 1.6, 1.0, 6, 0, [1.1, 0.96, 0.96]],
           potato: [0.4, 1.3, 0.8, 0, 0, [0.78, 0.9, 0.78]],
-          eggplant: [1.6, 1.15, 2.3, 2, 0, [0.8, 0.95, 0.82]]
+          eggplant: [1.6, 1.15, 2.3, 2, 0, [0.8, 0.95, 0.82]],
+          cotton: [1.5, 1.05, 1.0, 0, 0, [1.08, 1.08, 1.06]]
         };
         const lk = CL[c.crop] || [1, 1, 1, 2, 0, [1, 1, 1]];
         const bh = lk[0], bw = lk[1], fsz = lk[2], fcnt = lk[3], bladed = lk[4];
