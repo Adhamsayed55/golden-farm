@@ -16032,7 +16032,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     eggplant: [0.3, 0.13, 0.36],
     molokhia: [0.24, 0.55, 0.2]
   };
-  function crops(p) { try { window.__gfPhase = "crops"; } catch (e) {} try { if (/cropdemo/.test(location.search) && !window.__gfCropDemo) { window.__gfCropDemo = 1; const ids = Object.keys(FRUIT); const nP = Math.max(1, (p.plots | 0) || 9); p.crops = []; for (let i = 0; i < nP; i++) p.crops.push({ i: i, crop: ids[i % ids.length], st: 2, prog: 1 }); } } catch (e) {}
+  function crops(p) { try { window.__gfPhase = "crops"; } catch (e) {}
     const m = new Mesh();
     const hx2 = p.gw / 2, hy = p.gh / 2;
     for (const c of p.crops) {
@@ -17079,7 +17079,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         try { window.__gfBoxes = window.__gfParts || null; } catch (e) {}
         keys.structs = ks;
       }
-      const kc2 = `${kf}|` + p.crops.map((c) => `${c.i}:${c.st}:${c.crop}:${Math.floor(c.prog * 20)}`).join(",");
+      try { if (/cropdemo/.test(location.search)) { const ids = Object.keys(FRUIT); const nP = Math.max(1, (p.plots | 0) || 9); p.crops = []; for (let i = 0; i < nP; i++) p.crops.push({ i: i, crop: ids[i % ids.length], st: 2, prog: 1 }); } } catch (e) {} const kc2 = `${kf}|` + p.crops.map((c) => `${c.i}:${c.st}:${c.crop}:${Math.floor(c.prog * 20)}`).join(",");
       if (kc2 !== keys.crops) {
         counts.crops = upload(bufs.crops, crops(p), g.DYNAMIC_DRAW);
         keys.crops = kc2;
