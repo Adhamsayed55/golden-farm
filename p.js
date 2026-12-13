@@ -15571,15 +15571,8 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       m.box(wx + 35, wy, 30, 8, 8, 38, WOOD, [0.5, 0.36, 0.22]);
       m.box(wx, wy, 64, 70, 4.5, 4.5, [0.44, 0.3, 0.18], [0.38, 0.25, 0.15]);
       roofX(m, wx, wy, 68, 84, 48, 18, [0.47, 0.27, 0.16]);
-            { // ridge cap, eave boards, stone chimney: house shape reads at default zoom
-              const RC = [0.28, 0.16, 0.09], RCL = [0.6, 0.37, 0.22];
-              m.box(wx, wy, 84.4, 88, 7.8, 3.6, RCL, RC);
-              m.box(wx, wy - 24.8, 66.2, 86, 3.4, 2.9, RCL, RC);
-              m.box(wx, wy + 24.8, 66.2, 86, 3.4, 2.9, RCL, RC);
-              m.box(wx - 42.6, wy, 66.2, 3.4, 48, 2.9, RCL, RC);
-              m.box(wx + 42.6, wy, 66.2, 3.4, 48, 2.9, RCL, RC);
-              m.box(wx - 12, wy - 8, 30, 11, 11, 80, [0.72, 0.7, 0.66], [0.58, 0.56, 0.52]);
-              m.box(wx - 12, wy - 8, 110, 14, 14, 4, [0.78, 0.76, 0.71], [0.6, 0.58, 0.54]);
+            { // PROBE
+              m.box(wx - 20, wy - 14, 68, 13, 13, 55, [0, 1, 0], [0, 1, 0]);
             }
       m.box(wx, wy + 17, 46, 2.2, 2.2, 20, [0.8, 0.75, 0.6], [0.74, 0.7, 0.55]);
       m.box(wx, wy + 17, 35, 13, 13, 12, [0.99, 0.87, 0.56], [0.9, 0.76, 0.45]);
