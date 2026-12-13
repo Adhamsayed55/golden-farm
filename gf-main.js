@@ -16304,6 +16304,42 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         m.box(x + (sp2.l * 0.42 + 1.5 * sp2.l * 0.085) * f, y, nb + 3 * sp2.h * 0.21, sp2.l * 0.34, Math.max(3, sp2.w * 0.2), sp2.h * 0.16, [0.2, 0.13, 0.09], [0.16, 0.1, 0.07]);
         m.box(x - (sp2.l / 2 + 2) * f, y, z3 + sp2.h * 0.85, 3.5, 3, sp2.h * 0.95, [0.2, 0.14, 0.1], [0.16, 0.11, 0.08]);
       }
+      if (a.kind === "goat") {
+        const hornC = [0.42, 0.36, 0.28], hornD = sh(hornC, 0.8);
+        m.box(hxp - 1, y + 2.6, hz + Math.max(4, sp2.h * 0.5) + 2, 2.2, 1.8, 3.4, hornC, hornD);
+        m.box(hxp - 3.6, y + 2.6, hz + Math.max(4, sp2.h * 0.5) + 4.6, 3.6, 1.6, 1.6, hornC, hornD);
+        m.box(hxp - 1, y - 2.6, hz + Math.max(4, sp2.h * 0.5) + 2, 2.2, 1.8, 3.4, hornC, hornD);
+        m.box(hxp - 3.6, y - 2.6, hz + Math.max(4, sp2.h * 0.5) + 4.6, 3.6, 1.6, 1.6, hornC, hornD);
+        m.box(hxp + 0.6, y, hz - 3.6, 2.6, 3.2, 4.6, sh(headCol, 0.86), sh(headCol, 0.76));
+        m.box(hxp - 1.6, y + 3.6, hz + 1.6, 3.2, 1.2, 2.2, sh(headCol, 0.9), sh(headCol, 0.8));
+        m.box(hxp - 1.6, y - 3.6, hz + 1.6, 3.2, 1.2, 2.2, sh(headCol, 0.9), sh(headCol, 0.8));
+      }
+      if (a.kind === "sheep") {
+        m.box(hxp - 1, y + 3.8, hz + 1.2, 3.4, 1.4, 2.4, sh(headCol, 1.15), sh(headCol, 1.0));
+        m.box(hxp - 1, y - 3.8, hz + 1.2, 3.4, 1.4, 2.4, sh(headCol, 1.15), sh(headCol, 1.0));
+        const tailC = sh(bodyCol, 0.96), tailD = sh(bodyCol, 0.86);
+        m.box(x - (sp2.l / 2 + 1.2) * f, y, z3 + sp2.h * 0.55, 3.2, 3, 3.4, tailC, tailD);
+        m.box(x - (sp2.l / 2 + 2.7) * f, y, z3 + sp2.h * 0.82, 2.6, 2.4, 2.6, tailC, tailD);
+      }
+      if (a.kind === "chicken" || a.kind === "turkey") {
+        const combC = [0.85, 0.15, 0.12];
+        m.box(hxp + 1, y, hz + Math.max(4.5, sp2.h * 0.5) + 2.4, 2.4, 1.6, 2.6, combC, combC);
+        m.box(hxp - 0.6, y, hz + Math.max(4.5, sp2.h * 0.5) + 4.2, 1.6, 1.4, 1.6, combC, combC);
+        const tcol = a.kind === "turkey" ? [0.5, 0.33, 0.18] : sh(bodyCol, 0.9);
+        m.box(x - (sp2.l / 2 + 1.6) * f, y, z3 + sp2.h * 0.9, 3.4, 2.6, 4.6, tcol, sh(tcol, 0.85));
+        m.box(x - (sp2.l / 2 + 3.2) * f, y, z3 + sp2.h * 1.25, 2.6, 2, 3.2, tcol, sh(tcol, 0.8));
+      }
+      if (a.kind === "cow") {
+        const udC = [0.92, 0.66, 0.66], udD = [0.86, 0.58, 0.58];
+        m.box(x - 2, y + 2.4, z3 - 4.4, 2.2, 1.6, 2.2, udC, udD);
+        m.box(x - 2, y - 2.4, z3 - 4.4, 2.2, 1.6, 2.2, udC, udD);
+        m.box(hxp - 1.4, y + 3.8, hz + 1.4, 3.4, 1.4, 2.6, sh(headCol, 0.95), sh(headCol, 0.85));
+        m.box(hxp - 1.4, y - 3.8, hz + 1.4, 3.4, 1.4, 2.6, sh(headCol, 0.95), sh(headCol, 0.85));
+      }
+      if (a.kind === "horse") {
+        m.box(hxp - 2.6, y + 2.2, hz + Math.max(4, sp2.h * 0.42) + 1.8, 1.8, 1.6, 4.4, sp2.head, sh(sp2.head, 0.85));
+        m.box(hxp - 2.6, y - 2.2, hz + Math.max(4, sp2.h * 0.42) + 1.8, 1.8, 1.6, 4.4, sp2.head, sh(sp2.head, 0.85));
+      }
       rotRange(m.data, startIdx, x, y, yaw);
     });
     {
