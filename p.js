@@ -14315,7 +14315,9 @@ void main(){
   float g1 = fract(sin(dot(floor(vWP * 0.55), vec2(12.9898, 78.233))) * 43758.5453);
   float g2 = fract(sin(dot(floor(vWP * 0.16), vec2(39.3468, 11.135))) * 24634.6345);
   float g3 = fract(sin(dot(floor(vWP * 2.1), vec2(7.13, 91.7))) * 17453.13);
-  vec3 c = vCol * mix(1.0, 0.88 + g1 * 0.14 + g2 * 0.16 + g3 * 0.06, uGrain);
+  float gb = sin(vWP.x * 0.0135 + 1.7) * sin(vWP.y * 0.0115 + 0.6) + 0.5 * sin((vWP.x + vWP.y) * 0.0061 - 2.2);
+  float gm = mix(0.35, 1.0, abs(vNor.z));
+  vec3 c = vCol * mix(1.0, 0.88 + g1 * 0.14 + g2 * 0.16 + g3 * 0.06, uGrain) * (1.0 + gb * 0.062 * uGrain * gm);
   if (uShadowOn > 0.5 && uWater < 0.5) {
     vec3 sc = vSC.xyz / max(vSC.w, 0.0001) * 0.5 + 0.5;
     float lit = 1.0;
