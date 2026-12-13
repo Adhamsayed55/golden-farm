@@ -14694,10 +14694,9 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     return [sc2[0] * 0.74, sc2[1] * 0.77, sc2[2] * 0.85];
   };
   var SUN_KEYS = [
-    { p: 0, el: 0.5, az: 0.4, col: [1, 0.52, 0.3], sky: [0.86, 0.52, 0.6], gnd: [0.34, 0.27, 0.29], amb: 0.46 },
-    { p: 0.18, el: 0.52, az: 1.2, col: [1, 0.55, 0.28], sky: [0.94, 0.58, 0.62], gnd: [0.37, 0.28, 0.3], amb: 0.5 },
-    { p: 0.24, el: 0.62, az: 1.8, col: [1, 0.64, 0.36], sky: [0.95, 0.68, 0.62], gnd: [0.41, 0.31, 0.3], amb: 0.58 },
-    { p: 0.3, el: 0.78, az: 2.4, col: [1, 0.84, 0.58], sky: [0.76, 0.74, 0.94], gnd: [0.44, 0.35, 0.29], amb: 0.7 },
+    { p: 0, el: 0.55, az: 0.5, col: [1, 0.78, 0.56], sky: [0.5, 0.62, 0.88], gnd: [0.3, 0.29, 0.26], amb: 0.48 },
+    { p: 0.18, el: 0.9, az: 1.5, col: [1, 0.7, 0.46], sky: [0.74, 0.68, 0.86], gnd: [0.45, 0.35, 0.27], amb: 0.54 },
+    { p: 0.3, el: 0.82, az: 2.4, col: [1, 0.9, 0.7], sky: [0.62, 0.78, 0.99], gnd: [0.44, 0.36, 0.28], amb: 0.7 },
     { p: 0.42, el: 0.6, az: 3.2, col: [1, 0.98, 0.92], sky: [0.58, 0.78, 1], gnd: [0.39, 0.35, 0.28], amb: 0.84 },
     { p: 0.5, el: 0.33, az: 3.9, col: [1, 1, 0.97], sky: [0.57, 0.78, 1], gnd: [0.38, 0.34, 0.27], amb: 0.9 },
     { p: 0.56, el: 0.22, az: 4.2, col: [1, 0.95, 0.8], sky: [0.66, 0.78, 0.96], gnd: [0.4, 0.33, 0.26], amb: 0.8 },
@@ -14706,8 +14705,8 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     { p: 0.78, el: -0.12, az: 5.6, col: [0.78, 0.84, 1], sky: [0.26, 0.33, 0.6], gnd: [0.24, 0.27, 0.36], amb: 0.6 },
     { p: 0.9, el: -0.08, az: 6.1, col: [0.76, 0.82, 1], sky: [0.24, 0.31, 0.58], gnd: [0.23, 0.26, 0.35], amb: 0.56 },
     { p: 0.95, el: 0.2, az: 0.2, col: [1, 0.58, 0.4], sky: [0.56, 0.5, 0.66], gnd: [0.32, 0.26, 0.25], amb: 0.42 },
-    { p: 1, el: 0.5, az: 0.4, col: [1, 0.52, 0.3], sky: [0.86, 0.52, 0.6], gnd: [0.34, 0.27, 0.29], amb: 0.46 }
-  ];;;;
+    { p: 1, el: 0.55, az: 0.5, col: [1, 0.78, 0.56], sky: [0.5, 0.62, 0.88], gnd: [0.3, 0.29, 0.26], amb: 0.48 }
+  ];;;
   var skyFxEl = null, skyFxSun = null, skyFxStars = null, skyFxRain = null, skyFxCloud = null, skyFxHeat = null, skyFxGold = null, skyFxMoon = null, skyFxDrift = null, skyFxKey = "";
   var STAR_LAYERS = (() => {
     const out = [];
@@ -15424,18 +15423,6 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         cone(pr2, x, y, 40 * s2, 15 * s2, 30 * s2, 7, [0.24, 0.45 + hash(i, 835) * 0.1, 0.25], 3 * s2);
         pr2.lift(st4, HZ(x, y));
       }
-      try {
-        let hmin = 1e9, hmax = -1e9, rmin = 1e9, rmax = -1e9;
-        for (let i = 0; i < 340; i++) {
-          const a = i / 340 * Math.PI * 2 + hash(i, 811) * 0.05;
-          const rr = 1200 + hash(i, 812) * 480;
-          const x = Math.cos(a) * rr, y = Math.sin(a) * rr;
-          const h = HZ(x, y);
-          if (h < hmin) hmin = h; if (h > hmax) hmax = h;
-          if (rr < rmin) rmin = rr; if (rr > rmax) rmax = rr;
-        }
-        window.__gfDiag = { reach: REACH, verts: pr2.data.length, hmin: Math.round(hmin), hmax: Math.round(hmax), rmin: Math.round(rmin), rmax: Math.round(rmax), hx2: Math.round(hx2), hy: Math.round(hy) };
-      } catch (e) { window.__gfDiag = { err: String(e).slice(0, 60) }; }
       for (let i = 0; i < 44; i++) {
         const a = i / 44 * Math.PI * 2 + 0.15;
         const rr = 2280 + hash(i, 841) * 120;
@@ -16155,17 +16142,39 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
           m.box(cx2 + a * 22, cy + b * 22, z02 + 1, s22, s22 * 1.2, s22, ripe ? fr : [0.3, 0.55, 0.3], ripe ? sh(fr, 0.8) : [0.25, 0.45, 0.25]);
         }
       } else {
+        const CL = {
+          tomato: [1.3, 1.0, 1.0, 3, 0, [1, 1, 1]],
+          strawberry: [0.5, 1.45, 0.85, 4, 0, [1.06, 0.98, 0.98]],
+          potato: [0.55, 1.25, 0.8, 0, 0, [0.84, 0.94, 0.84]],
+          onion: [1.15, 0.8, 0.9, 1, 1, [1.2, 1.16, 0.84]],
+          carrot: [0.65, 1.15, 0.85, 1, 0, [1, 1.06, 0.88]],
+          eggplant: [1.15, 1.1, 1.75, 1, 0, [0.88, 1, 0.9]],
+          beans: [1.45, 0.78, 0.75, 3, 1, [0.95, 1.06, 0.95]],
+          peas: [1.35, 0.85, 0.7, 3, 1, [1, 1.06, 0.94]],
+          cotton: [1.2, 1.05, 0.9, 0, 0, [1.06, 1.06, 1.04]]
+        };
+        const lk = CL[c.crop] || [1, 1, 1, 2, 0, [1, 1, 1]];
+        const bh = lk[0], bw = lk[1], fsz = lk[2], fcnt = lk[3], bladed = lk[4];
+        const tint = lk[5];
+        const gT = [greenA[0] * tint[0], greenA[1] * tint[1], greenA[2] * tint[2]];
         for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
-          const s22 = 6 + pr2 * 8;
-          if (c.crop === "tomato") m.box(cx2 + a * 22, cy + b * 22 - 5, z02, 1.2, 1.2, 8 + pr2 * 12, WOOD, WOOD);
+          const s22 = (6 + pr2 * 8) * bw;
+          const bx = cx2 + a * 22, by = cy + b * 22;
+          const bh2 = (4 + pr2 * 10) * bh;
+          if (c.crop === "tomato" || bladed) m.box(bx, by - 5, z02, 1.2, 1.2, (8 + pr2 * 12) * bh, WOOD, WOOD);
           if (c.crop === "cotton" && ripe) {
-            m.box(cx2 + a * 22 + 3, cy + b * 22, z02 + 10, 5, 5, 5, WHITE, WHITE, 1.2);
-            m.box(cx2 + a * 22 - 3, cy + b * 22 + 3, z02 + 7, 5, 5, 5, WHITE, WHITE, 1.2);
+            m.box(bx + 3, by, z02 + 10, 5, 5, 5, WHITE, WHITE, 1.2);
+            m.box(bx - 3, by + 3, z02 + 7, 5, 5, 5, WHITE, WHITE, 1.2);
           }
-          m.box(cx2 + a * 22, cy + b * 22, z02, s22 * 1.4, s22 * 1.4, 4 + pr2 * 10, greenA, sh(greenA, 0.82), 1.1);
-          if (ripe || pr2 > 0.7 && c.crop !== "potato" && c.crop !== "onion") {
-            m.box(cx2 + a * 22 + 3, cy + b * 22 - 2, z02 + 4 + pr2 * 8, 4.5, 4.5, 4.5, fr, sh(fr, 0.8));
-            m.box(cx2 + a * 22 - 3, cy + b * 22 + 3, z02 + 3 + pr2 * 6, 4, 4, 4, fr, sh(fr, 0.8));
+          m.box(bx, by, z02, s22 * 1.4, s22 * 1.4, bh2, gT, sh(gT, 0.82), 1.1);
+          if (bladed) for (let q = 0; q < 2; q++) m.blade(bx + (q ? 3 : -3), by + (q ? -2 : 3), z02 + 1, 0.7 + q * 1.6 + a * 0.4, (10 + pr2 * 12) * bh, 1.5, gT, 1.4);
+          if (fcnt && (ripe || (pr2 > 0.7 && c.crop !== "potato" && c.crop !== "onion"))) {
+            for (let k = 0; k < fcnt; k++) {
+              const an = k * 2.1 + a * 0.9 + b * 0.7 + c.i * 0.3;
+              const rad = 3.4 + k * 0.6;
+              const fsz2 = (k === 0 ? 4.6 : 3.9) * fsz;
+              m.box(bx + Math.cos(an) * rad, by + Math.sin(an) * rad, z02 + bh2 * (0.45 + (k % 2) * 0.3), fsz2, fsz2, fsz2, fr, sh(fr, 0.8));
+            }
           }
         }
       }
