@@ -14278,11 +14278,11 @@ void main(){
   p = vec3(p.x * cz - p.y * sz, p.x * sz + p.y * cz, p.z);
   float cx = cos(uRx); float sx = sin(uRx);
   p = vec3(p.x, p.y * cx - p.z * sx, p.y * sx + p.z * cx);
-  float f = uPersp / max(90.0, uPersp - p.z);
-  vec2 s = p.xy * f + uPan;
+  float wv = (uPersp - p.z) / uPersp;
+  vec2 s = p.xy + uPan * wv;
   vSC = uLightVP * vec4(p, 1.0);
-  gl_Position = vec4(s.x / (uView.x * 0.5), -s.y / (uView.y * 0.5), -p.z / 3000.0, 1.0);
-  vNDC = gl_Position.xy;
+  gl_Position = vec4(s.x / (uView.x * 0.5), -s.y / (uView.y * 0.5), (-p.z / 3000.0) * wv, wv);
+  vNDC = gl_Position.xy / max(wv, 0.001);
   vec3 n = aNor;
   n = vec3(n.x * cz - n.y * sz, n.x * sz + n.y * cz, n.z);
   n = vec3(n.x, n.y * cx - n.z * sx, n.y * sx + n.z * cx);
