@@ -16330,14 +16330,12 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         m.prism(x + 1.5, y + 1.5, 2.3, rr2 * 0.62, rr2 * 0.45, 0.28, 12, [gcs[0] * 0.7, gcs[1] * 0.72, gcs[2] * 0.7], 0);
       }
       if (a.moving && !a.float) {
-        for (let q = 0; q < 2; q++) {
-          const ph3 = (t * 1.35 + idx * 0.61 + q * 0.5) % 1;
-          const dq = sp2.l * 0.55 + ph3 * 15;
-          const px3 = x - f * dq, py3 = y + Math.sin(ph3 * 6.283) * 3.2;
-          const sz3 = 1.8 + ph3 * 5.2;
-          const gcq = groundCol(px3, py3, 2, hx2, hy);
-          const dc = [Math.min(0.92, gcq[0] * 1.2 + 0.06), Math.min(0.92, gcq[1] * 1.16 + 0.05), Math.min(0.92, gcq[2] * 1.12 + 0.03)];
-          m.box(px3, py3, 1.7, sz3, sz3 * 0.8, sz3 * 0.5, dc, sh(dc, 0.86));
+        for (let q = 0; q < 5; q++) {
+          const ph3 = (t * 1.9 + idx * 0.61 + q * 0.2) % 1;
+          const dq = sp2.l * 0.5 + ph3 * 13 + q * 1.6;
+          const px3 = x - f * dq, py3 = y + Math.sin(ph3 * 6.283 + q) * (2.4 + q * 0.5);
+          const sz3 = 1.1 + ph3 * 1.6 + (q % 2) * 0.4;
+          m.box(px3, py3, 1.9 + ph3 * 3.4, sz3, sz3 * 0.9, sz3 * 0.8, [0.82, 0.73, 0.56], [0.74, 0.65, 0.5]);
         }
       }
       const sq = a.moving ? 1 - Math.abs(bob) * 0.07 : 1;
