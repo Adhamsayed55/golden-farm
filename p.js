@@ -15143,6 +15143,17 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
           }
         }
       }
+      // خطوط حراثة: صفوف فاتحة وغامقة على سطح الحوض
+      {
+        const fw = 66, fz = 7.88, fb = cx2 - 33, fby = cy - 33;
+        for (let fr = 0; fr < 7; fr++) {
+          const fy0 = fby + fr * (fw / 7) + 1.8;
+          const fy1 = fy0 + fw / 7 - 3.6;
+          const kf = fr % 2 === 0 ? 0.05 : -0.07;
+          const fcc = [soilTop[0] + kf, soilTop[1] + kf * 0.78, soilTop[2] + kf * 0.5];
+          m.quad([fb + 3, fy0, fz], [fb + fw - 3, fy0, fz], [fb + fw - 3, fy1, fz], [fb + 3, fy1, fz], [0, 0, 1], fcc);
+        }
+      }
       // كتل تراب مكسّرة على السطح
       for (let k = 0; k < 10; k++) {
         const ox = (hash(i * 13 + k, 101) - 0.5) * 54;
