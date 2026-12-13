@@ -14876,7 +14876,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     const pr2 = new Mesh();
     const { gw: gw2, gh } = p;
     const hx2 = gw2 / 2, hy = gh / 2;
-    const INX = hx2 + 345, INY = hy + 345, REACH = 2600;
+    const INX = hx2 + 345, INY = hy + 345, REACH = 1150;
     const axis = (inner, cell, rings, reach) => {
       const n02 = Math.max(6, Math.round(inner * 2 / cell));
       const cw0 = inner * 2 / n02;
