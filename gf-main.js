@@ -14685,9 +14685,13 @@ void main(){ gl_FragColor = vec4(1.0); }`;
       const worn = Math.min(1, Math.max(0, 0.56 + (n1 - 0.5) * 0.34 + (n3 - 0.5) * 0.2));
       const edge = Math.min(1, Math.max(0, 1 - Math.max(0, dd2) / 30));
       const k = Math.min(1, worn + edge * 0.3);
-      r = r * (1 - k) + 0.44 * k;
-      g = g * (1 - k) + 0.34 * k;
-      b = b * (1 - k) + 0.22 * k;
+      const er = 0.545 + (n1 - 0.5) * 0.15 + (n2 - 0.5) * 0.07;
+      const eg = 0.365 + (n1 - 0.5) * 0.11 + (n2 - 0.5) * 0.055;
+      const eb = 0.215 + (n1 - 0.5) * 0.07 + (n2 - 0.5) * 0.045;
+      const kk = Math.min(1, Math.max(0, k * 0.94 + (n2 - 0.5) * 0.18));
+      r = r * (1 - kk) + er * kk;
+      g = g * (1 - kk) + eg * kk;
+      b = b * (1 - kk) + eb * kk;
     }
     const sc2 = seasonTint([r, g, b], SEASON_NOW);
     if (!WET_NOW) return sc2;
