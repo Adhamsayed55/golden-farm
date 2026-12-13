@@ -15136,26 +15136,11 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         for (let gx = 0; gx < GR; gx++) {
           for (let gy = 0; gy < GR; gy++) {
             const n0 = hash(i * 131 + gx * 17 + gy * 7, 907) - 0.5;
-            const k0 = n0 * 0.15 + (gy % 3 === 0 ? -0.03 : 0);
+            const k0 = n0 * 0.30 + (gy % 3 === 0 ? -0.035 : 0);
             const cc = [soilTop[0] + k0, soilTop[1] + k0 * 0.75, soilTop[2] + k0 * 0.5];
             const x0 = bx0 + gx * cw, y0 = by0 + gy * cw;
             m.quad([x0, y0, 7.82], [x0 + cw, y0, 7.82], [x0 + cw, y0 + cw, 7.82], [x0, y0 + cw, 7.82], [0, 0, 1], cc);
           }
-        }
-      }
-      // خطوط حراثة: صفوف فاتحة وغامقة على سطح الحوض
-      {
-        const fw = 66, fz = 7.88, fb = cx2 - 33, fby = cy - 33;
-        for (let fr = 0; fr < 7; fr++) {
-          const fy0 = fby + fr * (fw / 7) + 1.0;
-          const fy1 = fy0 + fw / 7 - 2.0;
-          const kf = fr % 2 === 0 ? 0.13 : -0.16;
-          const fcc = [soilTop[0] + kf, soilTop[1] + kf * 0.78, soilTop[2] + kf * 0.5];
-          m.quad([fb + 3, fy0, fz], [fb + fw - 3, fy0, fz], [fb + fw - 3, fy1, fz], [fb + 3, fy1, fz], [0, 0, 1], fcc);
-          const shC = [soilTop[0] - 0.24, soilTop[1] - 0.19, soilTop[2] - 0.13];
-          const hiC = [soilTop[0] + 0.20, soilTop[1] + 0.16, soilTop[2] + 0.10];
-          m.quad([fb + 3, fy0, 7.9], [fb + fw - 3, fy0, 7.9], [fb + fw - 3, fy0 + 1.6, 7.9], [fb + 3, fy0 + 1.6, 7.9], [0, 0, 1], shC);
-          m.quad([fb + 3, fy1 - 1.2, 7.9], [fb + fw - 3, fy1 - 1.2, 7.9], [fb + fw - 3, fy1, 7.9], [fb + 3, fy1, 7.9], [0, 0, 1], hiC);
         }
       }
       // كتل تراب مكسّرة على السطح
@@ -20064,7 +20049,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       gh: 520 + tier * 96,
       season: SEA_OVR ?? state.season,
       weather: WX_OVR ?? state.weather,
-      gs: fit * view.zoom * (window.innerWidth > window.innerHeight && window.innerHeight < 560 ? 0.92 : 1) * (window.innerWidth > window.innerHeight && window.innerHeight >= 560 ? Math.min(1, 0.68 / Math.max(0.05, fit * view.zoom)) : 1),
+      gs: fit * view.zoom * (window.innerWidth > window.innerHeight && window.innerHeight < 560 ? 0.92 : 1),
       rx: cam.rx,
       rz: cam.rz,
       day: 0.22,
@@ -20367,7 +20352,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "farm-mgr-note", children: state.manager ? `\u0628\u064A\u0632\u0631\u0639 \u0623\u062D\u0633\u0646 \u0645\u062D\u0635\u0648\u0644\u060C \u064A\u062D\u0635\u062F\u060C \u064A\u0633\u0642\u064A\u060C \u064A\u0644\u0645 \u0625\u0646\u062A\u0627\u062C \u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A\u060C \u0648\u064A\u0628\u064A\u0639 \u0644\u0645\u0627 \u0627\u0644\u0633\u0639\u0631 \u064A\u0628\u0642\u0649 \u062D\u0644\u0648 \u2014 \u0628\u0623\u062C\u0631 ${ar2(MANAGER_FEE)} \u0643\u0648\u064A\u0646\u0632 \u0639\u0644\u0649 \u0643\u0644 \u062D\u0631\u0643\u0629. \u0627\u0634\u062A\u063A\u0644 ${ar2(state.managerActions ?? 0)} \u062D\u0631\u0643\u0629 \u0648\u0627\u062A\u062F\u0641\u0639\u0644\u0647 ${ar2(state.managerSpent ?? 0)} \u0643\u0648\u064A\u0646\u0632.` : `\u0639\u064A\u0651\u0646\u0647 \u064A\u0644\u0641 \u0639\u0644\u0649 \u0627\u0644\u0645\u0632\u0631\u0639\u0629 \u0644\u0648\u062D\u062F\u0647 \u0648\u0627\u0646\u062A \u0645\u0631\u062A\u0627\u062D \u2014 \u0628\u0623\u062C\u0631 ${ar2(MANAGER_FEE)} \u0643\u0648\u064A\u0646\u0632 \u0639\u0644\u0649 \u0643\u0644 \u062D\u0631\u0643\u0629.` }),
             (state.managerLog ?? []).length ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", { className: "farm-mgr-log", children: (state.managerLog ?? []).slice().reverse().map((line, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: line }, i)) }) : null
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { ref: sceneRef, className: `farm-scene${glOn ? " gl-on" : ""}`, style: { ["--gs"]: fit * view.zoom * (window.innerWidth > window.innerHeight && window.innerHeight < 560 ? 0.92 : 1) * (window.innerWidth > window.innerHeight && window.innerHeight >= 560 ? Math.min(1, 0.68 / Math.max(0.05, fit * view.zoom)) : 1) }, onPointerDown: camStart, onPointerMove: camMove, onPointerUp: camEnd, onPointerCancel: camEnd, onPointerLeave: camEnd, onWheel: camWheel, onClickCapture: (e6) => {
+          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { ref: sceneRef, className: `farm-scene${glOn ? " gl-on" : ""}`, style: { ["--gs"]: fit * view.zoom * (window.innerWidth > window.innerHeight && window.innerHeight < 560 ? 0.92 : 1) }, onPointerDown: camStart, onPointerMove: camMove, onPointerUp: camEnd, onPointerCancel: camEnd, onPointerLeave: camEnd, onWheel: camWheel, onClickCapture: (e6) => {
             if (dragMovedRef.current) {
               e6.stopPropagation();
               e6.preventDefault();
