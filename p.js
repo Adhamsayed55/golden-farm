@@ -16254,7 +16254,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       const headLag = (a.graze ? -(sp2.h * 0.5 + sp2.leg * 0.5) + Math.sin(t * 1.1 + idx) * 0.5 : a.moving ? Math.sin(t * 9 + idx - 0.85) * 1.1 : Math.sin(t * 1.6 + idx - 0.5) * 0.3) - sp2.h * dropK;
       const liftC = (c) => { const cc = Array.isArray(c) ? c : [0.6, 0.5, 0.4]; const mx = Math.max(cc[0], cc[1], cc[2]); if (mx >= 0.36) return cc; const k = 0.36 / Math.max(0.02, mx); return [Math.min(0.92, cc[0] * k + 0.07), Math.min(0.92, cc[1] * k + 0.07), Math.min(0.92, cc[2] * k + 0.08)]; };
       const bodyCol = liftC(sp2.col), headCol = liftC(sp2.head ?? sp2.col);
-      const legCol = sh(bodyCol, 0.62);
+      const legCol = a.kind === "sheep" ? [0.32, 0.29, 0.26] : a.kind === "goat" ? sh(bodyCol, 0.72) : sh(bodyCol, 0.62);
       if (!a.float) for (const [dx2, dy, ph] of [[-0.35, -0.3, 0], [0.35, -0.3, 1], [-0.35, 0.3, 1], [0.35, 0.3, 0]]) {
         const sw2 = a.moving ? Math.sin(t * 9 + idx + ph * Math.PI) * 1.6 : 0;
         const lx = x + dx2 * sp2.l * f + sw2 * f, ly = y + dy * sp2.w * 0.8;
@@ -16264,6 +16264,13 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       m.box(x, y, z3, sp2.l * 0.9, sp2.w * 0.84, sp2.h * sq * 0.3, bodyCol, sh(bodyCol, 0.85));
       m.box(x, y, z3 + sp2.h * sq * 0.26, sp2.l, sp2.w, sp2.h * sq * 0.46, bodyCol, sh(bodyCol, 0.88));
       m.box(x, y, z3 + sp2.h * sq * 0.68, sp2.l * 0.9, sp2.w * 0.84, sp2.h * sq * 0.34, sh(bodyCol, 1.04), sh(bodyCol, 0.92));
+      if (a.kind === "sheep") {
+        const woolL = sh(bodyCol, 1.06), woolD2 = sh(bodyCol, 0.88);
+        for (let k = 0; k < 8; k++) {
+          const gx2 = (k % 4 - 1.5) * sp2.l * 0.24, gy2 = (k < 4 ? -1 : 1) * sp2.w * 0.22;
+          m.box(x + gx2, y + gy2, z3 + sp2.h * sq * 0.9 + (k % 2) * 0.6, sp2.l * 0.3, sp2.w * 0.3, 2.6, woolL, woolD2);
+        }
+      }
       if (!sp2.patch) m.box(x - 2 * f, y, z3 + sp2.h * sq - 0.2, sp2.l * 0.46, sp2.w * 0.62, 0.9, sh(bodyCol, 1.22), sh(bodyCol, 1.18));
       if (sp2.patch) m.box(x - 3 * f, y, z3 + sp2.h - 0.2, 8, sp2.w * 0.7, 1, sp2.patch, sp2.patch);
       const hz = z3 + sp2.h * sq * 0.08 + (sp2.neck ?? 0) + headLag - 1.4;
