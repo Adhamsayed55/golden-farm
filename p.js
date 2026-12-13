@@ -16147,12 +16147,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
           tomato: [2.0, 1.0, 1.15, 4, 0, [1, 1, 1]],
           strawberry: [0.42, 1.6, 1.0, 6, 0, [1.1, 0.96, 0.96]],
           potato: [0.4, 1.3, 0.8, 0, 0, [0.78, 0.9, 0.78]],
-          onion: [2.2, 0.7, 0.9, 1, 1, [1.3, 1.24, 0.8]],
-          carrot: [0.7, 1.2, 0.85, 1, 0, [1.02, 1.1, 0.84]],
-          eggplant: [1.6, 1.15, 2.3, 2, 0, [0.8, 0.95, 0.82]],
-          beans: [2.6, 0.7, 0.8, 3, 1, [0.92, 1.08, 0.92]],
-          peas: [2.4, 0.8, 0.75, 3, 1, [1, 1.1, 0.9]],
-          cotton: [1.5, 1.05, 1.0, 0, 0, [1.08, 1.08, 1.06]]
+          eggplant: [1.6, 1.15, 2.3, 2, 0, [0.8, 0.95, 0.82]]
         };
         const lk = CL[c.crop] || [1, 1, 1, 2, 0, [1, 1, 1]];
         const bh = lk[0], bw = lk[1], fsz = lk[2], fcnt = lk[3], bladed = lk[4];
@@ -17079,7 +17074,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         try { window.__gfBoxes = window.__gfParts || null; } catch (e) {}
         keys.structs = ks;
       }
-      try { window.__gfCropDemoTries = (window.__gfCropDemoTries || 0) + 1; if (/cropdemo/.test(location.search)) { window.__gfCropDemo = true; const ids = ["eggplant","beans","peas","cotton"]; const nP = Math.max(1, (p.plots | 0) || 9); p.crops = []; for (let i = 0; i < nP; i++) p.crops.push({ i: i, crop: ids[i % ids.length], st: 2, prog: 1 }); } } catch (e) {} const kc2 = `${kf}|` + p.crops.map((c) => `${c.i}:${c.st}:${c.crop}:${Math.floor(c.prog * 20)}`).join(",");
+      const kc2 = `${kf}|` + p.crops.map((c) => `${c.i}:${c.st}:${c.crop}:${Math.floor(c.prog * 20)}`).join(",");
       if (kc2 !== keys.crops) {
         counts.crops = upload(bufs.crops, crops(p), g.DYNAMIC_DRAW);
         keys.crops = kc2;
@@ -18717,6 +18712,10 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       add("horse", 620, 384, [0.42, 0.27, 0.16], [0.34, 0.21, 0.12], 1.2, 13, true, 1);
       add("goat", 246, 356, [0.6, 0.48, 0.34], [0.44, 0.34, 0.23], 1.2, 12, true, 1);
       add("chicken", 366, 348, [0.66, 0.47, 0.27], [0.8, 0.16, 0.13], 1.3, 17, false, 1);
+      add("chicken", 300, 206, [0.70, 0.50, 0.30], [0.82, 0.20, 0.15], 1.10, 15, false, 1);
+      add("chicken", 356, 232, [0.62, 0.44, 0.26], [0.78, 0.18, 0.12], 0.95, 18, false, 1);
+      add("chicken", 408, 198, [0.72, 0.55, 0.34], [0.85, 0.22, 0.16], 1.20, 16, false, 1);
+      add("chicken", 262, 262, [0.58, 0.42, 0.25], [0.76, 0.17, 0.12], 1.05, 20, false, 1);
       add("dog", 498, 350, [0.5, 0.34, 0.2], [0.4, 0.26, 0.15], 1.25, 34, false, 2.2);
       if (s0.pond) {
         add("duck", 330, 356, [0.9, 0.88, 0.84], [0.9, 0.66, 0.16], 1.2, 7, false, 0.35, void 0, true);
