@@ -14879,7 +14879,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     const pr2 = new Mesh();
     const { gw: gw2, gh } = p;
     const hx2 = gw2 / 2, hy = gh / 2;
-    const INX = hx2 + 345, INY = hy + 345, REACH = 1150;
+    const INX = hx2 + 345, INY = hy + 345, REACH = 1750;
     const axis = (inner, cell, rings, reach) => {
       const n02 = Math.max(6, Math.round(inner * 2 / cell));
       const cw0 = inner * 2 / n02;
@@ -15392,6 +15392,26 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     {
       // أفق: تلال بعيدة وخط شجر ودرب خارج الفناء
       const HZ = (xx, yy) => terrainH(xx, yy, hx2, hy);
+      for (let i = 0; i < 340; i++) {
+        const a = i / 340 * Math.PI * 2 + hash(i, 811) * 0.05;
+        const rr = 1200 + hash(i, 812) * 480;
+        const x = Math.cos(a) * rr, y = Math.sin(a) * rr;
+        const s2 = 0.75 + hash(i, 813) * 0.6;
+        const st3 = pr2.data.length;
+        pr2.box(x, y, 0, 7 * s2, 7 * s2, 26 * s2, [0.4, 0.31, 0.19], [0.34, 0.26, 0.16]);
+        cone(pr2, x, y, 20 * s2, 20 * s2, 34 * s2, 7, [0.2, 0.4 + hash(i, 814) * 0.1, 0.22], 2.2 * s2);
+        cone(pr2, x, y, 40 * s2, 15 * s2, 30 * s2, 7, [0.24, 0.45 + hash(i, 815) * 0.1, 0.25], 3 * s2);
+        pr2.lift(st3, HZ(x, y));
+      }
+      for (let i = 0; i < 40; i++) {
+        const a = i / 40 * Math.PI * 2 + 0.2;
+        const rr = 1560 + hash(i, 821) * 180;
+        const x = Math.cos(a) * rr, y = Math.sin(a) * rr;
+        const rw = 380 + hash(i, 822) * 180;
+        const hh = 12 + hash(i, 823) * 12;
+        const gg = 0.42 + hash(i, 824) * 0.05;
+        cone(pr2, x, y, HZ(x, y) - 5, rw, hh, 16, [gg * 1.0, gg * 1.34, gg * 0.88], 0);
+      }
       for (let i = 0; i < 30; i++) {
         const a = i / 30 * Math.PI * 2 + 0.1;
         const rr = 1116 + hash(i, 401) * 26;
@@ -17081,8 +17101,8 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         g.uniform1f(U6.lampOn, lOnG);
         gfSyncGlow(lOnG);
       }
-      g.uniform1f(U6.fogNear, 1000);
-      g.uniform1f(U6.fogFar, 1150);
+      g.uniform1f(U6.fogNear, 1600);
+      g.uniform1f(U6.fogFar, 1800);
       g.uniform2f(U6.pan, p.panx, p.pany);
       try { const rc = canvas.getBoundingClientRect(); window.__gfU = { gs: p.gs, rz: p.rz * Math.PI / 180, rx: p.rx * Math.PI / 180, persp: 950, panx: p.panx, pany: p.pany, w, h, left: rc.left, top: rc.top }; } catch (e) {}
       g.uniform1f(U6.shadow, 0);
