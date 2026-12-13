@@ -16330,12 +16330,12 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         m.prism(x + 1.5, y + 1.5, 2.3, rr2 * 0.62, rr2 * 0.45, 0.28, 12, [gcs[0] * 0.7, gcs[1] * 0.72, gcs[2] * 0.7], 0);
       }
       if (a.moving && !a.float) {
-        for (let q = 0; q < 5; q++) {
-          const ph3 = (t * 1.9 + idx * 0.61 + q * 0.2) % 1;
-          const dq = sp2.l * 0.5 + ph3 * 13 + q * 1.6;
-          const px3 = x - f * dq, py3 = y + Math.sin(ph3 * 6.283 + q) * (2.4 + q * 0.5);
-          const sz3 = 1.1 + ph3 * 1.6 + (q % 2) * 0.4;
-          m.box(px3, py3, 1.9 + ph3 * 3.4, sz3, sz3 * 0.9, sz3 * 0.8, [0.82, 0.73, 0.56], [0.74, 0.65, 0.5]);
+        for (let q = 0; q < 4; q++) {
+          const ph3 = (t * 1.6 + idx * 0.61 + q * 0.25) % 1;
+          const dq = sp2.l * 0.45 + ph3 * 14 + q * 2.2;
+          const px3 = x - f * dq, py3 = y + Math.sin(ph3 * 6.283 + q) * (2.6 + q * 0.6);
+          const sz3 = 3.4 + ph3 * 3.2;
+          m.box(px3, py3, 2.2 + ph3 * 4.2, sz3, sz3 * 0.9, sz3 * 0.85, [0.96, 0.93, 0.87], [0.88, 0.85, 0.78]);
         }
       }
       const sq = a.moving ? 1 - Math.abs(bob) * 0.07 : 1;
