@@ -14329,7 +14329,7 @@ void main(){
       float b = 0.0022;
       float rot = fract(sin(dot(floor(vWP * 2.7), vec2(12.9898, 78.233))) * 43758.5453) * 6.2831853;
       float cr = cos(rot), sr = sin(rot);
-      float rad = 0.0017 + 0.0019 * clamp(1.0 - sc.z, 0.0, 1.0);
+      float rad = 0.0032 + 0.0044 * clamp(1.0 - sc.z, 0.0, 1.0);
       vec2 q1 = vec2(cr, sr) * rad;
       vec2 q2 = vec2(-sr, cr) * rad;
       float d0 = texture2D(uShadowMap, sc.xy).r;
@@ -14345,7 +14345,7 @@ void main(){
       acc += (sc.z - b > d4) ? 0.0 : 0.16;
       lit = acc;
     }
-    vec3 shC = c * vec3(0.60, 0.66, 0.80);
+    vec3 shC = c * vec3(0.71, 0.76, 0.87);
     c = mix(shC, c, lit);
   }
   if (uLampOn > 0.002) {
