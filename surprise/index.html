@@ -29,7 +29,7 @@
     transform:translate3d(-3000px,-3000px,0);
   }
   #m1{
-    font-size:clamp(22px,7.4vw,56px);
+    font-size:clamp(24px,8vw,60px);
     color:#fff;
     text-shadow:
       0 0 6px rgba(255,255,255,.95),
@@ -219,7 +219,7 @@
   var parts = [];
   var flashes = [];
   var quality = 1;
-  var MAXPARTS = 1400;
+  var MAXPARTS = 2400;
 
   var PALETTES = [
     [255,86,120], [255,170,60], [255,232,130], [120,225,255],
@@ -227,23 +227,29 @@
   ];
 
   function spawnRocket(fromX, fromY){
-    var x, y;
+    var x, y, tx, ty;
     if (typeof fromX === 'number'){
       x = fromX; y = fromY;
-    } else {
-      var r = Math.random();
-      if (r < 0.6){ x = rand(0.04, 0.96) * W; y = H + 10; }
-      else if (r < 0.8){ x = -10; y = rand(0.22, 0.95) * H; }
-      else { x = W + 10; y = rand(0.22, 0.95) * H; }
-    }
-
-    var tx, ty;
-    if (typeof fromX === 'number'){
       tx = x + rand(-0.22, 0.22) * W;
       ty = y - rand(0.22, 0.5) * H;
     } else {
-      tx = rand(0.1, 0.9) * W;
-      ty = rand(0.06, 0.5) * H;
+      var r = Math.random();
+      if (r < 0.42){                                   // from the bottom edge
+        x = rand(0.04, 0.96) * W; y = H + 10;
+        tx = rand(0.1, 0.9) * W; ty = rand(0.05, 0.5) * H;
+      } else if (r < 0.56){                            // from the left edge
+        x = -10; y = rand(0.18, 0.95) * H;
+        tx = rand(0.15, 0.8) * W; ty = rand(0.05, 0.55) * H;
+      } else if (r < 0.70){                            // from the right edge
+        x = W + 10; y = rand(0.18, 0.95) * H;
+        tx = rand(0.2, 0.85) * W; ty = rand(0.05, 0.55) * H;
+      } else if (r < 0.85){                            // from the top-left corner
+        x = -10; y = -10;
+        tx = rand(0.18, 0.8) * W; ty = rand(0.12, 0.55) * H;
+      } else {                                         // from the top-right corner
+        x = W + 10; y = -10;
+        tx = rand(0.2, 0.82) * W; ty = rand(0.12, 0.55) * H;
+      }
     }
     tx = Math.max(W*0.06, Math.min(W*0.94, tx));
     ty = Math.max(H*0.05, Math.min(H*0.6, ty));
@@ -277,32 +283,32 @@
     var i, n, ang, sp;
 
     if (type < 0.46){
-      n = Math.round(rand(58, 84) * q);
+      n = Math.round(rand(84, 122) * q);
       for (i=0;i<n;i++){
         ang = (i/n)*TAU + rand(-0.05,0.05);
-        sp = rand(150, 340) * SCALE * rand(0.78, 1.05);
+        sp = rand(165, 380) * SCALE * rand(0.78, 1.05);
         addParticle(x, y, ang, sp, col, rand(1.1, 1.7), rand(1.4, 2.4), 130, 2.2);
       }
     } else if (type < 0.72){
-      n = Math.round(rand(46, 64) * q);
-      var ringSp = rand(210, 300) * SCALE;
+      n = Math.round(rand(66, 92) * q);
+      var ringSp = rand(230, 330) * SCALE;
       for (i=0;i<n;i++){
         ang = (i/n)*TAU;
         sp = ringSp * rand(0.94, 1.06);
         addParticle(x, y, ang, sp, col, rand(1.2, 1.8), rand(1.4, 2.2), 110, 2.2);
       }
     } else if (type < 0.9){
-      n = Math.round(rand(44, 62) * q);
+      n = Math.round(rand(64, 90) * q);
       for (i=0;i<n;i++){
         ang = (i/n)*TAU + rand(-0.1,0.1);
-        sp = rand(90, 200) * SCALE;
+        sp = rand(100, 220) * SCALE;
         addParticle(x, y, ang, sp, [255, rand(180,220)|0, rand(80,140)|0], rand(1.7, 2.5), rand(1.5, 2.4), 235, 1.8);
       }
     } else {
-      n = Math.round(rand(64, 92) * q);
+      n = Math.round(rand(92, 132) * q);
       for (i=0;i<n;i++){
         ang = (i/n)*TAU + rand(-0.04,0.04);
-        sp = rand(160, 320) * SCALE;
+        sp = rand(175, 350) * SCALE;
         addParticle(x, y, ang, sp, (i % 3 === 0) ? col2 : col, rand(1.2, 1.8), rand(1.4, 2.3), 120, 2.2);
       }
     }
@@ -421,15 +427,16 @@
       var sum = 0;
       for (var q=0;q<frameTimes.length;q++) sum += frameTimes[q];
       var avg = sum / frameTimes.length;
-      if (avg > 0.030 && quality > 0.5) quality = Math.max(0.5, quality - 0.08);
+      if (avg > 0.026 && quality > 0.45) quality = Math.max(0.45, quality - 0.10);
       else if (avg < 0.021 && quality < 1) quality = Math.min(1, quality + 0.04);
     }
 
     spawnTimer -= dt;
     if (spawnTimer <= 0 && parts.length < MAXPARTS * 0.85){
       spawnRocket();
-      if (Math.random() < 0.28 && quality > 0.7) spawnRocket();
-      spawnTimer = rand(0.34, 0.85) * (quality < 0.7 ? 1.5 : 1);
+      if (Math.random() < 0.62 && quality > 0.62) spawnRocket();
+      if (Math.random() < 0.26 && quality > 0.8) spawnRocket();
+      spawnTimer = rand(0.16, 0.40) * (quality < 0.7 ? 1.6 : 1);
     }
 
     updateFireworks(dt);
@@ -456,9 +463,9 @@
     var volley = 0;
     var iv = setInterval(function(){
       spawnRocket();
-      if (++volley > 5) clearInterval(iv);
-    }, 130);
-    spawnGap = 0.4;
+      spawnRocket();
+      if (++volley > 6) clearInterval(iv);
+    }, 110);
   }
 
   btn.addEventListener('click', function(e){ e.preventDefault(); begin(); });
