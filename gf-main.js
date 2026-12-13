@@ -15423,18 +15423,6 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         cone(pr2, x, y, 40 * s2, 15 * s2, 30 * s2, 7, [0.24, 0.45 + hash(i, 835) * 0.1, 0.25], 3 * s2);
         pr2.lift(st4, HZ(x, y));
       }
-      try {
-        let hmin = 1e9, hmax = -1e9, rmin = 1e9, rmax = -1e9;
-        for (let i = 0; i < 340; i++) {
-          const a = i / 340 * Math.PI * 2 + hash(i, 811) * 0.05;
-          const rr = 1200 + hash(i, 812) * 480;
-          const x = Math.cos(a) * rr, y = Math.sin(a) * rr;
-          const h = HZ(x, y);
-          if (h < hmin) hmin = h; if (h > hmax) hmax = h;
-          if (rr < rmin) rmin = rr; if (rr > rmax) rmax = rr;
-        }
-        window.__gfDiag = { reach: REACH, verts: pr2.data.length, hmin: Math.round(hmin), hmax: Math.round(hmax), rmin: Math.round(rmin), rmax: Math.round(rmax), hx2: Math.round(hx2), hy: Math.round(hy) };
-      } catch (e) { window.__gfDiag = { err: String(e).slice(0, 60) }; }
       for (let i = 0; i < 44; i++) {
         const a = i / 44 * Math.PI * 2 + 0.15;
         const rr = 2280 + hash(i, 841) * 120;
