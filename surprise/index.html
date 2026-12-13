@@ -451,15 +451,44 @@
   var song = document.getElementById('song');
   var started = false;
 
-  function begin(){
-    if (started) return;
-    started = true;
-    gate.classList.add('hide');
+  var START_AT = 83;        // the song starts at 1:23
+  var seekDone = false;
+
+  function playFromIntro(){
+    if (!seekDone){
+      seekDone = true;
+      try {
+        if (isFinite(song.duration) && song.duration > START_AT + 1){
+          song.currentTime = START_AT;
+        }
+      } catch (e) {}
+    }
     try {
       song.volume = 1;
       var pr = song.play();
       if (pr && pr.catch) pr.catch(function(){});
     } catch (e) {}
+  }
+
+  function startSong(){
+    if (song.readyState >= 1){
+      playFromIntro();
+      return;
+    }
+    var onMeta = function(){
+      song.removeEventListener('loadedmetadata', onMeta);
+      song.removeEventListener('canplay', onMeta);
+      playFromIntro();
+    };
+    song.addEventListener('loadedmetadata', onMeta);
+    song.addEventListener('canplay', onMeta);
+  }
+
+  function begin(){
+    if (started) return;
+    started = true;
+    gate.classList.add('hide');
+    startSong();
     var volley = 0;
     var iv = setInterval(function(){
       spawnRocket();
