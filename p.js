@@ -16329,6 +16329,17 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         m.prism(x + 1.5, y + 1.5, 2.06, rr2, rr2 * 0.72, 0.3, 12, [gcs[0] * 0.78, gcs[1] * 0.8, gcs[2] * 0.78], 0);
         m.prism(x + 1.5, y + 1.5, 2.3, rr2 * 0.62, rr2 * 0.45, 0.28, 12, [gcs[0] * 0.7, gcs[1] * 0.72, gcs[2] * 0.7], 0);
       }
+      if (a.moving && !a.float) {
+        for (let q = 0; q < 2; q++) {
+          const ph3 = (t * 1.35 + idx * 0.61 + q * 0.5) % 1;
+          const dq = sp2.l * 0.55 + ph3 * 15;
+          const px3 = x - f * dq, py3 = y + Math.sin(ph3 * 6.283) * 3.2;
+          const sz3 = 1.8 + ph3 * 5.2;
+          const gcq = groundCol(px3, py3, 2, hx2, hy);
+          const dc = [Math.min(0.92, gcq[0] * 1.2 + 0.06), Math.min(0.92, gcq[1] * 1.16 + 0.05), Math.min(0.92, gcq[2] * 1.12 + 0.03)];
+          m.box(px3, py3, 1.7, sz3, sz3 * 0.8, sz3 * 0.5, dc, sh(dc, 0.86));
+        }
+      }
       const sq = a.moving ? 1 - Math.abs(bob) * 0.07 : 1;
       const dropK = a.kind === "cow" ? 0.42 : a.kind === "sheep" ? 0.24 : a.kind === "goat" ? 0.2 : 0;
       const headLag = (a.graze ? -(sp2.h * 0.5 + sp2.leg * 0.5) + Math.sin(t * 1.1 + idx) * 0.5 : a.moving ? Math.sin(t * 9 + idx - 0.85) * 1.1 : Math.sin(t * 1.6 + idx - 0.5) * 0.3) - sp2.h * dropK;
