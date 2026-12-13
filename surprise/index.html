@@ -427,8 +427,8 @@
       var sum = 0;
       for (var q=0;q<frameTimes.length;q++) sum += frameTimes[q];
       var avg = sum / frameTimes.length;
-      if (avg > 0.026 && quality > 0.45) quality = Math.max(0.45, quality - 0.10);
-      else if (avg < 0.021 && quality < 1) quality = Math.min(1, quality + 0.04);
+      if (avg > 0.050 && quality > 0.7) quality = Math.max(0.7, quality - 0.08);
+      else if (avg < 0.032 && quality < 1) quality = Math.min(1, quality + 0.05);
     }
 
     spawnTimer -= dt;
@@ -436,7 +436,7 @@
       spawnRocket();
       if (Math.random() < 0.62 && quality > 0.62) spawnRocket();
       if (Math.random() < 0.26 && quality > 0.8) spawnRocket();
-      spawnTimer = rand(0.16, 0.40) * (quality < 0.7 ? 1.6 : 1);
+      spawnTimer = rand(0.16, 0.40) * (quality < 0.85 ? 1.2 : 1);
     }
 
     updateFireworks(dt);
