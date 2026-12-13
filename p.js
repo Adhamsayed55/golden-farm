@@ -15203,9 +15203,24 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       const st2 = pr2.data.length;
       const s = 0.9 + hash(i, 63) * 0.9;
       const hz = terrainH(x, y, hx2, hy);
-      pr2.box(x, y, 0, 7 * s, 7 * s, 26 * s, [0.38, 0.27, 0.16], [0.32, 0.22, 0.13]);
-      cone(pr2, x, y, 20 * s, 20 * s, 34 * s, 7, seasonTint([0.16, 0.36 + hash(i, 64) * 0.1, 0.16], SEASON_NOW), 2.6 * s);
-      cone(pr2, x, y, 40 * s, 15 * s, 30 * s, 7, seasonTint([0.19, 0.42 + hash(i, 65) * 0.1, 0.18], SEASON_NOW), 3.4 * s);
+      const tv = Math.floor(hash(i, 66) * 3);
+      const wd = [0.38, 0.27, 0.16], wdd = [0.32, 0.22, 0.13];
+      if (tv === 0) {
+        pr2.box(x, y, 0, 7 * s, 7 * s, 26 * s, wd, wdd);
+        cone(pr2, x, y, 20 * s, 20 * s, 34 * s, 7, seasonTint([0.16, 0.36 + hash(i, 64) * 0.1, 0.16], SEASON_NOW), 2.6 * s);
+        cone(pr2, x, y, 40 * s, 15 * s, 30 * s, 7, seasonTint([0.19, 0.42 + hash(i, 65) * 0.1, 0.18], SEASON_NOW), 3.4 * s);
+      } else if (tv === 1) {
+        const g1 = 0.33 + hash(i, 67) * 0.1;
+        pr2.box(x, y, 0, 8 * s, 8 * s, 34 * s, wd, wdd);
+        pr2.prism(x, y, 26 * s, 21 * s, 18 * s, 17 * s, 9, seasonTint([0.15, g1, 0.14], SEASON_NOW), 0.5);
+        pr2.prism(x + 11 * s, y + 7 * s, 33 * s, 13 * s, 10 * s, 12 * s, 8, seasonTint([0.18, g1 + 0.08, 0.16], SEASON_NOW), 1.2);
+        pr2.prism(x - 12 * s, y - 6 * s, 31 * s, 12 * s, 9 * s, 11 * s, 7, seasonTint([0.14, g1 - 0.04, 0.13], SEASON_NOW), 2.1);
+        pr2.prism(x + 2 * s, y - 10 * s, 39 * s, 10 * s, 7 * s, 9 * s, 7, seasonTint([0.2, g1 + 0.12, 0.17], SEASON_NOW), 0.9);
+      } else {
+        pr2.box(x, y, 0, 6 * s, 6 * s, 42 * s, wd, wdd);
+        pr2.prism(x, y, 28 * s, 12 * s, 6 * s, 24 * s, 7, seasonTint([0.13, 0.33 + hash(i, 68) * 0.08, 0.14], SEASON_NOW), 1.1);
+        pr2.prism(x, y, 46 * s, 8 * s, 2 * s, 16 * s, 7, seasonTint([0.16, 0.4 + hash(i, 69) * 0.08, 0.16], SEASON_NOW), 2.2);
+      }
       pr2.lift(st2, hz);
     }
     for (let i = 0; i < 10; i++) {
