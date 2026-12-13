@@ -14694,18 +14694,19 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     return [sc2[0] * 0.74, sc2[1] * 0.77, sc2[2] * 0.85];
   };
   var SUN_KEYS = [
-    { p: 0, el: 0.55, az: 0.5, col: [1, 0.78, 0.56], sky: [0.52, 0.64, 0.88], gnd: [0.3, 0.29, 0.26], amb: 0.48 },
-    { p: 0.18, el: 0.9, az: 1.5, col: [1, 0.7, 0.46], sky: [0.8, 0.68, 0.8], gnd: [0.45, 0.35, 0.27], amb: 0.54 },
-    { p: 0.3, el: 0.82, az: 2.4, col: [1, 0.9, 0.7], sky: [0.72, 0.8, 0.96], gnd: [0.44, 0.36, 0.28], amb: 0.7 },
-    { p: 0.42, el: 0.6, az: 3.2, col: [1, 0.98, 0.92], sky: [0.69, 0.85, 1], gnd: [0.39, 0.35, 0.28], amb: 0.84 },
-    { p: 0.5, el: 0.33, az: 3.9, col: [1, 1, 0.97], sky: [0.68, 0.85, 1], gnd: [0.38, 0.34, 0.27], amb: 0.9 },
-    { p: 0.61, el: 0.14, az: 4.4, col: [1, 0.82, 0.5], sky: [0.9, 0.68, 0.44], gnd: [0.43, 0.31, 0.22], amb: 0.66 },
-    { p: 0.68, el: -0.05, az: 5.0, col: [0.94, 0.66, 0.52], sky: [0.64, 0.5, 0.6], gnd: [0.32, 0.26, 0.26], amb: 0.48 },
-    { p: 0.78, el: -0.12, az: 5.6, col: [0.78, 0.84, 1], sky: [0.3, 0.36, 0.62], gnd: [0.24, 0.27, 0.36], amb: 0.6 },
-    { p: 0.9, el: -0.08, az: 6.1, col: [0.76, 0.82, 1], sky: [0.28, 0.34, 0.6], gnd: [0.23, 0.26, 0.35], amb: 0.56 },
-    { p: 0.95, el: 0.2, az: 0.2, col: [1, 0.58, 0.4], sky: [0.6, 0.52, 0.66], gnd: [0.32, 0.26, 0.25], amb: 0.42 },
-    { p: 1, el: 0.55, az: 0.5, col: [1, 0.78, 0.56], sky: [0.52, 0.64, 0.88], gnd: [0.3, 0.29, 0.26], amb: 0.48 }
-  ];;
+    { p: 0, el: 0.55, az: 0.5, col: [1, 0.78, 0.56], sky: [0.5, 0.62, 0.88], gnd: [0.3, 0.29, 0.26], amb: 0.48 },
+    { p: 0.18, el: 0.9, az: 1.5, col: [1, 0.7, 0.46], sky: [0.74, 0.68, 0.86], gnd: [0.45, 0.35, 0.27], amb: 0.54 },
+    { p: 0.3, el: 0.82, az: 2.4, col: [1, 0.9, 0.7], sky: [0.62, 0.78, 0.99], gnd: [0.44, 0.36, 0.28], amb: 0.7 },
+    { p: 0.42, el: 0.6, az: 3.2, col: [1, 0.98, 0.92], sky: [0.58, 0.78, 1], gnd: [0.39, 0.35, 0.28], amb: 0.84 },
+    { p: 0.5, el: 0.33, az: 3.9, col: [1, 1, 0.97], sky: [0.57, 0.78, 1], gnd: [0.38, 0.34, 0.27], amb: 0.9 },
+    { p: 0.56, el: 0.22, az: 4.2, col: [1, 0.95, 0.8], sky: [0.66, 0.78, 0.96], gnd: [0.4, 0.33, 0.26], amb: 0.8 },
+    { p: 0.62, el: 0.12, az: 4.5, col: [1, 0.8, 0.46], sky: [0.92, 0.7, 0.44], gnd: [0.43, 0.31, 0.22], amb: 0.64 },
+    { p: 0.68, el: -0.05, az: 5.0, col: [0.94, 0.66, 0.52], sky: [0.62, 0.5, 0.62], gnd: [0.32, 0.26, 0.26], amb: 0.48 },
+    { p: 0.78, el: -0.12, az: 5.6, col: [0.78, 0.84, 1], sky: [0.26, 0.33, 0.6], gnd: [0.24, 0.27, 0.36], amb: 0.6 },
+    { p: 0.9, el: -0.08, az: 6.1, col: [0.76, 0.82, 1], sky: [0.24, 0.31, 0.58], gnd: [0.23, 0.26, 0.35], amb: 0.56 },
+    { p: 0.95, el: 0.2, az: 0.2, col: [1, 0.58, 0.4], sky: [0.56, 0.5, 0.66], gnd: [0.32, 0.26, 0.25], amb: 0.42 },
+    { p: 1, el: 0.55, az: 0.5, col: [1, 0.78, 0.56], sky: [0.5, 0.62, 0.88], gnd: [0.3, 0.29, 0.26], amb: 0.48 }
+  ];;;
   var skyFxEl = null, skyFxSun = null, skyFxStars = null, skyFxRain = null, skyFxCloud = null, skyFxHeat = null, skyFxGold = null, skyFxMoon = null, skyFxDrift = null, skyFxKey = "";
   var STAR_LAYERS = (() => {
     const out = [];
@@ -14818,10 +14819,10 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     if (!host.__cs) { const cs = document.createElement("div"); cs.setAttribute("aria-hidden", "true"); cs.style.cssText = "position:absolute;inset:-14%;pointer-events:none;z-index:1;opacity:0;transition:opacity 2.6s ease;backdrop-filter:brightness(.78) saturate(1.05);-webkit-backdrop-filter:brightness(.78) saturate(1.05);-webkit-mask-image:radial-gradient(46% 38% at 36% 46%,rgba(0,0,0,1) 0%,rgba(0,0,0,.97) 50%,rgba(0,0,0,0) 82%),radial-gradient(34% 30% at 72% 64%,rgba(0,0,0,.9) 0%,rgba(0,0,0,.7) 50%,rgba(0,0,0,0) 82%);mask-image:radial-gradient(46% 38% at 36% 46%,rgba(0,0,0,1) 0%,rgba(0,0,0,.97) 50%,rgba(0,0,0,0) 82%),radial-gradient(34% 30% at 72% 64%,rgba(0,0,0,.9) 0%,rgba(0,0,0,.7) 50%,rgba(0,0,0,0) 82%);animation:gfcs1 138s ease-in-out infinite alternate"; host.appendChild(cs); host.__cs = cs; }
     if (host.__cs) { host.__cs.style.display = csh > 0.02 ? "block" : "none"; host.__cs.style.opacity = (csh * 0.95).toFixed(2); }
     const sc = sun.sun.map((c) => Math.round(Math.min(1, c) * 255));
-    const skyTop = sun.sky.map((c) => Math.round(Math.min(1, c * 1.02) * 235));
+    const zen = sun.sky.map((c, i) => Math.round(Math.min(1, c * 0.7 + [0, 0.02, 0.11][i]) * 240));
+    const mid = sun.sky.map((c) => Math.round(Math.min(1, c * 0.95) * 242));
     const fog = sun.fog.map((c) => Math.round(Math.min(1, c) * 255));
-    const bot = fog.map((c, i) => Math.round(Math.min(1, c * 0.9 + [0.1, 0.12, 0.08][i])));
-    const grad = "linear-gradient(to bottom, rgb(" + skyTop.join(",") + ") 0%, rgb(" + fog.join(",") + ") 55%, rgb(" + bot.join(",") + ") 100%)";
+    const grad = "linear-gradient(to bottom, rgb(" + zen.join(",") + ") 0%, rgb(" + mid.join(",") + ") 26%, rgb(" + fog.join(",") + ") 56%, rgb(" + fog.join(",") + ") 100%)";
     skyFxEl.style.backgroundImage = grad;
     host.style.backgroundImage = grad;
     const R = Math.max(8, Math.round(host.clientHeight * 0.062));
@@ -17080,8 +17081,8 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         g.uniform1f(U6.lampOn, lOnG);
         gfSyncGlow(lOnG);
       }
-      g.uniform1f(U6.fogNear, 1100);
-      g.uniform1f(U6.fogFar, 1900);
+      g.uniform1f(U6.fogNear, 1000);
+      g.uniform1f(U6.fogFar, 1150);
       g.uniform2f(U6.pan, p.panx, p.pany);
       try { const rc = canvas.getBoundingClientRect(); window.__gfU = { gs: p.gs, rz: p.rz * Math.PI / 180, rx: p.rx * Math.PI / 180, persp: 950, panx: p.panx, pany: p.pany, w, h, left: rc.left, top: rc.top }; } catch (e) {}
       g.uniform1f(U6.shadow, 0);
