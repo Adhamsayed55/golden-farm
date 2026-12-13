@@ -15390,8 +15390,11 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         const s2 = 0.6 + hash(i, 523) * 1.5;
         const gb = 0.16 + hash(i, 524) * 0.12;
         const st4 = pr2.data.length;
-        pr2.box(x, y, 0, 17 * s2, 15 * s2, 9 * s2, [gb + 0.07, 0.45 + gb * 0.6, gb + 0.02], [gb, 0.35 + gb * 0.5, gb]);
-        pr2.box(x + 7 * s2, y + 4 * s2, 0, 11 * s2, 10 * s2, 12 * s2, [gb + 0.11, 0.5 + gb * 0.5, gb + 0.04], [gb, 0.4 + gb * 0.4, gb + 0.01]);
+        pr2.prism(x, y, 0, 9.5 * s2, 8.4 * s2, 6.5 * s2, 9, [gb + 0.03, 0.4 + gb * 0.6, gb], 0.6);
+        pr2.prism(x, y, 5.2 * s2, 7.8 * s2, 6.4 * s2, 5.4 * s2, 9, [gb + 0.07, 0.45 + gb * 0.6, gb + 0.02], 0.6);
+        pr2.prism(x + 0.6 * s2, y + 0.6 * s2, 9.8 * s2, 5.2 * s2, 2.2 * s2, 4.4 * s2, 8, [gb + 0.11, 0.5 + gb * 0.5, gb + 0.04], 0.6);
+        pr2.prism(x - 6.6 * s2, y + 4.4 * s2, 0, 4.4 * s2, 3.4 * s2, 4.6 * s2, 7, [gb + 0.07, 0.45 + gb * 0.6, gb + 0.02], 0.6);
+        pr2.prism(x + 6.4 * s2, y - 4.2 * s2, 0, 4 * s2, 3 * s2, 4.2 * s2, 7, [gb + 0.03, 0.4 + gb * 0.6, gb], 0.6);
         pr2.lift(st4, HZ(x, y));
       }
       for (let i = 0; i < 46; i++) {
