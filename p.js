@@ -14273,7 +14273,7 @@ void main(){
   q.x += amp * 1.15;
   q.y += cos(uTime * 1.25 + aPos.x * 0.03 + aPos.y * 0.02) * amp * 0.45;
   if (uShadow > 0.5) { q.x += aPos.z * uShDir.x; q.y += aPos.z * uShDir.y; q.z = uPlane; }
-  vec3 p = vec3(q.xy * uGs, q.z);
+  vec3 p = q * uGs;
   float cz = cos(uRz); float sz = sin(uRz);
   p = vec3(p.x * cz - p.y * sz, p.x * sz + p.y * cz, p.z);
   float cx = cos(uRx); float sx = sin(uRx);
@@ -14454,7 +14454,7 @@ void main(){
   float amp2 = aSway * (wv12 + wv22) * gust2 * hgt2;
   q.x += amp2 * 1.15;
   q.y += cos(uTime * 1.25 + aPos.x * 0.03 + aPos.y * 0.02) * amp2 * 0.45;
-  vec3 p = vec3(q.xy * uGs, q.z);
+  vec3 p = q * uGs;
   float cz = cos(uRz); float sz = sin(uRz);
   p = vec3(p.x * cz - p.y * sz, p.x * sz + p.y * cz, p.z);
   float cx = cos(uRx); float sx = sin(uRx);
