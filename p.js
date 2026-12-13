@@ -17081,8 +17081,8 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         g.uniform1f(U6.lampOn, lOnG);
         gfSyncGlow(lOnG);
       }
-      g.uniform1f(U6.fogNear, 700);
-      g.uniform1f(U6.fogFar, 1260);
+      g.uniform1f(U6.fogNear, 950);
+      g.uniform1f(U6.fogFar, 1250);
       g.uniform2f(U6.pan, p.panx, p.pany);
       try { const rc = canvas.getBoundingClientRect(); window.__gfU = { gs: p.gs, rz: p.rz * Math.PI / 180, rx: p.rx * Math.PI / 180, persp: 950, panx: p.panx, pany: p.pany, w, h, left: rc.left, top: rc.top }; } catch (e) {}
       g.uniform1f(U6.shadow, 0);
