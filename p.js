@@ -15212,7 +15212,10 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       const x = (hash(i, 21) - 0.5) * (gw2 + 200), y = (hash(i, 22) - 0.5) * (gh + 200);
       if (Math.abs(x) < hx2 + 8 && Math.abs(y) < hy + 8) continue;
       const st2 = pr2.data.length;
-      pr2.box(x, y, -2, 14 + hash(i, 5) * 10, 12, 8, [0.5, 0.5, 0.46], [0.4, 0.4, 0.37]);
+      const rk = 7 + hash(i, 5) * 5;
+      pr2.prism(x, y, -2, rk, rk * 0.7, 6.4, 7, [0.5, 0.5, 0.46], 0);
+      pr2.prism(x + rk * 0.55, y + rk * 0.34, -2, rk * 0.58, rk * 0.42, 4.6, 6, [0.45, 0.45, 0.41], 0);
+      pr2.prism(x - rk * 0.5, y - rk * 0.3, -2, rk * 0.44, rk * 0.32, 3.6, 6, [0.54, 0.54, 0.5], 0);
       pr2.prism(x + 18, y + 6, -2, 9, 8, 6, 9, seasonTint([0.17, 0.37, 0.15], SEASON_NOW), 0.6);
       pr2.prism(x + 18, y + 6, 3, 7.4, 6, 5, 9, seasonTint([0.22, 0.5, 0.2], SEASON_NOW), 0.6);
       pr2.prism(x + 18.6, y + 6.6, 7.4, 4.8, 2, 4, 8, seasonTint([0.28, 0.58, 0.24], SEASON_NOW), 0.6);
@@ -15439,7 +15442,9 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         if (Math.abs(x) < hx2 + 14 && Math.abs(y) < hy + 14) continue;
         const s2 = 0.8 + hash(i, 433) * 1.1;
         const st3 = pr2.data.length;
-        pr2.box(x, y, 0, 15 * s2, 13 * s2, 8 * s2, [0.46, 0.47, 0.42], [0.38, 0.39, 0.35]);
+        pr2.prism(x, y, 0, 7.6 * s2, 5.4 * s2, 6.4 * s2, 7, [0.46, 0.47, 0.42], 0);
+        pr2.prism(x + 4.2 * s2, y + 2.6 * s2, 0, 4.4 * s2, 3.2 * s2, 4.4 * s2, 6, [0.41, 0.42, 0.38], 0);
+        pr2.prism(x - 3.8 * s2, y - 2.4 * s2, 0, 3.4 * s2, 2.4 * s2, 3.4 * s2, 6, [0.5, 0.51, 0.46], 0);
         pr2.lift(st3, HZ(x, y));
       }
     }
