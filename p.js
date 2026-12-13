@@ -15136,7 +15136,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         for (let gx = 0; gx < GR; gx++) {
           for (let gy = 0; gy < GR; gy++) {
             const n0 = hash(i * 131 + gx * 17 + gy * 7, 907) - 0.5;
-            const k0 = n0 * 0.30 + (gy % 3 === 0 ? -0.035 : 0);
+            const k0 = n0 * 0.15 + (gy % 3 === 0 ? -0.03 : 0);
             const cc = [soilTop[0] + k0, soilTop[1] + k0 * 0.75, soilTop[2] + k0 * 0.5];
             const x0 = bx0 + gx * cw, y0 = by0 + gy * cw;
             m.quad([x0, y0, 7.82], [x0 + cw, y0, 7.82], [x0 + cw, y0 + cw, 7.82], [x0, y0 + cw, 7.82], [0, 0, 1], cc);
@@ -15147,11 +15147,15 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       {
         const fw = 66, fz = 7.88, fb = cx2 - 33, fby = cy - 33;
         for (let fr = 0; fr < 7; fr++) {
-          const fy0 = fby + fr * (fw / 7) + 1.8;
-          const fy1 = fy0 + fw / 7 - 3.6;
-          const kf = fr % 2 === 0 ? 0.085 : -0.105;
+          const fy0 = fby + fr * (fw / 7) + 1.0;
+          const fy1 = fy0 + fw / 7 - 2.0;
+          const kf = fr % 2 === 0 ? 0.13 : -0.16;
           const fcc = [soilTop[0] + kf, soilTop[1] + kf * 0.78, soilTop[2] + kf * 0.5];
           m.quad([fb + 3, fy0, fz], [fb + fw - 3, fy0, fz], [fb + fw - 3, fy1, fz], [fb + 3, fy1, fz], [0, 0, 1], fcc);
+          const shC = [soilTop[0] - 0.24, soilTop[1] - 0.19, soilTop[2] - 0.13];
+          const hiC = [soilTop[0] + 0.20, soilTop[1] + 0.16, soilTop[2] + 0.10];
+          m.quad([fb + 3, fy0, 7.9], [fb + fw - 3, fy0, 7.9], [fb + fw - 3, fy0 + 1.6, 7.9], [fb + 3, fy0 + 1.6, 7.9], [0, 0, 1], shC);
+          m.quad([fb + 3, fy1 - 1.2, 7.9], [fb + fw - 3, fy1 - 1.2, 7.9], [fb + fw - 3, fy1, 7.9], [fb + 3, fy1, 7.9], [0, 0, 1], hiC);
         }
       }
       // كتل تراب مكسّرة على السطح
