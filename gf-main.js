@@ -16147,7 +16147,8 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
           tomato: [2.0, 1.0, 1.15, 4, 0, [1, 1, 1]],
           strawberry: [0.42, 1.6, 1.0, 6, 0, [1.1, 0.96, 0.96]],
           potato: [0.4, 1.3, 0.8, 0, 0, [0.78, 0.9, 0.78]],
-          eggplant: [1.6, 1.15, 2.3, 2, 0, [0.8, 0.95, 0.82]]
+          eggplant: [1.6, 1.15, 2.3, 2, 0, [0.8, 0.95, 0.82]],
+          cotton: [1.5, 1.05, 1.0, 0, 0, [1.08, 1.08, 1.06]]
         };
         const lk = CL[c.crop] || [1, 1, 1, 2, 0, [1, 1, 1]];
         const bh = lk[0], bw = lk[1], fsz = lk[2], fcnt = lk[3], bladed = lk[4];
