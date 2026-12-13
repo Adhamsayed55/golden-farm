@@ -15634,14 +15634,20 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       // أعمدة نور دافية في الحوش مع بركة نور على الأرض
       const WARMH = [1, 0.9, 0.62], WARMHD = [0.92, 0.78, 0.48];
       const POOL = [0.78, 0.68, 0.44], POOLD = [0.7, 0.6, 0.38];
+      const nt = Math.min(1, Math.max(0, p.night || 0));
+      const mixN = (c, g2) => [c[0] * nt + g2[0] * (1 - nt), c[1] * nt + g2[1] * (1 - nt), c[2] * nt + g2[2] * (1 - nt)];
+      const DAYHEAD = [0.62, 0.6, 0.56], DAYHEAD2 = [0.52, 0.5, 0.47];
       for (const [lx, ly] of [[370, 175], [215, 355], [600, 300]]) {
         const [px2, py2] = L(lx, ly);
         const gz = terrainH(px2, py2, hx2, hy);
-        m.prism(px2, py2, gz + 0.6, 30, 30, 0.5, 16, POOL, 0);
-        m.prism(px2, py2, gz + 0.6, 19, 19, 0.6, 16, [0.86, 0.76, 0.5], 0);
+        const gcp = groundCol(px2, py2, 2, hx2, hy);
+        const gcl = [Math.min(0.95, gcp[0] * 1.1 + 0.04), Math.min(0.95, gcp[1] * 1.1 + 0.04), Math.min(0.95, gcp[2] * 1.1 + 0.03)];
+        const gcc = [gcp[0] * 1.03, gcp[1] * 1.03, gcp[2] * 1.03];
+        m.prism(px2, py2, gz + 0.6, 30, 30, 0.5, 16, mixN(POOL, gcl), 0);
+        m.prism(px2, py2, gz + 0.6, 19, 19, 0.6, 16, mixN([0.86, 0.76, 0.5], gcc), 0);
         m.box(px2, py2, gz, 4, 4, 44, [0.3, 0.26, 0.22], [0.24, 0.2, 0.17]);
-        m.box(px2, py2, gz + 44, 11, 11, 7, WARMH, WARMHD);
-        m.box(px2, py2, gz + 51, 7, 7, 2.4, WARMH, WARMH);
+        m.box(px2, py2, gz + 44, 11, 11, 7, mixN(WARMH, DAYHEAD), mixN(WARMHD, DAYHEAD2));
+        m.box(px2, py2, gz + 51, 7, 7, 2.4, mixN(WARMH, DAYHEAD), mixN(WARMH, DAYHEAD2));
       }
     }
     {
@@ -17073,7 +17079,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         keys.field = kf;
       }
       const fl = p.flags;
-      const ks = `${kf}|${fl.tractor}${fl.greenhouse}${fl.pond}${fl.bakery}${fl.hive}`;
+      const ks = `${kf}|${fl.tractor}${fl.greenhouse}${fl.pond}${fl.bakery}${fl.hive}|${Math.round((p.night || 0) * 4)}`;
       if (ks !== keys.structs) {
         counts.structs = upload(bufs.structs, structs(p), g.STATIC_DRAW);
         try { window.__gfBoxes = window.__gfParts || null; } catch (e) {}
@@ -20181,6 +20187,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       rx: cam.rx,
       rz: cam.rz,
       day: 0.22,
+      night: Math.min(1, Math.max(0, dayPhase.tint / 0.12)),
       tint: Math.min(1, Math.max(0.28 * WX_LEVEL(state.weather), dayPhase.tint)),
       panx: view.px,
       pany: view.py,
