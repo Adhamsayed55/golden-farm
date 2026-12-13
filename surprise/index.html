@@ -451,37 +451,37 @@
   var song = document.getElementById('song');
   var started = false;
 
-  var START_AT = 83;        // the song starts at 1:23
-  var seekDone = false;
+  var START_AT = 83;                 // the song starts at 1:23
+  var seekDone = false, seekTries = 0;
 
-  function playFromIntro(){
-    if (!seekDone){
-      seekDone = true;
-      try {
-        if (isFinite(song.duration) && song.duration > START_AT + 1){
-          song.currentTime = START_AT;
-        }
-      } catch (e) {}
-    }
+  function trySeek(){
+    if (seekDone) return;
+    var d = song.duration;
+    if (!isFinite(d) || d <= 0) return;                  // no metadata yet, wait for it
+    if (d <= START_AT + 1){ seekDone = true; return; }   // shorter track: leave it at the start
+    if (song.currentTime >= START_AT - 0.6){ seekDone = true; return; }
+    if (seekTries++ > 150){ seekDone = true; return; }   // give up only after about 30s of trying
+    try { song.currentTime = START_AT; } catch (e) {}
+    if (song.currentTime >= START_AT - 0.6) seekDone = true;
+  }
+
+  song.addEventListener('loadedmetadata', trySeek);
+  song.addEventListener('loadeddata', trySeek);
+  song.addEventListener('canplay', trySeek);
+  song.addEventListener('playing', trySeek);
+  song.addEventListener('timeupdate', trySeek);
+
+  function startSong(){
+    // start the sound inside the tap itself, so a phone allows it
     try {
       song.volume = 1;
       var pr = song.play();
       if (pr && pr.catch) pr.catch(function(){});
     } catch (e) {}
-  }
-
-  function startSong(){
-    if (song.readyState >= 1){
-      playFromIntro();
-      return;
-    }
-    var onMeta = function(){
-      song.removeEventListener('loadedmetadata', onMeta);
-      song.removeEventListener('canplay', onMeta);
-      playFromIntro();
-    };
-    song.addEventListener('loadedmetadata', onMeta);
-    song.addEventListener('canplay', onMeta);
+    // then pull it to 1:23, retrying while the audio is still waking up
+    trySeek();
+    var delays = [120, 300, 700, 1200, 2000, 3200, 5000, 7000];
+    for (var i=0;i<delays.length;i++) setTimeout(trySeek, delays[i]);
   }
 
   function begin(){
