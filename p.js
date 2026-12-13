@@ -14688,10 +14688,16 @@ void main(){ gl_FragColor = vec4(1.0); }`;
       const er = 0.545 + (n1 - 0.5) * 0.15 + (n2 - 0.5) * 0.07;
       const eg = 0.365 + (n1 - 0.5) * 0.11 + (n2 - 0.5) * 0.055;
       const eb = 0.215 + (n1 - 0.5) * 0.07 + (n2 - 0.5) * 0.045;
+      const tt2 = (hx2 - 380) / 96;
+      let wr2 = 0;
+      for (const sp3 of [[100 - hx2, 140 + tt2 * 48, 96], [288 + tt2 * 96, 137 + tt2 * 48, 82]]) {
+        const dd4 = Math.hypot(x - sp3[0], y - sp3[1]) / sp3[2];
+        if (dd4 < 1) wr2 = Math.max(wr2, 1 - dd4 * dd4);
+      }
       const kk = Math.min(1, Math.max(0, k * 0.94 + (n2 - 0.5) * 0.18));
-      r = r * (1 - kk) + er * kk;
-      g = g * (1 - kk) + eg * kk;
-      b = b * (1 - kk) + eb * kk;
+      r = r * (1 - kk) + (er + wr2 * 0.075) * kk;
+      g = g * (1 - kk) + (eg + wr2 * 0.05) * kk;
+      b = b * (1 - kk) + (eb + wr2 * 0.018) * kk;
     }
     const sc2 = seasonTint([r, g, b], SEASON_NOW);
     if (!WET_NOW) return sc2;
