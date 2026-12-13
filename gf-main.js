@@ -16495,6 +16495,24 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       m.box(bx2, by - 2.2 - fl * 0.2, bz + 1 + fl * 0.3, 3, 3.2, 0.5, col, sh(col, 0.8));
       m.box(bx2, by + 2.2 + fl * 0.2, bz + 1 + fl * 0.3, 3, 3.2, 0.5, col, sh(col, 0.8));
     }
+    const nt3 = Math.min(1, Math.max(0, p.night || 0));
+    if (nt3 > 0.15) {
+      for (let i = 0; i < 18; i++) {
+        const ph = hash(i, 811) * 6.283;
+        const sp2 = 0.25 + hash(i, 812) * 0.45;
+        const ax = (hash(i, 813) * 2 - 1) * hx2 * 0.78;
+        const ay = (hash(i, 814) * 2 - 1) * hy * 0.78;
+        const fx = ax + Math.sin(t * sp2 + ph) * 30 + Math.sin(t * sp2 * 2.3 + ph * 1.7) * 8;
+        const fy = ay + Math.cos(t * sp2 * 0.9 + ph * 1.3) * 26;
+        const fz = 10 + hash(i, 815) * 14 + Math.sin(t * sp2 * 1.6 + ph) * 4;
+        const bl = Math.sin(t * (1.3 + hash(i, 816) * 1.6) + ph * 2.2);
+        const k = Math.max(0, bl - 0.15) / 0.85 * nt3;
+        if (k < 0.2) continue;
+        const s2 = 1.7 + k * 1.9;
+        const c = [0.91, 0.985, 0.56];
+        m.box(fx, fy, fz, s2, s2, s2, c, sh(c, 0.82));
+      }
+    }
     const fm2 = p.farmer();
     if (fm2) farmerMesh(m, fm2, p, t);
     const [wx2, wy] = [24 + 48 - hx2 + 30, 24 + 48 - hy + 12];
