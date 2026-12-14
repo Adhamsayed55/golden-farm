@@ -14887,6 +14887,60 @@ if (!window.__gfPlotWhy) { window.__gfPlotWhy = 1;
   };
   pwTick(); setInterval(pwTick, 1500);
 }
+if (!window.__gfAchProg) { window.__gfAchProg = 1;
+  var AP_D = "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669";
+  var apAr = (n) => String(n).replace(/[0-9]/g, (d) => AP_D[+d]);
+  var apCss = document.createElement("style");
+  apCss.id = "gf-achp-css";
+  apCss.textContent = ".gf-ach-p{margin-inline-start:auto;margin-inline-end:6px;font:800 10.5px/1 system-ui,-apple-system,sans-serif;color:#9fb3a4;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px 7px;white-space:nowrap}.gf-ach-p.is-near{color:#1a2410;background:#c6f04a;border-color:#c6f04a}";
+  document.head.appendChild(apCss);
+  var AP = [
+    ["\u0632\u0631\u0639\u0629", function (s) { return ((s.plots || []).some(function (p) { return p.status !== "empty"; }) || (s.harvests | 0) > 0) ? 1 : 0; }, 1],
+    ["\u062d\u0635\u0627\u062f", function (s) { return s.harvests | 0; }, 1],
+    ["\u0646\u0634\u064a\u0637", function (s) { return s.harvests | 0; }, 10],
+    ["\u0635\u063a\u064a\u0631", function (s) { return s.coins | 0; }, 500],
+    ["\u0645\u0627\u0634\u064a\u0629", function (s) { return (s.animals || []).length; }, 1],
+    ["\u0634\u0627\u0637\u0631", function (s) { return s.deals | 0; }, 1],
+    ["\u0645\u0633\u062a\u0645\u0631", function (s) { var u = s.upgrades || {}, k; for (k in u) { if (u[k] > 0) return 1; } return 0; }, 1],
+    ["\u0645\u062d\u062a\u0631\u0641", function (s) { return Math.floor((s.xp | 0) / 4) + 1; }, 5],
+    ["\u0645\u0643\u0627\u0641\u062d", function (s) { return s.harvests | 0; }, 25],
+    ["\u0643\u0628\u064a\u0631", function (s) { return s.coins | 0; }, 2000],
+    ["\u062d\u062f\u064a\u0642\u0629", function (s) { var t = {}, n = 0, a = s.animals || [], i; for (i = 0; i < a.length; i++) { if (!t[a[i].type]) { t[a[i].type] = 1; n++; } } return n; }, 3],
+    ["\u0632\u062d\u0645\u0629", function (s) { return (s.animals || []).length; }, 6],
+    ["\u0645\u0647\u0627\u0645", function (s) { return s.questIndex | 0; }, 5],
+    ["\u0623\u0633\u0637\u0648\u0631\u0629", function (s) { return Math.floor((s.xp | 0) / 4) + 1; }, 8]
+  ];
+  var apTick = () => {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem("golden-farm.v1") || "null"); } catch (e) {}
+    if (!s) return;
+    var rows = document.querySelectorAll(".farm-ach-row");
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i], txt = row.textContent || "", old = row.querySelector(".gf-ach-p");
+      if (txt.indexOf("\u1f3c6") >= 0) { if (old) old.remove(); continue; }
+      var hit = null;
+      for (var j = 0; j < AP.length; j++) { if (txt.indexOf(AP[j][0]) >= 0) { hit = AP[j]; break; } }
+      if (!hit) { if (old) old.remove(); continue; }
+      var cur = 0;
+      try { cur = hit[1](s) || 0; } catch (e) { cur = 0; }
+      var tgt = hit[2];
+      if (cur > tgt) cur = tgt;
+      var left = tgt - cur;
+      if (left <= 0) { if (old) old.remove(); continue; }
+      var el = old;
+      if (!el) {
+        el = document.createElement("span");
+        el.className = "gf-ach-p";
+        var meta = row.lastElementChild;
+        if (meta && meta !== row.firstElementChild) row.insertBefore(el, meta); else row.appendChild(el);
+      }
+      var label = apAr(cur) + "/" + apAr(tgt);
+      if (el.textContent !== label) el.textContent = label;
+      el.classList.toggle("is-near", left === 1);
+    }
+  };
+  apTick(); setInterval(apTick, 1600);
+}
 if (!window.__gfBarnDot) { window.__gfBarnDot = 1; const bdTick = () => { const tab = Array.from(document.querySelectorAll(".farm-tab")).find((b) => ((b.textContent || "").indexOf("\u0627\u0644\u062d\u0638\u064a\u0631\u0629") >= 0)); if (!tab) return; let ready = 0; try { const s = JSON.parse(localStorage.getItem("golden-farm.v1") || "null"); const now = Date.now(); ready = ((s && s.animals) || []).filter((a) => a && a.readyAt && a.readyAt <= now).length; } catch (e) {} const mine = tab.querySelector(".farm-dot[data-gf-dot]"); if ((ready > 0 || (window.__gfFishReady && window.__gfFishReady())) && !tab.querySelector(".farm-dot")) { const d = document.createElement("i"); d.className = "farm-dot"; d.setAttribute("aria-hidden", "true"); d.setAttribute("data-gf-dot", "1"); tab.appendChild(d); } else if (ready === 0 && mine) { mine.remove(); } }; bdTick(); setInterval(bdTick, 3000); }
 if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.createElement("style"); st6.id = "gf-ha-css"; st6.textContent = "#gf-ha{position:fixed;z-index:9400;display:none;font:800 12px/1 system-ui,-apple-system,sans-serif;color:#26301c;background:#ffe08a;border:0;border-radius:999px;padding:9px 13px;box-shadow:0 3px 10px rgba(0,0,0,.38);cursor:pointer;white-space:nowrap}#gf-ha:active{transform:scale(.96)}"; document.head.appendChild(st6); const hbtn = document.createElement("button"); hbtn.id = "gf-ha"; hbtn.type = "button"; document.body.appendChild(hbtn); const ar = (n) => String(n).replace(/[0-9]/g, (d) => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[d]); const readyTiles = () => Array.from(document.querySelectorAll(".farm-tile[data-ready=true]")); let hbusy = 0; hbtn.addEventListener("click", (ev) => { ev.stopPropagation(); if (hbusy) return; hbusy = 1; const step = () => { const r = readyTiles(); if (!r.length) { hbusy = 0; return; } r[0].click(); setTimeout(step, 170); }; step(); }); const htick = () => { const n = readyTiles().length; const sc = document.querySelector(".farm-scene"); if (n >= 2 && sc) { const r = sc.getBoundingClientRect(); hbtn.style.top = Math.round(r.top + 50) + "px"; hbtn.style.right = "8px"; hbtn.style.display = "block"; hbtn.textContent = "\u{1F33E} \u0627\u062D\u0635\u062F \u0627\u0644\u0643\u0644 \u00B7 " + ar(n); } else { hbtn.style.display = "none"; } }; htick(); setInterval(htick, 700); }
     if (!document.getElementById("gf-mist-kf")) { const st2 = document.createElement("style"); st2.id = "gf-mist-kf"; st2.textContent = "@keyframes gfmist{0%{transform:translateX(-7%)}50%{transform:translateX(7%)}100%{transform:translateX(-7%)}}"; document.head.appendChild(st2); }
