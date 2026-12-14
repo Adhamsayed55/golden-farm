@@ -21196,7 +21196,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         ] }) : null,
         tab === "barn" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-panel", children: [
           state.pond ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Group, { label: "🐟 البركة", heading: `صيدك (${ar2(fTotalFish(state))} سمكة)`, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Caption, { children: "\u0644\u0645\u0627 \u062A\u0634\u0648\u0641 \u2757 \u062F\u0648\u0633 \u0628\u0633\u0631\u0639\u0629 \u2014 \u0623\u0642\u0644 \u0645\u0646 \u0646\u0635 \u062B\u0627\u0646\u064A\u0629 = \u0635\u064A\u062F \u0645\u062B\u0627\u0644\u064A \u0648\u0633\u0645\u0643\u0629 \u0623\u0639\u0644\u0649." }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Caption, { children: "\u0644\u0645\u0627 \u062A\u0634\u0648\u0641 \u2757 \u062F\u0648\u0633 \u0628\u0633\u0631\u0639\u0629 \u2014 \u0664\u0665\u0660 \u0645\u0644\u0644\u064A \u062B\u0627\u0646\u064A\u0629 \u0623\u0648 \u0623\u0642\u0644 = \u0635\u064A\u062F \u0645\u062B\u0627\u0644\u064A \u0648\u0633\u0645\u0643\u0629 \u0623\u0639\u0644\u0649." }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: { display: "flex", flexWrap: "wrap", gap: 6 }, children: FISH_TABLE.map((f) => {
               const c = (state.flog ?? {})[f.id] ?? 0;
               const done = !FLOG.some((m) => m.fish === f.id && c < m.n);
