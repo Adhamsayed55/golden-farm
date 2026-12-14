@@ -35,6 +35,7 @@
   <button id="go" type="button">المس الشاشة</button>
   <div class="hint">شغّل الصوت عشان تبقى أحلى</div>
 </div>
+<script src="audio.js"></script>
 <script>
 "use strict";
 window.__err=null;window.addEventListener("error",function(e){window.__err=(e.message||"")+" @ "+(e.filename||"")+":"+(e.lineno||0);});
@@ -556,7 +557,7 @@ function draw(t) {
    His track goes here: a file named song.mp3 sitting next to index.html.
    To swap it later, replace that file (same name) and open the page with ?v=2.
    If the file is missing the page plays silently and nothing breaks. */
-const AUDIO_SRC = "song.mp3";   // عصام صاصا - مرحبا ليرجوعك لينا
+const AUDIO_SRC = (window.SONG_DATA_URI || "song.mp3");
 const AUDIO_START = 0.0;        // seconds into the track where the page starts
 let audioEl = null;
 
