@@ -16379,6 +16379,25 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     if (ph > 50) return 0;
     return Math.min(1, ph / 6, (50 - ph) / 6);
   }
+  function birds(m, p, t) {
+    const N = 7, span = 22;
+    const T0 = (t * 0.038) % 1;
+    for (let i = 0; i < N; i++) {
+      const a = (T0 + i * 0.012) % 1;
+      const bx = -147 + a * 982 + Math.cos(i * 2.3) * 18;
+      const by = -150 + a * 823 + Math.sin(i * 1.9) * 16;
+      const bz = 240 + Math.sin(t * 0.9 + i * 1.7) * 5;
+      const flap = Math.sin(t * 6.2 + i * 1.3);
+      const s = 1 + (i % 3) * 0.12;
+      const W = span * 0.5 * s;
+      const col = [0.21, 0.22, 0.25], colD = [0.14, 0.15, 0.17];
+      m.box(bx, by, bz, 7 * s, 3.2 * s, 2.4 * s, col, colD);
+      for (const sg of [-1, 1]) {
+        m.box(bx + sg * W * 0.55, by, bz + flap * 1.1, W * 0.95, 2.8 * s, 1.4 * s, col, colD);
+        m.box(bx + sg * W * 1.12, by, bz + flap * 3.0, W * 0.7, 2.3 * s, 1.1 * s, col, colD);
+      }
+    }
+  }
   function rain(p, t) {
     const m = new Mesh();
     {
@@ -16390,6 +16409,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         m.box(bx2 + Math.sin(a * 5 + i) * 3 + a * 14, by + Math.cos(i * 2) * 2, 58 + a * 55, sz, sz, sz * 0.8, col, col);
       }
     }
+    birds(m, p, t);
     const lv = p.weather === "rain" ? 1 : 0;
     if (lv <= 0.01) return new Float32Array(m.data);
     const n = Math.round(420 * lv);
