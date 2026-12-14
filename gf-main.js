@@ -17232,7 +17232,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       const dogRX = 17, dogRY = 14;
       const dogX = 306 + Math.cos(dogAng) * dogRX;
       const dogZ = 324 + Math.sin(dogAng) * dogRY;
-      const anim = p.animals().concat([{ kind: "dog", x: dogX, z: dogZ, h: Math.atan2(Math.cos(dogAng) * dogRY, -Math.sin(dogAng) * dogRX), moving: true, sc: 1.35, col: [0.63, 0.43, 0.24], head: [0.52, 0.34, 0.19] }]);
+      const anim = p.animals().concat([{ kind: "dog", x: dogX, z: dogZ, h: Math.atan2(Math.cos(dogAng) * dogRY, -Math.sin(dogAng) * dogRX), moving: true, sc: 1.35, col: [0.88, 0.81, 0.66], head: [0.42, 0.28, 0.16] }]);
       counts.dyn = upload(bufs.dyn, animals(anim, p, t), g.DYNAMIC_DRAW);
       counts.contact = upload(bufs.contact, contacts(anim, p), g.DYNAMIC_DRAW);
       counts.water = upload(bufs.water, waterSurface(p, t), g.DYNAMIC_DRAW);
