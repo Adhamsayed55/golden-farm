@@ -16380,18 +16380,19 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     return Math.min(1, ph / 6, (50 - ph) / 6);
   }
   function clouds(m, p, t) {
-    for (let i = 0; i < 4; i++) {
-      const a = (t * 0.0055 + i * 0.26) % 1;
-      const cx3 = -147 + a * 982;
-      const cy3 = -150 + a * 823 + (i % 2 ? 8 : -8);
-      const cz3 = 268 + (i % 3) * 14;
-      const w0 = 130 + (i % 3) * 36;
-      const top = [0.66, 0.7, 0.72], side = [0.5, 0.56, 0.6];
-      for (let k = 0; k < 6; k++) {
-        const u = (k - 2.5) / 2.5;
-        const w = w0 * (0.42 + 0.36 * (1 - Math.abs(u)));
-        const h = 9 + (1 - Math.abs(u)) * 9 + (k % 2) * 3;
-        m.box(cx3 + u * w0 * 0.5, cy3 + (k % 3 - 1) * 7, cz3 + (1 - Math.abs(u)) * 6, w, w * 0.62, h, top, side);
+    const W0 = [150, 190, 120];
+    for (let i = 0; i < 3; i++) {
+      const a = (t * 0.0075 + i * 0.34) % 1;
+      const cx3 = -48 + a * 934;
+      const cy3 = -224 + a * 841;
+      const cz3 = 140 + i * 4;
+      const w0 = W0[i];
+      const top = [0.97, 0.97, 0.95], side = [0.82, 0.85, 0.86];
+      for (let k = 0; k < 7; k++) {
+        const u = (k - 3) / 3;
+        const w = w0 * (0.34 + 0.4 * (1 - Math.abs(u)));
+        const h = 14 + (1 - Math.abs(u)) * 16 + (k % 2) * 5;
+        m.box(cx3 + u * w0 * 0.42, cy3 + (k % 3 - 1) * 10, cz3 + (1 - Math.abs(u)) * 8, w, w * 0.5, h, top, side);
       }
     }
   }
