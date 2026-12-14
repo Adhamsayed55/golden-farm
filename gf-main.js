@@ -16053,7 +16053,23 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
   function crops(p) { try { window.__gfPhase = "crops"; } catch (e) {}
     const m = new Mesh();
     const hx2 = p.gw / 2, hy = p.gh / 2;
-    try { window.__gfDiag = { gw: p.gw, gh: p.gh, cols: p.cols, plots: p.plots, tier: p.tier }; } catch (e) {}
+    {
+      const lc4 = Math.max(0, Math.min(p.plots, p.cols) - 1);
+      const sx4 = 118 + lc4 * 96 + 36 - hx2 + 105, sy4 = 24 + 36 - hy + 85;
+      const wd = [0.56, 0.4, 0.24], wdD = [0.44, 0.31, 0.18];
+      const cl = [0.62, 0.26, 0.2], clD = [0.48, 0.19, 0.15];
+      const st4 = [0.9, 0.78, 0.45], st4D = [0.78, 0.65, 0.34];
+      m.box(sx4, sy4, 0, 4.6, 4.6, 60, wd, wdD);
+      m.box(sx4, sy4, 42, 40, 4.2, 4.2, wd, wdD);
+      m.box(sx4, sy4, 24, 18, 8, 22, cl, clD);
+      m.box(sx4, sy4, 47, 12, 12, 12, st4, st4D);
+      m.box(sx4, sy4, 59, 21, 21, 2.8, st4, st4D);
+      m.box(sx4, sy4, 62, 11, 11, 7, st4, st4D);
+      for (const sg of [-1, 1]) {
+        m.box(sx4 + sg * 21, sy4, 40, 6, 5.5, 4.5, st4, st4D);
+        m.box(sx4 + sg * 17, sy4, 43, 4.4, 4.4, 8, st4D, st4D);
+      }
+    }
     for (const c of p.crops) {
       const col = c.i % p.cols, row = Math.floor(c.i / p.cols);
       const cx2 = 118 + col * 96 + 36 - hx2, cy = 24 + row * 96 + 36 - hy;
