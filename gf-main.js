@@ -17230,10 +17230,10 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       }
       const dogW = 0.5;
       const dogAng = t * dogW + 1.2;
-      const dogRX = 20, dogRY = 16;
-      const dogX = 280 + Math.cos(dogAng) * dogRX;
-      const dogZ = 336 + Math.sin(dogAng) * dogRY;
-      const anim = p.animals().concat([{ kind: "dog", x: dogX, z: dogZ, h: Math.atan2(Math.cos(dogAng) * dogRY, -Math.sin(dogAng) * dogRX), moving: true, sc: 1.9, col: [0.38, 0.26, 0.16], head: [0.3, 0.2, 0.13] }]);
+      const dogRX = 12, dogRY = 10;
+      const dogX = 330 + Math.cos(dogAng) * dogRX;
+      const dogZ = 430 + Math.sin(dogAng) * dogRY;
+      const anim = p.animals().concat([{ kind: "dog", x: dogX, z: dogZ, h: Math.atan2(Math.cos(dogAng) * dogRY, -Math.sin(dogAng) * dogRX), moving: true, sc: 2.2, col: [0.38, 0.26, 0.16], head: [0.3, 0.2, 0.13] }]);
       counts.dyn = upload(bufs.dyn, animals(anim, p, t), g.DYNAMIC_DRAW);
       counts.contact = upload(bufs.contact, contacts(anim, p), g.DYNAMIC_DRAW);
       counts.water = upload(bufs.water, waterSurface(p, t), g.DYNAMIC_DRAW);
