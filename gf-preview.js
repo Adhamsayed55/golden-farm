@@ -21766,8 +21766,8 @@ if (!window.__gfFishPad) { window.__gfFishPad = 1;
     if (x < r.left - padX || x > r.right + padX || y < r.top - padY || y > r.bottom + padY) return;
     var el = document.elementFromPoint(x, y);
     if (!el) return;
-    if (el.closest("button,a,input,select,textarea,[role=button],.farm-tool,.farm-tab,.farm-plot,.farm-struct,.farm-sell,.is-pond,#gf-fishcue")) return;
-    if (el.tagName === "CANVAS" || el.id === "gf-fish" || el.classList.contains("farm-scene")) { pond.click(); }
+    if (el.closest("button,a,input,select,textarea,[role=button],.farm-tool,.farm-tab,.farm-tile,.farm-tile-plus,.farm-struct,.farm-sell,.farm-hire-fab,.farm-viewreset,.farm-walker,.is-pond,#gf-fishcue")) return;
+    pond.click();
   };
   document.addEventListener("pointerdown", gfPadFish, true);
   if (!window.PointerEvent) document.addEventListener("touchstart", gfPadFish, true);
