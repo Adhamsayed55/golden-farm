@@ -15652,20 +15652,19 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       m.box(cx5 - 22, cy5 + 26, 15, 8, 8, 8, wdD, wdD);
     }
     {
-      const pst = [0.66, 0.65, 0.62], pstD = [0.5, 0.49, 0.46], pstL = [0.75, 0.74, 0.7];
+      const pst = [0.62, 0.61, 0.58], pstD = [0.47, 0.46, 0.43], pstL = [0.72, 0.71, 0.67];
       let k7 = 0;
-      for (let py8 = 150; py8 <= 470; py8 += 40) {
-        const jx7 = Math.sin(k7 * 1.9) * 9, jy7 = Math.cos(k7 * 1.4) * 7;
-        const qx = 52 + jx7 - hx2, qy = py8 + jy7 - hy;
+      for (let py8 = 150; py8 <= 430; py8 += 38) {
+        const jx7 = Math.sin(k7 * 1.9) * 8, jy7 = Math.cos(k7 * 1.4) * 6;
+        const qx = 56 + jx7 - hx2, qy = py8 + jy7 - hy;
         const gz7 = terrainH(qx, qy, hx2, hy);
-        m.prism(qx, qy, gz7 + 0.2, 21, 16, 2.4, 7, pstD, 0);
-        m.prism(qx, qy, gz7 + 2.6, 18, 13, 1.3, 7, pst, 0);
-        m.prism(qx, qy, gz7 + 3.9, 15, 11, 0.8, 7, pstL, 0);
+        m.box(qx, qy, gz7 + 0.2, 40, 30, 3.2, pst, pstD);
+        m.box(qx + 2, qy - 1, gz7 + 3.4, 30, 22, 1.6, pstL, pst);
         k7++;
       }
-      for (const [sx7, sy7, sr7] of [[96, 210, 9], [30, 300, 7], [104, 400, 8], [24, 452, 6]]) {
+      for (const [sx7, sy7, sw7] of [[100, 200, 13], [32, 300, 10], [108, 392, 11]]) {
         const gx7 = sx7 - hx2, gy7 = sy7 - hy;
-        m.prism(gx7, gy7, terrainH(gx7, gy7, hx2, hy) + 0.2, sr7, sr7 * 0.8, sr7 * 0.55, 6, pstD, 0);
+        m.box(gx7, gy7, terrainH(gx7, gy7, hx2, hy) + 0.2, sw7, sw7 * 0.8, sw7 * 0.5, pstD, pstD);
       }
     }
     {
