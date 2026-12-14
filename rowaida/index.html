@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0714">
+<title>أهلاً بعودتك يا رويدا</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#0b0714;
+    font-family:"Noto Kufi Arabic","Cairo","Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+    color:#fff;touch-action:manipulation}
+  body{position:fixed;inset:0}
+  #c{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:1}
+  #gate{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:26px;padding:28px;text-align:center;
+    background:radial-gradient(75% 60% at 50% 45%,rgba(24,10,26,.55) 0%,rgba(8,4,12,.9) 100%);
+    transition:opacity .7s ease,visibility .7s ease}
+  #gate.hide{opacity:0;visibility:hidden;pointer-events:none}
+  #gate .kicker{font-size:clamp(15px,4.4vw,20px);font-weight:600;color:#f2c98a;letter-spacing:.02em;opacity:.9}
+  #go{font-family:inherit;font-size:clamp(24px,7.4vw,40px);font-weight:800;color:#3a1a00;
+    padding:.62em 1.35em;border:0;border-radius:999px;cursor:pointer;
+    background:linear-gradient(180deg,#ffeeb8 0%,#ffcb5c 45%,#ff9d3d 100%);
+    box-shadow:0 12px 34px rgba(255,150,60,.45),0 0 0 5px rgba(255,220,150,.14) inset,0 0 70px rgba(255,175,70,.35);
+    animation:beat 2.2s ease-in-out infinite}
+  #go:active{transform:scale(.96)}
+  @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+  #gate .hint{font-size:clamp(13px,3.9vw,17px);font-weight:600;color:#f7dfb8;opacity:.75}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="gate">
+  <div class="kicker">حاجة صغيرة مستنياك</div>
+  <button id="go" type="button">المس الشاشة</button>
+  <div class="hint">شغّل الصوت عشان تبقى أحلى</div>
+</div>
+<script>
+"use strict";
+window.__err=null;window.addEventListener("error",function(e){window.__err=(e.message||"")+" @ "+(e.filename||"")+":"+(e.lineno||0);});
+
+/* ---------- helpers ---------- */
+const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
+const lerp = (a, b, t) => a + (b - a) * t;
+function smooth(e0, e1, x) { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); }
+const mix = (c1, c2, t) => [lerp(c1[0], c2[0], t), lerp(c1[1], c2[1], t), lerp(c1[2], c2[2], t)];
+const rgb = (c, a) => a === undefined
+  ? "rgb(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + ")"
+  : "rgba(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + "," + a + ")";
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const FONT = '"Noto Kufi Arabic","Cairo","Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif';
+
+/* ---------- geometry ---------- */
+const VW = 1080, VH = 1920;
+const WIN = { x: 74, y: 118, w: 932, h: 762 };      // window opening
+const FRAME = 26;
+const DESK_Y = 1560;
+const LIGHTS_Y = 902;
+
+const cv = document.getElementById("c");
+const ctx = cv.getContext("2d");
+let DPR = 1, vs = 1, vx = 0, vy = 0, cssW = 0, cssH = 0;
+
+function resize() {
+  cssW = window.innerWidth; cssH = window.innerHeight;
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(cssW * DPR); cv.height = Math.round(cssH * DPR);
+  cv.style.width = cssW + "px"; cv.style.height = cssH + "px";
+  vs = Math.min(cssW / VW, cssH / VH);
+  vx = (cssW - VW * vs) / 2; vy = (cssH - VH * vs) / 2;
+  if (lastT !== null) draw(lastT);
+}
+
+/* ---------- static scatter (seeded) ---------- */
+const rnd = mulberry32(20261214);
+const STARS = Array.from({ length: 54 }, () => ({
+  x: WIN.x + 20 + rnd() * (WIN.w - 40),
+  y: WIN.y + 16 + rnd() * (WIN.h * 0.62),
+  r: 1.1 + rnd() * 2.1, ph: rnd() * 6.28, sp: 0.7 + rnd() * 1.6
+}));
+const MOTES = Array.from({ length: 46 }, () => ({
+  x: WIN.x + rnd() * WIN.w, y: WIN.y + rnd() * (WIN.h + 300),
+  r: 1.6 + rnd() * 3.2, ph: rnd() * 6.28, sp: 0.25 + rnd() * 0.5, dr: 6 + rnd() * 16
+}));
+const PETALS = Array.from({ length: 16 }, () => ({
+  x: rnd() * VW, y: rnd() * VH, r: 7 + rnd() * 9, ph: rnd() * 6.28,
+  sp: 0.16 + rnd() * 0.3, sw: 22 + rnd() * 40, rot: rnd() * 6.28, rs: (rnd() - 0.5) * 0.9
+}));
+const BULBS = 11;
+
+/* ---------- palette ---------- */
+const NIGHT_SKY_TOP = [12, 15, 40], NIGHT_SKY_BOT = [38, 30, 58];
+const DAWN_SKY_TOP = [92, 96, 150], DAWN_SKY_BOT = [255, 168, 96];
+const NIGHT_WALL = [26, 17, 26], DAWN_WALL = [86, 52, 40];
+const GOLD = [255, 208, 118], CREAM = [255, 244, 224];
+
+/* ---------- drawing ---------- */
+let lastT = null;
+let NOW = 0;
+
+function drawWall(t) {
+  const d = smooth(900, 4300, t);
+  const wall = mix(NIGHT_WALL, DAWN_WALL, d);
+  const g = ctx.createLinearGradient(0, 0, 0, VH);
+  g.addColorStop(0, rgb(mix(wall, [10, 8, 14], 0.35)));
+  g.addColorStop(0.55, rgb(wall));
+  g.addColorStop(1, rgb(mix(wall, [58, 34, 22], 0.45)));
+  ctx.fillStyle = g;
+  ctx.fillRect(-VW, -VH, VW * 3, VH * 3);
+
+  // warm spill on the wall around the window
+  const sp = ctx.createRadialGradient(WIN.x + WIN.w / 2, WIN.y + WIN.h * 0.6, 60,
+    WIN.x + WIN.w / 2, WIN.y + WIN.h * 0.6, 900);
+  sp.addColorStop(0, "rgba(255,170,90," + (0.30 * d) + ")");
+  sp.addColorStop(0.55, "rgba(255,140,70," + (0.10 * d) + ")");
+  sp.addColorStop(1, "rgba(255,140,70,0)");
+  ctx.fillStyle = sp;
+  ctx.fillRect(-VW, -VH, VW * 3, VH * 3);
+}
+
+function drawSky(t) {
+  const d = smooth(900, 4300, t);
+  const x = WIN.x, y = WIN.y, w = WIN.w, h = WIN.h;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+
+  const top = mix(NIGHT_SKY_TOP, DAWN_SKY_TOP, d);
+  const bot = mix(NIGHT_SKY_BOT, DAWN_SKY_BOT, smooth(1400, 4600, t));
+  const g = ctx.createLinearGradient(0, y, 0, y + h);
+  g.addColorStop(0, rgb(top));
+  g.addColorStop(0.62, rgb(mix(top, bot, 0.55)));
+  g.addColorStop(1, rgb(bot));
+  ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+
+  // stars
+  const sa = 1 - smooth(600, 2600, t);
+  if (sa > 0.01) {
+    for (const s of STARS) {
+      const tw = 0.55 + 0.45 * Math.sin(t * 0.0016 * s.sp + s.ph);
+      ctx.fillStyle = "rgba(255,246,226," + (sa * tw * 0.95) + ")";
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.2832); ctx.fill();
+    }
+  }
+
+  // sun
+  const rise = smooth(1200, 4400, t);
+  const sunY = lerp(y + h + 120, y + h * 0.42, rise);
+  const sunX = x + w * 0.58;
+  const gl = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, 420);
+  gl.addColorStop(0, "rgba(255,236,190," + (0.95 * smooth(1100, 3000, t)) + ")");
+  gl.addColorStop(0.25, "rgba(255,196,110," + (0.55 * smooth(1100, 3400, t)) + ")");
+  gl.addColorStop(1, "rgba(255,150,70,0)");
+  ctx.fillStyle = gl; ctx.fillRect(x, y, w, h);
+  if (rise > 0.02) {
+    ctx.fillStyle = "rgba(255,246,214," + (0.95 * rise) + ")";
+    ctx.beginPath(); ctx.arc(sunX, sunY, 66, 0, 6.2832); ctx.fill();
+  }
+
+  // hills
+  const hill = mix([18, 18, 40], [70, 44, 48], smooth(1800, 4400, t));
+  ctx.fillStyle = rgb(hill);
+  ctx.beginPath(); ctx.moveTo(x, y + h);
+  ctx.lineTo(x, y + h * 0.80);
+  ctx.quadraticCurveTo(x + w * 0.18, y + h * 0.70, x + w * 0.38, y + h * 0.82);
+  ctx.quadraticCurveTo(x + w * 0.58, y + h * 0.92, x + w * 0.74, y + h * 0.78);
+  ctx.quadraticCurveTo(x + w * 0.9, y + h * 0.68, x + w, y + h * 0.80);
+  ctx.lineTo(x + w, y + h); ctx.closePath(); ctx.fill();
+
+  // birds
+  const bp = smooth(6000, 6400, t) * (1 - smooth(7800, 8400, t));
+  if (bp > 0.01) {
+    for (let i = 0; i < 3; i++) {
+      const p = clamp((t - 6000 - i * 380) / 2000, 0, 1);
+      if (p <= 0 || p >= 1) continue;
+      const bx = lerp(x + w + 60, x - 60, p);
+      const by = y + h * (0.26 + i * 0.055) + Math.sin(t * 0.003 + i) * 8;
+      const flap = Math.sin(t * 0.012 + i * 2) * 0.5 + 0.5;
+      ctx.strokeStyle = "rgba(46,28,34," + (0.75 * bp) + ")";
+      ctx.lineWidth = 3.4; ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(bx - 15, by - 3 - 6 * flap);
+      ctx.quadraticCurveTo(bx - 5, by + 3, bx, by);
+      ctx.quadraticCurveTo(bx + 5, by + 3, bx + 15, by - 3 - 6 * flap);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+function drawWindowFrame(t) {
+  const x = WIN.x, y = WIN.y, w = WIN.w, h = WIN.h;
+  const wood = "#4a2f22";
+  ctx.strokeStyle = wood; ctx.lineWidth = FRAME; ctx.lineJoin = "round";
+  ctx.strokeRect(x - FRAME / 2, y - FRAME / 2, w + FRAME, h + FRAME);
+  ctx.strokeStyle = "#3a241a"; ctx.lineWidth = 5;
+  ctx.strokeRect(x - FRAME + 3, y - FRAME + 3, w + FRAME * 2 - 6, h + FRAME * 2 - 6);
+
+  ctx.fillStyle = wood;
+  ctx.fillRect(x + w / 3 - 7, y, 14, h);
+  ctx.fillRect(x + (2 * w) / 3 - 7, y, 14, h);
+  ctx.fillRect(x, y + h * 0.46 - 7, w, 14);
+
+  // sill
+  ctx.fillStyle = "#5b3a29";
+  ctx.fillRect(x - FRAME - 16, y + h + FRAME / 2 - 4, w + FRAME * 2 + 32, 22);
+  ctx.fillStyle = "rgba(255,220,170,.10)";
+  ctx.fillRect(x - FRAME - 16, y + h + FRAME / 2 - 4, w + FRAME * 2 + 32, 6);
+
+  // glass sheen
+  const d = smooth(1200, 4000, t);
+  const sg = ctx.createLinearGradient(x, y, x + w, y + h);
+  sg.addColorStop(0, "rgba(255,255,255," + (0.10 * d) + ")");
+  sg.addColorStop(0.35, "rgba(255,255,255,0.02)");
+  sg.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = sg; ctx.fillRect(x, y, w, h);
+}
+
+function drawBeams(t) {
+  const d = smooth(1500, 4200, t);
+  if (d < 0.02) return;
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  for (let i = 0; i < 3; i++) {
+    const sway = Math.sin(t * 0.00022 + i * 1.7) * 16;
+    const x0 = WIN.x + 120 + i * 300 + sway;
+    const g = ctx.createLinearGradient(x0, WIN.y + 40, x0 - 220, VH);
+    g.addColorStop(0, "rgba(255,206,140," + (0.20 * d) + ")");
+    g.addColorStop(0.6, "rgba(255,178,110," + (0.07 * d) + ")");
+    g.addColorStop(1, "rgba(255,150,90,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(x0, WIN.y + 30);
+    ctx.lineTo(x0 + 120, WIN.y + 30);
+    ctx.lineTo(x0 - 60, VH);
+    ctx.lineTo(x0 - 330, VH);
+    ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawLights(t) {
+  const y0 = LIGHTS_Y, sag = 46;
+  const pts = [];
+  for (let i = 0; i <= 40; i++) {
+    const u = i / 40;
+    pts.push([lerp(30, VW - 30, u), y0 + Math.sin(u * Math.PI) * sag]);
+  }
+  ctx.strokeStyle = "rgba(30,18,16,.75)"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+  for (const p of pts) ctx.lineTo(p[0], p[1]);
+  ctx.stroke();
+
+  for (let i = 0; i < BULBS; i++) {
+    const u = (i + 0.5) / BULBS;
+    const bx = lerp(30, VW - 30, u);
+    const by = y0 + Math.sin(u * Math.PI) * sag + 10;
+    const on = smooth(3400 + i * 150, 3700 + i * 150, t);
+    if (on > 0.01) {
+      const gl = ctx.createRadialGradient(bx, by, 2, bx, by, 90);
+      gl.addColorStop(0, "rgba(255,224,150," + (0.85 * on) + ")");
+      gl.addColorStop(0.35, "rgba(255,190,100," + (0.30 * on) + ")");
+      gl.addColorStop(1, "rgba(255,170,80,0)");
+      ctx.fillStyle = gl;
+      ctx.beginPath(); ctx.arc(bx, by, 90, 0, 6.2832); ctx.fill();
+    }
+    ctx.fillStyle = on > 0.01 ? "rgba(255,240,200," + (0.35 + 0.65 * on) + ")" : "rgba(120,104,92,.75)";
+    ctx.beginPath(); ctx.ellipse(bx, by, 8.5, 11, 0, 0, 6.2832); ctx.fill();
+  }
+}
+
+function drawDesk(t) {
+  const d = smooth(900, 4200, t);
+  const g = ctx.createLinearGradient(0, DESK_Y, 0, VH);
+  g.addColorStop(0, rgb(mix([52, 30, 22], [120, 74, 44], d)));
+  g.addColorStop(0.12, rgb(mix([44, 25, 18], [102, 62, 36], d)));
+  g.addColorStop(1, rgb(mix([26, 14, 12], [64, 38, 24], d)));
+  ctx.fillStyle = g;
+  ctx.fillRect(-VW, DESK_Y, VW * 3, VH * 3);
+  ctx.strokeStyle = "rgba(255,214,160," + (0.22 + 0.2 * d) + ")";
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(-VW, DESK_Y + 1.5); ctx.lineTo(VW * 2, DESK_Y + 1.5); ctx.stroke();
+  // grain
+  ctx.strokeStyle = "rgba(0,0,0,.16)"; ctx.lineWidth = 2;
+  for (let i = 0; i < 7; i++) {
+    const gy = DESK_Y + 34 + i * 44;
+    ctx.beginPath(); ctx.moveTo(-VW, gy);
+    ctx.bezierCurveTo(VW * 0.3, gy + 6, VW * 0.7, gy - 6, VW * 2, gy + 2);
+    ctx.stroke();
+  }
+}
+
+function drawLamp(t) {
+  const on = smooth(3050, 3550, t);
+  const bx = 148, by = 1600;
+  // base
+  ctx.fillStyle = "#2a1c1a";
+  ctx.beginPath(); ctx.ellipse(bx, by, 52, 14, 0, 0, 6.2832); ctx.fill();
+  ctx.fillRect(bx - 6, by - 150, 12, 150);
+  // shade
+  const shTop = by - 196, shBot = by - 132;
+  ctx.fillStyle = on > 0.4 ? "#e8b070" : "#4a3630";
+  ctx.beginPath();
+  ctx.moveTo(bx - 26, shTop); ctx.lineTo(bx + 26, shTop);
+  ctx.lineTo(bx + 56, shBot); ctx.lineTo(bx - 56, shBot);
+  ctx.closePath(); ctx.fill();
+  if (on > 0.01) {
+    const flick = on * (0.9 + 0.1 * Math.sin(t * 0.02));
+    const gl = ctx.createRadialGradient(bx, shBot + 6, 8, bx, shBot + 6, 300);
+    gl.addColorStop(0, "rgba(255,226,160," + (0.75 * flick) + ")");
+    gl.addColorStop(0.3, "rgba(255,190,110," + (0.26 * flick) + ")");
+    gl.addColorStop(1, "rgba(255,170,90,0)");
+    ctx.fillStyle = gl;
+    ctx.beginPath(); ctx.arc(bx, shBot + 6, 300, 0, 6.2832); ctx.fill();
+    // pool of light on the desk
+    ctx.fillStyle = "rgba(255,205,140," + (0.14 * flick) + ")";
+    ctx.beginPath(); ctx.ellipse(bx + 40, by + 96, 220, 46, 0, 0, 6.2832); ctx.fill();
+  }
+}
+
+function drawMug(t) {
+  const cx = 838, cy = 1652;
+  const d = smooth(900, 4200, t);
+  ctx.fillStyle = rgb(mix([70, 52, 48], [232, 226, 214], d * 0.85));
+  ctx.beginPath();
+  ctx.moveTo(cx - 42, cy - 52); ctx.lineTo(cx + 42, cy - 52);
+  ctx.lineTo(cx + 34, cy + 4); ctx.lineTo(cx - 34, cy + 4);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = rgb(mix([70, 52, 48], [232, 226, 214], d * 0.85));
+  ctx.lineWidth = 9;
+  ctx.beginPath(); ctx.arc(cx + 46, cy - 24, 22, -1.1, 1.1); ctx.stroke();
+  ctx.fillStyle = "rgba(120,70,40,.9)";
+  ctx.beginPath(); ctx.ellipse(cx, cy - 52, 42, 9, 0, 0, 6.2832); ctx.fill();
+  // steam
+  const sp = smooth(4200, 5000, t);
+  if (sp > 0.01) {
+    ctx.strokeStyle = "rgba(255,246,230," + (0.20 * sp) + ")";
+    ctx.lineWidth = 5; ctx.lineCap = "round";
+    for (let i = 0; i < 3; i++) {
+      const ph = t * 0.0013 + i * 2.1;
+      const x = cx - 22 + i * 22;
+      ctx.beginPath();
+      ctx.moveTo(x, cy - 60);
+      for (let k = 1; k <= 3; k++) {
+        const yy = cy - 60 - k * 44;
+        ctx.quadraticCurveTo(x + Math.sin(ph + k) * 14, yy + 22, x + Math.sin(ph + k * 1.7) * 20, yy);
+      }
+      ctx.stroke();
+    }
+  }
+}
+
+function drawPlant(t) {
+  const grow = smooth(4400, 5900, t);
+  const px = 372, pbase = 1656;
+  // pot
+  ctx.fillStyle = "#8d4a32";
+  ctx.beginPath();
+  ctx.moveTo(px - 62, pbase - 92); ctx.lineTo(px + 62, pbase - 92);
+  ctx.lineTo(px + 46, pbase); ctx.lineTo(px - 46, pbase);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "#a85a3c";
+  ctx.beginPath(); ctx.ellipse(px, pbase - 92, 62, 13, 0, 0, 6.2832); ctx.fill();
+  ctx.fillStyle = "rgba(60,30,20,.45)";
+  ctx.beginPath(); ctx.ellipse(px, pbase - 90, 48, 9, 0, 0, 6.2832); ctx.fill();
+  if (grow < 0.01) return;
+
+  const sway = Math.sin(t * 0.0009) * 5;
+  const topY = pbase - 92 - 180 * grow;
+  const tipX = px + sway * grow;
+  ctx.strokeStyle = "#4d7a3a"; ctx.lineWidth = 7; ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(px, pbase - 92);
+  ctx.quadraticCurveTo(px - 14 * grow, (pbase - 92 + topY) / 2, tipX, topY);
+  ctx.stroke();
+
+  // leaves
+  for (let i = 0; i < 3; i++) {
+    const lf = smooth(4600 + i * 200, 5200 + i * 200, t);
+    if (lf < 0.02) continue;
+    const ly = lerp(pbase - 130, topY + 60, (i + 0.7) / 3.4);
+    const dir = i % 2 === 0 ? -1 : 1;
+    ctx.save();
+    ctx.translate(px + dir * 6, ly);
+    ctx.rotate(dir * (0.55 + 0.1 * Math.sin(t * 0.001 + i)) * lf);
+    ctx.fillStyle = "#5c8c44";
+    ctx.beginPath();
+    ctx.ellipse(dir * 34 * lf, 0, 36 * lf, 13 * lf, 0, 0, 6.2832);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // flowers
+  for (let i = 0; i < 5; i++) {
+    const fb = smooth(5500 + i * 330, 6150 + i * 330, t);
+    if (fb < 0.02) continue;
+    const fy = lerp(pbase - 150, topY + 18, i / 4.4);
+    const fx = px + Math.sin(i * 2.3 + t * 0.0008) * 16 * grow + (i % 2 ? 22 : -22) * grow;
+    const R = 20 * fb;
+    const col = i % 2 === 0 ? [255, 176, 196] : [255, 236, 190];
+    for (let p = 0; p < 6; p++) {
+      const a = (p / 6) * 6.2832 + i * 0.4;
+      ctx.fillStyle = rgb(col, 0.95);
+      ctx.beginPath();
+      ctx.ellipse(fx + Math.cos(a) * R * 0.9, fy + Math.sin(a) * R * 0.9, R * 0.78, R * 0.55, a, 0, 6.2832);
+      ctx.fill();
+    }
+    ctx.fillStyle = "rgba(255,196,86,.95)";
+    ctx.beginPath(); ctx.arc(fx, fy, R * 0.5, 0, 6.2832); ctx.fill();
+  }
+}
+
+function drawMotes(t) {
+  const d = smooth(1600, 3800, t);
+  if (d < 0.02) return;
+  for (const m of MOTES) {
+    const yy = m.y + ((t * 0.012 * m.sp) % (WIN.h + 260));
+    const xx = m.x + Math.sin(t * 0.0006 + m.ph) * m.dr;
+    const a = d * 0.55 * (0.4 + 0.6 * Math.sin(t * 0.0012 + m.ph) ** 2);
+    ctx.fillStyle = "rgba(255,232,186," + a + ")";
+    ctx.beginPath(); ctx.arc(xx, yy, m.r, 0, 6.2832); ctx.fill();
+  }
+}
+
+const extraPetals = [];
+function drawPetals(t) {
+  const d = smooth(3800, 5000, t);
+  if (d < 0.02 && extraPetals.length === 0) return;
+  for (const p of PETALS) {
+    const yy = (p.y + t * 0.028 * p.sp * 3) % (VH + 120) - 60;
+    const xx = p.x + Math.sin(t * 0.0007 + p.ph) * p.sw;
+    petalShape(xx, yy, p.r, p.rot + t * 0.0006 * p.rs, 0.55 * d);
+  }
+  for (let i = extraPetals.length - 1; i >= 0; i--) {
+    const e = extraPetals[i];
+    const age = t - e.t0;
+    if (age > 3200) { extraPetals.splice(i, 1); continue; }
+    const k = age / 1000;
+    const x = e.x + e.vx * k;
+    const y = e.y + e.vy * k + 46 * k * k;
+    petalShape(x, y, e.r, e.rot + k * 2, 0.85 * (1 - age / 3200));
+  }
+}
+function petalShape(x, y, r, rot, a) {
+  ctx.save();
+  ctx.translate(x, y); ctx.rotate(rot);
+  ctx.fillStyle = "rgba(255,206,132," + a + ")";
+  ctx.beginPath();
+  ctx.ellipse(0, 0, r, r * 0.52, 0, 0, 6.2832);
+  ctx.fill();
+  ctx.restore();
+}
+
+function revealAt(t, t0, dur) {
+  const p = smooth(t0, t0 + dur, t);
+  return { a: p, dy: (1 - p) * 34 };
+}
+
+function drawLine(txt, cx, cy, size, weight, t0, dur, opt) {
+  const r = revealAt(NOW, t0, dur);
+  if (r.a < 0.01) return;
+  ctx.save();
+  ctx.globalAlpha = r.a * (opt.alpha === undefined ? 1 : opt.alpha);
+  ctx.font = weight + " " + size + "px " + FONT;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  const y = cy + r.dy;
+  if (opt.scaleFrom) {
+    const s = lerp(opt.scaleFrom, 1, r.a);
+    ctx.translate(cx, y); ctx.scale(s, s); ctx.translate(-cx, -y);
+  }
+  ctx.shadowColor = "rgba(255,168,72,.9)";
+  ctx.shadowBlur = opt.blur === undefined ? 30 : opt.blur;
+  if (opt.grad) {
+    const g = ctx.createLinearGradient(0, y - size * 0.7, 0, y + size * 0.7);
+    g.addColorStop(0, "#fff8e0");
+    g.addColorStop(0.45, "#ffd778");
+    g.addColorStop(1, "#ff9f3f");
+    ctx.fillStyle = g;
+  } else {
+    ctx.fillStyle = opt.color || "#fff6e6";
+  }
+  ctx.fillText(txt, cx, y);
+  ctx.restore();
+}
+
+function drawTexts(t) {
+  // soft bloom behind the message
+  const p = smooth(5400, 7400, t);
+  if (p > 0.01) {
+    const g = ctx.createRadialGradient(540, 1180, 40, 540, 1180, 560);
+    g.addColorStop(0, "rgba(255,186,110," + (0.16 * p) + ")");
+    g.addColorStop(1, "rgba(255,170,90,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(540, 1180, 560, 0, 6.2832); ctx.fill();
+  }
+  drawLine("أهلاً بعودتك", 540, 1052, 80, 700, 5400, 900, { color: "#ffe9c2", blur: 24, alpha: 0.95 });
+  drawLine("يا رويدا", 540, 1186, 172, 900, 7000, 1100, { grad: true, blur: 42, scaleFrom: 1.16 });
+  drawLine("نوّرت المكان", 540, 1340, 90, 800, 9600, 1000, { color: "#fff3dd", blur: 26 });
+  drawLine("من أدهم", 540, 1442, 46, 600, 12000, 900, { color: "#ffd9a2", blur: 14, alpha: 0.85 });
+}
+
+function drawButton(t) {
+  if (window.__hideUI) return;
+  if (t < 15500) return;
+  const a = smooth(15500, 16300, t) * 0.85;
+  const x = VW - 148, y = 1832, w = 150, h = 62;
+  ctx.save();
+  ctx.globalAlpha = a;
+  ctx.strokeStyle = "rgba(255,224,170,.7)"; ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  const r = 31;
+  ctx.moveTo(x - w / 2 + r, y - h / 2);
+  ctx.arcTo(x + w / 2, y - h / 2, x + w / 2, y + h / 2, r);
+  ctx.arcTo(x + w / 2, y + h / 2, x - w / 2, y + h / 2, r);
+  ctx.arcTo(x - w / 2, y + h / 2, x - w / 2, y - h / 2, r);
+  ctx.arcTo(x - w / 2, y - h / 2, x + w / 2, y - h / 2, r);
+  ctx.closePath(); ctx.stroke();
+  ctx.font = "700 34px " + FONT;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillStyle = "rgba(255,232,196,.9)";
+  ctx.fillText("أعدها", x, y + 2);
+  ctx.restore();
+  BTN = { x, y, w, h };
+}
+let BTN = null;
+
+function draw(t) {
+  lastT = t; NOW = t;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  // full-bleed backdrop so tall/wide screens look intentional
+  const bg = ctx.createLinearGradient(0, 0, 0, cssH);
+  const d = smooth(900, 4300, t);
+  bg.addColorStop(0, rgb(mix([16, 10, 16], [64, 40, 32], d)));
+  bg.addColorStop(1, rgb(mix([12, 8, 12], [46, 28, 20], d)));
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, cssW, cssH);
+
+  ctx.save();
+  ctx.translate(vx, vy); ctx.scale(vs, vs);
+  drawWall(t);
+  drawSky(t);
+  drawWindowFrame(t);
+  drawBeams(t);
+  drawLights(t);
+  drawDesk(t);
+  drawLamp(t);
+  drawPlant(t);
+  drawMug(t);
+  drawMotes(t);
+  drawPetals(t);
+  drawTexts(t);
+  drawButton(t);
+  ctx.restore();
+}
+
+/* ---------- audio ----------
+   His track goes here: a file named song.mp3 sitting next to index.html.
+   To swap it later, replace that file (same name) and open the page with ?v=2.
+   If the file is missing the page plays silently and nothing breaks. */
+const AUDIO_SRC = "song.mp3";   // عصام صاصا - مرحبا ليرجوعك لينا
+const AUDIO_START = 0.0;        // seconds into the track where the page starts
+let audioEl = null;
+
+function startAudio() {
+  if (audioEl) return;
+  try {
+    audioEl = new Audio(AUDIO_SRC);
+    audioEl.preload = "auto";
+    audioEl.volume = 1.0;
+    audioEl.addEventListener("loadedmetadata", function () {
+      if (AUDIO_START > 0) { try { audioEl.currentTime = AUDIO_START; } catch (e) {} }
+    });
+    audioEl.addEventListener("ended", function () {
+      try { audioEl.currentTime = AUDIO_START; audioEl.play(); } catch (e) {}
+    });
+    audioEl.addEventListener("error", function () { audioEl = null; });
+    const p = audioEl.play();
+    if (p && p.catch) p.catch(function () {});
+  } catch (e) { audioEl = null; }
+}
+
+/* ---------- interaction ---------- */
+const params = new URLSearchParams(location.search);
+window.__hideUI = params.get("ui") === "0";
+const staticT = params.get("t");
+
+let startTime = null, running = false;
+function loop(now) {
+  if (startTime === null) startTime = now;
+  draw(now - startTime);
+  requestAnimationFrame(loop);
+}
+
+function toVirtual(ev) {
+  const r = cv.getBoundingClientRect();
+  return { x: (ev.clientX - r.left - vx) / vs, y: (ev.clientY - r.top - vy) / vs };
+}
+
+function onTap(ev) {
+  const p = toVirtual(ev);
+  if (BTN && p.x > BTN.x - BTN.w / 2 - 20 && p.x < BTN.x + BTN.w / 2 + 20 &&
+      p.y > BTN.y - BTN.h / 2 - 20 && p.y < BTN.y + BTN.h / 2 + 20) {
+    startTime = null; running = true;
+    requestAnimationFrame(loop);
+    return;
+  }
+  const t = lastT || 0;
+  for (let i = 0; i < 12; i++) {
+    const a = Math.random() * 6.2832;
+    const sp = 40 + Math.random() * 130;
+    extraPetals.push({
+      x: p.x, y: p.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40,
+      r: 7 + Math.random() * 9, rot: Math.random() * 6.2832, t0: t
+    });
+  }
+}
+
+if (staticT !== null) {
+  document.getElementById("gate").classList.add("hide");
+  const ready = function () {
+    try { resize(); draw(parseFloat(staticT) || 0); window.__ready = true; }
+    catch (e) { window.__err = "draw: " + e.message + " | " + (e.stack || "").split("\n").slice(0, 3).join(" >> "); }
+  };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ready); else ready();
+} else {
+  window.addEventListener("resize", resize);
+  resize();
+  draw(0);
+  const gate = document.getElementById("gate");
+  const go = document.getElementById("go");
+  function begin() {
+    gate.classList.add("hide");
+    startAudio();
+    startTime = null; running = true;
+    requestAnimationFrame(loop);
+    cv.addEventListener("pointerdown", onTap);
+  }
+  go.addEventListener("click", begin);
+}
+
+window.renderAt = function (ms) { draw(ms); };
+</script>
+</body>
+</html>
