@@ -15048,8 +15048,8 @@ if (!window.__gfLand) { window.__gfLand = 1;
       var tier = s.landTier ?? 0, n = s.plots.length, max = (6 + 2 * tier) * (3 + tier), cost = Math.min(300, 40 + (n - 4) * 30), pct = Math.round(100 / n);
       var html = "\u0623\u0631\u0636\u0643 <b>" + lAr(n) + "</b> \u0645\u0646 " + lAr(max) + " <i>\u00b7 \u0627\u0644\u062c\u0627\u064a\u0629 \u0628\u0640 " + lAr(cost) + " \u0643\u0648\u064a\u0646\u0632 = +" + lAr(pct) + "\u066a \u0645\u062d\u0635\u0648\u0644</i>";
       if (el.innerHTML !== html) el.innerHTML = html;
-      var anchor = document.getElementById("gf-worth") || sell;
-      sell.parentNode.insertBefore(el, anchor.nextSibling ? anchor.nextSibling : sell);
+      var ref = document.getElementById("gf-ptick") || sell;
+      if (ref.parentNode) ref.parentNode.insertBefore(el, ref); else sell.parentNode.insertBefore(el, sell);
       el.style.display = "block";
     } else if (el) { el.style.display = "none"; }
     var lv = document.querySelector(".farm-level");
