@@ -14861,6 +14861,32 @@ if (!window.__gfUpgWhy) { window.__gfUpgWhy = 1;
   };
   wyTick(); setInterval(wyTick, 1500);
 }
+if (!window.__gfPlotWhy) { window.__gfPlotWhy = 1;
+  var PW_D = "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669";
+  var pwAr = (n) => String(n).replace(/[0-9]/g, (d) => PW_D[+d]);
+  var pwCost = (n) => Math.min(300, 40 + (n - 4) * 30);
+  var pwPct = (n) => Math.round(100 / n);
+  var pwCss = document.createElement("style");
+  pwCss.id = "gf-plotwhy-css";
+  pwCss.textContent = ".gf-plotwhy{margin:6px 0 0;padding:6px 10px;border-radius:12px;background:rgba(143,224,162,.10);border:1px solid rgba(143,224,162,.35);color:#c9f7d3;font:700 11.5px/1.4 system-ui,-apple-system,sans-serif;text-align:center}.gf-plotwhy b{color:#eafff0;font-weight:800}";
+  document.head.appendChild(pwCss);
+  var pwTick = () => {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem("golden-farm.v1") || "null"); } catch (e) {}
+    var bar = document.querySelector(".farm-actionbar");
+    var old = document.querySelector(".gf-plotwhy");
+    if (!bar || !s || !s.plots) { if (old) old.remove(); return; }
+    var btn = null, all = bar.querySelectorAll("button");
+    for (var i = 0; i < all.length; i++) { if ((all[i].textContent || "").indexOf("\u0623\u0631\u0636") >= 0 && (all[i].textContent || "").indexOf("\u0648\u0633\u0651\u0639") < 0) btn = all[i]; }
+    if (!btn || btn.disabled && /\u0645\u0644\u064a\u0627\u0646\u0629|\u0623\u0642\u0635\u0649/.test(btn.textContent || "")) { if (old) old.remove(); return; }
+    var n = s.plots.length, cost = pwCost(n), pct = pwPct(n), tail = "";
+    if (typeof s.coins === "number") tail = s.coins >= cost ? " \u2014 \u064a\u0641\u0636\u0644 \u0645\u0639\u0627\u0643 " + pwAr(s.coins - cost) : " \u2014 \u0646\u0627\u0642\u0635\u0643 " + pwAr(cost - s.coins);
+    var html = "\u0623\u0631\u0636 " + pwAr(n + 1) + " \u0628\u0640 <b>" + pwAr(cost) + "</b> \u0643\u0648\u064a\u0646\u0632: \u0645\u062d\u0635\u0648\u0644\u0643 \u064a\u0632\u064a\u062f <b>" + pwAr(pct) + "\u066a</b> \u0641\u064a \u0646\u0641\u0633 \u0627\u0644\u0648\u0642\u062a" + tail;
+    if (!old) { old = document.createElement("div"); old.className = "gf-plotwhy"; bar.parentNode.insertBefore(old, bar); }
+    if (old.innerHTML !== html) old.innerHTML = html;
+  };
+  pwTick(); setInterval(pwTick, 1500);
+}
 if (!window.__gfBarnDot) { window.__gfBarnDot = 1; const bdTick = () => { const tab = Array.from(document.querySelectorAll(".farm-tab")).find((b) => ((b.textContent || "").indexOf("\u0627\u0644\u062d\u0638\u064a\u0631\u0629") >= 0)); if (!tab) return; let ready = 0; try { const s = JSON.parse(localStorage.getItem("golden-farm.v1") || "null"); const now = Date.now(); ready = ((s && s.animals) || []).filter((a) => a && a.readyAt && a.readyAt <= now).length; } catch (e) {} const mine = tab.querySelector(".farm-dot[data-gf-dot]"); if ((ready > 0 || (window.__gfFishReady && window.__gfFishReady())) && !tab.querySelector(".farm-dot")) { const d = document.createElement("i"); d.className = "farm-dot"; d.setAttribute("aria-hidden", "true"); d.setAttribute("data-gf-dot", "1"); tab.appendChild(d); } else if (ready === 0 && mine) { mine.remove(); } }; bdTick(); setInterval(bdTick, 3000); }
 if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.createElement("style"); st6.id = "gf-ha-css"; st6.textContent = "#gf-ha{position:fixed;z-index:9400;display:none;font:800 12px/1 system-ui,-apple-system,sans-serif;color:#26301c;background:#ffe08a;border:0;border-radius:999px;padding:9px 13px;box-shadow:0 3px 10px rgba(0,0,0,.38);cursor:pointer;white-space:nowrap}#gf-ha:active{transform:scale(.96)}"; document.head.appendChild(st6); const hbtn = document.createElement("button"); hbtn.id = "gf-ha"; hbtn.type = "button"; document.body.appendChild(hbtn); const ar = (n) => String(n).replace(/[0-9]/g, (d) => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[d]); const readyTiles = () => Array.from(document.querySelectorAll(".farm-tile[data-ready=true]")); let hbusy = 0; hbtn.addEventListener("click", (ev) => { ev.stopPropagation(); if (hbusy) return; hbusy = 1; const step = () => { const r = readyTiles(); if (!r.length) { hbusy = 0; return; } r[0].click(); setTimeout(step, 170); }; step(); }); const htick = () => { const n = readyTiles().length; const sc = document.querySelector(".farm-scene"); if (n >= 2 && sc) { const r = sc.getBoundingClientRect(); hbtn.style.top = Math.round(r.top + 50) + "px"; hbtn.style.right = "8px"; hbtn.style.display = "block"; hbtn.textContent = "\u{1F33E} \u0627\u062D\u0635\u062F \u0627\u0644\u0643\u0644 \u00B7 " + ar(n); } else { hbtn.style.display = "none"; } }; htick(); setInterval(htick, 700); }
     if (!document.getElementById("gf-mist-kf")) { const st2 = document.createElement("style"); st2.id = "gf-mist-kf"; st2.textContent = "@keyframes gfmist{0%{transform:translateX(-7%)}50%{transform:translateX(7%)}100%{transform:translateX(-7%)}}"; document.head.appendChild(st2); }
