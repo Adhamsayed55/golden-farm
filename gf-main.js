@@ -20024,7 +20024,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       bar.style.left = pos.x + "px"; bar.style.top = (pos.y + 2) + "px"; bar.style.width = pos.w + "px";
       if (GF_FISH.phase === "bite") {
         pw.style.display = "none";
-        pb.textContent = "\u2757 \u0627\u0633\u062D\u0628 \u062F\u0644\u0648\u0642\u062A\u064A";
+        pb.textContent = "\u2757 \u062F\u0648\u0633 \u062F\u0644\u0648\u0642\u062A\u064A";
         pb.style.display = "flex"; bar.style.display = "block";
         var k = Math.max(0, (GF_FISH.until - Date.now()) / Math.max(1, GF_FISH.until - GF_FISH.biteAt));
         bar.querySelector("i").style.width = (k * 100).toFixed(1) + "%";
