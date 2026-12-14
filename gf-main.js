@@ -15652,15 +15652,16 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       m.box(cx5 - 22, cy5 + 26, 15, 8, 8, 8, wdD, wdD);
     }
     {
-      const bx8 = 328 - hx2, by8 = 280 - hy;
-      const hay1 = [0.93, 0.81, 0.43], hay1D = [0.78, 0.66, 0.32], twine = [0.5, 0.38, 0.18];
+      const bx8 = 346 - hx2, by8 = 276 - hy;
+      const hay1 = [0.97, 0.87, 0.55], hay1D = [0.83, 0.72, 0.41], twine = [0.44, 0.32, 0.15];
       const gz8 = terrainH(bx8, by8, hx2, hy);
       m.box(bx8, by8, gz8 + 0.5, 40, 26, 20, hay1, hay1D);
       m.box(bx8 - 44, by8 + 4, gz8 + 0.5, 34, 24, 18, hay1, hay1D);
-      m.box(bx8 + 4, by8 - 2, gz8 + 20.5, 34, 22, 17, hay1, hay1D);
-      m.box(bx8 - 9, by8, gz8 + 20.6, 1.8, 26.6, 1.2, twine, twine);
-      m.box(bx8 + 9, by8, gz8 + 20.6, 1.8, 26.6, 1.2, twine, twine);
-      m.box(bx8 + 4, by8 - 2, gz8 + 38, 33, 1.8, 1.2, twine, twine);
+      m.box(bx8 + 3, by8 - 2, gz8 + 20.5, 34, 22, 17, hay1, hay1D);
+      m.box(bx8 - 9, by8, gz8 + 20.6, 2.2, 26.6, 1.6, twine, twine);
+      m.box(bx8 + 9, by8, gz8 + 20.6, 2.2, 26.6, 1.6, twine, twine);
+      m.box(bx8 + 3, by8 - 2, gz8 + 37.9, 33, 2.2, 1.6, twine, twine);
+      m.box(bx8 - 46, by8 + 4, gz8 + 18.6, 30, 2.2, 1.6, twine, twine);
     }
     {
       const pst = [0.62, 0.61, 0.58], pstD = [0.47, 0.46, 0.43], pstL = [0.72, 0.71, 0.67];
