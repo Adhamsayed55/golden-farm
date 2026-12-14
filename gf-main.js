@@ -16474,16 +16474,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       }
       if (a.kind === "cow") m.box(x - 2, y, z3 - 3, 6, 5, 3, [0.95, 0.7, 0.7], [0.9, 0.6, 0.6]);
       if (a.kind === "sheep") for (let k = 0; k < 3; k++) m.box(x + (k - 1) * sp2.l * 0.26, y + (k % 2 ? 1 : -1) * sp2.w * 0.14, z3 + sp2.h - sp2.h * 0.28, sp2.l * 0.4, sp2.w * 0.92, sp2.h * 0.62, [0.99, 0.98, 0.95], [0.9, 0.89, 0.85]);
-      if (a.kind === "dog") {
-        const earC = sh(sp2.col, 0.78);
-        m.box(hxp - 2, y + 3, hz + 3, 2, 2, 4, earC, earC);
-        m.box(hxp - 2, y - 3, hz + 3, 2, 2, 4, earC, earC);
-        const wag = Math.sin(t * 7.5) * 2.4;
-        const tailC = sh(sp2.col, 1.25);
-        m.box(x - (sp2.l / 2 + 2.4) * f, y + wag, z3 + sp2.h * 0.92, 3.2, 2.2, 2.2, tailC, sh(tailC, 0.85));
-        m.box(x - (sp2.l / 2 + 4.6) * f, y + wag * 1.7, z3 + sp2.h * 1.06, 2.6, 1.8, 1.8, tailC, sh(tailC, 0.85));
-        m.box(x + sp2.l * 0.1, y, z3 + sp2.h * 0.45, sp2.l * 0.4, sp2.w * 0.86, sp2.h * 0.34, [0.93, 0.9, 0.84], [0.85, 0.82, 0.76]);
-      }
+      if (a.kind === "dog") m.box(hxp - 2, y + 3, hz + 3, 2, 2, 4, sh(sp2.col, 0.7), sh(sp2.col, 0.7));
       if (a.kind === "rabbit") {
         m.box(hxp - 1, y + 2.2, hz + Math.max(5, sp2.h * 0.85), 2, 2.2, 8, sh(headCol, 1.06), sh(headCol, 0.94));
         m.box(hxp - 1, y - 2.2, hz + Math.max(5, sp2.h * 0.85), 2, 2.2, 8, sh(headCol, 1.06), sh(headCol, 0.94));
@@ -17228,12 +17219,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         counts.crops = upload(bufs.crops, crops(p), g.DYNAMIC_DRAW);
         keys.crops = kc2;
       }
-      const dogW = 0.5;
-      const dogAng = t * dogW + 1.2;
-      const dogRX = 12, dogRY = 10;
-      const dogX = 330 + Math.cos(dogAng) * dogRX;
-      const dogZ = 430 + Math.sin(dogAng) * dogRY;
-      const anim = p.animals().concat([{ kind: "dog", x: dogX, z: dogZ, h: Math.atan2(Math.cos(dogAng) * dogRY, -Math.sin(dogAng) * dogRX), moving: true, sc: 2.2, col: [0.38, 0.26, 0.16], head: [0.3, 0.2, 0.13] }]);
+      const anim = p.animals();
       counts.dyn = upload(bufs.dyn, animals(anim, p, t), g.DYNAMIC_DRAW);
       counts.contact = upload(bufs.contact, contacts(anim, p), g.DYNAMIC_DRAW);
       counts.water = upload(bufs.water, waterSurface(p, t), g.DYNAMIC_DRAW);
