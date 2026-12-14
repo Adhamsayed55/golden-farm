@@ -15012,6 +15012,24 @@ if (!window.__gfDecorWhy) { window.__gfDecorWhy = 1;
   };
   dwTick(); setInterval(dwTick, 1400);
 }
+if (!window.__gfHireFee) { window.__gfHireFee = 1;
+  var HF_D = "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669";
+  var hfAr = (n) => String(n).replace(/[0-9]/g, (d) => HF_D[+d]);
+  var hfCss = document.createElement("style");
+  hfCss.id = "gf-hire-css";
+  hfCss.textContent = ".farm-hire-fab .gf-fee{display:block;font:700 9.5px/1.2 system-ui,-apple-system,sans-serif;opacity:.85;margin-top:2px}";
+  document.head.appendChild(hfCss);
+  var hfTick = () => {
+    var fab = document.querySelector(".farm-hire-fab");
+    if (!fab) return;
+    if (fab.querySelector(".gf-fee")) return;
+    var el = document.createElement("span");
+    el.className = "gf-fee";
+    el.textContent = "+" + hfAr(2) + " \u0643\u0648\u064a\u0646\u0632 \u0639\u0644\u0649 \u0643\u0644 \u062d\u0631\u0643\u0629";
+    fab.appendChild(el);
+  };
+  hfTick(); setInterval(hfTick, 1200);
+}
 if (!window.__gfBarnDot) { window.__gfBarnDot = 1; const bdTick = () => { const tab = Array.from(document.querySelectorAll(".farm-tab")).find((b) => ((b.textContent || "").indexOf("\u0627\u0644\u062d\u0638\u064a\u0631\u0629") >= 0)); if (!tab) return; let ready = 0; try { const s = JSON.parse(localStorage.getItem("golden-farm.v1") || "null"); const now = Date.now(); ready = ((s && s.animals) || []).filter((a) => a && a.readyAt && a.readyAt <= now).length; } catch (e) {} const mine = tab.querySelector(".farm-dot[data-gf-dot]"); if ((ready > 0 || (window.__gfFishReady && window.__gfFishReady())) && !tab.querySelector(".farm-dot")) { const d = document.createElement("i"); d.className = "farm-dot"; d.setAttribute("aria-hidden", "true"); d.setAttribute("data-gf-dot", "1"); tab.appendChild(d); } else if (ready === 0 && mine) { mine.remove(); } }; bdTick(); setInterval(bdTick, 3000); }
 if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.createElement("style"); st6.id = "gf-ha-css"; st6.textContent = "#gf-ha{position:fixed;z-index:9400;display:none;font:800 12px/1 system-ui,-apple-system,sans-serif;color:#26301c;background:#ffe08a;border:0;border-radius:999px;padding:9px 13px;box-shadow:0 3px 10px rgba(0,0,0,.38);cursor:pointer;white-space:nowrap}#gf-ha:active{transform:scale(.96)}"; document.head.appendChild(st6); const hbtn = document.createElement("button"); hbtn.id = "gf-ha"; hbtn.type = "button"; document.body.appendChild(hbtn); const ar = (n) => String(n).replace(/[0-9]/g, (d) => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[d]); const readyTiles = () => Array.from(document.querySelectorAll(".farm-tile[data-ready=true]")); let hbusy = 0; hbtn.addEventListener("click", (ev) => { ev.stopPropagation(); if (hbusy) return; hbusy = 1; const step = () => { const r = readyTiles(); if (!r.length) { hbusy = 0; return; } r[0].click(); setTimeout(step, 170); }; step(); }); const htick = () => { const n = readyTiles().length; const sc = document.querySelector(".farm-scene"); if (n >= 2 && sc) { const r = sc.getBoundingClientRect(); hbtn.style.top = Math.round(r.top + 50) + "px"; hbtn.style.right = "8px"; hbtn.style.display = "block"; hbtn.textContent = "\u{1F33E} \u0627\u062D\u0635\u062F \u0627\u0644\u0643\u0644 \u00B7 " + ar(n); } else { hbtn.style.display = "none"; } }; htick(); setInterval(htick, 700); }
     if (!document.getElementById("gf-mist-kf")) { const st2 = document.createElement("style"); st2.id = "gf-mist-kf"; st2.textContent = "@keyframes gfmist{0%{transform:translateX(-7%)}50%{transform:translateX(7%)}100%{transform:translateX(-7%)}}"; document.head.appendChild(st2); }
