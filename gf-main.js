@@ -15944,7 +15944,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     }
     {
       // طاحونة هواء في الحقل برّه السور
-      const [tx0, ty0] = L(-150, -80);
+      const [tx0, ty0] = L(285, 215);
       const gz = terrainH(tx0, ty0, hx2, hy);
       const ST1 = [0.72, 0.7, 0.65], ST2 = [0.6, 0.58, 0.54], WD = [0.55, 0.4, 0.24], WD2 = [0.44, 0.32, 0.19];
       m.box(tx0, ty0, gz - 10, 56, 56, 24, ST1, ST2);
@@ -16527,7 +16527,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     });
     {
       // ريش طاحونة الهواء
-      const tx0 = -150 - hx2, ty0 = -80 - hy;
+      const tx0 = 285 - hx2, ty0 = 215 - hy;
       const gz = terrainH(tx0, ty0, hx2, hy);
       const hz = gz + 148, hyy = ty0 + 21;
       const spin = t * 0.8;
