@@ -15619,19 +15619,24 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     const L = (x, y) => [x - hx2, y - hy];
     {
       const [wx, wy] = L(505, 452);
+      const stone = [0.63, 0.62, 0.59], stoneD = [0.5, 0.49, 0.47], stoneL = [0.71, 0.7, 0.66];
       {
-        const bw = [0.58, 0.4, 0.24], bwD = [0.46, 0.31, 0.18], rope = [0.72, 0.62, 0.4], iron = [0.32, 0.3, 0.28];
+        const bw = [0.58, 0.4, 0.24], bwD = [0.46, 0.31, 0.18], iron = [0.32, 0.3, 0.28];
         m.box(wx + 41, wy + 2, 44, 13, 3.4, 3.4, bw, bwD);
         m.box(wx + 49, wy + 2, 44, 5, 5.4, 5.4, bwD, bwD);
-        const bx5 = wx + 58, by5 = wy + 26;
-        m.prism(bx5, by5, 0, 15, 15, 13, 12, bw, 0);
-        m.prism(bx5, by5, 13, 16, 16, 2.6, 12, bwD, 0);
-        m.box(bx5, by5, 15.6, 14, 1.6, 1.6, iron, iron);
-        m.box(bx5, by5, 6, 15.6, 1.4, 1.4, iron, iron);
-        m.prism(wx + 46, wy + 42, 0, 18, 18, 2.4, 14, rope, 0);
-        m.prism(wx + 46, wy + 42, 2.4, 13, 13, 2.2, 14, [0.66, 0.56, 0.36], 0);
+        const tx5 = wx + 64, ty5 = wy + 12;
+        m.box(tx5, ty5 - 16, 0, 68, 7, 21, stoneD, stoneL);
+        m.box(tx5, ty5 + 16, 0, 68, 7, 21, stoneD, stoneL);
+        m.box(tx5 - 30.5, ty5, 0, 7, 39, 21, stoneD, stoneL);
+        m.box(tx5 + 30.5, ty5, 0, 7, 39, 21, stoneD, stoneL);
+        m.box(tx5, ty5, 1, 56, 27, 4, stone, stone);
+        m.box(tx5, ty5, 5, 54, 25, 12, [0.28, 0.46, 0.57], [0.38, 0.6, 0.71]);
+        m.box(tx5, ty5, 16.5, 56, 27, 2.2, [0.26, 0.43, 0.54], [0.42, 0.66, 0.78]);
+        const bk5 = wx + 34, bky = wy + 34;
+        m.prism(bk5, bky, 0, 13, 13, 12, 12, bw, 0);
+        m.prism(bk5, bky, 12, 14, 14, 2.4, 12, bwD, 0);
+        m.box(bk5, bky, 14.4, 12, 1.5, 1.5, iron, iron);
       }
-      const stone = [0.63, 0.62, 0.59], stoneD = [0.5, 0.49, 0.47], stoneL = [0.71, 0.7, 0.66];
       m.prism(wx, wy, 0, 41, 37, 30, 12, stone, 0);
       m.prism(wx, wy, 30, 37, 36, 4, 12, stoneD, 0);
       m.prism(wx, wy, 34, 36, 35, 5, 12, stoneL, 0);
