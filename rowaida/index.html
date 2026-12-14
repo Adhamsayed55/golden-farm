@@ -53,7 +53,7 @@ const FONT = '"Noto Kufi Arabic","Cairo","Noto Sans Arabic","Segoe UI",Tahoma,sy
 
 /* ---------- geometry ---------- */
 const VW = 1080, VH = 1920;
-const WIN = { x: 74, y: 118, w: 932, h: 762 };      // window opening
+const WIN = { x: 150, y: 118, w: 780, h: 762 };      // window opening
 const FRAME = 26;
 const DESK_Y = 1560;
 const LIGHTS_Y = 902;
@@ -67,7 +67,9 @@ function resize() {
   DPR = Math.min(window.devicePixelRatio || 1, 2);
   cv.width = Math.round(cssW * DPR); cv.height = Math.round(cssH * DPR);
   cv.style.width = cssW + "px"; cv.style.height = cssH + "px";
-  vs = Math.min(cssW / VW, cssH / VH);
+  // portrait screens fill edge to edge; wider screens keep the whole scene in view
+  const portrait = cssW / cssH < 0.72;
+  vs = portrait ? cssH / VH : Math.min(cssW / VW, cssH / VH);
   vx = (cssW - VW * vs) / 2; vy = (cssH - VH * vs) / 2;
   if (lastT !== null) draw(lastT);
 }
@@ -530,17 +532,18 @@ function draw(t) {
   // full-bleed backdrop so tall/wide screens look intentional
   const bg = ctx.createLinearGradient(0, 0, 0, cssH);
   const d = smooth(900, 4300, t);
-  bg.addColorStop(0, rgb(mix([16, 10, 16], [64, 40, 32], d)));
-  bg.addColorStop(1, rgb(mix([12, 8, 12], [46, 28, 20], d)));
+  bg.addColorStop(0, rgb(mix([22, 14, 20], [74, 46, 36], d)));
+  bg.addColorStop(0.45, rgb(mix([26, 17, 24], [86, 52, 40], d)));
+  bg.addColorStop(1, rgb(mix([40, 22, 16], [96, 58, 34], d)));
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, cssW, cssH);
 
   ctx.save();
   ctx.translate(vx, vy); ctx.scale(vs, vs);
   drawWall(t);
+  drawBeams(t);
   drawSky(t);
   drawWindowFrame(t);
-  drawBeams(t);
   drawLights(t);
   drawDesk(t);
   drawLamp(t);
@@ -616,7 +619,7 @@ function onTap(ev) {
 }
 
 if (staticT !== null) {
-  document.getElementById("gate").classList.add("hide");
+  const g = document.getElementById("gate"); if (g) g.remove();
   const ready = function () {
     try { resize(); draw(parseFloat(staticT) || 0); window.__ready = true; }
     catch (e) { window.__err = "draw: " + e.message + " | " + (e.stack || "").split("\n").slice(0, 3).join(" >> "); }
