@@ -16388,12 +16388,12 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       const mx2 = a.x - hx2, my2 = a.z - hy;
       const hd = typeof a.h === "number" && isFinite(a.h) ? a.h : 0;
       const sideX = -Math.sin(hd), sideY = Math.cos(hd);
-      for (let k = 0; k < 2; k++) {
-        const ph = (t * 1.15 + i * 0.37 + k * 0.5) % 1;
-        const sz = 10 + ph * 22;
-        const off = 4 + ph * 7;
-        const top = [0.84, 0.76, 0.58], sid = [0.68, 0.6, 0.44];
-        m.box(mx2 - Math.cos(hd) * off + sideX * 3, my2 - Math.sin(hd) * off + sideY * 3, 1.5 + ph * 7, sz, sz * 0.85, sz * 0.55, top, sid);
+      for (let k = 0; k < 3; k++) {
+        const ph = (t * 1.15 + i * 0.37 + k * 0.34) % 1;
+        const sz = 18 + ph * 30;
+        const off = 5 + ph * 9;
+        const top = [0.95, 0.91, 0.78], sid = [0.8, 0.74, 0.58];
+        m.box(mx2 - Math.cos(hd) * off + sideX * (k - 1) * 4, my2 - Math.sin(hd) * off + sideY * (k - 1) * 4, 2 + ph * 9, sz, sz * 0.85, sz * 0.6, top, sid);
       }
     }
     return new Float32Array(m.data);
