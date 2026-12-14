@@ -21750,3 +21750,25 @@ react-router-dom/dist/index.mjs:
    * @license MIT
    *)
 */
+
+if (!window.__gfFishPad) { window.__gfFishPad = 1;
+  var gfPadFish = function (ev) {
+    var f = window.__gfFish;
+    if (!f || !f.phase || f.phase === "idle") return;
+    var pond = document.querySelector(".is-pond");
+    if (!pond) return;
+    var r = pond.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var padX = Math.max(34, r.width * 0.9), padY = Math.max(30, r.height * 0.7);
+    var x = ev.clientX, y = ev.clientY;
+    if ((x === undefined || y === undefined) && ev.touches && ev.touches[0]) { x = ev.touches[0].clientX; y = ev.touches[0].clientY; }
+    if (typeof x !== "number" || typeof y !== "number") return;
+    if (x < r.left - padX || x > r.right + padX || y < r.top - padY || y > r.bottom + padY) return;
+    var el = document.elementFromPoint(x, y);
+    if (!el) return;
+    if (el.closest("button,a,input,select,textarea,[role=button],.farm-tool,.farm-tab,.farm-tile,.farm-tile-plus,.farm-struct,.farm-sell,.farm-hire-fab,.farm-viewreset,.farm-walker,.is-pond,#gf-fishcue")) return;
+    pond.click();
+  };
+  document.addEventListener("pointerdown", gfPadFish, true);
+  if (!window.PointerEvent) document.addEventListener("touchstart", gfPadFish, true);
+}
