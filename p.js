@@ -16053,6 +16053,22 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
   function crops(p) { try { window.__gfPhase = "crops"; } catch (e) {}
     const m = new Mesh();
     const hx2 = p.gw / 2, hy = p.gh / 2;
+    {
+      const sx4 = 118 - hx2 - 34, sy4 = 24 - hy + 58;
+      const wd = [0.56, 0.4, 0.24], wdD = [0.44, 0.31, 0.18];
+      const cl = [0.62, 0.26, 0.2], clD = [0.48, 0.19, 0.15];
+      const st4 = [0.88, 0.75, 0.42], st4D = [0.76, 0.62, 0.32];
+      m.box(sx4, sy4, 0, 5, 5, 64, wd, wdD);
+      m.box(sx4, sy4, 43, 46, 4.6, 4.6, wd, wdD);
+      m.box(sx4, sy4, 26, 21, 9, 24, cl, clD);
+      m.box(sx4, sy4, 49, 14, 14, 14, st4, st4D);
+      m.box(sx4, sy4, 62, 27, 27, 3.2, st4, st4D);
+      m.box(sx4, sy4, 65, 14, 14, 9, st4, st4D);
+      for (const sg of [-1, 1]) {
+        m.box(sx4 + sg * 24, sy4, 41, 7, 6, 5, st4, st4D);
+        m.box(sx4 + sg * 20, sy4, 44, 5, 5, 9, st4D, st4D);
+      }
+    }
     for (const c of p.crops) {
       const col = c.i % p.cols, row = Math.floor(c.i / p.cols);
       const cx2 = 118 + col * 96 + 36 - hx2, cy = 24 + row * 96 + 36 - hy;
@@ -16328,15 +16344,6 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         const rr2 = Math.max(11, sp2.l * 0.62);
         m.prism(x + 1.5, y + 1.5, 2.06, rr2, rr2 * 0.72, 0.3, 12, [gcs[0] * 0.78, gcs[1] * 0.8, gcs[2] * 0.78], 0);
         m.prism(x + 1.5, y + 1.5, 2.3, rr2 * 0.62, rr2 * 0.45, 0.28, 12, [gcs[0] * 0.7, gcs[1] * 0.72, gcs[2] * 0.7], 0);
-      }
-      if (a.moving && !a.float) {
-        for (let q = 0; q < 5; q++) {
-          const ph3 = (t * 1.5 + idx * 0.61 + q * 0.2) % 1;
-          const dq = sp2.l * 0.7 + ph3 * 15 + q * 1.4;
-          const px3 = x - f * dq, py3 = y + Math.sin(ph3 * 6.283 + q) * (2.2 + q * 0.5);
-          const sz3 = 2.8 + ph3 * 2.9;
-          m.box(px3, py3, 1.8 + ph3 * 3.0, sz3, sz3 * 0.92, sz3 * 0.8, [0.90, 0.86, 0.78], [0.84, 0.80, 0.72]);
-        }
       }
       const sq = a.moving ? 1 - Math.abs(bob) * 0.07 : 1;
       const dropK = a.kind === "cow" ? 0.42 : a.kind === "sheep" ? 0.24 : a.kind === "goat" ? 0.2 : 0;
