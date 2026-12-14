@@ -16054,7 +16054,8 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     const m = new Mesh();
     const hx2 = p.gw / 2, hy = p.gh / 2;
     {
-      const sx4 = 144 - hx2, sy4 = 30 + (Math.floor(p.plots / p.cols) + 1) * 96 + 26 - hy;
+      const bx4 = 118 + 36 - hx2, by4 = 24 + 36 - hy;
+      const sx4 = bx4 - 62, sy4 = by4 + 8;
       const wd = [0.56, 0.4, 0.24], wdD = [0.44, 0.31, 0.18];
       const cl = [0.62, 0.26, 0.2], clD = [0.48, 0.19, 0.15];
       const st4 = [0.9, 0.78, 0.45], st4D = [0.78, 0.65, 0.34];
