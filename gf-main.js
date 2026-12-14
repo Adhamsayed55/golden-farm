@@ -15944,17 +15944,17 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     }
     {
       // طاحونة هواء في الحقل برّه السور
-      const [tx0, ty0] = L(350, 200);
+      const [tx0, ty0] = L(470, 200);
       const gz = terrainH(tx0, ty0, hx2, hy);
       const ST1 = [0.72, 0.7, 0.65], ST2 = [0.6, 0.58, 0.54], WD = [0.55, 0.4, 0.24], WD2 = [0.44, 0.32, 0.19];
       m.box(tx0, ty0, gz - 10, 56, 56, 24, ST1, ST2);
       m.box(tx0, ty0, gz + 12, 42, 42, 84, WD, WD2);
-      m.box(tx0, ty0, gz + 96, 33, 33, 54, WD, WD2);
-      cone(m, tx0, ty0, gz + 150, 23, 23, 21, 8, [0.42, 0.24, 0.14]);
+      m.box(tx0, ty0, gz + 96, 33, 33, 96, WD, WD2);
+      cone(m, tx0, ty0, gz + 192, 23, 23, 21, 8, [0.42, 0.24, 0.14]);
       m.box(tx0, ty0 + 22, gz + 12, 16, 3, 30, [0.26, 0.18, 0.11], [0.22, 0.15, 0.09]);
       m.box(tx0, ty0 + 21.5, gz + 68, 9, 3, 12, [0.9, 0.85, 0.6], [0.8, 0.75, 0.5]);
       m.box(tx0, ty0 + 17, gz + 126, 9, 3, 12, [0.9, 0.85, 0.6], [0.8, 0.75, 0.5]);
-      m.box(tx0, ty0 + 19, gz + 146, 8, 8, 16, [0.3, 0.28, 0.26], [0.24, 0.22, 0.2]);
+      m.box(tx0, ty0 + 19, gz + 188, 8, 8, 16, [0.3, 0.28, 0.26], [0.24, 0.22, 0.2]);
     }
     {
       // بيت فراخ في وسط الحوش + فراخ بتلقط
@@ -16527,9 +16527,9 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     });
     {
       // ريش طاحونة الهواء
-      const tx0 = 350 - hx2, ty0 = 200 - hy;
+      const tx0 = 470 - hx2, ty0 = 200 - hy;
       const gz = terrainH(tx0, ty0, hx2, hy);
-      const hz = gz + 148, hyy = ty0 + 21;
+      const hz = gz + 190, hyy = ty0 + 21;
       const spin = t * 0.8;
       const SAIL = [0.93, 0.9, 0.8], SAILD = [0.8, 0.76, 0.66], SPAR = [0.42, 0.3, 0.18];
       for (let k = 0; k < 4; k++) {
