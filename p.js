@@ -15652,15 +15652,16 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       m.box(cx5 - 22, cy5 + 26, 15, 8, 8, 8, wdD, wdD);
     }
     {
-      const bx8 = 328 - hx2, by8 = 280 - hy;
-      const hay1 = [0.93, 0.81, 0.43], hay1D = [0.78, 0.66, 0.32], twine = [0.5, 0.38, 0.18];
+      const bx8 = 346 - hx2, by8 = 276 - hy;
+      const hay1 = [0.97, 0.87, 0.55], hay1D = [0.83, 0.72, 0.41], twine = [0.44, 0.32, 0.15];
       const gz8 = terrainH(bx8, by8, hx2, hy);
       m.box(bx8, by8, gz8 + 0.5, 40, 26, 20, hay1, hay1D);
       m.box(bx8 - 44, by8 + 4, gz8 + 0.5, 34, 24, 18, hay1, hay1D);
-      m.box(bx8 + 4, by8 - 2, gz8 + 20.5, 34, 22, 17, hay1, hay1D);
-      m.box(bx8 - 9, by8, gz8 + 20.6, 1.8, 26.6, 1.2, twine, twine);
-      m.box(bx8 + 9, by8, gz8 + 20.6, 1.8, 26.6, 1.2, twine, twine);
-      m.box(bx8 + 4, by8 - 2, gz8 + 38, 33, 1.8, 1.2, twine, twine);
+      m.box(bx8 + 3, by8 - 2, gz8 + 20.5, 34, 22, 17, hay1, hay1D);
+      m.box(bx8 - 9, by8, gz8 + 20.6, 2.2, 26.6, 1.6, twine, twine);
+      m.box(bx8 + 9, by8, gz8 + 20.6, 2.2, 26.6, 1.6, twine, twine);
+      m.box(bx8 + 3, by8 - 2, gz8 + 37.9, 33, 2.2, 1.6, twine, twine);
+      m.box(bx8 - 46, by8 + 4, gz8 + 18.6, 30, 2.2, 1.6, twine, twine);
     }
     {
       const pst = [0.62, 0.61, 0.58], pstD = [0.47, 0.46, 0.43], pstL = [0.72, 0.71, 0.67];
@@ -15908,6 +15909,13 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         m.box(cx2 + 10, cy + 4, 3.5, 9, 9, 0.8, [0.25, 0.6, 0.25], [0.2, 0.5, 0.2]);
         m.box(cx2 - 14, cy - 6, 3.5, 7, 7, 0.8, [0.25, 0.6, 0.25], [0.2, 0.5, 0.2]);
         for (const [dx2, dy2, sc2] of POND_PALMS) m.palm(cx2 + dx2, cy + dy2, sc2);
+        for (const [lx8, ly8, lr8] of [[-26, 6, 7], [-8, 13, 6], [16, -8, 7.5], [30, 5, 5.5], [-2, -13, 5], [22, 12, 4.5]]) {
+          m.prism(cx2 + lx8, cy + ly8, 3.7, lr8, lr8 * 0.92, 0.5, 8, [0.29, 0.63, 0.27], 0);
+        }
+        for (const [rx8, ry8, rh8] of [[-40, -8, 20], [-36, 3, 16], [-44, 7, 24], [40, -6, 18], [44, 4, 22], [8, -26, 17], [-12, -27, 21], [26, -24, 15]]) {
+          m.box(cx2 + rx8, cy + ry8, 3.2, 1.8, 1.8, rh8, [0.34, 0.5, 0.24], [0.27, 0.41, 0.19], 1.2);
+          m.box(cx2 + rx8, cy + ry8, 3.2 + rh8, 2.6, 2.6, 5, [0.44, 0.33, 0.18], [0.36, 0.27, 0.14], 1.2);
+        }
       } else {
         const MUD1 = [0.44, 0.36, 0.24], MUD2 = [0.36, 0.29, 0.19], MUD3 = [0.3, 0.24, 0.16];
         m.prism(cx2, cy, 0, 52, 36, 1.6, 16, MUD1, 0);
