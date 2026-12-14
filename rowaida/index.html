@@ -574,7 +574,20 @@ function startAudio() {
       if (AUDIO_START > 0) { try { audioEl.currentTime = AUDIO_START; } catch (e) {} }
     });
     audioEl.addEventListener("ended", function () {
-      try { audioEl.currentTime = AUDIO_START; audioEl.play(); } catch (e) {}
+      // loop back to the top, fading in over a quarter second so the restart does not jump
+      try {
+        audioEl.currentTime = AUDIO_START;
+        audioEl.volume = 0;
+        const ramp = function () {
+          let i = 0; const steps = 12;
+          const id = setInterval(function () {
+            i++; audioEl.volume = Math.min(1, i / steps);
+            if (i >= steps) clearInterval(id);
+          }, 25);
+        };
+        const p = audioEl.play();
+        if (p && p.then) p.then(ramp).catch(ramp); else ramp();
+      } catch (e) {}
     });
     audioEl.addEventListener("error", function () { audioEl = null; });
     const p = audioEl.play();
