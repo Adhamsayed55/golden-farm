@@ -16053,6 +16053,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
   function crops(p) { try { window.__gfPhase = "crops"; } catch (e) {}
     const m = new Mesh();
     const hx2 = p.gw / 2, hy = p.gh / 2;
+    try { window.__gfDiag = { gw: p.gw, gh: p.gh, cols: p.cols, plots: p.plots, tier: p.tier }; } catch (e) {}
     for (const c of p.crops) {
       const col = c.i % p.cols, row = Math.floor(c.i / p.cols);
       const cx2 = 118 + col * 96 + 36 - hx2, cy = 24 + row * 96 + 36 - hy;
