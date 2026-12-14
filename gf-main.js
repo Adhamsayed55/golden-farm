@@ -15030,7 +15030,7 @@ if (!window.__gfHireFee) { window.__gfHireFee = 1;
   };
   hfTick(); setInterval(hfTick, 1200);
 }
-if (!window.__gfLand) { window.__gfLand = 1;
+if (!window.__gfLandLine) { window.__gfLandLine = 1;
   var LD = "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669";
   var lAr = function (n) { return String(n).replace(/[0-9]/g, function (d) { return LD[+d]; }); };
   var lTick = function () {
@@ -15069,8 +15069,8 @@ if (!window.__gfLand) { window.__gfLand = 1;
         var t = "+" + lAr(bonus) + " \u0643\u0648\u064a\u0646\u0632";
         if (sp.textContent !== t) sp.textContent = t;
       }
-      window.__gfLandOk = 1;
-    } catch (e) { window.__gfLandErr = String(e); }
+      window.__gfLandLineOk = 1;
+    } catch (e) { window.__gfLandLineErr = String(e); }
   };
   lTick(); setInterval(lTick, 1300);
 }
