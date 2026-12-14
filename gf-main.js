@@ -14941,6 +14941,42 @@ if (!window.__gfAchProg) { window.__gfAchProg = 1;
   };
   apTick(); setInterval(apTick, 1600);
 }
+if (!window.__gfWorth) { window.__gfWorth = 1;
+  var WT_D = "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669";
+  var wtAr = (n) => String(n).replace(/[0-9]/g, (d) => WT_D[+d]);
+  var wtNum = (t) => { var s = String(t).replace(/[\u0660-\u0669]/g, (d) => String(WT_D.indexOf(d))); var v = parseFloat(s); return isFinite(v) ? v : 0; };
+  var wtCss = document.createElement("style");
+  wtCss.id = "gf-worth-css";
+  wtCss.textContent = "#gf-worth{margin:0 0 8px;padding:7px 10px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);font:700 12px/1.45 system-ui,-apple-system,sans-serif;color:#dfe7d5;text-align:center;display:none}#gf-worth b{color:#ffd45e;font-variant-numeric:tabular-nums}#gf-worth i{font-style:normal;color:#9fb3a4}";
+  document.head.appendChild(wtCss);
+  var wtTick = () => {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem("golden-farm.v1") || "null"); } catch (e) {}
+    var sell = document.querySelector(".farm-sell");
+    var el = document.getElementById("gf-worth");
+    if (!sell || !s || typeof s.coins !== "number") { if (el) el.style.display = "none"; return; }
+    if (!el) { el = document.createElement("div"); el.id = "gf-worth"; }
+    var stock = 0, rows = document.querySelectorAll(".farm-market-row");
+    for (var i = 0; i < rows.length; i++) {
+      var btns = rows[i].querySelectorAll("button");
+      for (var k = 0; k < btns.length; k++) {
+        var bt = btns[k].textContent || "";
+        if (bt.indexOf("\u0628\u064a\u0639") < 0 || btns[k].disabled) continue;
+        var m = bt.match(/[\u0660-\u0669]+/g);
+        if (m && m.length) stock += Math.round(wtNum(m[m.length - 1]));
+      }
+    }
+    stock = Math.round(stock);
+    var total = s.coins + stock;
+    var html = "\u062b\u0631\u0648\u062a\u0643 <b>" + wtAr(total) + "</b> \u1f4b0 <i>\u00b7 \u0643\u0627\u0634 " + wtAr(s.coins) + " + \u0645\u062e\u0632\u0646 " + wtAr(stock) + "</i>";
+    if (el.innerHTML !== html) el.innerHTML = html;
+    var anchor = document.getElementById("gf-ptick") || sell;
+    if (el.nextSibling !== anchor && el.parentNode !== sell.parentNode) { sell.parentNode.insertBefore(el, anchor); }
+    else if (el.parentNode !== sell.parentNode) { sell.parentNode.insertBefore(el, anchor); }
+    el.style.display = "block";
+  };
+  wtTick(); setInterval(wtTick, 1200);
+}
 if (!window.__gfBarnDot) { window.__gfBarnDot = 1; const bdTick = () => { const tab = Array.from(document.querySelectorAll(".farm-tab")).find((b) => ((b.textContent || "").indexOf("\u0627\u0644\u062d\u0638\u064a\u0631\u0629") >= 0)); if (!tab) return; let ready = 0; try { const s = JSON.parse(localStorage.getItem("golden-farm.v1") || "null"); const now = Date.now(); ready = ((s && s.animals) || []).filter((a) => a && a.readyAt && a.readyAt <= now).length; } catch (e) {} const mine = tab.querySelector(".farm-dot[data-gf-dot]"); if ((ready > 0 || (window.__gfFishReady && window.__gfFishReady())) && !tab.querySelector(".farm-dot")) { const d = document.createElement("i"); d.className = "farm-dot"; d.setAttribute("aria-hidden", "true"); d.setAttribute("data-gf-dot", "1"); tab.appendChild(d); } else if (ready === 0 && mine) { mine.remove(); } }; bdTick(); setInterval(bdTick, 3000); }
 if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.createElement("style"); st6.id = "gf-ha-css"; st6.textContent = "#gf-ha{position:fixed;z-index:9400;display:none;font:800 12px/1 system-ui,-apple-system,sans-serif;color:#26301c;background:#ffe08a;border:0;border-radius:999px;padding:9px 13px;box-shadow:0 3px 10px rgba(0,0,0,.38);cursor:pointer;white-space:nowrap}#gf-ha:active{transform:scale(.96)}"; document.head.appendChild(st6); const hbtn = document.createElement("button"); hbtn.id = "gf-ha"; hbtn.type = "button"; document.body.appendChild(hbtn); const ar = (n) => String(n).replace(/[0-9]/g, (d) => "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[d]); const readyTiles = () => Array.from(document.querySelectorAll(".farm-tile[data-ready=true]")); let hbusy = 0; hbtn.addEventListener("click", (ev) => { ev.stopPropagation(); if (hbusy) return; hbusy = 1; const step = () => { const r = readyTiles(); if (!r.length) { hbusy = 0; return; } r[0].click(); setTimeout(step, 170); }; step(); }); const htick = () => { const n = readyTiles().length; const sc = document.querySelector(".farm-scene"); if (n >= 2 && sc) { const r = sc.getBoundingClientRect(); hbtn.style.top = Math.round(r.top + 50) + "px"; hbtn.style.right = "8px"; hbtn.style.display = "block"; hbtn.textContent = "\u{1F33E} \u0627\u062D\u0635\u062F \u0627\u0644\u0643\u0644 \u00B7 " + ar(n); } else { hbtn.style.display = "none"; } }; htick(); setInterval(htick, 700); }
     if (!document.getElementById("gf-mist-kf")) { const st2 = document.createElement("style"); st2.id = "gf-mist-kf"; st2.textContent = "@keyframes gfmist{0%{transform:translateX(-7%)}50%{transform:translateX(7%)}100%{transform:translateX(-7%)}}"; document.head.appendChild(st2); }
