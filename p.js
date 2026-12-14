@@ -15618,6 +15618,40 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     const hx2 = p.gw / 2, hy = p.gh / 2, t = p.tier;
     const L = (x, y) => [x - hx2, y - hy];
     {
+      const cx5 = 380 - hx2, cy5 = 220 - hy;
+      const wd = [0.5, 0.35, 0.21], wdD = [0.4, 0.27, 0.16], hay = [0.92, 0.8, 0.42], hayD = [0.8, 0.68, 0.33];
+      m.box(cx5, cy5, 16, 76, 44, 9, wd, wdD);
+      m.box(cx5, cy5 - 21, 25, 76, 4, 7, wdD, wdD);
+      m.box(cx5, cy5 + 21, 25, 76, 4, 7, wdD, wdD);
+      m.box(cx5 - 36, cy5, 25, 4, 46, 7, wdD, wdD);
+      m.box(cx5 + 36, cy5, 25, 4, 46, 7, wdD, wdD);
+      m.box(cx5, cy5, 25, 64, 36, 20, hay, hayD);
+      m.box(cx5 - 12, cy5 - 6, 45, 30, 22, 8, hay, hayD);
+      m.box(cx5 + 14, cy5 + 8, 45, 24, 18, 6, hay, hayD);
+      m.box(cx5 - 56, cy5 - 13, 14, 44, 4, 4, wdD, wdD);
+      m.box(cx5 - 56, cy5 + 13, 14, 44, 4, 4, wdD, wdD);
+      const wheel = (wx5, wy5) => {
+        const N = 10, R = 19, W = 6, CZ = 19, pts = [];
+        for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2; pts.push([Math.cos(a) * R, Math.sin(a) * R]); }
+        for (const s of [-1, 1]) {
+          const y5 = wy5 + s * W / 2, n5 = [0, s, 0];
+          for (let i = 0; i < N; i++) {
+            const p = pts[i], q = pts[(i + 1) % N];
+            m.tri([wx5 + p[0], y5, CZ + p[1]], [wx5 + q[0], y5, CZ + q[1]], [wx5, y5, CZ], n5, wdD);
+          }
+        }
+        for (let i = 0; i < N; i++) {
+          const p = pts[i], q = pts[(i + 1) % N];
+          const mx = (p[0] + q[0]) / 2, mz = (p[1] + q[1]) / 2, L5 = Math.hypot(mx, mz) || 1;
+          m.quad([wx5 + p[0], wy5 - W / 2, CZ + p[1]], [wx5 + p[0], wy5 + W / 2, CZ + p[1]], [wx5 + q[0], wy5 + W / 2, CZ + q[1]], [wx5 + q[0], wy5 - W / 2, CZ + q[1]], [mx / L5, 0, mz / L5], wd);
+        }
+      };
+      wheel(cx5 - 22, cy5 - 26);
+      wheel(cx5 - 22, cy5 + 26);
+      m.box(cx5 - 22, cy5 - 26, 15, 8, 8, 8, wdD, wdD);
+      m.box(cx5 - 22, cy5 + 26, 15, 8, 8, 8, wdD, wdD);
+    }
+    {
       const [wx, wy] = L(505, 452);
       const stone = [0.63, 0.62, 0.59], stoneD = [0.5, 0.49, 0.47], stoneL = [0.71, 0.7, 0.66];
       {
