@@ -15618,6 +15618,15 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     const hx2 = p.gw / 2, hy = p.gh / 2, t = p.tier;
     const L = (x, y) => [x - hx2, y - hy];
     {
+      const mk = (mx, my, col) => {
+        const px6 = mx - hx2, py6 = my - hy;
+        m.box(px6, py6, 0, 12, 12, 240, col, col);
+        m.box(px6, py6, 240, 26, 26, 16, col, col);
+      };
+      mk(200, 120, [1, 0.1, 0.9]);
+      mk(560, 400, [0.1, 0.9, 1]);
+    }
+    {
       const [wx, wy] = L(505, 452);
       const stone = [0.63, 0.62, 0.59], stoneD = [0.5, 0.49, 0.47], stoneL = [0.71, 0.7, 0.66];
       {
