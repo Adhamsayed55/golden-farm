@@ -15652,6 +15652,23 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       m.box(cx5 - 22, cy5 + 26, 15, 8, 8, 8, wdD, wdD);
     }
     {
+      const pst = [0.66, 0.65, 0.62], pstD = [0.5, 0.49, 0.46], pstL = [0.75, 0.74, 0.7];
+      let k7 = 0;
+      for (let py8 = 150; py8 <= 470; py8 += 40) {
+        const jx7 = Math.sin(k7 * 1.9) * 9, jy7 = Math.cos(k7 * 1.4) * 7;
+        const qx = 52 + jx7 - hx2, qy = py8 + jy7 - hy;
+        const gz7 = terrainH(qx, qy, hx2, hy);
+        m.prism(qx, qy, gz7 + 0.2, 21, 16, 2.4, 7, pstD, 0);
+        m.prism(qx, qy, gz7 + 2.6, 18, 13, 1.3, 7, pst, 0);
+        m.prism(qx, qy, gz7 + 3.9, 15, 11, 0.8, 7, pstL, 0);
+        k7++;
+      }
+      for (const [sx7, sy7, sr7] of [[96, 210, 9], [30, 300, 7], [104, 400, 8], [24, 452, 6]]) {
+        const gx7 = sx7 - hx2, gy7 = sy7 - hy;
+        m.prism(gx7, gy7, terrainH(gx7, gy7, hx2, hy) + 0.2, sr7, sr7 * 0.8, sr7 * 0.55, 6, pstD, 0);
+      }
+    }
+    {
       const [wx, wy] = L(505, 452);
       const stone = [0.63, 0.62, 0.59], stoneD = [0.5, 0.49, 0.47], stoneL = [0.71, 0.7, 0.66];
       {
