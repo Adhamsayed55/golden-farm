@@ -18205,13 +18205,15 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
   }
   var DAY_MS = 4 * 60 * 1e3;
   var DORD_POOL = ["bread", "cheese", "butter", "cake", "honey", "milk"];
-  var dordOf = (day) => {
+  var dordOf = (day, s) => {
     const n = DORD_POOL.length;
     const id = DORD_POOL[((day * 5 + 2) % n + n) % n];
     const def = productOf(id) || {};
     const qty = (def.price >= 200 ? 1 : 2) + (day % 2);
     const price = def.price || 0;
-    return { id, qty, bonus: Math.min(80, Math.round(price * qty * 0.25)), name: def.name || id };
+    const bonus = Math.min(80, Math.round(price * qty * 0.25));
+    const unit = s ? sellPriceOf(s, id, Date.now()) : price;
+    return { id, qty, bonus, value: unit * qty, pay: unit * qty + bonus, name: def.name || id };
   };
   var clockFrac = () => { const d = new Date(); return (d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds()) / 86400; };
   var sunPhaseNow = () => { const c = clockFrac(); return ((c - 0.25) % 1 + 1) % 1; };
@@ -20187,7 +20189,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       const cur = stateRef.current;
       const day = dayIndex(Date.now());
       if (cur.dord === day) return;
-      const d = dordOf(day);
+      const d = dordOf(day, cur);
       const have = cur.inv[d.id] ?? 0;
       if (have < d.qty) {
         Snd.error();
@@ -20195,9 +20197,9 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         return;
       }
       const inv = { ...cur.inv, [d.id]: have - d.qty };
-      commit(bumpQuest({ ...cur, coins: cur.coins + d.bonus, inv, dord: day, msg: `طلب اليوم خلص: ${ar2(d.qty)} ${d.name} \u{1F3AF} (+${ar2(d.bonus)} كوينز)` }, "earn", d.bonus));
+      commit(bumpQuest({ ...cur, coins: cur.coins + d.pay, inv, dord: day, msg: `طلب اليوم خلص: ${ar2(d.qty)} ${d.name} \u{1F3AF} (+${ar2(d.pay)} كوينز)` }, "earn", d.pay));
       Snd.fanfare();
-      spawnFloat(518, 380, `+${ar2(d.bonus)} كوينز \u{1F3AF}`, "is-coin");
+      spawnFloat(518, 380, `+${ar2(d.pay)} كوينز \u{1F3AF}`, "is-coin");
       buzz(20);
     };
     const answerCustomer = (accept) => {
@@ -20664,9 +20666,9 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
               (() => {
                 const dday = dayIndex(Date.now());
                 if (state.dord === dday) return;
-                const d = dordOf(dday);
+                const d = dordOf(dday, state);
                 const have = state.inv[d.id] ?? 0;
-                out.unshift((0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-chip farm-jump", title: `طلب اليوم: ${ar2(d.qty)} ${d.name}`, onClick: claimDailyOrder, children: `${have >= d.qty ? "\u{1F3AF}" : "\u23F3"} ${ar2(d.qty)} ${d.name} · +${ar2(d.bonus)}` }, "jd"));
+                out.unshift((0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-chip farm-jump", title: `طلب اليوم: ${ar2(d.qty)} ${d.name}`, onClick: claimDailyOrder, children: `${have >= d.qty ? "\u{1F3AF}" : "\u23F3"} ${ar2(d.qty)} ${d.name} · +${ar2(d.pay)}` }, "jd"));
               })();
               (() => {
                 const rows = questRows(state);
