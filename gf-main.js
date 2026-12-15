@@ -19274,7 +19274,9 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       }
       const sellIds = [...CROPS.map((c) => c.id), ...PRODUCTS.map((p) => p.id)];
       const wheatReserve = s.animals.reduce((sum, a) => sum + (animalOf(a.type)?.feed ?? 0) * 2, 0);
+      const heldId = s.trader && s.trader.until > t && !s.trader.sellTaken ? s.trader.sellId : null;
       for (const id2 of sellIds) {
+        if (id2 === heldId) continue;
         let count = s.inv[id2] ?? 0;
         if (!count) continue;
         if (id2 === "wheat") {
