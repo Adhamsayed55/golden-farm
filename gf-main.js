@@ -19359,12 +19359,13 @@ function useLocalState2(key, initial) {
           if (now < (o.at || 0)) return;
           const have = cur.inv[o.kind] ?? 0;
           if (have < o.n) return;
-          const next = { ...cur, coins: cur.coins + o.pay, inv: { ...cur.inv, [o.kind]: have - o.n } };
+          const paid = o.pay + (hasDecor(cur, "flowerbed") ? 1 : 0);
+          const next = { ...cur, coins: cur.coins + paid, inv: { ...cur.inv, [o.kind]: have - o.n } };
           const o2 = rollOrder(next, now);
           if (o2) { o2.at = now + ORDER_GAP; writeOrder(o2); }
           const it = ORDER_ITEMS.find((x) => x.kind === o.kind);
-          commitRef.current({ ...next, msg: `\u0627\u062A\u0633\u0644\u0645 \u0637\u0644\u0628 ${ar2(o.n)} ${it ? it.nm : ""} \u0648\u062E\u062F\u062A ${ar2(o.pay)} \u0643\u0648\u064A\u0646\u0632 \u{1F4E6}` });
-          try { spawnFloat(210, 300, `+${o.pay} \u{1FA99}`, "is-good"); } catch (e) {}
+          commitRef.current({ ...next, msg: `\u0627\u062A\u0633\u0644\u0645 \u0637\u0644\u0628 ${ar2(o.n)} ${it ? it.nm : ""} \u0648\u062E\u062F\u062A ${ar2(paid)} \u0643\u0648\u064A\u0646\u0632 \u{1F4E6}` });
+          try { spawnFloat(210, 300, `+${paid} \u{1FA99}`, "is-good"); } catch (e) {}
         } catch (e) {}
       }, 1200);
       return () => clearInterval(t);
@@ -20247,10 +20248,11 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         spawnFloat(66, 306, `محتاج ${ar2(d.qty)} ${d.name} لطلب اليوم`);
         return;
       }
+      const dayTotal = d.pay + (hasDecor(cur, "flowerbed") ? 1 : 0);
       const inv = { ...cur.inv, [d.id]: have - d.qty };
-      commit(bumpQuest({ ...cur, coins: cur.coins + d.pay, inv, dord: day, msg: `طلب اليوم خلص: ${ar2(d.qty)} ${d.name} \u{1F3AF} (+${ar2(d.pay)} كوينز)` }, "earn", d.pay));
+      commit(bumpQuest({ ...cur, coins: cur.coins + dayTotal, inv, dord: day, msg: `طلب اليوم خلص: ${ar2(d.qty)} ${d.name} \u{1F3AF} (+${ar2(dayTotal)} كوينز)` }, "earn", dayTotal));
       Snd.fanfare();
-      spawnFloat(518, 380, `+${ar2(d.pay)} كوينز \u{1F3AF}`, "is-coin");
+      spawnFloat(518, 380, `+${ar2(dayTotal)} كوينز \u{1F3AF}`, "is-coin");
       buzz(20);
     };
     const answerCustomer = (accept) => {
@@ -20260,17 +20262,18 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         const idx = state.animals.findIndex((a) => a.type === c.want);
         if (idx < 0) return;
         const def = animalOf(c.want);
+        const dealTotal = c.offer + (hasDecor(state, "flowerbed") ? 1 : 0);
         commit({
           ...state,
-          coins: state.coins + c.offer,
+          coins: state.coins + dealTotal,
           deals: state.deals + 1,
           animals: state.animals.filter((_, j3) => j3 !== idx),
           customer: null,
           nextCustomerAt: now + (150 + Math.random() * 120) * 1e3,
-          msg: `\u0628\u0639\u062A ${def?.name ?? "\u062D\u064A\u0648\u0627\u0646"} \u0644\u0640 ${c.name} \u0628\u0640 ${ar2(c.offer)} \u0643\u0648\u064A\u0646\u0632 \u{1F91D}`
+          msg: `\u0628\u0639\u062A ${def?.name ?? "\u062D\u064A\u0648\u0627\u0646"} \u0644\u0640 ${c.name} \u0628\u0640 ${ar2(dealTotal)} \u0643\u0648\u064A\u0646\u0632 \u{1F91D}`
         });
         Snd.coin();
-        spawnFloat(518, 380, `+${ar2(c.offer)} \u0643\u0648\u064A\u0646\u0632 \u{1F4B0}`, "is-coin");
+        spawnFloat(518, 380, `+${ar2(dealTotal)} \u0643\u0648\u064A\u0646\u0632 \u{1F4B0}`, "is-coin");
         buzz(20);
       } else {
         commit({ ...state, customer: null, nextCustomerAt: now + (150 + Math.random() * 120) * 1e3, msg: `\u0631\u0641\u0636\u062A \u0639\u0631\u0636 ${c.name}.` });
@@ -20479,12 +20482,13 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       const t = cur.trader;
       if (!t || t.sellTaken) return;
       if ((cur.inv[t.sellId] ?? 0) < t.sellCount) return;
+      const soldTotal = t.sellPrice + (hasDecor(cur, "flowerbed") ? 1 : 0);
       commit({
         ...cur,
-        coins: cur.coins + t.sellPrice,
+        coins: cur.coins + soldTotal,
         inv: { ...cur.inv, [t.sellId]: (cur.inv[t.sellId] ?? 0) - t.sellCount },
         trader: { ...t, sellTaken: true },
-        msg: `\u0628\u0639\u062A ${ar2(t.sellCount)} ${itemName(t.sellId)} \u0644\u0644\u062A\u0627\u062C\u0631 \u0628\u0640 ${ar2(t.sellPrice)} \u0643\u0648\u064A\u0646\u0632 \u{1F9FA}`
+        msg: `\u0628\u0639\u062A ${ar2(t.sellCount)} ${itemName(t.sellId)} \u0644\u0644\u062A\u0627\u062C\u0631 \u0628\u0640 ${ar2(soldTotal)} \u0643\u0648\u064A\u0646\u0632 \u{1F9FA}`
       });
       Snd.coin();
       buzz(20);
