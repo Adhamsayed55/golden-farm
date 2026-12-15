@@ -18493,6 +18493,15 @@ function useLocalState2(key, initial) {
           }
           return p;
         });
+        if (Array.isArray(next.plots2) && next.plots2.length) {
+          next.plots2 = next.plots2.map((p) => {
+            if (p.status === "needsWater") {
+              watered++;
+              return { ...p, status: "growing", wateredAt: now };
+            }
+            return p;
+          });
+        }
         if (watered) {
           msg = `\u0627\u0644\u0645\u0637\u0631 \u0633\u0642\u0649 ${ar2(watered)} \u0632\u0631\u0639\u0629 \u0639\u0646\u0643 \u{1F327}\uFE0F`;
           pushFeed({ who: pick(FEED_NAMES), text: "\u0645\u0637\u0631 \u062E\u064A\u0631\u060C \u0648\u0641\u0651\u0631 \u0639\u0644\u064A\u0646\u0627 \u0627\u0644\u0633\u0642\u064A \u0627\u0644\u0644\u064A\u0644\u0629 \u062F\u064A" });
@@ -18606,6 +18615,15 @@ function useLocalState2(key, initial) {
           }
           return p;
         });
+        if (Array.isArray(next.plots2) && next.plots2.length) {
+          next.plots2 = next.plots2.map((p) => {
+            if (p.status === "needsWater") {
+              watered++;
+              return { ...p, status: "growing", wateredAt: now };
+            }
+            return p;
+          });
+        }
         msg = `\u0645\u0637\u0631 \u062E\u064A\u0631 \u0646\u0632\u0644 \u0641\u062C\u0623\u0629 \u0648\u0633\u0642\u0649 ${ar2(watered)} \u0632\u0631\u0639\u0629 \u{1F327}\uFE0F`;
       } else {
         if (next.upgrades.greenhouse) {
@@ -20296,7 +20314,11 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         }
         return p;
       });
-      commit({ ...cur, plots, sakiaAt: t, msg: watered ? `\u0627\u0644\u0633\u0627\u0642\u064A\u0629 \u0633\u0642\u062A ${ar2(watered)} \u0632\u0631\u0639\u0629 \u{1F3A1}` : "\u0627\u0644\u0633\u0627\u0642\u064A\u0629 \u062C\u0627\u0647\u0632\u0629\u060C \u0628\u0633 \u0645\u0641\u064A\u0634 \u0632\u0631\u0639 \u0645\u062D\u062A\u0627\u062C \u0645\u064A\u0651\u0629 \u{1F3A1}" });
+      const plots2 = Array.isArray(cur.plots2) ? cur.plots2.map((p) => {
+        if (p.status === "needsWater") { watered++; return { ...p, status: "growing", wateredAt: t }; }
+        return p;
+      }) : cur.plots2;
+      commit({ ...cur, plots, ...(Array.isArray(plots2) ? { plots2 } : {}), sakiaAt: t, msg: watered ? `\u0627\u0644\u0633\u0627\u0642\u064A\u0629 \u0633\u0642\u062A ${ar2(watered)} \u0632\u0631\u0639\u0629 \u{1F3A1}` : "\u0627\u0644\u0633\u0627\u0642\u064A\u0629 \u062C\u0627\u0647\u0632\u0629\u060C \u0628\u0633 \u0645\u0641\u064A\u0634 \u0632\u0631\u0639 \u0645\u062D\u062A\u0627\u062C \u0645\u064A\u0651\u0629 \u{1F3A1}" });
       Snd.water();
       spawnRef.current(72, 66, "water", 16);
       buzz(20);
