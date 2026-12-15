@@ -19843,12 +19843,14 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       let s = state;
       let count = 0;
       const got2 = [];
-      s.plots.forEach((plot, i) => {
-        if (plot.status === "growing" && readyAtPlot(plot, s) <= now) {
-          got2.push({ i, crop: plot.crop });
-          s = harvestOne(s, i);
-          count++;
-        }
+      ["main", "oasis"].forEach((area) => {
+        plotsOf(s, area).forEach((plot, i) => {
+          if (plot.status === "growing" && readyAtPlot(plot, s) <= now) {
+            if (area === "main") got2.push({ i, crop: plot.crop });
+            s = harvestOne(s, i, area);
+            count++;
+          }
+        });
       });
       if (count) commit({ ...s, msg: `\u0627\u0644\u062C\u0631\u0627\u0631 \u062D\u0635\u062F ${ar2(count)} \u0632\u0631\u0639\u0629 \u062F\u0641\u0639\u0629 \u0648\u0627\u062D\u062F\u0629 \u{1F69C}` });
       got2.slice(0, 6).forEach((g) => {
