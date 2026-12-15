@@ -18153,10 +18153,12 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
   var qDef = (id, tier) => {
     if (typeof id !== "string") return null;
     if (id.indexOf("r:") === 0) {
-      const kind = id.split(":")[1];
+      const parts = id.split(":");
+      const kind = parts[1];
       const p = QPOOL.find((x) => x.kind === kind);
       if (!p) return null;
-      const t = Math.max(1, tier || 1);
+      const own = parseInt(parts[2], 10);
+      const t = Math.max(1, own > 0 ? own : (tier || 1));
       return { id, kind, name: p.name(t), target: p.target(t), reward: p.reward(t) };
     }
     return QUESTS.find((q) => q.id === id) || null;
