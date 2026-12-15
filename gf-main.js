@@ -21825,3 +21825,35 @@ if (!window.__gfFishPad) { window.__gfFishPad = 1;
   document.addEventListener("pointerdown", gfPadFish, true);
   if (!window.PointerEvent) document.addEventListener("touchstart", gfPadFish, true);
 }
+
+if (!window.__gfPlotPad) { window.__gfPlotPad = 1;
+  var gfPlotTick = function () {
+    var ground = document.querySelector(".farm-ground");
+    var tiles = ground ? ground.querySelectorAll(".farm-tile") : null;
+    if (!ground || !tiles || !tiles.length) return;
+    var layer = document.getElementById("gf-plotpad-layer");
+    if (!layer || layer.parentNode !== ground) {
+      if (layer && layer.parentNode) layer.parentNode.removeChild(layer);
+      layer = document.createElement("div");
+      layer.id = "gf-plotpad-layer";
+      layer.setAttribute("aria-hidden", "true");
+      layer.style.cssText = "position:absolute;inset:0;pointer-events:none;z-index:3";
+      ground.appendChild(layer);
+    }
+    for (var i = 0; i < tiles.length; i++) {
+      var t = tiles[i], pad = layer.children[i];
+      if (!pad) { pad = document.createElement("div"); pad.className = "gf-plotpad"; layer.appendChild(pad); }
+      if (pad.__t !== t) { pad.__t = t; pad.onclick = (function (tile) { return function (ev) { ev.preventDefault(); ev.stopPropagation(); tile.click(); }; })(t); }
+      var cs = getComputedStyle(t);
+      pad.style.position = "absolute";
+      pad.style.left = cs.left; pad.style.top = cs.top;
+      pad.style.width = cs.width; pad.style.height = cs.height;
+      pad.style.display = (cs.display === "none" || cs.visibility === "hidden") ? "none" : "block";
+      pad.style.pointerEvents = t.disabled ? "none" : "auto";
+    }
+    while (layer.children.length > tiles.length) layer.removeChild(layer.lastChild);
+  };
+  setInterval(gfPlotTick, 600);
+  setTimeout(gfPlotTick, 900);
+  window.addEventListener("resize", gfPlotTick);
+}
