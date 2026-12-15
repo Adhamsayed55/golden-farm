@@ -19331,9 +19331,10 @@ function useLocalState2(key, initial) {
         }
         const price = sellPriceOf(s, id2, t);
         if (price < (basePrices[id2] ?? 0)) continue;
+        const soldTotal = count * price + (hasDecor(s, "flowerbed") ? 1 : 0);
         return {
-          next: charge({ ...s, coins: s.coins + count * price, inv: { ...s.inv, [id2]: (s.inv[id2] ?? 0) - count } }),
-          line: `\u0628\u0627\u0639 ${ar2(count)} ${itemName(id2)} \u0628\u0640 ${ar2(count * price)} \u{1F4B0}`
+          next: charge({ ...s, coins: s.coins + soldTotal, inv: { ...s.inv, [id2]: (s.inv[id2] ?? 0) - count } }),
+          line: `\u0628\u0627\u0639 ${ar2(count)} ${itemName(id2)} \u0628\u0640 ${ar2(soldTotal)} \u{1F4B0}`
         };
       }
       return null;
