@@ -14966,9 +14966,9 @@ if (!window.__gfWorth) { window.__gfWorth = 1;
         if (m && m.length) stock += Math.round(wtNum(m[m.length - 1]));
       }
     }
-    stock = Math.round(stock);
+    if (typeof window.__gfStock === "number") { stock = Math.round(window.__gfStock); } else { stock = Math.round(stock); }
     var total = s.coins + stock;
-    var html = "\u062b\u0631\u0648\u062a\u0643 <b>" + wtAr(total) + "</b> \u1f4b0 <i>\u00b7 \u0643\u0627\u0634 " + wtAr(s.coins) + " + \u0645\u062e\u0632\u0646 " + wtAr(stock) + "</i>";
+    var html = "\u062b\u0631\u0648\u062a\u0643 <b>" + wtAr(total) + "</b> \u{1F4B0} <i>\u00b7 \u0643\u0627\u0634 " + wtAr(s.coins) + " + \u0645\u062e\u0632\u0646 " + wtAr(stock) + "</i>";
     if (el.innerHTML !== html) el.innerHTML = html;
     var anchor = document.getElementById("gf-ptick") || sell;
     if (el.nextSibling !== anchor && el.parentNode !== sell.parentNode) { sell.parentNode.insertBefore(el, anchor); }
@@ -19884,6 +19884,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         units += c;
         kinds++;
       });
+      try { window.__gfStock = total; } catch (e) {}
       return { total, units, kinds, blockedId };
     };
     const sellAll = () => {
