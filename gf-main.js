@@ -14918,8 +14918,15 @@ if (!window.__gfAchProg) { window.__gfAchProg = 1;
     for (var i = 0; i < rows.length; i++) {
       var row = rows[i], txt = row.textContent || "", old = row.querySelector(".gf-ach-p");
       if (row.classList.contains("is-got") || txt.indexOf("\u{1F3C5}") >= 0) { if (old) old.remove(); continue; }
-      var hit = null;
-      for (var j = 0; j < AP.length; j++) { if (txt.indexOf(AP[j][0]) >= 0) { hit = AP[j]; break; } }
+      var hit = null, hitWord = false, hitLen = 0;
+      var nameEl = row.querySelector("b");
+      var nm = nameEl ? (nameEl.textContent || "") : txt;
+      for (var j = 0; j < AP.length; j++) {
+        var lab = AP[j][0], at = nm.indexOf(lab);
+        if (at < 0) continue;
+        var atWord = at === 0 || /\s/.test(nm.charAt(at - 1));
+        if (!hit || (atWord && !hitWord) || (atWord === hitWord && lab.length > hitLen)) { hit = AP[j]; hitWord = atWord; hitLen = lab.length; }
+      }
       if (!hit) { if (old) old.remove(); continue; }
       var cur = 0;
       try { cur = hit[1](s) || 0; } catch (e) { cur = 0; }
