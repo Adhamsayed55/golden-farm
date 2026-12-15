@@ -17659,7 +17659,18 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
 
   // src/localState.ts
   var import_react = __toESM(require_react());
-  function useLocalState2(key, initial) {
+    function gfSavedNotice() {
+    try {
+      if (document.getElementById("gf-recover")) return;
+      var d = document.createElement("div");
+      d.id = "gf-recover";
+      d.textContent = "\u0644\u0642\u064A\u062A \u0622\u062E\u0631 \u062D\u0641\u0638 \u062A\u0627\u0644\u0641\u060C \u0631\u062C\u0651\u0639\u062A \u0622\u062E\u0631 \u0646\u0633\u062E\u0629 \u0633\u0644\u064A\u0645\u0629";
+      d.style.cssText = "position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9500;background:#1d2a1f;color:#ffe08a;border:1px solid rgba(255,224,138,.5);border-radius:12px;padding:8px 14px;font:800 13px/1.3 system-ui,-apple-system,sans-serif;direction:rtl;box-shadow:0 4px 14px rgba(0,0,0,.45);pointer-events:none";
+      document.body.appendChild(d);
+      setTimeout(function () { try { d.remove(); } catch (e) {} }, 11000);
+    } catch (e) {}
+  }
+function useLocalState2(key, initial) {
     const initialRef = (0, import_react.useRef)(initial);
     const [value, setValue] = (0, import_react.useState)(initial);
     const [saved, setSaved] = (0, import_react.useState)({ ready: false, message: "Loading saved state\u2026" });
@@ -17671,21 +17682,56 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         setSaved({ ready: true, message: "Not saved. Changes last only while this page is open." });
         return;
       }
+      let parsedSave = null, recovered = false;
       if (raw) {
         try {
           const parsed = JSON.parse(raw);
-          setValue((prev) => ({ ...prev, ...parsed }));
+          if (parsed && typeof parsed === "object") parsedSave = parsed;
         } catch {
         }
+        if (!parsedSave) {
+          let bak = null;
+          try {
+            bak = localStorage.getItem(key + ".bak");
+          } catch {
+          }
+          if (bak) {
+            try {
+              const b = JSON.parse(bak);
+              if (b && typeof b === "object") {
+                parsedSave = b;
+                recovered = true;
+              }
+            } catch {
+            }
+          }
+          if (recovered) {
+            try {
+              localStorage.setItem(key, JSON.stringify(parsedSave));
+            } catch {
+            }
+          }
+        }
       }
-      setSaved({ ready: true, message: "Saved on this device" });
+      if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
+      setSaved({ ready: true, message: recovered ? "Recovered the last good save" : "Saved on this device" });
+      if (recovered) gfSavedNotice();
     }, [key]);
     const set = (0, import_react.useCallback)(
       (next) => {
         setValue((prev) => {
           const resolved = typeof next === "function" ? next(prev) : next;
           try {
-            localStorage.setItem(key, JSON.stringify(resolved));
+            const json = JSON.stringify(resolved);
+            try {
+              const prevRaw = localStorage.getItem(key);
+              if (prevRaw && prevRaw !== json) {
+                const ok = JSON.parse(prevRaw);
+                if (ok && typeof ok === "object") localStorage.setItem(key + ".bak", prevRaw);
+              }
+            } catch {
+            }
+            localStorage.setItem(key, json);
           } catch {
           }
           return resolved;
