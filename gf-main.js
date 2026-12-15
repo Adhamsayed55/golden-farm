@@ -14917,7 +14917,7 @@ if (!window.__gfAchProg) { window.__gfAchProg = 1;
     var rows = document.querySelectorAll(".farm-ach-row");
     for (var i = 0; i < rows.length; i++) {
       var row = rows[i], txt = row.textContent || "", old = row.querySelector(".gf-ach-p");
-      if (txt.indexOf("\u1f3c6") >= 0) { if (old) old.remove(); continue; }
+      if (row.classList.contains("is-got") || txt.indexOf("\u{1F3C5}") >= 0) { if (old) old.remove(); continue; }
       var hit = null;
       for (var j = 0; j < AP.length; j++) { if (txt.indexOf(AP[j][0]) >= 0) { hit = AP[j]; break; } }
       if (!hit) { if (old) old.remove(); continue; }
