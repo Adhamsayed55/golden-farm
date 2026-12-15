@@ -21319,23 +21319,6 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
           })
         ] }) }) : null,
         tab === "upgrades" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-panel", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Group, { label: "\u0632\u064A\u0646\u0629 \u0627\u0644\u0645\u0632\u0631\u0639\u0629", heading: "\u{1F380} \u0632\u064A\u0651\u0646 \u0645\u0632\u0631\u0639\u062A\u0643 \u0648\u0643\u0644 \u0632\u064A\u0646\u0629 \u0644\u064A\u0647\u0627 \u0641\u0627\u064A\u062F\u0629", children: DECOR.map((d) => {
-            const owned = hasDecor(state, d.id);
-            return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-upgrade", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-upgrade-text", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("b", { children: [
-                  d.emoji,
-                  " ",
-                  d.name
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-                  d.note,
-                  owned ? " \xB7 \u0645\u0648\u062C\u0648\u062F\u0629 \u0641\u064A \u0627\u0644\u0645\u0632\u0631\u0639\u0629 \u2705" : ""
-                ] })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-mgr-btn", disabled: owned || state.coins < d.cost, onClick: () => buyDecor(d.id), children: owned ? "\u0627\u062A\u062D\u0637\u062A \u2705" : `\u0627\u0634\u062A\u0631\u064A \u0628\u0640 ${ar2(d.cost)}` })
-            ] }, d.id);
-          }) }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Group, { label: "\u0627\u0644\u062A\u0631\u0642\u064A\u0627\u062A", heading: "\u0637\u0648\u0631 \u0645\u0632\u0631\u0639\u062A\u0643 \u0645\u0646 \u0627\u0644\u0636\u0639\u064A\u0641 \u0644\u0644\u0642\u0648\u064A", children: [
             UPGRADES.map((u) => {
               const cur = state.upgrades[u.key];
@@ -21389,6 +21372,23 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileButton, { variant: "secondary", compact: true, disabled: state.hive || level < 4 || state.coins < HIVE_COST, onClick: buyHive, children: state.hive ? "\u0627\u062A\u0639\u0645\u0644 \u2705" : `\u062C\u064A\u0628\u0647 \u0628\u0640 ${ar2(HIVE_COST)}` })
             ] })
           ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Group, { label: "\u0632\u064A\u0646\u0629 \u0627\u0644\u0645\u0632\u0631\u0639\u0629", heading: "\u{1F380} \u0632\u064A\u0651\u0646 \u0645\u0632\u0631\u0639\u062A\u0643 \u0648\u0643\u0644 \u0632\u064A\u0646\u0629 \u0644\u064A\u0647\u0627 \u0641\u0627\u064A\u062F\u0629", children: DECOR.map((d) => {
+            const owned = hasDecor(state, d.id);
+            return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-upgrade", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-upgrade-text", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("b", { children: [
+                  d.emoji,
+                  " ",
+                  d.name
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+                  d.note,
+                  owned ? " \xB7 \u0645\u0648\u062C\u0648\u062F\u0629 \u0641\u064A \u0627\u0644\u0645\u0632\u0631\u0639\u0629 \u2705" : ""
+                ] })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-mgr-btn", disabled: owned || state.coins < d.cost, onClick: () => buyDecor(d.id), children: owned ? "\u0627\u062A\u062D\u0637\u062A \u2705" : `\u0627\u0634\u062A\u0631\u064A \u0628\u0640 ${ar2(d.cost)}` })
+            ] }, d.id);
+          }) }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Group, { label: "\u0627\u0644\u0645\u0643\u0627\u0641\u0622\u062A", heading: true, children: [
             /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-upgrade", children: [
               /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-upgrade-text", children: [
