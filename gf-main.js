@@ -20934,7 +20934,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
                     ar2(owned)
                   ] })
                 ] }),
-                !t.sellTaken && !t.haggle ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-mgr-btn", style: { marginInlineEnd: 6, background: "rgba(255,209,102,.18)", borderColor: "rgba(255,209,102,.6)", color: "#ffe9b0" }, onClick: haggleTrader, children: "فاصل 🤝" }) : null,
+                !t.sellTaken && !t.haggle ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-mgr-btn", style: { marginInlineEnd: 6, background: "rgba(255,209,102,.18)", borderColor: "rgba(255,209,102,.6)", color: "#ffe9b0" }, disabled: owned < t.sellCount, onClick: haggleTrader, children: "فاصل 🤝" }) : null,
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-mgr-btn", disabled: owned < t.sellCount || t.sellTaken, onClick: traderAcceptSell, children: t.sellTaken ? "\u0627\u062A\u0641\u0642\u0646\u0627 \u2705" : "\u0628\u064A\u0639\u0647" })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-trader-row", children: [
