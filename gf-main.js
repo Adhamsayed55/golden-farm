@@ -18452,6 +18452,14 @@ function useLocalState2(key, initial) {
     }
     return { unlocked: newly, reward };
   }
+  var GF_AWAY0 = (function () {
+    try {
+      var v = Number(localStorage.getItem("gf_last_seen_v1") || 0);
+      return v > 0 ? Math.max(0, Date.now() - v) : 0;
+    } catch (e) {
+      return 0;
+    }
+  })();
   function advance(s, now) {
     if (!s.started) return [s, false];
     let next = { ...s };
@@ -18573,7 +18581,7 @@ function useLocalState2(key, initial) {
       changed = true;
       const options = ["boom", "gift", "wedding"];
       if (next.plots.some((p) => p.status === "needsWater")) options.push("blessing");
-      if (next.plots.some((p) => p.status === "growing")) options.push("locust");
+      if (GF_AWAY0 <= 6e5 && next.plots.some((p) => p.status === "growing")) options.push("locust");
       if (next.plots.some((p) => p.status === "growing")) options.push("rainbow");
       if (Object.values(next.inv).some((v) => v > 0)) options.push("festival");
       const event = pick(options);
