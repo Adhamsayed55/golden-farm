@@ -18663,6 +18663,15 @@ function useLocalState2(key, initial) {
       if (!msg) msg = `\u0636\u064A\u0641 \u0645\u0646 \u0627\u0644\u0641\u0631\u062D \u0628\u0627\u0631\u0643\u0644\u0643 \u0648\u0627\u062F\u0651\u0627\u0643 \u0639\u0632\u0648\u0645\u0629 ${ar2(gift)} \u0643\u0648\u064A\u0646\u0632 \u{1F38A}`;
     }
 
+    if (next.breedType && (next.breedAt ?? 0) <= now && (next.animals || []).length < barnCapOf(next)) {
+      const born = next.breedType;
+      const bornDef = animalOf(born);
+      next.animals = [...(next.animals || []), { type: born, readyAt: now + (bornDef?.every ?? 90) * 1e3 }];
+      next.breedType = void 0;
+      next.breedAt = 0;
+      changed = true;
+      if (!msg) msg = `مولود جديد في الحظيرة: ${bornDef?.name ?? "حيوان"} 🐣`;
+    }
     if (Math.random() < 0.05) {
       next.rival = next.rival + 1 + Math.random() * 4;
       changed = true;
