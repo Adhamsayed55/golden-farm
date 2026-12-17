@@ -19450,7 +19450,15 @@ function useLocalState2(key, initial) {
         } catch (e) {}
       };
       let tm = 0;
-      if (away >= 6e5) tm = setTimeout(showBack, 1600);
+      if (away >= 6e5) {
+        let sbTries = 0;
+        const sbTry = () => {
+          sbTries++;
+          showBack();
+          if (!document.getElementById("gf-back") && sbTries < 9) tm = setTimeout(sbTry, 900);
+        };
+        tm = setTimeout(sbTry, 1600);
+      }
       const onVis = () => {
         if (document.hidden) { hiddenAt = Date.now(); return; }
         const gap = hiddenAt ? Date.now() - hiddenAt : 0;
