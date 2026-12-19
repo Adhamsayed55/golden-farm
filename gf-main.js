@@ -19430,13 +19430,21 @@ function useLocalState2(key, initial) {
           if (!s) return;
           const now = Date.now();
           const crops = (s.plots || []).filter((p) => p.status === "growing" && readyAtPlot(p, s) <= now).length;
-          let piles = 0;
+          let piles = 0, locked = 0;
+          const feedN = (s.inv && s.inv.wheat) || 0;
           for (const a of s.animals || []) {
             const d3 = animalOf(a.type);
             if (!d3 || now < a.readyAt) continue;
-            piles += Math.min(GF_PILE_CAP, 1 + Math.floor((now - a.readyAt) / ((d3.every || 120) * 1e3)));
+            const pl = Math.min(GF_PILE_CAP, 1 + Math.floor((now - a.readyAt) / ((d3.every || 120) * 1e3)));
+            const can = Math.min(pl, Math.floor(feedN / (d3.feed || 1)));
+            piles += can;
+            locked += pl - can;
           }
-          if (!crops && !piles) return;
+          const gToday = dayIndex(now);
+          const claimReady = (s.lastClaimDay ?? -1) !== gToday;
+          const gNext = (s.lastClaimDay ?? -1) === gToday - 1 ? (s.streak ?? 0) + 1 : Math.max(1, s.streak ?? 0);
+          const gReward = STREAK_REWARDS[Math.min(gNext, STREAK_REWARDS.length) - 1] ?? STREAK_REWARDS[0];
+          if (!crops && !piles && !locked && !claimReady) return;
           const st3 = document.createElement("style");
           st3.textContent = "#gf-back{position:fixed;z-index:9500;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:86vw;display:flex;align-items:center;gap:10px;background:rgba(28,40,32,.95);border:1px solid rgba(255,225,150,.45);border-radius:12px;padding:8px 12px;color:#f6eed6;font:700 12px/1.4 system-ui,-apple-system,sans-serif;direction:rtl;box-shadow:0 6px 18px rgba(0,0,0,.35)}#gf-back b{color:#ffe08a}#gf-back button{background:#ffe08a;color:#25301f;border:0;border-radius:8px;padding:3px 10px;font:700 12px system-ui;cursor:pointer}";
           document.head.appendChild(st3);
@@ -19444,6 +19452,13 @@ function useLocalState2(key, initial) {
           card.id = "gf-back";
           card.innerHTML = "<b>\u0648\u062D\u0634\u062A\u0646\u0627 \u{1F9FA}</b><span>\u0645\u062D\u0627\u0635\u064A\u0644 \u062C\u0627\u0647\u0632\u0629: " + ar2(crops) + " \u00B7 \u0645\u0646\u062A\u062C\u0627\u062A \u062C\u0627\u0647\u0632\u0629: " + ar2(piles) + "</span><button type=\"button\">\u062A\u0645\u0627\u0645</button>";
           document.body.appendChild(card);
+          try {
+            const sp = card.querySelector("span");
+            let extra = "";
+            if (locked > 0) extra += " \u00b7 \u0645\u062d\u062a\u0627\u062c \u0642\u0645\u062d \u0644\u0640 " + ar2(locked);
+            if (claimReady) extra += " \u00b7 \u0645\u0643\u0627\u0641\u0623\u0629 \u0627\u0644\u064a\u0648\u0645 " + ar2(gReward) + " \u{1F4B0} \u062c\u0627\u0647\u0632\u0629";
+            if (sp && extra) sp.textContent += extra;
+          } catch (e) {}
           const close = () => { try { card.remove(); } catch (e) {} };
           card.querySelector("button").addEventListener("click", close);
           setTimeout(close, 14e3);
