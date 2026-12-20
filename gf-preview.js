@@ -15921,6 +15921,21 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       m.box(bx8 - 9, by8, gz8 + 20.6, 2.2, 26.6, 1.6, twine, twine);
       m.box(bx8 + 9, by8, gz8 + 20.6, 2.2, 26.6, 1.6, twine, twine);
       m.box(bx8 + 3, by8 - 2, gz8 + 37.9, 33, 2.2, 1.6, twine, twine);
+      {
+        const spots = [[250, 132], [334, 146]];
+        for (let bi = 0; bi < spots.length; bi++) {
+          const bfx = spots[bi][0] - hx2, bfy = spots[bi][1] - hy;
+          const bfz = terrainH(bfx, bfy, hx2, hy) + 1.5;
+          const bc = bi === 0 ? [0.97, 0.62, 0.18] : [0.99, 0.94, 0.62];
+          const bcD = bi === 0 ? [0.82, 0.44, 0.1] : [0.86, 0.79, 0.42];
+          const tilt = bi === 0 ? 1.6 : -1.4;
+          m.box(bfx, bfy, bfz, 2.6, 2.6, 7, [0.28, 0.22, 0.17], [0.2, 0.15, 0.11]);
+          for (const sg of [-1, 1]) {
+            m.box(bfx + sg * 6.5, bfy, bfz + 2.2, 11, 8, 1.2, bc, bcD);
+            m.box(bfx + sg * 14, bfy - 1, bfz + 2.2 + tilt, 7.5, 6, 1.1, bcD, bcD);
+          }
+        }
+      }
       m.box(bx8 - 46, by8 + 4, gz8 + 18.6, 30, 2.2, 1.6, twine, twine);
     }
     {
@@ -16658,27 +16673,6 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       }
     }
   }
-  function butterflies(m, p, t) {
-    const hx2 = p.gw / 2, hy = p.gh / 2;
-    const C = [[150, 200], [255, 115], [355, 245]];
-    for (let i = 0; i < C.length; i++) {
-      const ph = t * (0.31 + i * 0.09) + i * 2.3;
-      const bx = (C[i][0] - hx2) + Math.sin(ph) * 30 + Math.cos(ph * 1.9 + i) * 10;
-      const by = (C[i][1] - hy) + Math.cos(ph * 0.8 + i) * 20 + Math.sin(ph * 1.4) * 7;
-      const bz = 88 + Math.sin(ph * 2.2 + i) * 10;
-      const flap = Math.sin(t * 10 + i * 2.1);
-      const s = 1.5;
-      const W = 9.5 * s;
-      const col = i === 1 ? [0.99, 0.94, 0.62] : [0.97, 0.62, 0.18];
-      const colD = i === 1 ? [0.86, 0.79, 0.42] : [0.82, 0.44, 0.10];
-      const body = [0.28, 0.22, 0.17], bodyD = [0.2, 0.15, 0.11];
-      m.box(bx, by, bz, 3.2 * s, 3.2 * s, 6.4 * s, body, bodyD);
-      for (const sg of [-1, 1]) {
-        m.box(bx + sg * W * 0.66, by, bz + 1.2 + flap * 2.6, W * 1.15, 8.5 * s, 1.7 * s, col, colD);
-        m.box(bx + sg * W * 1.42, by, bz + 0.8 + flap * 4.2, W * 0.85, 6.5 * s, 1.4 * s, colD, colD);
-      }
-    }
-  }
   function rain(p, t) {
     const m = new Mesh();
     {
@@ -16691,7 +16685,6 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       }
     }
     birds(m, p, t);
-    butterflies(m, p, t);
     const lv = p.weather === "rain" ? 1 : 0;
     if (lv <= 0.01) return new Float32Array(m.data);
     const n = Math.round(420 * lv);
