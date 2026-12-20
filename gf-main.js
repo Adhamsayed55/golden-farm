@@ -15966,6 +15966,25 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       m.box(wx + 35, wy, 30, 8, 8, 38, WOOD, [0.5, 0.36, 0.22]);
       m.box(wx, wy, 64, 70, 4.5, 4.5, [0.44, 0.3, 0.18], [0.38, 0.25, 0.15]);
       roofX(m, wx, wy, 68, 84, 48, 15, [0.47, 0.27, 0.16]);
+      {
+        const [twx, twy] = L(545, 655);
+        const gz9 = terrainH(twx, twy, hx2, hy);
+        const steel = [0.44, 0.50, 0.60], steelD = [0.26, 0.31, 0.40];
+        const blue = [0.14, 0.38, 0.88], white = [0.97, 0.97, 0.94];
+        const violet = [0.58, 0.28, 0.88];
+        for (const sx9 of [-10, 10]) {
+          for (const sy9 of [-10, 10]) {
+            m.box(twx + sx9, twy + sy9, gz9 + 35, 5, 5, 70, steelD, steelD);
+          }
+        }
+        m.box(twx, twy, gz9 + 22, 24, 24, 4, steelD, steelD);
+        m.box(twx, twy, gz9 + 46, 18, 18, 4, steelD, steelD);
+        m.box(twx, twy, gz9 + 67, 30, 30, 7, steel, steel);
+        m.prism(twx, twy, gz9 + 72, 17, 17, 38, 12, blue, 0);
+        m.box(twx, twy, gz9 + 108, 36, 36, 6, white, white);
+        roofX(m, twx, twy, gz9 + 111, 40, 40, 18, violet);
+        m.box(twx, twy, gz9 + 131, 4, 4, 8, steelD, steelD);
+      }
       m.box(wx, wy + 17, 46, 2.2, 2.2, 20, [0.8, 0.75, 0.6], [0.74, 0.7, 0.55]);
       m.box(wx, wy + 17, 35, 13, 13, 12, [0.99, 0.87, 0.56], [0.9, 0.76, 0.45]);
       m.box(wx, wy + 17, 45, 14, 14, 1.6, [0.38, 0.27, 0.16], [0.33, 0.23, 0.14]);
