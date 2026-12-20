@@ -15922,17 +15922,17 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       m.box(bx8 + 9, by8, gz8 + 20.6, 2.2, 26.6, 1.6, twine, twine);
       m.box(bx8 + 3, by8 - 2, gz8 + 37.9, 33, 2.2, 1.6, twine, twine);
       {
-        const spots = [[250, 132], [334, 146]];
+        const spots = [[252, 130], [336, 148]];
         for (let bi = 0; bi < spots.length; bi++) {
           const bfx = spots[bi][0] - hx2, bfy = spots[bi][1] - hy;
-          const bfz = terrainH(bfx, bfy, hx2, hy) + 1.5;
-          const bc = bi === 0 ? [0.97, 0.62, 0.18] : [0.99, 0.94, 0.62];
-          const bcD = bi === 0 ? [0.82, 0.44, 0.1] : [0.86, 0.79, 0.42];
-          const tilt = bi === 0 ? 1.6 : -1.4;
-          m.box(bfx, bfy, bfz, 2.6, 2.6, 7, [0.28, 0.22, 0.17], [0.2, 0.15, 0.11]);
+          const bfz = terrainH(bfx, bfy, hx2, hy) + 2.5;
+          const bc = bi === 0 ? [0.97, 0.62, 0.18] : [0.99, 0.93, 0.6];
+          const bcD = bi === 0 ? [0.80, 0.42, 0.09] : [0.85, 0.77, 0.4];
+          const tilt = bi === 0 ? 3.5 : -3;
+          m.box(bfx, bfy, bfz, 5, 5, 16, [0.26, 0.2, 0.15], [0.18, 0.13, 0.1]);
           for (const sg of [-1, 1]) {
-            m.box(bfx + sg * 6.5, bfy, bfz + 2.2, 11, 8, 1.2, bc, bcD);
-            m.box(bfx + sg * 14, bfy - 1, bfz + 2.2 + tilt, 7.5, 6, 1.1, bcD, bcD);
+            m.box(bfx + sg * 14, bfy + 1, bfz + 5, 24, 19, 2.6, bc, bcD);
+            m.box(bfx + sg * 31, bfy - 2, bfz + 5 + tilt, 16, 14, 2.4, bcD, bcD);
           }
         }
       }
