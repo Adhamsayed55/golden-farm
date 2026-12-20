@@ -15967,6 +15967,30 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       m.box(wx, wy, 64, 70, 4.5, 4.5, [0.44, 0.3, 0.18], [0.38, 0.25, 0.15]);
       roofX(m, wx, wy, 68, 84, 48, 15, [0.47, 0.27, 0.16]);
       {
+        const [wmx, wmy] = L(45, 125);
+        const gz9 = terrainH(wmx, wmy, hx2, hy);
+        const cream = [0.95, 0.93, 0.88], creamD = [0.78, 0.76, 0.70];
+        const violet = [0.56, 0.26, 0.88], dark = [0.22, 0.18, 0.16];
+        const sailCol = [0.99, 0.98, 0.95];
+        m.prism(wmx, wmy, gz9, 28, 15, 118, 8, cream, 0);
+        m.box(wmx, wmy - 21, gz9 + 14, 16, 7, 28, dark, dark);
+        m.box(wmx, wmy - 19, gz9 + 84, 10, 6, 11, dark, dark);
+        m.prism(wmx, wmy, gz9 + 118, 17, 3, 22, 8, violet, 0);
+        const hy9 = gz9 + 132, yf9 = wmy - 22;
+        m.box(wmx, yf9, hy9, 9, 9, 9, creamD, creamD);
+        for (let k = 0; k < 4; k++) {
+          const th = k * Math.PI / 2 + Math.PI / 4;
+          const ux = Math.cos(th), uz = Math.sin(th);
+          const px = -uz, pz = ux;
+          for (const [yo, nor] of [[0, [0, -1, 0]], [1.6, [0, 1, 0]]]) {
+            const ax = wmx + ux * 10, az = hy9 + uz * 10;
+            const bx = wmx + ux * 56, bz = hy9 + uz * 56;
+            m.quad([ax + px * 2, yf9 + yo, az + pz * 2], [ax - px * 2, yf9 + yo, az - pz * 2],
+                   [bx - px * 8, yf9 + yo, bz - pz * 8], [bx + px * 8, yf9 + yo, bz + pz * 8], nor, sailCol, 0);
+          }
+        }
+      }
+      {
         const [twx, twy] = L(545, 655);
         const gz9 = terrainH(twx, twy, hx2, hy);
         const steel = [0.44, 0.50, 0.60], steelD = [0.26, 0.31, 0.40];
