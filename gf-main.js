@@ -15967,6 +15967,37 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       m.box(wx, wy, 64, 70, 4.5, 4.5, [0.44, 0.3, 0.18], [0.38, 0.25, 0.15]);
       roofX(m, wx, wy, 68, 84, 48, 15, [0.47, 0.27, 0.16]);
       {
+        const C=[[-200,60]];
+        for(const cc of C){
+          const [fx2, fy2] = L(cc[0], cc[1]);
+          const gz = terrainH(fx2, fy2, hx2, hy);
+          const wall=[0.93,0.90,0.80], red2=[0.62,0.14,0.10], stone=[0.60,0.59,0.56];
+          const glow=[1.0,0.86,0.46], glowTop=[1.0,0.95,0.72], dark=[0.22,0.16,0.12];
+          m.box(fx2, fy2, gz, 168, 126, 12, stone, stone);
+          m.box(fx2, fy2, gz+12, 150, 110, 92, wall, [0.86,0.82,0.72]);
+          roofX(m, fx2, fy2, gz+104, 178, 134, 62, red2);
+          m.box(fx2+46, fy2-32, gz+96, 24, 24, 62, [0.58,0.32,0.26], [0.48,0.26,0.21]);
+          m.box(fx2+46, fy2-32, gz+158, 30, 30, 8, [0.34,0.33,0.32], [0.28,0.27,0.26]);
+          for(const sx of [-46, 0, 46]){
+            for(const zz of [24, 66]){
+              m.box(fx2+sx, fy2-56, gz+zz, 24, 8, 26, glowTop, glow);
+              m.box(fx2+sx, fy2+56, gz+zz, 24, 8, 26, glowTop, glow);
+            }
+          }
+          for(const sy of [-28, 28]){
+            for(const zz of [24, 66]){
+              m.box(fx2-76, fy2+sy, gz+zz, 8, 24, 26, glowTop, glow);
+              m.box(fx2+76, fy2+sy, gz+zz, 8, 24, 26, glowTop, glow);
+            }
+          }
+          m.box(fx2, fy2-56, gz+12, 30, 6, 46, dark, dark);
+          m.box(fx2, fy2-70, gz+60, 78, 34, 8, [0.55,0.22,0.16], [0.46,0.18,0.13]);
+          m.box(fx2-32, fy2-84, gz+12, 8, 8, 48, wall, wall);
+          m.box(fx2+32, fy2-84, gz+12, 8, 8, 48, wall, wall);
+          m.box(fx2, fy2-72, gz+54, 10, 10, 10, [1.0,0.92,0.60], [1.0,0.88,0.50]);
+        }
+      }
+      {
         const C=[[-60,40]];
         for(const cc of C){
           const [fx2, fy2] = L(cc[0], cc[1]);
