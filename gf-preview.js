@@ -16691,7 +16691,6 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       }
     }
     birds(m, p, t);
-    butterflies(m, p, t);
     const lv = p.weather === "rain" ? 1 : 0;
     if (lv <= 0.01) return new Float32Array(m.data);
     const n = Math.round(420 * lv);
@@ -17522,7 +17521,17 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
         keys.crops = kc2;
       }
       const anim = p.animals();
-      counts.dyn = upload(bufs.dyn, animals(anim, p, t), g.DYNAMIC_DRAW);
+      counts.dyn = upload(bufs.dyn, (() => {
+        const base = animals(anim, p, t);
+        const mB = new Mesh();
+        butterflies(mB, p, t);
+        const extra = new Float32Array(mB.data);
+        if (!extra.length) return base;
+        const out = new Float32Array(base.length + extra.length);
+        out.set(base, 0);
+        out.set(extra, base.length);
+        return out;
+      })(), g.DYNAMIC_DRAW);
       counts.contact = upload(bufs.contact, contacts(anim, p), g.DYNAMIC_DRAW);
       counts.water = upload(bufs.water, waterSurface(p, t), g.DYNAMIC_DRAW);
       counts.fx = upload(bufs.fx, rain(p, t), g.DYNAMIC_DRAW);
