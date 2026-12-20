@@ -18753,19 +18753,34 @@ function useLocalState2(key, initial) {
       next.nextCustomerAt = now + (150 + Math.random() * 120) * 1e3;
       changed = true;
     }
-    if (!next.customer && next.animals.length > 0 && now >= s.nextCustomerAt) {
-      const owned = [...new Set(next.animals.map((a) => a.type))];
-      const want = pick(owned);
-      const def = animalOf(want);
-      if (def) {
-        const offer = Math.round(def.cost * (1.4 + Math.random()));
-        next.customer = { name: pick(CUSTOMER_NAMES), want, offer, expiresAt: now + 7200e3 };
+    const _cropStock = CROPS.filter((c) => (next.inv?.[c.id] ?? 0) >= 3).map((c) => c.id);
+    const _hasAnimal = next.animals.length > 0;
+    if (!next.customer && (_hasAnimal || _cropStock.length > 0) && now >= s.nextCustomerAt) {
+      const _wantCrop = _cropStock.length > 0 && (!_hasAnimal || Math.random() < 0.55);
+      if (_wantCrop) {
+        const _cid = pick(_cropStock);
+        const _cdef = cropOf(_cid);
+        const _qty = Math.min(next.inv[_cid], 3 + Math.floor(Math.random() * 6));
+        const _unit = sellPriceOf(next, _cid, now);
+        const _offer = Math.round(_unit * _qty * (1.25 + Math.random() * 0.35));
+        next.customer = { name: pick(CUSTOMER_NAMES), want: _cid, offer: _offer, kind: "crop", qty: _qty, expiresAt: now + 7200e3 };
         changed = true;
-        msg = `\u062C\u0627\u0644\u0643 \u0632\u0628\u0648\u0646 \u0639\u0627\u064A\u0632 \u064A\u0634\u062A\u0631\u064A ${def.name} \u{1F91D}`;
-        pushFeed({ who: RIVAL, text: `\u0633\u0645\u0639\u062A \u0625\u0646 \u0641\u064A \u0632\u0628\u0648\u0646 \u0648\u0627\u0642\u0641 \u0639\u0646\u062F \u0628\u0627\u0628\u0643\u060C \u0645\u062A\u0633\u062A\u0639\u062C\u0644\u0634 \u0641\u064A \u0627\u0644\u0628\u064A\u0639` });
+        msg = `جالك زبون عايز ${ar2(_qty)} ${_cdef?.name ?? ""} 🤝`;
+        pushFeed({ who: RIVAL, text: `سمعت إن في زبون واقف عند بابك، متستعجلش في البيع` });
+      } else if (_hasAnimal) {
+        const owned = [...new Set(next.animals.map((a) => a.type))];
+        const want = pick(owned);
+        const def = animalOf(want);
+        if (def) {
+          const offer = Math.round(def.cost * (1.4 + Math.random()));
+          next.customer = { name: pick(CUSTOMER_NAMES), want, offer, kind: "animal", expiresAt: now + 7200e3 };
+          changed = true;
+          msg = `جالك زبون عايز يشتري ${def.name} 🤝`;
+          pushFeed({ who: RIVAL, text: `سمعت إن في زبون واقف عند بابك، متستعجلش في البيع` });
+        }
       }
     }
-    if (next.trader && next.trader.sellTaken && next.trader.buyTaken) {
+        if (next.trader && next.trader.sellTaken && next.trader.buyTaken) {
       next.trader = null;
       next.traderNextAt = now + 45e3;
       changed = true;
@@ -20538,6 +20553,17 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       const c = state.customer;
       if (!c) return;
       if (accept) {
+        if (c.kind === "crop") {
+          const _have = state.inv[c.want] ?? 0;
+          const _qty2 = c.qty ?? 0;
+          if (_qty2 <= 0 || _have < _qty2) return;
+          const _total = c.offer + (hasDecor(state, "flowerbed") ? 1 : 0);
+          commit(bumpQuest({ ...state, coins: state.coins + _total, deals: state.deals + 1, inv: { ...state.inv, [c.want]: _have - _qty2 }, customer: null, nextCustomerAt: now + (150 + Math.random() * 120) * 1e3, msg: `بعت ${ar2(_qty2)} ${itemName(c.want)} لـ ${c.name} بـ ${ar2(_total)} كوينز 🤝` }, "earn", _total));
+          Snd.coin();
+          spawnFloat(518, 380, `+${ar2(_total)} كوينز 💰`, "is-coin");
+          buzz(20);
+          return;
+        }
         const idx = state.animals.findIndex((a) => a.type === c.want);
         if (idx < 0) return;
         const def = animalOf(c.want);
@@ -21117,14 +21143,15 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
           state.customer ? (() => {
             const c = state.customer;
             const def = animalOf(c.want);
-            const owned = state.animals.filter((a) => a.type === c.want).length;
+            const cdef2 = cropOf(c.want);
+            const owned = c.kind === "crop" ? (state.inv[c.want] ?? 0) : state.animals.filter((a) => a.type === c.want).length;
             return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-customer", children: [
               /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-customer-text", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("b", { children: [
                   "\u{1F91D} ",
                   c.name,
                   " \u0639\u0627\u064A\u0632 \u064A\u0634\u062A\u0631\u064A ",
-                  def?.name ?? ""
+                  (c.kind === "crop" ? `${ar2(c.qty ?? 0)} ${cdef2?.name ?? ""}` : (def?.name ?? ""))
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
                   "\u0627\u0644\u0639\u0631\u0636: ",
