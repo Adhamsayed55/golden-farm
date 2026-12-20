@@ -15967,6 +15967,23 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       m.box(wx, wy, 64, 70, 4.5, 4.5, [0.44, 0.3, 0.18], [0.38, 0.25, 0.15]);
       roofX(m, wx, wy, 68, 84, 48, 15, [0.47, 0.27, 0.16]);
       {
+        const T=[[60,10]];
+        for(const tt of T){
+          const [fx2, fy2] = L(tt[0], tt[1]);
+          const gz = terrainH(fx2, fy2, hx2, hy);
+          const c1=[0.62,0.34,0.82], c2=[0.48,0.24,0.66];
+          const bark=[0.34,0.24,0.16], bark2=[0.27,0.19,0.12];
+          m.box(fx2, fy2, gz, 38, 38, 18, [0.42,0.30,0.20], [0.36,0.26,0.17]);
+          m.box(fx2, fy2, gz+18, 26, 26, 110, bark, bark2);
+          m.box(fx2-32, fy2+20, gz+100, 22, 22, 46, bark, bark2);
+          m.box(fx2+36, fy2-18, gz+100, 22, 22, 48, bark, bark2);
+          m.box(fx2, fy2, gz+124, 152, 152, 56, c1, c2);
+          m.box(fx2-16, fy2+10, gz+178, 118, 118, 48, c1, c2);
+          m.box(fx2+10, fy2-10, gz+224, 78, 78, 40, c1, c2);
+          m.box(fx2+10, fy2-10, gz+262, 40, 40, 16, c1, c2);
+        }
+      }
+      {
         const C=[[-200,60]];
         for(const cc of C){
           const [fx2, fy2] = L(cc[0], cc[1]);
