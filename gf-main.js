@@ -15967,6 +15967,22 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       m.box(wx, wy, 64, 70, 4.5, 4.5, [0.44, 0.3, 0.18], [0.38, 0.25, 0.15]);
       roofX(m, wx, wy, 68, 84, 48, 15, [0.47, 0.27, 0.16]);
       {
+        const C=[[520,860]];
+        for(const cc of C){
+          const [bx, by] = L(cc[0], cc[1]);
+          const gz = terrainH(bx, by, hx2, hy);
+          const wall=[0.99,0.98,0.93], wallD=[0.90,0.89,0.83], red=[0.92,0.20,0.14], redD=[0.66,0.11,0.08],
+                door=[0.36,0.22,0.12], trim=[0.99,0.98,0.94];
+          m.box(bx, by, gz, 150, 110, 68, wall, wallD);
+          m.box(bx, by+56, gz, 62, 5, 50, door, door);
+          m.box(bx, by+56, gz+46, 66, 3, 4, trim, trim);
+          m.box(bx-76, by, gz, 8, 114, 72, trim, wallD);
+          m.box(bx+76, by, gz, 8, 114, 72, trim, wallD);
+          roofX(m, bx, by, gz+68, 166, 126, 58, red);
+          m.box(bx, by, gz+126, 18, 18, 12, trim, trim);
+        }
+      }
+      {
         const [tx, ty] = L(-300, 240);
         const gz = terrainH(tx, ty, hx2, hy);
         const blue=[0.13,0.26,0.62], blueD=[0.09,0.18,0.45], drk=[0.14,0.14,0.15],
