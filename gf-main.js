@@ -15967,6 +15967,22 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       m.box(wx, wy, 64, 70, 4.5, 4.5, [0.44, 0.3, 0.18], [0.38, 0.25, 0.15]);
       roofX(m, wx, wy, 68, 84, 48, 15, [0.47, 0.27, 0.16]);
       {
+        const [blx, bly] = L(260, 420);
+        const gzb = terrainH(blx, bly, hx2, hy);
+        const mag = [0.74, 0.15, 0.62], magD = [0.46, 0.08, 0.40], cream = [0.99, 0.95, 0.87], rope = [0.86, 0.80, 0.64], bask = [0.56, 0.36, 0.18];
+        const b0 = gzb + 40;
+        m.box(blx, bly, b0, 30, 30, 24, bask, [0.44, 0.28, 0.14]);
+        m.box(blx, bly, b0 + 24, 33, 33, 3.5, [0.70, 0.50, 0.26], [0.62, 0.44, 0.22]);
+        for (const rx of [-13, 13]) for (const ry of [-13, 13]) m.box(blx + rx, bly + ry, b0 + 27, 2.8, 2.8, 30, rope, rope);
+        const e0 = b0 + 57;
+        m.prism(blx, bly, e0, 9, 30, 24, 14, magD, 0);
+        m.prism(blx, bly, e0 + 24, 30, 44, 40, 16, mag, 0);
+        m.box(blx, bly, e0 + 60, 66, 66, 5, magD, magD);
+        m.prism(blx, bly, e0 + 64, 43, 36, 30, 16, cream, 0);
+        m.prism(blx, bly, e0 + 94, 36, 12, 20, 14, mag, 0);
+        m.prism(blx, bly, e0 + 114, 12, 1.5, 8, 12, magD, 0);
+      }
+      {
         const [sfx, sfy] = L(560, 740);
         const sfz = terrainH(sfx, sfy, hx2, hy);
         const stemC = [0.20, 0.50, 0.16], petalC = [1.0, 0.82, 0.14], coreC = [0.28, 0.15, 0.05], leafC = [0.24, 0.56, 0.20];
