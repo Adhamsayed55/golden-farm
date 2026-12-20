@@ -15922,19 +15922,20 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       m.box(bx8 + 9, by8, gz8 + 20.6, 2.2, 26.6, 1.6, twine, twine);
       m.box(bx8 + 3, by8 - 2, gz8 + 37.9, 33, 2.2, 1.6, twine, twine);
       {
-        const sx = 96 - hx2, sy = 56 - hy;
+        const sx = 170 - hx2, sy = 250 - hy;
         const sg2 = terrainH(sx, sy, hx2, hy);
         const wood = [0.44, 0.31, 0.18], woodD = [0.34, 0.23, 0.12];
         const straw = [0.94, 0.83, 0.46], strawD = [0.83, 0.71, 0.36];
         const cloth = [0.58, 0.31, 0.26], clothD = [0.46, 0.24, 0.2];
-        m.box(sx, sy, sg2, 3.2, 44, 3.2, wood, woodD);
-        m.box(sx, sy, sg2 + 31, 30, 3, 3, wood, woodD);
-        m.box(sx, sy, sg2 + 28, 15, 11, 7.5, cloth, clothD);
-        m.box(sx, sy, sg2 + 44, 7, 7, 7, straw, strawD);
-        m.box(sx, sy, sg2 + 51, 13, 2, 13, woodD, woodD);
-        m.box(sx, sy, sg2 + 53, 8, 4, 8, woodD, woodD);
-        m.box(sx - 15, sy, sg2 + 31, 3, 3, 3, straw, strawD);
-        m.box(sx + 15, sy, sg2 + 31, 3, 3, 3, straw, strawD);
+        m.box(sx, sy, sg2, 4.5, 4.5, 200, wood, woodD);
+        m.box(sx, sy, sg2 + 150, 96, 4, 4.5, wood, woodD);
+        m.box(sx, sy, sg2 + 118, 52, 30, 42, cloth, clothD);
+        m.box(sx, sy, sg2 + 160, 26, 26, 26, straw, strawD);
+        m.box(sx, sy, sg2 + 186, 44, 44, 6, cloth, clothD);
+        m.box(sx, sy, sg2 + 192, 26, 26, 14, cloth, clothD);
+        m.box(sx - 42, sy, sg2 + 146, 16, 16, 16, straw, strawD);
+        m.box(sx + 42, sy, sg2 + 146, 16, 16, 16, straw, strawD);
+        m.box(sx, sy, sg2 + 112, 44, 24, 8, straw, strawD);
       }
       m.box(bx8 - 46, by8 + 4, gz8 + 18.6, 30, 2.2, 1.6, twine, twine);
     }
