@@ -16660,16 +16660,22 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
   }
   function butterflies(m, p, t) {
     const hx2 = p.gw / 2, hy = p.gh / 2;
-    const COLS = [[0.95,0.1,0.1],[0.98,0.55,0.05],[0.98,0.95,0.1],[0.1,0.9,0.2],[0.1,0.4,0.95],[0.95,0.1,0.9]];
-    for (let i = 0; i < 6; i++) {
-      const bx = (50 + i * 100) - hx2, by = 150 - hy, bz = 90;
-      const s = 2;
+    const C = [[150, 200], [255, 115], [355, 245]];
+    for (let i = 0; i < C.length; i++) {
+      const ph = t * (0.31 + i * 0.09) + i * 2.3;
+      const bx = (C[i][0] - hx2) + Math.sin(ph) * 30 + Math.cos(ph * 1.9 + i) * 10;
+      const by = (C[i][1] - hy) + Math.cos(ph * 0.8 + i) * 20 + Math.sin(ph * 1.4) * 7;
+      const bz = 88 + Math.sin(ph * 2.2 + i) * 10;
+      const flap = Math.sin(t * 10 + i * 2.1);
+      const s = 1.5;
       const W = 9.5 * s;
-      const col = COLS[i], colD = COLS[i];
-      m.box(bx, by, bz, 3.2 * s, 3.2 * s, 6.4 * s, col, colD);
+      const col = i === 1 ? [0.99, 0.94, 0.62] : [0.97, 0.62, 0.18];
+      const colD = i === 1 ? [0.86, 0.79, 0.42] : [0.82, 0.44, 0.10];
+      const body = [0.28, 0.22, 0.17], bodyD = [0.2, 0.15, 0.11];
+      m.box(bx, by, bz, 3.2 * s, 3.2 * s, 6.4 * s, body, bodyD);
       for (const sg of [-1, 1]) {
-        m.box(bx + sg * W * 0.66, by, bz + 1.2, W * 1.15, 8.5 * s, 1.7 * s, col, colD);
-        m.box(bx + sg * W * 1.42, by, bz + 0.8, W * 0.85, 6.5 * s, 1.4 * s, col, colD);
+        m.box(bx + sg * W * 0.66, by, bz + 1.2 + flap * 2.6, W * 1.15, 8.5 * s, 1.7 * s, col, colD);
+        m.box(bx + sg * W * 1.42, by, bz + 0.8 + flap * 4.2, W * 0.85, 6.5 * s, 1.4 * s, colD, colD);
       }
     }
   }
