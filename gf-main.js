@@ -15967,6 +15967,36 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       m.box(wx, wy, 64, 70, 4.5, 4.5, [0.44, 0.3, 0.18], [0.38, 0.25, 0.15]);
       roofX(m, wx, wy, 68, 84, 48, 15, [0.47, 0.27, 0.16]);
       {
+        const [pkx, pky] = L(455, 700);
+        const gzp = terrainH(pkx, pky, hx2, hy);
+        const org = [0.97, 0.50, 0.10], orgD = [0.82, 0.36, 0.05], stem = [0.30, 0.50, 0.16];
+        m.prism(pkx, pky, gzp, 42, 70, 28, 18, orgD, 0);
+        m.prism(pkx, pky, gzp + 28, 70, 70, 26, 18, org, 0);
+        m.prism(pkx, pky, gzp + 54, 70, 48, 26, 18, org, 0);
+        for (let i7 = 0; i7 < 8; i7++) {
+          const a7 = i7 * Math.PI / 4;
+          m.box(pkx + Math.cos(a7) * 64, pky + Math.sin(a7) * 64, gzp + 6, 11, 11, 50, orgD, orgD);
+        }
+        m.box(pkx, pky, gzp + 80, 88, 88, 6, orgD, orgD);
+        m.box(pkx, pky, gzp + 86, 18, 18, 32, stem, stem);
+        const [p2x, p2y] = L(512, 748);
+        const g2 = terrainH(p2x, p2y, hx2, hy);
+        m.prism(p2x, p2y, g2, 26, 46, 18, 16, orgD, 0);
+        m.prism(p2x, p2y, g2 + 18, 46, 46, 16, 16, org, 0);
+        m.prism(p2x, p2y, g2 + 34, 46, 31, 16, 16, org, 0);
+        m.box(p2x, p2y, g2 + 50, 58, 58, 5, orgD, orgD);
+        m.box(p2x, p2y, g2 + 55, 12, 12, 20, stem, stem);
+        const [p3x, p3y] = L(404, 750);
+        const g3 = terrainH(p3x, p3y, hx2, hy);
+        m.prism(p3x, p3y, g3, 20, 36, 14, 14, orgD, 0);
+        m.prism(p3x, p3y, g3 + 14, 36, 36, 13, 14, org, 0);
+        m.prism(p3x, p3y, g3 + 27, 36, 25, 13, 14, org, 0);
+        m.box(p3x, p3y, g3 + 40, 46, 46, 4, orgD, orgD);
+        m.box(p3x, p3y, g3 + 44, 10, 10, 16, stem, stem);
+        m.box(pkx + 62, pky - 46, gzp + 2, 52, 34, 7, [0.24, 0.56, 0.20], [0.24, 0.56, 0.20]);
+        m.box(p3x - 42, p3y - 14, g3 + 2, 44, 26, 7, [0.24, 0.56, 0.20], [0.24, 0.56, 0.20]);
+      }
+      {
         const [blx, bly] = L(260, 420);
         const gzb = terrainH(blx, bly, hx2, hy);
         const mag = [0.74, 0.15, 0.62], magD = [0.46, 0.08, 0.40], cream = [0.99, 0.95, 0.87], rope = [0.86, 0.80, 0.64], bask = [0.56, 0.36, 0.18];
