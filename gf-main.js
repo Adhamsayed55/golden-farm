@@ -15967,7 +15967,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       m.box(wx, wy, 64, 70, 4.5, 4.5, [0.44, 0.3, 0.18], [0.38, 0.25, 0.15]);
       roofX(m, wx, wy, 68, 84, 48, 15, [0.47, 0.27, 0.16]);
       {
-        const [sfx, sfy] = L(90, 90);
+        const [sfx, sfy] = L(560, 740);
         const sfz = terrainH(sfx, sfy, hx2, hy);
         const stemC = [0.20, 0.50, 0.16], petalC = [1.0, 0.82, 0.14], coreC = [0.28, 0.15, 0.05], leafC = [0.24, 0.56, 0.20];
         m.box(sfx, sfy, sfz, 11, 11, 152, stemC, stemC);
