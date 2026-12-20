@@ -15967,6 +15967,21 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       m.box(wx, wy, 64, 70, 4.5, 4.5, [0.44, 0.3, 0.18], [0.38, 0.25, 0.15]);
       roofX(m, wx, wy, 68, 84, 48, 15, [0.47, 0.27, 0.16]);
       {
+        const [sfx, sfy] = L(90, 90);
+        const sfz = terrainH(sfx, sfy, hx2, hy);
+        const stemC = [0.20, 0.50, 0.16], petalC = [1.0, 0.82, 0.14], coreC = [0.28, 0.15, 0.05], leafC = [0.24, 0.56, 0.20];
+        m.box(sfx, sfy, sfz, 11, 11, 152, stemC, stemC);
+        m.box(sfx + 34, sfy - 4, sfz + 60, 56, 9, 13, leafC, leafC);
+        m.box(sfx - 34, sfy + 4, sfz + 96, 56, 9, 13, leafC, leafC);
+        for (let i9 = 0; i9 < 14; i9++) {
+          const a9 = i9 * Math.PI / 7;
+          m.box(sfx + Math.cos(a9) * 54, sfy + Math.sin(a9) * 54, sfz + 150, 17, 17, 11, petalC, petalC);
+        }
+        m.prism(sfx, sfy, sfz + 146, 52, 42, 16, 18, petalC, 0);
+        m.prism(sfx, sfy, sfz + 156, 44, 16, 14, 16, coreC, 0);
+        m.box(sfx, sfy, sfz + 168, 24, 24, 7, coreC, coreC);
+      }
+      {
         const [twx, twy] = L(545, 655);
         const gz9 = terrainH(twx, twy, hx2, hy);
         const steel = [0.44, 0.50, 0.60], steelD = [0.26, 0.31, 0.40];
