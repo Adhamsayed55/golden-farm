@@ -15967,6 +15967,23 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       m.box(wx, wy, 64, 70, 4.5, 4.5, [0.44, 0.3, 0.18], [0.38, 0.25, 0.15]);
       roofX(m, wx, wy, 68, 84, 48, 15, [0.47, 0.27, 0.16]);
       {
+        const [tx, ty] = L(-300, 240);
+        const gz = terrainH(tx, ty, hx2, hy);
+        const blue=[0.13,0.26,0.62], blueD=[0.09,0.18,0.45], drk=[0.14,0.14,0.15],
+              glass=[0.42,0.55,0.62], gold=[0.93,0.78,0.20], gry=[0.52,0.53,0.55];
+        for(const wy2 of [-36,36]) m.box(tx-40, ty+wy2, gz, 44, 16, 48, drk, drk);
+        for(const wy2 of [-30,30]) m.box(tx+46, ty+wy2, gz, 30, 14, 32, drk, drk);
+        m.box(tx, ty, gz+26, 130, 74, 44, blue, blueD);
+        m.box(tx-22, ty, gz+70, 54, 54, 40, blue, blueD);
+        m.box(tx-22, ty-28, gz+82, 40, 4, 18, glass, glass);
+        m.box(tx-22, ty+28, gz+82, 40, 4, 18, glass, glass);
+        m.box(tx-22, ty, gz+96, 50, 4, 16, glass, glass);
+        m.box(tx-22, ty, gz+112, 58, 58, 6, [0.95,0.94,0.88], [0.85,0.84,0.78]);
+        m.box(tx+72, ty, gz+14, 150, 22, 16, gold, [0.80,0.66,0.16]);
+        m.box(tx+72, ty, gz+6, 150, 6, 10, gry, gry);
+        m.box(tx-4, ty-40, gz+92, 90, 12, 12, gry, gry);
+      }
+      {
         const [tx, ty] = L(-200, 260);
         const gz = terrainH(tx, ty, hx2, hy);
         const red=[0.86,0.13,0.10], redD=[0.62,0.08,0.06], drk=[0.15,0.15,0.16], gry=[0.55,0.56,0.58];
