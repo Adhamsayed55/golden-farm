@@ -15967,6 +15967,20 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       m.box(wx, wy, 64, 70, 4.5, 4.5, [0.44, 0.3, 0.18], [0.38, 0.25, 0.15]);
       roofX(m, wx, wy, 68, 84, 48, 15, [0.47, 0.27, 0.16]);
       {
+        const [tx, ty] = L(-200, 260);
+        const gz = terrainH(tx, ty, hx2, hy);
+        const red=[0.86,0.13,0.10], redD=[0.62,0.08,0.06], drk=[0.15,0.15,0.16], gry=[0.55,0.56,0.58];
+        for (const wy2 of [-30, 30]) m.box(tx-28, ty+wy2, gz, 34, 14, 40, drk, drk);
+        for (const wy2 of [-26, 26]) m.box(tx+40, ty+wy2, gz, 22, 12, 24, drk, drk);
+        m.box(tx, ty, gz+22, 96, 46, 28, red, redD);
+        m.box(tx+34, ty, gz+30, 46, 34, 22, red, redD);
+        m.box(tx-18, ty, gz+50, 44, 42, 36, red, redD);
+        m.box(tx-18, ty-22, gz+58, 34, 4, 20, [0.35,0.45,0.55], [0.35,0.45,0.55]);
+        m.box(tx-18, ty+22, gz+58, 34, 4, 20, [0.35,0.45,0.55], [0.35,0.45,0.55]);
+        m.box(tx-18, ty, gz+86, 48, 46, 5, redD, redD);
+        m.box(tx+50, ty-10, gz+52, 7, 7, 26, gry, gry);
+      }
+      {
         const [tsx, tsy] = L(-60, 250);
         const gzt = terrainH(tsx, tsy, hx2, hy);
         const teal = [0.06, 0.62, 0.58], tealD = [0.04, 0.44, 0.42], cream = [0.97, 0.95, 0.88], stoneT = [0.63, 0.62, 0.59];
