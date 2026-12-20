@@ -15967,7 +15967,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
       m.box(wx, wy, 64, 70, 4.5, 4.5, [0.44, 0.3, 0.18], [0.38, 0.25, 0.15]);
       roofX(m, wx, wy, 68, 84, 48, 15, [0.47, 0.27, 0.16]);
       {
-        const T=[[60,10]];
+        const T=[[-60,260]];
         for(const tt of T){
           const [fx2, fy2] = L(tt[0], tt[1]);
           const gz = terrainH(fx2, fy2, hx2, hy);
