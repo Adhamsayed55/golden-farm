@@ -20563,7 +20563,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
           const _qty2 = c.qty ?? 0;
           if (_qty2 <= 0 || _have < _qty2) return;
           const _total = c.offer + (hasDecor(state, "flowerbed") ? 1 : 0);
-          commit(bumpQuest({ ...state, coins: state.coins + _total, deals: state.deals + 1, inv: { ...state.inv, [c.want]: _have - _qty2 }, customer: null, nextCustomerAt: now + (150 + Math.random() * 120) * 1e3, msg: `بعت ${ar2(_qty2)} ${itemName(c.want)} لـ ${c.name} بـ ${ar2(_total)} كوينز 🤝` }, "earn", _total));
+          commit(bumpQuest(bumpQuest({ ...state, coins: state.coins + _total, deals: state.deals + 1, inv: { ...state.inv, [c.want]: _have - _qty2 }, customer: null, nextCustomerAt: now + (150 + Math.random() * 120) * 1e3, msg: `بعت ${ar2(_qty2)} ${itemName(c.want)} لـ ${c.name} بـ ${ar2(_total)} كوينز 🤝` }, "earn", _total), "sold", _qty2));
           Snd.coin();
           spawnFloat(518, 380, `+${ar2(_total)} كوينز 💰`, "is-coin");
           buzz(20);
