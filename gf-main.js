@@ -18765,8 +18765,9 @@ function useLocalState2(key, initial) {
         const _cdef = cropOf(_cid) || productOf(_cid);
         const _stockN = next.inv[_cid] ?? 0;
         const _bulk = !_isProd && _stockN >= 9 && Math.random() < 0.3;
-        const _qty = _bulk ? Math.min(_stockN, 10 + Math.floor(Math.random() * 7)) : _isProd ? Math.min(_stockN, 2 + Math.floor(Math.random() * 4)) : Math.min(_stockN, 3 + Math.floor(Math.random() * 6));
         const _unit = sellPriceOf(next, _cid, now);
+        const _cap = _isProd ? Math.max(1, Math.min(5, Math.round(150 / Math.max(1, _unit)))) : 0;
+        const _qty = _bulk ? Math.min(_stockN, 10 + Math.floor(Math.random() * 7)) : _isProd ? Math.min(_stockN, _cap) : Math.min(_stockN, 3 + Math.floor(Math.random() * 6));
         const _offer = Math.round(_unit * _qty * (_bulk ? 1.32 + Math.random() * 0.28 : 1.25 + Math.random() * 0.35));
         next.customer = { name: pick(_bulk ? BULK_NAMES : CUSTOMER_NAMES), want: _cid, offer: _offer, kind: "crop", qty: _qty, bulk: _bulk ? 1 : 0, prod: _isProd ? 1 : 0, expiresAt: now + 7200e3 };
         changed = true;
