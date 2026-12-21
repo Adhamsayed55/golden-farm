@@ -20138,10 +20138,14 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       });
     };
     const sell = (id2) => {
-      const count = state.inv[id2] ?? 0;
-      if (!count) return;
+      const _blocked = state.trader && state.trader.until > now && !state.trader.sellTaken ? state.trader.sellId : null;
+      if (id2 === _blocked) { commit({ ...state, msg: "التاجر مستني الحاجة دي، ابيعهاله الأول 🛒" }); return; }
+      const _custId = state.customer && state.customer.kind === "crop" && (state.customer.expiresAt ?? 0) > now ? state.customer.want : null;
+      const _keep = id2 === _custId ? Math.min(state.customer.qty ?? 0, state.inv[id2] ?? 0) : 0;
+      const count = (state.inv[id2] ?? 0) - _keep;
+      if (count <= 0) { if (_keep > 0) commit({ ...state, msg: "الزبون مستني الكمية دي، مش هينفع تبيعها 🤝" }); return; }
       const total = count * sellPriceOf(state, id2, now) + (hasDecor(state, "flowerbed") ? 1 : 0);
-      commit(bumpQuest(bumpQuest({ ...state, coins: state.coins + total, inv: { ...state.inv, [id2]: 0 }, msg: `\u0628\u0639\u062A ${ar2(count)} ${itemName(id2)} \u0628\u0640 ${ar2(total)} \u0643\u0648\u064A\u0646\u0632 \u{1F4B0}` }, "earn", total), "sold", count));
+      commit(bumpQuest(bumpQuest({ ...state, coins: state.coins + total, inv: { ...state.inv, [id2]: _keep }, msg: `\u0628\u0639\u062A ${ar2(count)} ${itemName(id2)} \u0628\u0640 ${ar2(total)} \u0643\u0648\u064A\u0646\u0632 \u{1F4B0}` }, "earn", total), "sold", count));
       Snd.coin();
       spawnFloat(518, 380, `+${ar2(total)} \u0643\u0648\u064A\u0646\u0632 \u{1F4B0}`, "is-coin");
       spawnRef.current(518, 380, "coin", 10);
