@@ -21893,7 +21893,8 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
                 ar2(state.ach.length),
                 " \u0645\u0646 ",
                 ar2(ACHIEVEMENTS.length),
-                " \u0625\u0646\u062C\u0627\u0632"
+                " \u0625\u0646\u062C\u0627\u0632",
+                (() => { const _nx = ACHIEVEMENTS.find((a) => (state.ach || []).indexOf(a.id) < 0); return _nx ? ` \xB7 \u0627\u0644\u0628\u0627\u0642\u064A: ${_nx.name}` : ""; })()
               ] }),
               state.pond ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
                 "\u{1F3A3} ",
