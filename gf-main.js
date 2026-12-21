@@ -21190,7 +21190,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
                     ar2(c.offer),
                     " \u0643\u0648\u064A\u0646\u0632"
                   ] }),
-                  (c.bulk ? ` \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 ${ar2(Math.round(c.offer / (c.qty || 1)))}` : ""), " \xB7 \u0639\u0646\u062F\u0643 ",
+                  (c.bulk ? ` \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 ${ar2(Math.round(c.offer / (c.qty || 1)))}` : ""), (c.kind === "crop" ? ` \xB7 +${ar2(Math.max(0, Math.round((c.offer / Math.max(1, sellPriceOf(state, c.want, now) * (c.qty || 1)) - 1) * 100)))}%` : ""), " \xB7 \u0639\u0646\u062F\u0643 ",
                   ar2(owned),
                   (c.kind === "crop" ? ` / ${ar2(c.qty ?? 0)}` : ""),
                   (c.expiresAt - now > 600e3 ? " · مستنيك" : " · هيمشي بعد "),
