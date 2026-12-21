@@ -18471,12 +18471,13 @@ function useLocalState2(key, initial) {
     return out;
   }
   var DAY_MS = 4 * 60 * 1e3;
-  var DORD_POOL = ["bread", "cheese", "butter", "cake", "honey", "milk"];
+  var DORD_POOL = ["bread", "cheese", "butter", "cake", "honey", "milk", "wheat", "tomato", "potato", "corn", "onion", "carrot"];
   var dordOf = (day, s) => {
     const n = DORD_POOL.length;
     const id = DORD_POOL[((day * 5 + 2) % n + n) % n];
-    const def = productOf(id) || {};
-    const qty = (def.price >= 200 ? 1 : 2) + (day % 2);
+    const def = productOf(id) || cropOf(id) || {};
+    const _isCropOrder = !!cropOf(id);
+    const qty = (_isCropOrder ? Math.max(1, Math.min(8, Math.round(300 / Math.max(1, def.price || 1)))) : def.price >= 200 ? 1 : 2) + (day % 2);
     const price = def.price || 0;
     const bonus = Math.min(80, Math.round(price * qty * 0.25));
     const unit = s ? sellPriceOf(s, id, Date.now()) : price;
