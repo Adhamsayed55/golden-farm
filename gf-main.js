@@ -18754,19 +18754,21 @@ function useLocalState2(key, initial) {
       next.nextCustomerAt = now + (150 + Math.random() * 120) * 1e3;
       changed = true;
     }
-    const _cropStock = CROPS.filter((c) => (next.inv?.[c.id] ?? 0) >= 3).map((c) => c.id);
+        const _cropStock = CROPS.filter((c) => (next.inv?.[c.id] ?? 0) >= 3).map((c) => c.id);
+    const _prodStock = PRODUCTS.filter((p) => (next.inv?.[p.id] ?? 0) >= 2).map((p) => p.id);
     const _hasAnimal = next.animals.length > 0;
-    if (!next.customer && (_hasAnimal || _cropStock.length > 0) && now >= s.nextCustomerAt) {
-      const _wantCrop = _cropStock.length > 0 && (!_hasAnimal || Math.random() < 0.55);
+    if (!next.customer && (_hasAnimal || _cropStock.length > 0 || _prodStock.length > 0) && now >= s.nextCustomerAt) {
+      const _wantCrop = (_cropStock.length > 0 || _prodStock.length > 0) && (!_hasAnimal || Math.random() < 0.55);
       if (_wantCrop) {
-        const _cid = pick(_cropStock);
-        const _cdef = cropOf(_cid);
-                const _stockN = next.inv[_cid] ?? 0;
-        const _bulk = _stockN >= 9 && Math.random() < 0.3;
-        const _qty = _bulk ? Math.min(_stockN, 10 + Math.floor(Math.random() * 7)) : Math.min(_stockN, 3 + Math.floor(Math.random() * 6));
+        const _cid = pick(_cropStock.concat(_prodStock));
+        const _isProd = _prodStock.indexOf(_cid) >= 0;
+        const _cdef = cropOf(_cid) || productOf(_cid);
+        const _stockN = next.inv[_cid] ?? 0;
+        const _bulk = !_isProd && _stockN >= 9 && Math.random() < 0.3;
+        const _qty = _bulk ? Math.min(_stockN, 10 + Math.floor(Math.random() * 7)) : _isProd ? Math.min(_stockN, 2 + Math.floor(Math.random() * 4)) : Math.min(_stockN, 3 + Math.floor(Math.random() * 6));
         const _unit = sellPriceOf(next, _cid, now);
         const _offer = Math.round(_unit * _qty * (_bulk ? 1.32 + Math.random() * 0.28 : 1.25 + Math.random() * 0.35));
-        next.customer = { name: pick(_bulk ? BULK_NAMES : CUSTOMER_NAMES), want: _cid, offer: _offer, kind: "crop", qty: _qty, bulk: _bulk ? 1 : 0, expiresAt: now + 7200e3 };
+        next.customer = { name: pick(_bulk ? BULK_NAMES : CUSTOMER_NAMES), want: _cid, offer: _offer, kind: "crop", qty: _qty, bulk: _bulk ? 1 : 0, prod: _isProd ? 1 : 0, expiresAt: now + 7200e3 };
         changed = true;
         msg = _bulk ? `طلب كبير: عايزين ${ar2(_qty)} ${_cdef?.name ?? ""} على بعض 🍽️` : `جالك زبون عايز ${ar2(_qty)} ${_cdef?.name ?? ""} 🤝`;
         pushFeed({ who: RIVAL, text: `سمعت إن في زبون واقف عند بابك، متستعجلش في البيع` });
@@ -21155,7 +21157,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
           state.customer ? (() => {
             const c = state.customer;
             const def = animalOf(c.want);
-            const cdef2 = cropOf(c.want);
+            const cdef2 = cropOf(c.want) || productOf(c.want);
             const owned = c.kind === "crop" ? (state.inv[c.want] ?? 0) : state.animals.filter((a) => a.type === c.want).length;
             const _enough = c.kind === "crop" ? owned >= (c.qty ?? 0) : owned > 0;
             return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-customer", children: [
