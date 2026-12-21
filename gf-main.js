@@ -21041,7 +21041,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
             (() => {
               const out = [];
               if (state.customer) {
-                out.push((0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-chip farm-jump", title: "\u0631\u0648\u062D \u0644\u0644\u0632\u0628\u0648\u0646", onClick: () => { const el = document.querySelector(".farm-customer"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, children: `\u{1F64B} ${state.customer.name}` }, "jc"));
+                out.push((0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-chip farm-jump", title: "\u0631\u0648\u062D \u0644\u0644\u0632\u0628\u0648\u0646", onClick: () => { const el = document.querySelector(".farm-customer"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, children: state.customer.kind === "crop" ? `\u{1F64B} ${state.customer.name} · ${ar2(state.customer.qty ?? 0)} ${itemName(state.customer.want)}` : `\u{1F64B} ${state.customer.name}` }, "jc"));
               }
               if (state.trader && state.trader.until > now && !state.trader.sellTaken) {
                 const tHave = state.inv[state.trader.sellId] ?? 0;
