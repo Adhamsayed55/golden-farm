@@ -19636,7 +19636,9 @@ function useLocalState2(key, initial) {
           if (!orderCanSupply(cur, o.kind, o.n)) { const _o5 = rollOrder(cur, now); if (_o5) writeOrder(_o5); else writeOrder(null); return; }
           if (now < (o.at || 0)) return;
           const have = cur.inv[o.kind] ?? 0;
-          if (have < o.n) return;
+          const _oCust = cur.customer && cur.customer.kind === "crop" && (cur.customer.expiresAt ?? 0) > now ? cur.customer.want : null;
+          const _oKeep = _oCust && _oCust === o.kind ? Math.min(cur.customer.qty ?? 0, have) : 0;
+          if (have - _oKeep < o.n) return;
           const paid = o.pay + (hasDecor(cur, "flowerbed") ? 1 : 0);
           const next = { ...cur, coins: cur.coins + paid, inv: { ...cur.inv, [o.kind]: have - o.n } };
           const o2 = rollOrder(next, now);
