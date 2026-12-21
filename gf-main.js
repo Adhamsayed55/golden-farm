@@ -21175,7 +21175,8 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
                   (c.expiresAt - now > 600e3 ? null : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { dir: "ltr", children: countdown(c.expiresAt - now) }))
                 ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-customer-actions", children: [
+              /* @__PURE__ */ (c.kind === "crop" && (c.qty ?? 0) > 0 ? (0, import_jsx_runtime.jsx)("div", { style: { height: 4, borderRadius: 999, background: "rgba(255,255,255,.16)", overflow: "hidden", marginTop: 4 }, children: (0, import_jsx_runtime.jsx)("div", { style: { height: "100%", width: Math.min(100, Math.round(owned / (c.qty || 1) * 100)) + "%", background: owned >= c.qty ? "#8fe08a" : "#f2c14e", transition: "width .35s" } }) }) : null),
+              (0, import_jsx_runtime.jsxs)("div", { className: "farm-customer-actions", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileButton, { variant: "primary", compact: true, disabled: !_enough, onClick: () => answerCustomer(true), children: "\u0628\u064A\u0639\u0647" }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileButton, { variant: "ghost", compact: true, onClick: () => answerCustomer(false), children: "\u0631\u0641\u0636" })
               ] })
