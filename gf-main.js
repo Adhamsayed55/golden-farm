@@ -19544,11 +19544,13 @@ function useLocalState2(key, initial) {
         const inv = { ...s.inv, wheat: wheat - def.feed, [def.product]: (s.inv[def.product] ?? 0) + 1 };
         return { next: charge({ ...s, animals: animals2, inv }), line: `\u0644\u0645 ${productOf(def.product)?.name ?? "\u0625\u0646\u062A\u0627\u062C"} \u0645\u0646 ${def.name} \u{1F9FA}` };
       }
-      if (s.dairy && (s.dairyAt ?? 0) <= t && MILK_IDS.reduce((sum, id2) => sum + (s.inv[id2] ?? 0), 0) >= CHEESE_MILK) {
+      const _milkCust = s.customer && s.customer.kind === "crop" && (s.customer.expiresAt ?? 0) > t && MILK_IDS.indexOf(s.customer.want) >= 0 ? s.customer.want : null;
+      const _milkKeep = _milkCust ? Math.min(s.customer.qty ?? 0, s.inv[_milkCust] ?? 0) : 0;
+      if (s.dairy && (s.dairyAt ?? 0) <= t && MILK_IDS.reduce((sum, id2) => sum + Math.max(0, (s.inv[id2] ?? 0) - (id2 === _milkCust ? _milkKeep : 0)), 0) >= CHEESE_MILK) {
         const inv = { ...s.inv };
         let need = CHEESE_MILK;
         for (const id2 of MILK_IDS) {
-          const take = Math.min(need, inv[id2] ?? 0);
+          const take = Math.min(need, Math.max(0, (inv[id2] ?? 0) - (id2 === _milkCust ? _milkKeep : 0)));
           if (take) {
             inv[id2] = (inv[id2] ?? 0) - take;
             need -= take;
