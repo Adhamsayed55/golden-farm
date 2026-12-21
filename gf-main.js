@@ -21145,6 +21145,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
             const def = animalOf(c.want);
             const cdef2 = cropOf(c.want);
             const owned = c.kind === "crop" ? (state.inv[c.want] ?? 0) : state.animals.filter((a) => a.type === c.want).length;
+            const _enough = c.kind === "crop" ? owned >= (c.qty ?? 0) : owned > 0;
             return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-customer", children: [
               /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-customer-text", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("b", { children: [
@@ -21161,12 +21162,13 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
                   ] }),
                   " \xB7 \u0639\u0646\u062F\u0643 ",
                   ar2(owned),
+                  (c.kind === "crop" ? ` / ${ar2(c.qty ?? 0)}` : ""),
                   (c.expiresAt - now > 600e3 ? " · مستنيك" : " · هيمشي بعد "),
                   (c.expiresAt - now > 600e3 ? null : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { dir: "ltr", children: countdown(c.expiresAt - now) }))
                 ] })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-customer-actions", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileButton, { variant: "primary", compact: true, disabled: !owned, onClick: () => answerCustomer(true), children: "\u0628\u064A\u0639\u0647" }),
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileButton, { variant: "primary", compact: true, disabled: !_enough, onClick: () => answerCustomer(true), children: "\u0628\u064A\u0639\u0647" }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileButton, { variant: "ghost", compact: true, onClick: () => answerCustomer(false), children: "\u0631\u0641\u0636" })
               ] })
             ] });
