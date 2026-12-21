@@ -16740,7 +16740,8 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
           strawberry: [0.42, 1.6, 1.0, 6, 0, [1.1, 0.96, 0.96]],
           potato: [0.4, 1.3, 0.8, 0, 0, [0.78, 0.9, 0.78]],
           eggplant: [1.6, 1.15, 2.3, 2, 0, [0.8, 0.95, 0.82]],
-          cotton: [1.5, 1.05, 1.0, 0, 0, [1.08, 1.08, 1.06]]
+          cotton: [1.5, 1.05, 1.0, 0, 0, [1.08, 1.08, 1.06]],
+          arugula: [1.0, 1.0, 0, 0, 0, [1, 1, 1]]
         };
         const lk = CL[c.crop] || [1, 1, 1, 2, 0, [1, 1, 1]];
         const bh = lk[0], bw = lk[1], fsz = lk[2], fcnt = lk[3], bladed = lk[4];
@@ -16755,7 +16756,29 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
             m.box(bx + 3, by, z02 + 10, 5, 5, 5, WHITE, WHITE, 1.2);
             m.box(bx - 3, by + 3, z02 + 7, 5, 5, 5, WHITE, WHITE, 1.2);
           }
-          m.box(bx, by, z02, s22 * 1.4, s22 * 1.4, bh2, gT, sh(gT, 0.82), 1.1);
+          if (c.crop === "arugula") {
+            const gs = ripe ? 1.15 : 0.72;
+            m.box(bx, by, z02, 7.5, 7.5, 2.6, [0.24, 0.5, 0.2], [0.2, 0.42, 0.17]);
+            for (let q6 = 0; q6 < 7; q6++) {
+              const an6 = q6 * 0.898 + a * 0.5 + b * 0.37 + c.i * 0.31;
+              const dx6 = Math.cos(an6), dy6 = Math.sin(an6);
+              const hgt6 = (13 + ((q6 * 5 + (a + 1) * 2 + (b + 1) * 3) % 9)) * gs;
+              const out6 = hgt6 * 0.52, w6 = 2.7;
+              const p06 = [bx + dx6 * 1.2, by + dy6 * 1.2, z02 + 1];
+              const tp6 = [bx + dx6 * (1.2 + out6), by + dy6 * (1.2 + out6), z02 + 1 + hgt6];
+              const md6 = [bx + dx6 * (1.2 + out6 * 0.45), by + dy6 * (1.2 + out6 * 0.45), z02 + 1 + hgt6 * 0.55];
+              const px6 = -dy6 * w6, py6 = dx6 * w6;
+              const c6 = q6 % 2 ? [0.29, 0.65, 0.25] : [0.45, 0.79, 0.34];
+              m.tri(p06, [md6[0] + px6, md6[1] + py6, md6[2]], tp6, [0, 0, 1], c6, 0, 1.2, 1.6);
+              m.tri(p06, tp6, [md6[0] - px6, md6[1] - py6, md6[2]], [0, 0, 1], [c6[0] * 0.86, c6[1] * 0.86, c6[2] * 0.86], 0, 1.6, 1.2);
+            }
+            if (ripe) for (let q7 = 0; q7 < 3; q7++) {
+              const an7 = q7 * 2.1 + c.i * 0.8;
+              const fx7 = bx + Math.cos(an7) * 2.2, fy7 = by + Math.sin(an7) * 2.2;
+              m.prism(fx7, fy7, z02 + 2, 0.55, 0.4, 21, 4, [0.42, 0.66, 0.32], 0.4);
+              m.box(fx7, fy7, z02 + 22, 4.8, 4.8, 3.8, [1.0, 0.98, 0.8], [0.89, 0.86, 0.6], 0.5);
+            }
+          } else           m.box(bx, by, z02, s22 * 1.4, s22 * 1.4, bh2, gT, sh(gT, 0.82), 1.1);
           if (bladed) for (let q = 0; q < 2; q++) m.blade(bx + (q ? 3 : -3), by + (q ? -2 : 3), z02 + 1, 0.7 + q * 1.6 + a * 0.4, (10 + pr2 * 12) * bh, 1.5, gT, 1.4);
           if (fcnt && (ripe || (pr2 > 0.7 && c.crop !== "potato" && c.crop !== "onion"))) {
             for (let k = 0; k < fcnt; k++) {
