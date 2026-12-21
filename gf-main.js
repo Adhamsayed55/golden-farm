@@ -19671,12 +19671,13 @@ function useLocalState2(key, initial) {
           const now = Date.now();
           const crops = (s.plots || []).filter((p) => p.status === "growing" && readyAtPlot(p, s) <= now).length;
           let piles = 0, locked = 0;
-          const feedN = (s.inv && s.inv.wheat) || 0;
+          let feedLeft = (s.inv && s.inv.wheat) || 0;
           for (const a of s.animals || []) {
             const d3 = animalOf(a.type);
             if (!d3 || now < a.readyAt) continue;
             const pl = Math.min(GF_PILE_CAP, 1 + Math.floor((now - a.readyAt) / ((d3.every || 120) * 1e3)));
-            const can = Math.min(pl, Math.floor(feedN / (d3.feed || 1)));
+            const can = Math.min(pl, Math.floor(feedLeft / (d3.feed || 1)));
+            feedLeft -= can * (d3.feed || 1);
             piles += can;
             locked += pl - can;
           }
