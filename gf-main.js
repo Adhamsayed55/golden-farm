@@ -18310,7 +18310,9 @@ function useLocalState2(key, initial) {
     { id: "animalTypes3", name: "\u062D\u062F\u064A\u0642\u0629 \u062D\u064A\u0648\u0627\u0646", desc: "\u0627\u0645\u062A\u0644\u0643 \u0663 \u0623\u0646\u0648\u0627\u0639 \u062D\u064A\u0648\u0627\u0646\u0627\u062A \u0645\u062E\u062A\u0644\u0641\u0629", reward: 60, test: (s) => new Set(s.animals.map((a) => a.type)).size >= 3 },
     { id: "animal6", name: "\u0645\u0632\u0631\u0639\u0629 \u0632\u062D\u0645\u0629", desc: "\u0627\u0645\u062A\u0644\u0643 \u0666 \u062D\u064A\u0648\u0627\u0646\u0627\u062A", reward: 120, test: (s) => s.animals.length >= 6 },
     { id: "quest5", name: "\u0645\u0646\u0641\u0630 \u0645\u0647\u0645\u0627\u062A", desc: "\u0643\u0645\u0651\u0644 \u0665 \u0645\u0647\u0645\u0627\u062A", reward: 100, test: (s) => (s.questIndex ?? 0) >= 5 },
-    { id: "level8", name: "\u0623\u0633\u0637\u0648\u0631\u0629 \u0627\u0644\u0645\u0632\u0631\u0639\u0629", desc: "\u0627\u0648\u0635\u0644 \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0668", reward: 200, test: (s) => levelOf(s.xp) >= 8 }
+    { id: "level8", name: "\u0623\u0633\u0637\u0648\u0631\u0629 \u0627\u0644\u0645\u0632\u0631\u0639\u0629", desc: "\u0627\u0648\u0635\u0644 \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0668", reward: 200, test: (s) => levelOf(s.xp) >= 8 },
+    { id: "crops5", name: "خمسة محاصيل", desc: "احصد ٥ محاصيل مختلفة", reward: 120, test: (s) => Object.keys(s.seen || {}).length >= 5 },
+    { id: "crops10", name: "عشرة محاصيل", desc: "احصد ١٠ محاصيل مختلفة", reward: 300, test: (s) => Object.keys(s.seen || {}).length >= 10 }
   ];
   var basePrices = {};
   CROPS.forEach((c) => {
@@ -20005,6 +20007,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         ...withPlots(s, area, plots),
         xp: s.xp + 1,
         harvests: s.harvests + 1,
+        seen: { ...(s.seen || {}), [crop.id]: 1 },
         coins: s.coins + (hasDecor(s, "fountain") ? 3 : 0),
         inv: { ...s.inv, [crop.id]: (s.inv[crop.id] ?? 0) + count },
         msg: doubleUp ? `\u062D\u0635\u062F\u062A ${crop.name} \u0645\u0632\u062F\u0648\u062C! \u{1F389}` : `\u062D\u0635\u062F\u062A ${crop.name}\u060C \u0631\u0648\u062D \u0628\u064A\u0639\u0647 \u0641\u064A \u0627\u0644\u0633\u0648\u0642.`
