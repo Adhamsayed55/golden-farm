@@ -18709,6 +18709,7 @@ function useLocalState2(key, initial) {
     if (now >= s.weatherUntil) {
       const weather = rollWeather(seasonOf(next.season).id);
       next.weather = weather;
+      next.weatherNext = rollWeather(seasonOf(next.season).id);
       next.weatherUntil = now + (120 + Math.floor(Math.random() * 90)) * 1e3;
       changed = true;
       const w = WEATHERS[weather];
@@ -21149,7 +21150,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
               " \u00B7 ",
               countdown(Math.max(0, (state.seasonUntil ?? 0) - now))
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "farm-chip", title: weather.name, children: `${weather.emoji} ${weather.name} \u00B7 ${countdown(Math.max(0, (state.weatherUntil ?? 0) - now))}` }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "farm-chip", title: weather.name, children: `${weather.emoji} ${weather.name} \u00B7 ${countdown(Math.max(0, (state.weatherUntil ?? 0) - now))}${state.weatherNext && WEATHERS[state.weatherNext] ? ` \u00B7 \u0628\u0639\u062F\u064A\u0646 ${WEATHERS[state.weatherNext].emoji}` : ""}` }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "farm-chip", children: dayPhase.emoji + " " + dayPhase.name + " \u00B7 " + hmLabel(phaseLeftMs(typeof window.__gfDay === "number" ? window.__gfDay : sunPhaseNow())) }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "farm-chip", children: [
               "\u{1F3C1} ",
