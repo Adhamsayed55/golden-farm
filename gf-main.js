@@ -20004,7 +20004,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       const doubleUp = Math.random() < (DOUBLE_CHANCE[s.upgrades.tools] ?? 0);
       const count = doubleUp ? 2 : 1;
       const plots = plotsOf(s, area).slice();
-      plots[i] = crop.regrow ? { status: "growing", crop: crop.id, wateredAt: Date.now(), fast: plot.fast, lastCrop: crop.id } : { status: "empty", fast: plot.fast, lastCrop: crop.id };
+      plots[i] = crop.regrow && (plot.regrows ?? 0) < 3 ? { status: "growing", crop: crop.id, wateredAt: Date.now(), fast: plot.fast, lastCrop: crop.id, regrows: (plot.regrows ?? 0) + 1 } : { status: "empty", fast: plot.fast, lastCrop: crop.id };
       return bumpQuest({
         ...withPlots(s, area, plots),
         xp: s.xp + 1,
