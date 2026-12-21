@@ -19590,7 +19590,7 @@ function useLocalState2(key, initial) {
           const best = (s.inv.wheat ?? 0) < wheatNeed && options.some((c) => c.id === "wheat") ? cropOf("wheat") : options.slice().sort((a, b) => sellPriceOf(s, b.id, t) - sellPriceOf(s, a.id, t))[0];
           const plots = plotsOf(s, emptyArea).slice();
           const auto = s.upgrades.irrigation >= 1;
-          const fast = emptyArea === "oasis" ? true : void 0;
+          const fast = emptyArea === "oasis" || (plots[empty] && plots[empty].lastCrop && plots[empty].lastCrop !== best.id) ? true : void 0;
           plots[empty] = auto ? { status: "growing", crop: best.id, wateredAt: t, fast } : { status: "needsWater", crop: best.id, fast };
           return { next: charge({ ...withPlots(s, emptyArea, plots), coins: s.coins - seedCostOf(s, best) }), line: `\u0632\u0631\u0639 ${best.name} \u{1F331}` };
         }
@@ -19980,8 +19980,10 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       if (!crop || s.coins < cost || levelOf(s.xp) < crop.level) return;
       const plots = plotsOf(s, area).slice();
       const auto = s.upgrades.irrigation >= 1;
-      const fast = area === "oasis" ? true : void 0;
+      const _rot = !!(plots[i] && plots[i].lastCrop && plots[i].lastCrop !== crop.id);
+      const fast = area === "oasis" || _rot ? true : void 0;
       plots[i] = auto ? { status: "growing", crop: crop.id, wateredAt: Date.now(), fast } : { status: "needsWater", crop: crop.id, fast };
+      if (_rot) { try { spawnFloat(518, 380, "دورة محاصيل: أسرع ٢٠٪ 🌱", "is-good"); } catch (e) {} }
       commit({ ...withPlots(s, area, plots), coins: s.coins - cost, msg: auto ? `\u0632\u0631\u0639\u062A ${crop.name} \u0648\u0627\u0644\u062A\u0646\u0642\u064A\u0637 \u0633\u0642\u0627\u0647\u0627 \u0644\u0648\u062D\u062F\u0647\u0627 \u{1F4A7}` : `\u0632\u0631\u0639\u062A ${crop.name}\u060C \u0627\u0633\u0642\u0650\u0647\u0627 \u0639\u0634\u0627\u0646 \u062A\u0643\u0628\u0631.` });
     };
     const water = (i, area = "main") => {
@@ -19997,7 +19999,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       const doubleUp = Math.random() < (DOUBLE_CHANCE[s.upgrades.tools] ?? 0);
       const count = doubleUp ? 2 : 1;
       const plots = plotsOf(s, area).slice();
-      plots[i] = { status: "empty", fast: plot.fast };
+      plots[i] = { status: "empty", fast: plot.fast, lastCrop: crop.id };
       return bumpQuest({
         ...withPlots(s, area, plots),
         xp: s.xp + 1,
@@ -20052,7 +20054,8 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
           if (!list[i] || list[i].status !== "empty") continue;
           if (s.coins < cost) break;
           const plots = plotsOf(s, area).slice();
-          const fast = area === "oasis" ? true : void 0;
+          const _rot2 = !!(plots[i] && plots[i].lastCrop && plots[i].lastCrop !== crop.id);
+          const fast = area === "oasis" || _rot2 ? true : void 0;
           plots[i] = auto ? { status: "growing", crop: crop.id, wateredAt: Date.now(), fast } : { status: "needsWater", crop: crop.id, fast };
           s = { ...withPlots(s, area, plots), coins: s.coins - cost };
           n++;
