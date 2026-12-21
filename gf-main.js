@@ -18248,6 +18248,7 @@ function useLocalState2(key, initial) {
   var WAREHOUSE_MULT = [1, 1.1, 1.25];
   var DOUBLE_CHANCE = [0, 0.15, 0.15, 0.3];
   var CUSTOMER_NAMES = ["\u0639\u0645 \u0631\u0645\u0636\u0627\u0646", "\u0639\u0645 \u0634\u0639\u0628\u0627\u0646", "\u0627\u0644\u062D\u0627\u062C \u0645\u062A\u0648\u0644\u064A", "\u0633\u062A \u0646\u0641\u064A\u0633\u0629", "\u0627\u0644\u062D\u0627\u062C\u0629 \u0643\u0631\u064A\u0645\u0629", "\u0639\u0645 \u0641\u0631\u063A\u0644\u064A", "\u0633\u062A \u0641\u0627\u0637\u0645\u0629", "\u0639\u0645 \u0633\u0644\u064A\u0645\u0627\u0646"];
+  var BULK_NAMES = ["مطعم الكشري الأمير", "فندق النيل", "مطعم الشرقاوي", "بيت الكباب", "مطعم الصياد", "بقالة الحاج سيد"];
   var FEED_NAMES = ["\u0641\u0644\u0627\u062D \u0642\u0646\u0627", "\u0633\u062A \u0632\u064A\u0646\u0628", "\u0639\u0645 \u0639\u0627\u0628\u062F", "\u0643\u0627\u0628\u062A\u0646 \u0631\u0645\u0636\u0627\u0646", "\u0627\u0644\u062D\u0627\u062C \u0635\u0627\u0628\u0631", "\u0633\u062A \u0646\u0639\u0645\u0629", "\u0639\u0645 \u062A\u0648\u0641\u064A\u0642", "\u0628\u0646\u062A \u0627\u0644\u0628\u0644\u062F"];
   var RIVAL = "\u0639\u0645 \u062D\u0646\u0641\u064A (\u0645\u0632\u0631\u0639\u0629 \u062C\u0646\u0628\u0643)";
   var LAND_COSTS = [1200, 3e3, 6e3];
@@ -18760,12 +18761,14 @@ function useLocalState2(key, initial) {
       if (_wantCrop) {
         const _cid = pick(_cropStock);
         const _cdef = cropOf(_cid);
-        const _qty = Math.min(next.inv[_cid], 3 + Math.floor(Math.random() * 6));
+                const _stockN = next.inv[_cid] ?? 0;
+        const _bulk = _stockN >= 9 && Math.random() < 0.3;
+        const _qty = _bulk ? Math.min(_stockN, 10 + Math.floor(Math.random() * 7)) : Math.min(_stockN, 3 + Math.floor(Math.random() * 6));
         const _unit = sellPriceOf(next, _cid, now);
-        const _offer = Math.round(_unit * _qty * (1.25 + Math.random() * 0.35));
-        next.customer = { name: pick(CUSTOMER_NAMES), want: _cid, offer: _offer, kind: "crop", qty: _qty, expiresAt: now + 7200e3 };
+        const _offer = Math.round(_unit * _qty * (_bulk ? 1.32 + Math.random() * 0.28 : 1.25 + Math.random() * 0.35));
+        next.customer = { name: pick(_bulk ? BULK_NAMES : CUSTOMER_NAMES), want: _cid, offer: _offer, kind: "crop", qty: _qty, bulk: _bulk ? 1 : 0, expiresAt: now + 7200e3 };
         changed = true;
-        msg = `جالك زبون عايز ${ar2(_qty)} ${_cdef?.name ?? ""} 🤝`;
+        msg = _bulk ? `طلب كبير: عايزين ${ar2(_qty)} ${_cdef?.name ?? ""} على بعض 🍽️` : `جالك زبون عايز ${ar2(_qty)} ${_cdef?.name ?? ""} 🤝`;
         pushFeed({ who: RIVAL, text: `سمعت إن في زبون واقف عند بابك، متستعجلش في البيع` });
       } else if (_hasAnimal) {
         const owned = [...new Set(next.animals.map((a) => a.type))];
@@ -21155,7 +21158,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
               /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-customer-text", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("b", { children: [
                   "\u{1F91D} ",
-                  c.name,
+                  c.bulk ? "🍽️ " + c.name : c.name,
                   " \u0639\u0627\u064A\u0632 \u064A\u0634\u062A\u0631\u064A ",
                   (c.kind === "crop" ? `${ar2(c.qty ?? 0)} ${cdef2?.name ?? ""}` : (def?.name ?? ""))
                 ] }),
@@ -21165,7 +21168,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
                     ar2(c.offer),
                     " \u0643\u0648\u064A\u0646\u0632"
                   ] }),
-                  " \xB7 \u0639\u0646\u062F\u0643 ",
+                  " \xB7 \u0639\u0646\u062F\u0643 ", (c.bulk ? ` \xB7 \u0627\u0644\u0648\u062D\u062F\u0629 ${ar2(Math.round(c.offer / (c.qty || 1)))}` : ""),
                   ar2(owned),
                   (c.kind === "crop" ? ` / ${ar2(c.qty ?? 0)}` : ""),
                   (c.expiresAt - now > 600e3 ? " · مستنيك" : " · هيمشي بعد "),
