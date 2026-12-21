@@ -20148,19 +20148,22 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       const ids = [...CROPS.map((c) => c.id), ...PRODUCTS.map((p) => p.id)];
       const flower = hasDecor(s, "flowerbed") ? 1 : 0;
       const blockedId = s.trader && s.trader.until > t && !s.trader.sellTaken ? s.trader.sellId : null;
+      const custId = s.customer && s.customer.kind === "crop" && (s.customer.expiresAt ?? 0) > t ? s.customer.want : null;
+      const custQty = custId ? Math.min(s.customer.qty ?? 0, s.inv[custId] ?? 0) : 0;
       let total = 0;
       let units = 0;
       let kinds = 0;
       ids.forEach((id2) => {
         if (id2 === blockedId) return;
-        const c = s.inv[id2] ?? 0;
+        const have = s.inv[id2] ?? 0;
+        const c = id2 === custId ? Math.max(0, have - custQty) : have;
         if (!c) return;
         total += c * sellPriceOf(s, id2, t) + flower;
         units += c;
         kinds++;
       });
       try { window.__gfStock = total; } catch (e) {}
-      return { total, units, kinds, blockedId };
+      return { total, units, kinds, blockedId, custId, custQty };
     };
     const sellAll = () => {
       const t = Date.now();
@@ -20168,7 +20171,9 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       if (!p.kinds) return;
       const inv = { ...state.inv };
       [...CROPS, ...PRODUCTS].forEach((it2) => {
-        if (it2.id !== p.blockedId && (inv[it2.id] ?? 0) > 0) inv[it2.id] = 0;
+        if (it2.id === p.blockedId) return;
+        const keep = it2.id === p.custId ? (p.custQty ?? 0) : 0;
+        if ((inv[it2.id] ?? 0) > keep) inv[it2.id] = keep;
       });
       commit(bumpQuest(bumpQuest({ ...state, coins: state.coins + p.total, inv, msg: `\u0628\u0639\u062A ${ar2(p.units)} \u062D\u0627\u062C\u0629 \u0628\u0640 ${ar2(p.total)} \u0643\u0648\u064A\u0646\u0632 \u{1F4B0}` }, "earn", p.total), "sold", p.units));
       Snd.coin();
