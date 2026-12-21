@@ -19596,10 +19596,13 @@ function useLocalState2(key, initial) {
       const sellIds = [...CROPS.map((c) => c.id), ...PRODUCTS.map((p) => p.id)];
       const wheatReserve = s.animals.reduce((sum, a) => sum + (animalOf(a.type)?.feed ?? 0) * 2, 0);
       const heldId = s.trader && s.trader.until > t && !s.trader.sellTaken ? s.trader.sellId : null;
+      const _custWant = s.customer && s.customer.kind === "crop" && (s.customer.expiresAt ?? 0) > t ? s.customer.want : null;
+      const _custKeep = _custWant ? Math.min(s.customer.qty ?? 0, s.inv[_custWant] ?? 0) : 0;
       for (const id2 of sellIds) {
         if (id2 === heldId) continue;
         let count = s.inv[id2] ?? 0;
         if (!count) continue;
+        if (id2 === _custWant) { count -= _custKeep; if (count <= 0) continue; }
         if (id2 === "wheat") {
           count -= wheatReserve;
           if (count <= 0) continue;
