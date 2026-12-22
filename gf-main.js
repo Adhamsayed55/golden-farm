@@ -18456,8 +18456,8 @@ function useLocalState2(key, initial) {
     { kind: "harvest", target: (t) => 50 * t, reward: (t) => 200 * t, name: (t) => `\u0627\u062D\u0635\u062F ${ar2(50 * t)} \u0645\u062D\u0635\u0648\u0644` },
     { kind: "earn", target: (t) => 1e3 * t, reward: (t) => 250 * t, name: (t) => `\u0627\u0643\u0633\u0628 ${ar2(1e3 * t)} \u0643\u0648\u064A\u0646\u0632 \u0645\u0646 \u0627\u0644\u0628\u064A\u0639` },
     { kind: "sold", target: (t) => 20 * t, reward: (t) => 220 * t, name: (t) => `\u0628\u064A\u0639 ${ar2(20 * t)} \u062D\u0627\u062C\u0629 \u0645\u0646 \u0627\u0644\u0645\u062E\u0632\u0646` },
-    { kind: "animals", target: (t) => 1 * t, reward: (t) => 15 * t, name: (t) => `\u0627\u0634\u062A\u0631\u064A ${ar2(1 * t)} \u062D\u064A\u0648\u0627\u0646` },
-    { kind: "upgrades", target: (t) => 1 * t, reward: (t) => 15 * t, name: (t) => `\u0637\u0648\u0631 ${ar2(1 * t)} \u062A\u062D\u0633\u064A\u0646` }
+    { kind: "animals", target: (t) => 1 * t, xp: true, reward: () => 6, name: (t) => `\u0627\u0634\u062A\u0631\u064A ${ar2(1 * t)} \u062D\u064A\u0648\u0627\u0646` },
+    { kind: "upgrades", target: (t) => 1 * t, xp: true, reward: () => 6, name: (t) => `\u0637\u0648\u0631 ${ar2(1 * t)} \u062A\u062D\u0633\u064A\u0646` }
   ];
   var qDef = (id, tier) => {
     if (typeof id !== "string") return null;
@@ -18468,7 +18468,7 @@ function useLocalState2(key, initial) {
       if (!p) return null;
       const own = parseInt(parts[2], 10);
       const t = Math.max(1, own > 0 ? own : (tier || 1));
-      return { id, kind, name: p.name(t), target: p.target(t), reward: p.reward(t) };
+      return { id, kind, name: p.name(t), target: p.target(t), reward: p.reward(t), xp: !!p.xp };
     }
     return QUESTS.find((q) => q.id === id) || null;
   };
@@ -18495,6 +18495,7 @@ function useLocalState2(key, initial) {
   function bumpQuest(s, kind, amount) {
     let out = qFill(s);
     let paid = 0;
+    let xpPaid = 0;
     let last = "";
     const ids = out.qslots.slice();
     for (let i = 0; i < ids.length; i++) {
@@ -18507,11 +18508,11 @@ function useLocalState2(key, initial) {
       const prog2 = { ...out.qprog };
       delete prog2[id];
       const tier = id.indexOf("r:") === 0 ? (out.qtier ?? 1) + 1 : (out.qtier ?? 1);
-      out = qFill({ ...out, qslots: slots, qprog: prog2, qtier: tier, coins: out.coins + q.reward });
-      paid += q.reward;
+      out = qFill({ ...out, qslots: slots, qprog: prog2, qtier: tier, ...(q.xp ? { xp: out.xp + q.reward } : { coins: out.coins + q.reward }) });
+      if (q.xp) xpPaid += q.reward; else paid += q.reward;
       last = q.name;
     }
-    if (paid) out = { ...out, msg: `\u0645\u0647\u0645\u0629 \u0643\u0627\u0645\u0644\u0629: ${last} \u{1F3AF} (+${ar2(paid)} \u0643\u0648\u064A\u0646\u0632)` };
+    if (paid || xpPaid) out = { ...out, msg: `\u0645\u0647\u0645\u0629 \u0643\u0627\u0645\u0644\u0629: ${last} \u{1F3AF} (+${ar2(paid || xpPaid)} ${paid ? "\u0643\u0648\u064A\u0646\u0632" : "\u062E\u0628\u0631\u0629"})` };
     return out;
   }
   var DAY_MS = 4 * 60 * 1e3;
