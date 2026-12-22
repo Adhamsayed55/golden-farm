@@ -18489,7 +18489,7 @@ function useLocalState2(key, initial) {
     const f = qFill(s);
     return f.qslots.map((id) => {
       const q = qDef(id, f.qtier);
-      return q ? { id, name: q.name, reward: q.reward, target: q.target, done: Math.min(f.qprog[id] ?? 0, q.target) } : null;
+      return q ? { id, name: q.name, reward: q.reward, xp: !!q.xp, target: q.target, done: Math.min(f.qprog[id] ?? 0, q.target) } : null;
     }).filter(Boolean);
   }
   function bumpQuest(s, kind, amount) {
@@ -21243,7 +21243,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
               (0, import_jsx_runtime.jsx)("div", { className: "farm-customer-text", children: (0, import_jsx_runtime.jsx)("b", { children: "\u{1F3AF} \u0645\u0647\u0627\u0645\u0643" }) }),
               rows.map((q) => (0, import_jsx_runtime.jsxs)("div", { className: "farm-quest-row", style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: "5px 0", fontSize: 13, lineHeight: 1.35 }, children: [
                 (0, import_jsx_runtime.jsx)("span", { style: { flex: "1 1 auto", minWidth: 0 }, children: q.name }),
-                (0, import_jsx_runtime.jsxs)("span", { style: { color: "#f0b429", fontWeight: 800, whiteSpace: "nowrap" }, children: ["+", ar2(q.reward), " \u{1F4B0}"] }),
+                (0, import_jsx_runtime.jsxs)("span", { style: { color: "#f0b429", fontWeight: 800, whiteSpace: "nowrap" }, children: ["+", ar2(q.reward), q.xp ? " \u2B50 \u062E\u0628\u0631\u0629" : " \u{1F4B0}"] }),
                 (0, import_jsx_runtime.jsxs)("span", { style: { opacity: 0.65, whiteSpace: "nowrap" }, children: [ar2(q.done), "/", ar2(q.target)] })
               ] }, q.id))
             ] });
