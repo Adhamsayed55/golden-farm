@@ -18456,8 +18456,8 @@ function useLocalState2(key, initial) {
     { kind: "harvest", target: (t) => 50 * t, reward: (t) => 200 * t, name: (t) => `\u0627\u062D\u0635\u062F ${ar2(50 * t)} \u0645\u062D\u0635\u0648\u0644` },
     { kind: "earn", target: (t) => 1e3 * t, reward: (t) => 250 * t, name: (t) => `\u0627\u0643\u0633\u0628 ${ar2(1e3 * t)} \u0643\u0648\u064A\u0646\u0632 \u0645\u0646 \u0627\u0644\u0628\u064A\u0639` },
     { kind: "sold", target: (t) => 20 * t, reward: (t) => 220 * t, name: (t) => `\u0628\u064A\u0639 ${ar2(20 * t)} \u062D\u0627\u062C\u0629 \u0645\u0646 \u0627\u0644\u0645\u062E\u0632\u0646` },
-    { kind: "animals", target: (t) => 1 * t, xp: true, reward: () => 6, name: (t) => `\u0627\u0634\u062A\u0631\u064A ${ar2(1 * t)} \u062D\u064A\u0648\u0627\u0646` },
-    { kind: "upgrades", target: (t) => 1 * t, xp: true, reward: () => 6, name: (t) => `\u0637\u0648\u0631 ${ar2(1 * t)} \u062A\u062D\u0633\u064A\u0646` }
+    { kind: "animals", target: (t) => 1 * t, xp: true, reward: () => 1, name: (t) => `\u0627\u0634\u062A\u0631\u064A ${ar2(1 * t)} \u062D\u064A\u0648\u0627\u0646` },
+    { kind: "upgrades", target: (t) => 1 * t, xp: true, reward: () => 1, name: (t) => `\u0637\u0648\u0631 ${ar2(1 * t)} \u062A\u062D\u0633\u064A\u0646` }
   ];
   var qDef = (id, tier) => {
     if (typeof id !== "string") return null;
