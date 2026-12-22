@@ -14659,6 +14659,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
     if (k === 2) return [Math.min(1, c[0] * 1.17), Math.min(1, c[1] * 0.97), Math.min(1, c[2] * 0.7)];
     if (k === 3) return [c[0] * 0.55 + 0.29, c[1] * 0.55 + 0.27, c[2] * 0.55 + 0.23];
     if (k === 0) return [Math.min(1, c[0] * 0.93), Math.min(1, c[1] * 1.08), Math.min(1, c[2] * 0.93)];
+    if (k === 1) { const m = (c[0] + c[1] + c[2]) / 3; return [Math.min(1, Math.max(0, (m + (c[0] - m) * 1.22) * 1.01)), Math.min(1, Math.max(0, (m + (c[1] - m) * 1.26) * 1.02)), Math.min(1, Math.max(0, (m + (c[2] - m) * 1.12) * 0.96))]; }
     return c;
   };
   var groundCol = (x, y, z3, hx2, hy) => {
