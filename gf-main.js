@@ -17792,7 +17792,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
           GF_LAMPBUF[li * 4 + 3] = (LT && LT.i) || 1.3;
         }
         g.uniform4fv(U6.lamp, GF_LAMPBUF);
-        const lOnA = Math.min(1, Math.max(0, (dayNow - 0.565) / 0.075));
+        const lOnA = Math.min(1, Math.max(0, (dayNow - 0.500) / 0.075));
         const lOnB = 1 - Math.min(1, Math.max(0, (dayNow - 0.865) / 0.06));
         const lOnG = Math.min(lOnA, lOnB);
         g.uniform1f(U6.lampOn, lOnG);
