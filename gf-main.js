@@ -22277,3 +22277,29 @@ if (!window.__gfPlotPad) { window.__gfPlotPad = 1;
 ;(function(){try{if(document.getElementById("gf-phone-css"))return;var s=document.createElement("style");s.id="gf-phone-css";s.textContent="@media (max-width:560px){.farm-stats{gap:4px!important}.farm-chip{font-size:10.5px!important;padding:3px 6px!important;min-height:22px!important;line-height:1.2!important}.farm-sell{min-height:36px!important;font-size:12px!important;padding:4px 9px!important}#gf-worth,#gf-land,#gf-ptick{font-size:10.5px!important;line-height:1.3!important}.farm-today{gap:4px!important;padding:5px 8px!important}.farm-goal{font-size:11px!important}.farm-level{font-size:10px!important}.farm-streak>span{font-size:9px!important;padding:2px 1px!important;min-height:0!important}.farm-streak>span b{font-size:9px!important}}";(document.head||document.documentElement).appendChild(s);}catch(e){}})();
 
 ;(function(){try{if(document.getElementById("gf-phone-order"))return;var s=document.createElement("style");s.id="gf-phone-order";s.textContent="@media (max-width:560px){.farm-scene{order:-1!important}.farm-actionbar{order:-1!important}}";(document.head||document.documentElement).appendChild(s);}catch(e){}})();
+
+;(function(){try{
+if(window.__gfRotHint)return;window.__gfRotHint=1;
+var touch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
+if(!touch)return;
+var narrow=function(){return window.innerWidth<=560};
+var portrait=function(){return window.innerHeight>window.innerWidth};
+var apply=function(){try{if(narrow())document.body.classList.add('gf-allow-portrait')}catch(e){}};
+var box=null;
+var hide=function(){try{if(box&&box.parentNode){box.style.opacity='0';var b=box;box=null;setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b)},300)}}catch(e){}};
+var once=function(){try{return sessionStorage.getItem('gf_rot_hint_v1')==='1'}catch(e){return false}};
+var mark=function(){try{sessionStorage.setItem('gf_rot_hint_v1','1')}catch(e){}};
+var show=function(){try{
+if(!narrow()||!portrait()||once()||box)return;
+mark();
+if(!document.getElementById('gf-rot-css')){var st=document.createElement('style');st.id='gf-rot-css';st.textContent="#gf-rothint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9400;display:flex;align-items:center;gap:8px;background:rgba(16,28,17,.94);border:1px solid rgba(185,227,60,.45);color:#eaf3dc;border-radius:999px;padding:7px 10px 7px 12px;font:600 12px/1.2 system-ui,-apple-system,sans-serif;direction:rtl;box-shadow:0 6px 18px rgba(0,0,0,.35);max-width:92vw;opacity:1;transition:opacity .3s}#gf-rothint b{font-size:12px;font-weight:700;white-space:nowrap}#gf-rothint button{border:0;background:rgba(255,255,255,.14);color:#eaf3dc;border-radius:999px;width:22px;height:22px;font:700 13px/1 system-ui,sans-serif;cursor:pointer;flex:0 0 auto;line-height:1}";(document.head||document.documentElement).appendChild(st);}
+box=document.createElement('div');box.id='gf-rothint';
+box.innerHTML='<span style="font-size:15px">\uD83D\uDD04</span><b>لفّ الموبايل بالعرض تشوف المزرعة أوضح</b><button type="button" aria-label="إغلاق">\u2715</button>';
+box.querySelector('button').addEventListener('click',function(e){e.stopPropagation();hide()});
+(document.body||document.documentElement).appendChild(box);
+setTimeout(hide,9000);
+}catch(e){}};
+var boot=function(){apply();show()};
+if(document.body){boot()}else{document.addEventListener('DOMContentLoaded',boot)}
+window.addEventListener('resize',function(){apply();if(!portrait())hide()});
+}catch(e){}})();
