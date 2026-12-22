@@ -19848,11 +19848,11 @@ function useLocalState2(key, initial) {
           const gReward = STREAK_REWARDS[Math.min(gNext, STREAK_REWARDS.length) - 1] ?? STREAK_REWARDS[0];
           if (!crops && !piles && !locked && !claimReady) return;
           const st3 = document.createElement("style");
-          st3.textContent = "#gf-back{position:fixed;z-index:9500;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:86vw;display:flex;align-items:center;gap:10px;background:rgba(28,40,32,.95);border:1px solid rgba(255,225,150,.45);border-radius:12px;padding:8px 12px;color:#f6eed6;font:700 12px/1.4 system-ui,-apple-system,sans-serif;direction:rtl;box-shadow:0 6px 18px rgba(0,0,0,.35)}#gf-back b{color:#ffe08a}#gf-back button{background:#ffe08a;color:#25301f;border:0;border-radius:8px;padding:3px 10px;font:700 12px system-ui;cursor:pointer}";
+          st3.textContent = "#gf-back{position:fixed;z-index:9500;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:86vw;display:flex;align-items:center;gap:10px;background:rgba(28,40,32,.95);border:1px solid rgba(255,225,150,.45);border-radius:12px;padding:8px 12px;color:#f6eed6;font:700 12px/1.4 system-ui,-apple-system,sans-serif;direction:rtl;box-shadow:0 6px 18px rgba(0,0,0,.35)}#gf-back b{color:#ffe08a}#gf-back button{background:#ffe08a;color:#25301f;border:0;border-radius:8px;padding:3px 10px;font:700 12px system-ui;cursor:pointer}#gf-back button.gf-x{background:transparent;color:#f6eed6;border:1px solid rgba(255,255,255,.35);padding:3px 7px;margin-inline-start:2px}";
           document.head.appendChild(st3);
           const card = document.createElement("div");
           card.id = "gf-back";
-          card.innerHTML = "<b>\u0648\u062D\u0634\u062A\u0646\u0627 \u{1F9FA}</b><span>\u0645\u062D\u0627\u0635\u064A\u0644 \u062C\u0627\u0647\u0632\u0629: " + ar2(crops) + " \u00B7 \u0645\u0646\u062A\u062C\u0627\u062A \u062A\u0644\u0645\u0651\u0647\u0627 \u0627\u0644\u0622\u0646: " + ar2(piles) + "</span><button type=\"button\">\u0627\u0633\u062A\u0644\u0645 \u0627\u0644\u0643\u0644</button>";
+          card.innerHTML = "<b>\u0648\u062D\u0634\u062A\u0646\u0627 \u{1F9FA}</b><span>\u0645\u062D\u0627\u0635\u064A\u0644 \u062C\u0627\u0647\u0632\u0629: " + ar2(crops) + " \u00B7 \u0645\u0646\u062A\u062C\u0627\u062A \u062A\u0644\u0645\u0651\u0647\u0627 \u0627\u0644\u0622\u0646: " + ar2(piles) + "</span><button type=\"button\">\u0627\u0633\u062A\u0644\u0645 \u0627\u0644\u0643\u0644</button><button type=\"button\" class=\"gf-x\">\u2715</button>";
           document.body.appendChild(card);
           try {
             const sp = card.querySelector("span");
@@ -19879,7 +19879,7 @@ function useLocalState2(key, initial) {
             };
             step();
           });
-          setTimeout(close, 14e3);
+          card.querySelector("button.gf-x").addEventListener("click", close);
         } catch (e) {}
       };
       let tm = 0;
