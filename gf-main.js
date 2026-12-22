@@ -18581,11 +18581,22 @@ function useLocalState2(key, initial) {
   var SEASON_SEED_MULT = 0.7;
   var SEASON_PRICE_MULT = 1.5;
   var seedCostOf = (s, crop) => crop.id === featuredCropOf(s).id ? Math.max(1, Math.round(crop.cost * SEASON_SEED_MULT)) : crop.cost;
+  var nightMarketId = (t) => {
+    if (!t) return null;
+    const d9 = new Date(t);
+    const h9 = d9.getHours();
+    if (!(h9 >= 20 && h9 < 23)) return null;
+    const pool9 = CROPS.concat(PRODUCTS || []);
+    if (!pool9.length) return null;
+    const day9 = Math.floor(t / 864e5);
+    return pool9[((day9 * 7 + 3) % pool9.length + pool9.length) % pool9.length].id;
+  };
   var sellPriceOf = (s, id2, now) => {
     const base = s.prices[id2] ?? basePrices[id2] ?? 1;
     let mult = WAREHOUSE_MULT[s.upgrades.warehouse] ?? 1;
     if (s.boostUntil > now) mult *= 1.3;
     if (id2 === featuredCropOf(s).id) mult *= SEASON_PRICE_MULT;
+    if (id2 === nightMarketId(now)) mult *= 1.25;
     return Math.max(1, Math.round(base * mult));
   };
   var TRADER_NAMES = ["\u0639\u0645 \u0635\u0627\u0628\u0631 \u0627\u0644\u062A\u0627\u062C\u0631", "\u0627\u0644\u0645\u0639\u0644\u0645 \u0634\u0644\u0628\u064A", "\u0639\u0645 \u0639\u0648\u0636", "\u0627\u0644\u062D\u0627\u062C \u0631\u062C\u0628", "\u0633\u062A \u0623\u0645\u064A\u0646\u0629"];
@@ -21095,6 +21106,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
             ] }),
             (() => {
               const out = [];
+              if (nightMarketId(Date.now())) out.push((0, import_jsx_runtime.jsx)("span", { className: "farm-chip", title: "\u0633\u0648\u0642 \u0627\u0644\u0644\u064A\u0644", children: "\u{1F319} " + itemName(nightMarketId(Date.now())) + " +\u0662\u0665\u066A" }, "nm"));
               if (state.customer) {
                 out.push((0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-chip farm-jump", title: "\u0631\u0648\u062D \u0644\u0644\u0632\u0628\u0648\u0646", onClick: () => { const el = document.querySelector(".farm-customer"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, children: state.customer.kind === "crop" ? `\u{1F64B} ${state.customer.name} · ${ar2(state.customer.qty ?? 0)} ${itemName(state.customer.want)}` + (state.customer.extra ? ` \u0648${ar2(state.customer.extraQty ?? 0)} ${itemName(state.customer.extra)}` : "") : `\u{1F64B} ${state.customer.name}` }, "jc"));
               }
