@@ -18733,6 +18733,94 @@ function useLocalState2(key, initial) {
       return 0;
     }
   })();
+  (function () {
+    var awayMs = GF_AWAY0;
+    if (!(awayMs >= 12e5)) return;
+    try {
+      var lastShown = Number(localStorage.getItem("gf_away_panel_v1") || 0);
+      if (lastShown && Date.now() - lastShown < 18e5) return;
+    } catch (e) { return; }
+    var noun = function (n, one, two, few) { return n === 1 ? one : n === 2 ? two : n >= 3 && n <= 10 ? few : one; };
+    var human = function (ms) {
+      var m = Math.round(ms / 6e4);
+      if (m < 60) return ar2(m) + " \u062F\u0642\u064A\u0642\u0629";
+      var h = Math.round(m / 60);
+      if (h < 24) return ar2(h) + " \u0633\u0627\u0639\u0629";
+      return ar2(Math.round(h / 24)) + " \u064A\u0648\u0645";
+    };
+    var count = function () {
+      var st = null;
+      try { st = JSON.parse(localStorage.getItem("golden-farm.v1") || "null"); } catch (e) { return null; }
+      if (!st || !st.started) return null;
+      var now = Date.now();
+      var crops = 0, animals = 0;
+      var plots = (st.plots || []).concat(st.plots2 || []);
+      for (var i = 0; i < plots.length; i++) {
+        var p = plots[i];
+        if (p && p.status === "growing" && readyAtPlot(p, st) <= now) crops++;
+      }
+      var an = st.animals || [];
+      for (var k = 0; k < an.length; k++) { if (an[k] && an[k].readyAt && an[k].readyAt <= now) animals++; }
+      return { crops: crops, animals: animals };
+    };
+    var info = count();
+    if (!info || (!info.crops && !info.animals)) return;
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries++;
+      if (tries > 60) { clearInterval(timer); return; }
+      var host = document.querySelector(".farm-panel") || document.body;
+      if (!host) return;
+      clearInterval(timer);
+      try { localStorage.setItem("gf_away_panel_v1", String(Date.now())); } catch (e) {}
+      var card = document.createElement("div");
+      card.id = "gf-away";
+      card.setAttribute("dir", "rtl");
+      card.style.cssText = "position:fixed;top:0;left:0;right:0;height:46px;display:flex;align-items:center;gap:8px;box-sizing:border-box;padding:0 10px;z-index:9600;background:linear-gradient(180deg,#2f5c26,#16300f);border-bottom:2px solid #b9e33c;box-shadow:0 6px 14px rgba(0,0,0,.35);color:#fff;text-align:right;font:600 12px/1.3 system-ui,-apple-system,sans-serif";
+      var title = document.createElement("div");
+      title.textContent = "\u{1F44B} \u0648\u062D\u0634\u062A\u0646\u064A";
+      title.style.cssText = "font:800 13px/1.3 system-ui,sans-serif";
+      var line = document.createElement("div");
+      var parts = ["\u063A\u0628\u062A " + human(awayMs)];
+      if (info.crops) parts.push(info.crops === 2 ? "\u0645\u062D\u0635\u0648\u0644\u064A\u0646 \u062C\u0627\u0647\u0632\u064A\u0646" : ar2(info.crops) + " " + noun(info.crops, "\u0645\u062D\u0635\u0648\u0644", "\u0645\u062D\u0635\u0648\u0644\u064A\u0646", "\u0645\u062D\u0627\u0635\u064A\u0644") + " \u062C\u0627\u0647\u0632");
+      if (info.animals) parts.push(info.animals === 2 ? "\u062D\u064A\u0648\u0627\u0646\u064A\u0646 \u0645\u0633\u062A\u0646\u064A\u064A\u0646" : ar2(info.animals) + " " + noun(info.animals, "\u062D\u064A\u0648\u0627\u0646", "\u062D\u064A\u0648\u0627\u0646\u064A\u0646", "\u062D\u064A\u0648\u0627\u0646\u0627\u062A") + " \u0645\u0633\u062A\u0646\u064A");
+      line.textContent = parts.join(" \u00B7 ");
+      line.style.cssText = "opacity:.9;font-size:11.5px";
+      var row = document.createElement("div");
+      row.style.cssText = "display:flex;gap:8px;align-items:center";
+      var go = document.createElement("button");
+      go.type = "button";
+      go.textContent = "\u0627\u0633\u062A\u0644\u0645 \u0627\u0644\u0643\u0644";
+      go.style.cssText = "flex:0 0 auto;padding:8px 12px;border-radius:10px;border:0;background:#b9e33c;color:#16300f;font:800 12.5px system-ui,sans-serif;cursor:pointer";
+      var close = document.createElement("button");
+      close.type = "button";
+      close.textContent = "\u2715";
+      close.style.cssText = "flex:0 0 auto;width:32px;height:30px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:700 12px system-ui,sans-serif;cursor:pointer";
+      var drop = function () { card.remove(); var r2 = document.getElementById("root"); if (r2) { r2.style.top = ""; r2.style.height = ""; } };
+      close.onclick = function () { drop(); };
+      go.onclick = function () {
+        var btns = document.querySelectorAll("button");
+        for (var i = 0; i < btns.length; i++) {
+          var tx = (btns[i].textContent || "").trim();
+          if (!btns[i].disabled && (tx.indexOf("\u0627\u062D\u0635\u062F \u0627\u0644\u0643\u0644") >= 0 || tx.indexOf("\u0644\u0645\u0651 \u0627\u0644\u0643\u0644") >= 0)) {
+            btns[i].click();
+          }
+        }
+        drop();
+      };
+      var wrap = document.createElement("div");
+      wrap.style.cssText = "flex:1 1 auto;min-width:0";
+      wrap.appendChild(title);
+      wrap.appendChild(line);
+      card.appendChild(wrap);
+      card.appendChild(go);
+      card.appendChild(close);
+      document.body.appendChild(card);
+      var rootEl = document.getElementById("root");
+      if (rootEl) { rootEl.style.top = "46px"; rootEl.style.height = "calc(100vh - 46px)"; }
+      setTimeout(function () { if (card.parentNode) drop(); }, 45e3);
+    }, 500);
+  })();
   function advance(s, now) {
     if (!s.started) return [s, false];
     let next = { ...s };
@@ -19764,7 +19852,7 @@ function useLocalState2(key, initial) {
           document.head.appendChild(st3);
           const card = document.createElement("div");
           card.id = "gf-back";
-          card.innerHTML = "<b>\u0648\u062D\u0634\u062A\u0646\u0627 \u{1F9FA}</b><span>\u0645\u062D\u0627\u0635\u064A\u0644 \u062C\u0627\u0647\u0632\u0629: " + ar2(crops) + " \u00B7 \u0645\u0646\u062A\u062C\u0627\u062A \u062C\u0627\u0647\u0632\u0629: " + ar2(piles) + "</span><button type=\"button\">\u062A\u0645\u0627\u0645</button>";
+          card.innerHTML = "<b>\u0648\u062D\u0634\u062A\u0646\u0627 \u{1F9FA}</b><span>\u0645\u062D\u0627\u0635\u064A\u0644 \u062C\u0627\u0647\u0632\u0629: " + ar2(crops) + " \u00B7 \u0645\u0646\u062A\u062C\u0627\u062A \u062A\u0644\u0645\u0651\u0647\u0627 \u0627\u0644\u0622\u0646: " + ar2(piles) + "</span><button type=\"button\">\u0627\u0633\u062A\u0644\u0645 \u0627\u0644\u0643\u0644</button>";
           document.body.appendChild(card);
           try {
             const sp = card.querySelector("span");
@@ -19774,7 +19862,23 @@ function useLocalState2(key, initial) {
             if (sp && extra) sp.textContent += extra;
           } catch (e) {}
           const close = () => { try { card.remove(); } catch (e) {} };
-          card.querySelector("button").addEventListener("click", close);
+          card.querySelector("button").addEventListener("click", function () {
+            var seq = ["\u0627\u062D\u0635\u062F \u0627\u0644\u0643\u0644", "\u0644\u0645\u0651 \u0627\u0644\u0643\u0644", "\u062E\u062F "];
+            var k = 0;
+            var step = function () {
+              if (k >= seq.length) { close(); return; }
+              var btns = document.querySelectorAll("button");
+              var hit = null;
+              for (var i = 0; i < btns.length; i++) {
+                var tx = (btns[i].textContent || "").trim();
+                if (!btns[i].disabled && tx.indexOf(seq[k]) >= 0) { hit = btns[i]; break; }
+              }
+              if (hit) { try { hit.click(); } catch (e) {} }
+              k++;
+              setTimeout(step, 420);
+            };
+            step();
+          });
           setTimeout(close, 14e3);
         } catch (e) {}
       };
