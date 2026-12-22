@@ -14604,7 +14604,8 @@ void main(){ gl_FragColor = vec4(1.0); }`;
       const _hrs = Math.floor(_gap / 36e5), _min = Math.round((_gap % 36e5) / 6e4);
       const _when = _hrs > 0 ? (ar2(_hrs) + " \u0633 " + ar2(_min) + " \u062F") : (ar2(_min) + " \u062F");
       const _show = () => {
-        const panel = document.querySelector(".farm-panel");
+        const _sc = document.querySelector(".farm-scene");
+        const panel = document.querySelector(".farm-panel") || (_sc && _sc.parentElement) || document.body;
         if (!panel || document.getElementById("gf-away")) return;
         const _goal = document.querySelector(".farm-goal");
         const chip = _goal ? (_goal.textContent || "").trim() : null;
@@ -14613,7 +14614,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
         el.style.cssText = "margin:0 0 8px;padding:8px 10px;border-radius:12px;background:rgba(255,212,94,.12);border:1px solid rgba(255,212,94,.45);color:#f2e7c8;font:700 12px/1.45 system-ui,-apple-system,sans-serif;text-align:start";
         el.innerHTML = "\u{1F44B} \u063A\u0628\u062A " + _when + " \u2014 \u0627\u0644\u0645\u0632\u0631\u0639\u0629 \u0645\u0628\u062A\u0643\u0633\u0628\u0634 \u0643\u0648\u064A\u0646\u0632 \u0648\u0647\u064A \u0645\u0642\u0641\u0648\u0644\u0629." + (chip ? " \u0627\u0644\u0644\u064A \u0645\u0633\u062A\u0646\u064A\u0643: " + chip.replace(/^[^\u0600-\u06FF]+/, "") : "");
         el.addEventListener("click", () => { el.remove(); });
-        panel.insertBefore(el, panel.firstChild);
+        if (panel === document.body) { el.style.cssText += ";position:fixed;top:52px;inset-inline:8px;z-index:9400"; document.body.appendChild(el); } else { panel.insertBefore(el, panel.firstChild); }
       };
       _show(); setTimeout(_show, 1200); setTimeout(_show, 3000);
     }
