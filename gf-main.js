@@ -21073,7 +21073,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       flags: { tractor: state.upgrades.tools >= 2, greenhouse: state.upgrades.greenhouse > 0, pond: !!state.pond || /[?&]pond3d\b/.test(location.search), bakery: !!state.bakery, hive: !!state.hive },
       farmer: () => state.manager ? { x: FM.current.x, z: FM.current.z, yaw: FM.current.yaw, mode: FM.current.mode === "walk" ? 1 : FM.current.mode === "work" ? 2 : 0, act: FM.current.act } : null,
       animals: () => {
-        const own = W.current.animals.map((an, i) => ({ x: an.x, z: an.z, face: an.face, h: an.wait <= 0 ? Math.atan2(an.tz - an.z, an.tx - an.x) : void 0, kind: an.dog ? "dog" : stateRef.current.animals[i]?.type ?? "chicken", moving: an.wait <= 0 }));
+        const own = W.current.animals.map((an, i) => ({ x: an.x, z: an.z, face: an.face, h: an.wait <= 0 ? Math.atan2(an.tz - an.z, an.tx - an.x) : void 0, kind: an.dog ? "dog" : stateRef.current.animals[i]?.type ?? "chicken", moving: an.wait <= 0, sc: ["goose", "pigeon", "chicken", "duck", "rabbit"].indexOf(an.dog ? "" : (stateRef.current.animals[i]?.type ?? "chicken")) >= 0 ? 1.42 : 1 }));
         for (const b of W.current.ambient) own.push({ x: b.x, z: b.z, face: b.face, h: b.wait <= 0 ? Math.atan2(b.tz - b.z, b.tx - b.x) : void 0, kind: b.kind, col: b.col, head: b.head, sc: b.sc, graze: b.graze, float: b.float, moving: b.wait <= 0 });
         return own;
       }
