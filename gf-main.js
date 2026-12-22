@@ -18776,7 +18776,7 @@ function useLocalState2(key, initial) {
       var card = document.createElement("div");
       card.id = "gf-away";
       card.setAttribute("dir", "rtl");
-      card.style.cssText = "display:flex;flex-direction:column;gap:6px;box-sizing:border-box;margin:0 0 6px;padding:8px 10px 9px;border-radius:12px;background:linear-gradient(180deg,#2f5c26,#16300f);border:2px solid #b9e33c;box-shadow:0 6px 14px rgba(0,0,0,.35);color:#fff;text-align:right;font:600 12px/1.35 system-ui,-apple-system,sans-serif";
+      card.style.cssText = "position:fixed;top:0;left:0;right:0;height:46px;display:flex;align-items:center;gap:8px;box-sizing:border-box;padding:0 10px;z-index:9600;background:linear-gradient(180deg,#2f5c26,#16300f);border-bottom:2px solid #b9e33c;box-shadow:0 6px 14px rgba(0,0,0,.35);color:#fff;text-align:right;font:600 12px/1.3 system-ui,-apple-system,sans-serif";
       var title = document.createElement("div");
       title.textContent = "\u{1F44B} \u0648\u062D\u0634\u062A\u0646\u064A";
       title.style.cssText = "font:800 13px/1.3 system-ui,sans-serif";
@@ -18791,12 +18791,13 @@ function useLocalState2(key, initial) {
       var go = document.createElement("button");
       go.type = "button";
       go.textContent = "\u0627\u0633\u062A\u0644\u0645 \u0627\u0644\u0643\u0644";
-      go.style.cssText = "flex:1 1 auto;padding:7px 10px;border-radius:10px;border:0;background:#b9e33c;color:#16300f;font:800 12.5px system-ui,sans-serif;cursor:pointer";
+      go.style.cssText = "flex:0 0 auto;padding:8px 12px;border-radius:10px;border:0;background:#b9e33c;color:#16300f;font:800 12.5px system-ui,sans-serif;cursor:pointer";
       var close = document.createElement("button");
       close.type = "button";
       close.textContent = "\u2715";
-      close.style.cssText = "width:34px;padding:7px 0;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:700 12px system-ui,sans-serif;cursor:pointer";
-      close.onclick = function () { card.remove(); };
+      close.style.cssText = "flex:0 0 auto;width:32px;height:30px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:700 12px system-ui,sans-serif;cursor:pointer";
+      var drop = function () { card.remove(); var r2 = document.getElementById("root"); if (r2) { r2.style.top = ""; r2.style.height = ""; } };
+      close.onclick = function () { drop(); };
       go.onclick = function () {
         var btns = document.querySelectorAll("button");
         for (var i = 0; i < btns.length; i++) {
@@ -18805,15 +18806,19 @@ function useLocalState2(key, initial) {
             btns[i].click();
           }
         }
-        card.remove();
+        drop();
       };
-      row.appendChild(go);
-      row.appendChild(close);
-      card.appendChild(title);
-      card.appendChild(line);
-      card.appendChild(row);
-      host.insertBefore(card, host.firstChild);
-      setTimeout(function () { if (card.parentNode) card.remove(); }, 45e3);
+      var wrap = document.createElement("div");
+      wrap.style.cssText = "flex:1 1 auto;min-width:0";
+      wrap.appendChild(title);
+      wrap.appendChild(line);
+      card.appendChild(wrap);
+      card.appendChild(go);
+      card.appendChild(close);
+      document.body.appendChild(card);
+      var rootEl = document.getElementById("root");
+      if (rootEl) { rootEl.style.top = "46px"; rootEl.style.height = "calc(100vh - 46px)"; }
+      setTimeout(function () { if (card.parentNode) drop(); }, 45e3);
     }, 500);
   })();
   function advance(s, now) {
