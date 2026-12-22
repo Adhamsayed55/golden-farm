@@ -16806,7 +16806,8 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     ostrich: { l: 15, w: 10, h: 14, leg: 18, col: [0.15, 0.14, 0.14], head: [0.9, 0.78, 0.7], len: 4, neck: 18 },
     rabbit: { l: 9, w: 6, h: 7, leg: 3, col: [0.9, 0.87, 0.82], head: [0.86, 0.82, 0.76], len: 3 },
     dog: { l: 14, w: 6, h: 8, leg: 6, col: [0.6, 0.4, 0.22], head: [0.5, 0.33, 0.18], len: 5 },
-    horse: { l: 30, w: 12, h: 16, leg: 12, col: [0.42, 0.27, 0.16], head: [0.34, 0.21, 0.12], len: 9, neck: 9 }
+    horse: { l: 30, w: 12, h: 16, leg: 12, col: [0.42, 0.27, 0.16], head: [0.34, 0.21, 0.12], len: 9, neck: 9 },
+    goose: { l: 13, w: 8, h: 9, leg: 4, col: [0.96, 0.96, 0.94], head: [0.95, 0.62, 0.18], len: 7, neck: 9 }
   };
   var yawState = [];
   function rotRange(d, from, x02, y02, ang) {
@@ -18203,8 +18204,10 @@ function useLocalState2(key, initial) {
     { id: "cheese", name: "\u062C\u0628\u0646\u0629 \u0628\u0644\u062F\u064A", price: 120, emoji: "\u{1F9C0}" },
     { id: "cake", name: "كيك عسل", price: 320, emoji: "\u{1F370}" },
     { id: "butter", name: "زبدة بلدي", price: 70, emoji: "\u{1F9C8}" },
-    { id: "fur", name: "\u0641\u0631\u0627\u0621", price: 55, emoji: "\u{1F407}" }
+    { id: "fur", name: "\u0641\u0631\u0627\u0621", price: 55, emoji: "\u{1F407}" },
+    { id: "feathers", name: "\u0631\u064A\u0634", price: 40, emoji: "\u{1FAB6}" }
   ];
+  var goose_default = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGVsbGlwc2UgY3g9IjMwIiBjeT0iNDIiIHJ4PSIxOSIgcnk9IjEzIiBmaWxsPSIjZjdmN2YyIi8+PHBhdGggZD0iTTQwIDQwYzAtMTIgNC0yMCAxMC0yMiIgc3Ryb2tlPSIjZjdmN2YyIiBzdHJva2Utd2lkdGg9IjkiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjUxIiBjeT0iMTciIHI9IjciIGZpbGw9IiNmYmZiZjYiLz48cGF0aCBkPSJNNTcgMTVsNyAzLTcgM3oiIGZpbGw9IiNlODkxMmIiLz48Y2lyY2xlIGN4PSI1MiIgY3k9IjE1IiByPSIxLjYiIGZpbGw9IiMyYjJiMjgiLz48cGF0aCBkPSJNMTQgMzRjNi01IDE0LTYgMjEtMy03IDEtMTMgNC0xNyA5eiIgZmlsbD0iI2U0ZTRkYyIvPjxwYXRoIGQ9Ik0xNiA1NWg2TTI2IDU1aDZNMzYgNTVoNiIgc3Ryb2tlPSIjZTg5MTJiIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==";
   var ANIMALS = [
     { id: "chicken", name: "\u0641\u0631\u062E\u0629", cost: 60, level: 1, feed: 1, every: 90, product: "egg", img: chicken_default },
     { id: "goat", name: "\u0645\u0627\u0639\u0632\u0629", cost: 120, level: 1, feed: 1, every: 120, product: "goatmilk", img: goat_default },
@@ -18214,7 +18217,8 @@ function useLocalState2(key, initial) {
     { id: "turkey", name: "\u062F\u064A\u0643 \u0631\u0648\u0645\u064A", cost: 140, level: 2, feed: 1, every: 130, product: "turkeyegg", img: turkey_default },
     { id: "buffalo", name: "\u062C\u0627\u0645\u0648\u0633\u0629", cost: 300, level: 3, feed: 3, every: 110, product: "buffalomilk", img: buffalo_default },
     { id: "ostrich", name: "\u0646\u0639\u0627\u0645\u0629", cost: 450, level: 4, feed: 2, every: 180, product: "ostrichegg", img: ostrich_default },
-    { id: "rabbit", name: "\u0623\u0631\u0646\u0628", cost: 400, level: 5, feed: 1, every: 170, product: "fur", img: rabbit_default }
+    { id: "rabbit", name: "\u0623\u0631\u0646\u0628", cost: 400, level: 5, feed: 1, every: 170, product: "fur", img: rabbit_default },
+    { id: "goose", name: "\u0625\u0648\u0632\u0629", cost: 180, level: 2, feed: 1, every: 210, product: "feathers", img: goose_default }
   ];
   var UPGRADES = [
     {
