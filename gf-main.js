@@ -22270,3 +22270,5 @@ if (!window.__gfPlotPad) { window.__gfPlotPad = 1;
   setTimeout(gfPlotTick, 900);
   window.addEventListener("resize", gfPlotTick);
 }
+
+;(function(){try{if(document.getElementById("gf-phone-css"))return;var s=document.createElement("style");s.id="gf-phone-css";s.textContent="@media (max-width:560px){.farm-stats{gap:4px!important}.farm-chip{font-size:10.5px!important;padding:3px 6px!important;min-height:22px!important;line-height:1.2!important}.farm-sell{min-height:36px!important;font-size:12px!important;padding:4px 9px!important}#gf-worth,#gf-land,#gf-ptick{font-size:10.5px!important;line-height:1.3!important}.farm-today{gap:4px!important;padding:5px 8px!important}.farm-goal{font-size:11px!important}.farm-level{font-size:10px!important}.farm-streak>span{font-size:9px!important;padding:2px 1px!important;min-height:0!important}.farm-streak>span b{font-size:9px!important}}";(document.head||document.documentElement).appendChild(s);}catch(e){}})();
