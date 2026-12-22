@@ -18782,8 +18782,8 @@ function useLocalState2(key, initial) {
       title.style.cssText = "font:800 13px/1.3 system-ui,sans-serif";
       var line = document.createElement("div");
       var parts = ["\u063A\u0628\u062A " + human(awayMs)];
-      if (info.crops) parts.push(ar2(info.crops) + " " + noun(info.crops, "\u0645\u062D\u0635\u0648\u0644", "\u0645\u062D\u0635\u0648\u0644\u064A\u0646", "\u0645\u062D\u0627\u0635\u064A\u0644") + " \u062C\u0627\u0647\u0632");
-      if (info.animals) parts.push(ar2(info.animals) + " " + noun(info.animals, "\u062D\u064A\u0648\u0627\u0646", "\u062D\u064A\u0648\u0627\u0646\u064A\u0646", "\u062D\u064A\u0648\u0627\u0646\u0627\u062A") + " \u0645\u0633\u062A\u0646\u064A");
+      if (info.crops) parts.push(info.crops === 2 ? "\u0645\u062D\u0635\u0648\u0644\u064A\u0646 \u062C\u0627\u0647\u0632\u064A\u0646" : ar2(info.crops) + " " + noun(info.crops, "\u0645\u062D\u0635\u0648\u0644", "\u0645\u062D\u0635\u0648\u0644\u064A\u0646", "\u0645\u062D\u0627\u0635\u064A\u0644") + " \u062C\u0627\u0647\u0632");
+      if (info.animals) parts.push(info.animals === 2 ? "\u062D\u064A\u0648\u0627\u0646\u064A\u0646 \u0645\u0633\u062A\u0646\u064A\u064A\u0646" : ar2(info.animals) + " " + noun(info.animals, "\u062D\u064A\u0648\u0627\u0646", "\u062D\u064A\u0648\u0627\u0646\u064A\u0646", "\u062D\u064A\u0648\u0627\u0646\u0627\u062A") + " \u0645\u0633\u062A\u0646\u064A");
       line.textContent = parts.join(" \u00B7 ");
       line.style.cssText = "opacity:.9;font-size:11.5px";
       var row = document.createElement("div");
