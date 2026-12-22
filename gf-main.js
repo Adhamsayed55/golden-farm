@@ -16807,6 +16807,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     ostrich: { l: 15, w: 10, h: 14, leg: 18, col: [0.15, 0.14, 0.14], head: [0.9, 0.78, 0.7], len: 4, neck: 18 },
     rabbit: { l: 9, w: 6, h: 7, leg: 3, col: [0.9, 0.87, 0.82], head: [0.86, 0.82, 0.76], len: 3 },
     dog: { l: 14, w: 6, h: 8, leg: 6, col: [0.6, 0.4, 0.22], head: [0.5, 0.33, 0.18], len: 5 },
+    butterfly: { l: 5, w: 4, h: 3, leg: 1, col: [1, 0.66, 0.2], head: [0.3, 0.2, 0.12], len: 2 },
     horse: { l: 30, w: 12, h: 16, leg: 12, col: [0.42, 0.27, 0.16], head: [0.34, 0.21, 0.12], len: 9, neck: 9 },
     goose: { l: 13, w: 8, h: 9, leg: 4, col: [0.96, 0.96, 0.94], head: [0.95, 0.62, 0.18], len: 7, neck: 9 },
     pigeon: { l: 9, w: 6, h: 7, leg: 3, col: [0.58, 0.62, 0.7], head: [0.45, 0.5, 0.62], len: 4 }
@@ -19521,6 +19522,9 @@ function useLocalState2(key, initial) {
       add("chicken", 408, 198, [0.72, 0.55, 0.34], [0.85, 0.22, 0.16], 1.20, 16, false, 1);
       add("chicken", 262, 262, [0.58, 0.42, 0.25], [0.76, 0.17, 0.12], 1.05, 20, false, 1);
       add("dog", 498, 350, [0.5, 0.34, 0.2], [0.4, 0.26, 0.15], 1.25, 34, false, 2.2);
+      add("butterfly", 300, 430, [1, 0.66, 0.2], [0.3, 0.2, 0.12], 1.0, 6, false, 0.9, void 0, true);
+      add("butterfly", 430, 400, [0.98, 0.45, 0.5], [0.3, 0.2, 0.12], 1.0, 6, false, 0.9, void 0, true);
+      add("butterfly", 380, 470, [1, 0.85, 0.3], [0.3, 0.2, 0.12], 0.9, 5, false, 0.9, void 0, true);
       if (s0.pond) {
         add("duck", 330, 356, [0.9, 0.88, 0.84], [0.9, 0.66, 0.16], 1.2, 7, false, 0.35, void 0, true);
         add("duck", 356, 368, [0.84, 0.82, 0.78], [0.88, 0.64, 0.16], 1.1, 6, false, 0.35, void 0, true);
