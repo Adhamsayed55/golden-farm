@@ -14700,8 +14700,7 @@ void main(){ gl_FragColor = vec4(1.0); }`;
       b = b * (1 - kk) + (eb + wr2 * 0.018) * kk;
     }
     const sc2 = seasonTint([r, g, b], SEASON_NOW);
-    if (!WET_NOW) return sc2;
-    return [sc2[0] * 0.74, sc2[1] * 0.77, sc2[2] * 0.85];
+    if (!WET_NOW) return sc2; const mw = (sc2[0] + sc2[1] + sc2[2]) / 3; return [Math.min(1, (mw + (sc2[0] - mw) * 1.35) * 0.82), Math.min(1, (mw + (sc2[1] - mw) * 1.35) * 0.86), Math.min(1, (mw + (sc2[2] - mw) * 1.35) * 0.78)];
   };
   var SUN_KEYS = [
     { p: 0, el: 0.5, az: 0.4, col: [1, 0.52, 0.3], sky: [0.86, 0.52, 0.6], gnd: [0.34, 0.27, 0.29], amb: 0.46 },
