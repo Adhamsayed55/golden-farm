@@ -18129,6 +18129,10 @@ function useLocalState2(key, initial) {
   var import_jsx_runtime = __toESM(require_jsx_runtime());
   var EASTERN = ["\u0660", "\u0661", "\u0662", "\u0663", "\u0664", "\u0665", "\u0666", "\u0667", "\u0668", "\u0669"];
   var ar2 = (n) => String(Math.round(n)).replace(/\d/g, (d) => EASTERN[+d] ?? d);
+  var qName = (verb, n, one, two, few) => {
+    const c = n === 1 ? one : n === 2 ? two : n >= 3 && n <= 10 ? few : one;
+    return n === 1 || n === 2 ? `${verb} ${c}` : `${verb} ${ar2(n)} ${c}`;
+  };
   var countdown = (ms) => {
     const s = Math.max(0, Math.ceil(ms / 1e3));
     return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`.replace(/\d/g, (d) => EASTERN[+d] ?? d);
@@ -18456,8 +18460,8 @@ function useLocalState2(key, initial) {
     { kind: "harvest", target: (t) => 50 * t, reward: (t) => 200 * t, name: (t) => `\u0627\u062D\u0635\u062F ${ar2(50 * t)} \u0645\u062D\u0635\u0648\u0644` },
     { kind: "earn", target: (t) => 1e3 * t, reward: (t) => 250 * t, name: (t) => `\u0627\u0643\u0633\u0628 ${ar2(1e3 * t)} \u0643\u0648\u064A\u0646\u0632 \u0645\u0646 \u0627\u0644\u0628\u064A\u0639` },
     { kind: "sold", target: (t) => 20 * t, reward: (t) => 220 * t, name: (t) => `\u0628\u064A\u0639 ${ar2(20 * t)} \u062D\u0627\u062C\u0629 \u0645\u0646 \u0627\u0644\u0645\u062E\u0632\u0646` },
-    { kind: "animals", target: (t) => 1 * t, xp: true, reward: () => 1, name: (t) => `\u0627\u0634\u062A\u0631\u064A ${ar2(1 * t)} \u062D\u064A\u0648\u0627\u0646` },
-    { kind: "upgrades", target: (t) => 1 * t, xp: true, reward: () => 1, name: (t) => `\u0637\u0648\u0631 ${ar2(1 * t)} \u062A\u062D\u0633\u064A\u0646` }
+    { kind: "animals", target: (t) => 1 * t, xp: true, reward: () => 1, name: (t) => qName("\u0627\u0634\u062A\u0631\u064A", 1 * t, "\u062D\u064A\u0648\u0627\u0646", "\u062D\u064A\u0648\u0627\u0646\u064A\u0646", "\u062D\u064A\u0648\u0627\u0646\u0627\u062A") },
+    { kind: "upgrades", target: (t) => 1 * t, xp: true, reward: () => 1, name: (t) => qName("\u0637\u0648\u0631", 1 * t, "\u062A\u062D\u0633\u064A\u0646", "\u062A\u062D\u0633\u064A\u0646\u064A\u0646", "\u062A\u062D\u0633\u064A\u0646\u0627\u062A") }
   ];
   var qDef = (id, tier) => {
     if (typeof id !== "string") return null;
