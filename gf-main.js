@@ -22311,3 +22311,14 @@ var boot=function(){apply();show()};
 if(document.body){boot()}else{document.addEventListener('DOMContentLoaded',boot)}
 window.addEventListener('resize',function(){apply();if(!portrait())hide()});
 }catch(e){}})();
+
+/* barn countdown label */
+try {
+  (function () {
+    if (document.getElementById('gf-barn-cd-label')) return;
+    var s = document.createElement('style');
+    s.id = 'gf-barn-cd-label';
+    s.textContent = '.farm-animal .farm-count[dir="ltr"]:not([style*=background])::before{content:"باقي ";font-size:.8em;opacity:.72;font-weight:700}';
+    (document.head || document.documentElement).appendChild(s);
+  })();
+} catch (e) {}
