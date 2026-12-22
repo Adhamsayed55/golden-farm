@@ -14699,7 +14699,8 @@ void main(){ gl_FragColor = vec4(1.0); }`;
       g = g * (1 - kk) + (eg + wr2 * 0.05) * kk;
       b = b * (1 - kk) + (eb + wr2 * 0.018) * kk;
     }
-    const sc2 = seasonTint([r, g, b], SEASON_NOW);
+    let sc2 = seasonTint([r, g, b], SEASON_NOW);
+    if ((((SEASON_NOW | 0) % 4) + 4) % 4 === 3) { const sn = Math.min(1, Math.max(0, (n3 * 0.65 + n4 * 0.35 - 0.30) * 3)); sc2 = [sc2[0] + (0.93 - sc2[0]) * sn, sc2[1] + (0.95 - sc2[1]) * sn, sc2[2] + (0.99 - sc2[2]) * sn]; }
     if (!WET_NOW) return sc2; const mw = (sc2[0] + sc2[1] + sc2[2]) / 3; return [Math.min(1, (mw + (sc2[0] - mw) * 1.35) * 0.82), Math.min(1, (mw + (sc2[1] - mw) * 1.35) * 0.86), Math.min(1, (mw + (sc2[2] - mw) * 1.35) * 0.78)];
   };
   var SUN_KEYS = [
