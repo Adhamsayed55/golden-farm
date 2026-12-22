@@ -18801,6 +18801,18 @@ function useLocalState2(key, initial) {
         next.customer = { name: pick(_bulk ? BULK_NAMES : CUSTOMER_NAMES), want: _cid, offer: _offer, kind: "crop", qty: _qty, bulk: _bulk ? 1 : 0, prod: _isProd ? 1 : 0, expiresAt: now + 7200e3 };
         changed = true;
         msg = _bulk ? `طلب كبير: عايزين ${ar2(_qty)} ${_cdef?.name ?? ""} على بعض 🍽️` : `جالك زبون عايز ${ar2(_qty)} ${_cdef?.name ?? ""} 🤝`;
+        if (!_isProd && !_bulk && _stockN >= 6 && Math.random() < 0.3) {
+          const _pool2 = _cropStock.concat(_prodStock).filter((x9) => x9 !== _cid && (next.inv[x9] ?? 0) >= 2);
+          if (_pool2.length) {
+            const _cid2 = pick(_pool2);
+            const _q2 = Math.min(next.inv[_cid2] ?? 0, 1 + Math.floor(Math.random() * 3));
+            const _unit2 = sellPriceOf(next, _cid2, now);
+            const _add = Math.round(_unit2 * _q2 * (1.25 + Math.random() * 0.35));
+            const _d2 = cropOf(_cid2) || productOf(_cid2);
+            next.customer = { ...next.customer, extra: _cid2, extraQty: _q2, offer: next.customer.offer + _add };
+            msg = `\u062C\u0627\u0644\u0643 \u0632\u0628\u0648\u0646 \u0639\u0627\u064A\u0632 ${ar2(_qty)} ${_cdef?.name ?? ""} \u0648${ar2(_q2)} ${_d2?.name ?? ""} \u{1F91D}`;
+          }
+        }
         pushFeed({ who: RIVAL, text: `سمعت إن في زبون واقف عند بابك، متستعجلش في البيع` });
       } else if (_hasAnimal) {
         const owned = [...new Set(next.animals.map((a) => a.type))];
@@ -20622,8 +20634,9 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
           const _have = state.inv[c.want] ?? 0;
           const _qty2 = c.qty ?? 0;
           if (_qty2 <= 0 || _have < _qty2) return;
+          if (c.extra && (state.inv[c.extra] ?? 0) < (c.extraQty ?? 0)) return;
           const _total = c.offer + (hasDecor(state, "flowerbed") ? 1 : 0);
-          commit(bumpQuest(bumpQuest({ ...state, coins: state.coins + _total, deals: state.deals + 1, inv: { ...state.inv, [c.want]: _have - _qty2 }, customer: null, nextCustomerAt: now + (150 + Math.random() * 120) * 1e3, msg: `بعت ${ar2(_qty2)} ${itemName(c.want)} لـ ${c.name} بـ ${ar2(_total)} كوينز 🤝` }, "earn", _total), "sold", _qty2));
+          commit(bumpQuest(bumpQuest({ ...state, coins: state.coins + _total, deals: state.deals + 1, inv: { ...state.inv, [c.want]: _have - _qty2, ...(c.extra ? { [c.extra]: Math.max(0, (state.inv[c.extra] ?? 0) - (c.extraQty ?? 0)) } : {}) }, customer: null, nextCustomerAt: now + (150 + Math.random() * 120) * 1e3, msg: `بعت ${ar2(_qty2)} ${itemName(c.want)} لـ ${c.name} بـ ${ar2(_total)} كوينز 🤝` }, "earn", _total), "sold", _qty2));
           Snd.coin();
           spawnFloat(518, 380, `+${ar2(_total)} كوينز 💰`, "is-coin");
           buzz(20);
@@ -21211,14 +21224,14 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
             const def = animalOf(c.want);
             const cdef2 = cropOf(c.want) || productOf(c.want);
             const owned = c.kind === "crop" ? (state.inv[c.want] ?? 0) : state.animals.filter((a) => a.type === c.want).length;
-            const _enough = c.kind === "crop" ? owned >= (c.qty ?? 0) : owned > 0;
+            const _enough = c.kind === "crop" ? (owned >= (c.qty ?? 0) && (!c.extra || (state.inv[c.extra] ?? 0) >= (c.extraQty ?? 0))) : owned > 0;
             return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-customer", children: [
               /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-customer-text", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("b", { children: [
                   "\u{1F91D} ",
                   c.bulk ? "🍽️ " + c.name : c.name,
                   " \u0639\u0627\u064A\u0632 \u064A\u0634\u062A\u0631\u064A ",
-                  (c.kind === "crop" ? `${ar2(c.qty ?? 0)} ${cdef2?.name ?? ""}` : (def?.name ?? ""))
+                  (c.kind === "crop" ? `${ar2(c.qty ?? 0)} ${cdef2?.name ?? ""}` + (c.extra ? ` \u0648${ar2(c.extraQty ?? 0)} ${(cropOf(c.extra) || productOf(c.extra) || {}).name ?? ""}` : "") : (def?.name ?? ""))
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
                   "\u0627\u0644\u0639\u0631\u0636: ",
