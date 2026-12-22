@@ -20605,6 +20605,15 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       spawnFloat(518, 380, `+${ar2(dayTotal)} كوينز \u{1F3AF}`, "is-coin");
       buzz(20);
     };
+    const haggleCustomer = () => {
+      const c = state.customer;
+      if (!c || c.kind !== "crop" || c.haggled) return;
+      const up = Math.random() < 0.62;
+      const bump = up ? Math.max(1, Math.round(c.offer * (0.12 + Math.random() * 0.14))) : 0;
+      const nextC = up ? { ...c, offer: c.offer + bump, haggled: 1 } : { ...c, haggled: 1, expiresAt: now + 900e3 };
+      commit({ ...state, customer: nextC, msg: up ? `\u0641\u0627\u0635\u0644\u062A ${c.name} \u0648\u0632\u0648\u0651\u062F \u0627\u0644\u0639\u0631\u0636 ${ar2(bump)} \u0643\u0648\u064A\u0646\u0632 \u{1F4AC}` : `${c.name} \u0642\u0627\u0644 \u062F\u0647 \u0622\u062E\u0631 \u0633\u0639\u0631 \u0648\u0645\u0634 \u0647\u064A\u0633\u062A\u0646\u0649 \u0643\u062A\u064A\u0631 \u{1F4AC}` });
+      if (up) Snd.coin();
+    };
     const answerCustomer = (accept) => {
       const c = state.customer;
       if (!c) return;
@@ -21227,6 +21236,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
               /* @__PURE__ */ (c.kind === "crop" && (c.qty ?? 0) > 0 ? (0, import_jsx_runtime.jsx)("div", { style: { height: 4, flex: "1 0 100%", width: "100%", borderRadius: 999, background: "rgba(255,255,255,.16)", overflow: "hidden", marginTop: 4 }, children: (0, import_jsx_runtime.jsx)("div", { style: { height: "100%", width: Math.min(100, Math.round(owned / (c.qty || 1) * 100)) + "%", background: owned >= c.qty ? "#8fe08a" : "#f2c14e", transition: "width .35s" } }) }) : null),
               (0, import_jsx_runtime.jsxs)("div", { className: "farm-customer-actions", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileButton, { variant: "primary", compact: true, disabled: !_enough, onClick: () => answerCustomer(true), children: "\u0628\u064A\u0639\u0647" }),
+                c.kind === "crop" && !c.haggled ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileButton, { variant: "ghost", compact: true, onClick: () => haggleCustomer(), children: "\u0641\u0627\u0635\u0644" }) : null,
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileButton, { variant: "ghost", compact: true, onClick: () => answerCustomer(false), children: "\u0631\u0641\u0636" })
               ] })
             ] });
