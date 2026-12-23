@@ -17449,7 +17449,8 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
   var GF_EVERY = { chicken: 90, duck: 100, turkey: 130, ostrich: 180, goat: 120, sheep: 240, cow: 150, buffalo: 110, rabbit: 170 };
   var UNLOCKS = [
     { id: "eggplant", level: 3, kind: "crop", name: "\u0628\u0627\u0630\u0646\u062C\u0627\u0646", emoji: "\u{1F346}" },
-    { id: "rabbit", level: 5, kind: "animal", name: "\u0623\u0631\u0646\u0628", emoji: "\u{1F407}" }
+    { id: "rabbit", level: 5, kind: "animal", name: "\u0623\u0631\u0646\u0628", emoji: "\u{1F407}" },
+    { id: "land3", level: 52, kind: "land", name: "\u0623\u0631\u0636 \u0627\u0644\u0646\u062E\u064A\u0644", emoji: "\u{1F334}" }
   ];
   var GF_ICON = { chicken: "\u{1F95A}", duck: "\u{1F95A}", turkey: "\u{1F95A}", ostrich: "\u{1F95A}", cow: "\u{1F95B}", buffalo: "\u{1F95B}", goat: "\u{1F95B}", sheep: "\u{1F411}", rabbit: "\u{1F407}" };
   function gfBubbleInit() {
@@ -19915,12 +19916,15 @@ function useLocalState2(key, initial) {
           const fresh = UNLOCKS.filter((u) => lv >= u.level && seen.indexOf(u.id) < 0);
           if (!fresh.length) return;
           try { localStorage.setItem("gf_unlock_v1", JSON.stringify(seen.concat(fresh.map((u) => u.id)))); } catch (e) {}
+          if (fresh.some((u) => u.kind === "land") && !s.land2) {
+            try { commit({ ...s, land2: true, plots2: Array.from({ length: LAND2_PLOTS }, () => ({ status: "empty", fast: true })), msg: "\u{1F334} \u0623\u0631\u0636 \u0627\u0644\u0646\u062E\u064A\u0644 \u0628\u0642\u062A \u0644\u064A\u0643 \u2014 \u0623\u0631\u0628\u0639 \u0642\u0637\u0639 \u0648\u0627\u0644\u0645\u062D\u0635\u0648\u0644 \u0628\u064A\u0646\u0645\u0648 \u0623\u0633\u0631\u0639" }); } catch (e) {}
+          }
           const st4 = document.createElement("style");
           st4.textContent = "#gf-unlock{position:fixed;z-index:9600;left:50%;top:50%;transform:translate(-50%,-50%);width:min(300px,86vw);display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,#22301f,#18231a);border:1px solid #b9e33c;border-radius:14px;padding:12px 14px;color:#f6eed6;font:700 13px/1.45 system-ui,-apple-system,sans-serif;direction:rtl;box-shadow:0 10px 30px rgba(0,0,0,.45)}#gf-unlock b{color:#d7f36a;font-size:15px}#gf-unlock span{color:#cfe0bf}#gf-unlock i{color:#9db18f;font-style:normal;font-size:11px}#gf-unlock button{margin-top:4px;background:#b9e33c;color:#1b2612;border:0;border-radius:10px;padding:9px 10px;font:800 14px system-ui;cursor:pointer}";
           document.head.appendChild(st4);
           const card = document.createElement("div");
           card.id = "gf-unlock";
-          const names = fresh.map((u) => u.emoji + " " + u.name + " " + (u.kind === "crop" ? "\u0645\u062D\u0635\u0648\u0644 \u062C\u062F\u064A\u062F" : "\u062D\u064A\u0648\u0627\u0646 \u062C\u062F\u064A\u062F")).join(" \u00B7 ");
+          const names = fresh.map((u) => u.emoji + " " + u.name + " " + (u.kind === "crop" ? "\u0645\u062D\u0635\u0648\u0644 \u062C\u062F\u064A\u062F" : u.kind === "animal" ? "\u062D\u064A\u0648\u0627\u0646 \u062C\u062F\u064A\u062F" : "\u0623\u0631\u0636 \u062C\u062F\u064A\u062F\u0629")).join(" \u00B7 ");
           card.innerHTML = "<b>\u{1F389} \u0627\u062A\u0641\u062A\u062D \u0644\u0643 \u062C\u062F\u064A\u062F!</b><span>\u0627\u0644\u0645\u0633\u062A\u0648\u0649 " + ar2(lv) + " \u00B7 " + names + "</span><i>\u0647\u062A\u0644\u0627\u0642\u064A\u0647\u0645 \u062A\u062D\u062A \u0641\u064A \u0634\u0631\u064A\u0637 \u0627\u0644\u0628\u0630\u0648\u0631 \u0648\u0634\u0631\u064A\u0637 \u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A</i><button type=\"button\">\u062A\u0645\u0627\u0645</button>";
           document.body.appendChild(card);
           const close = () => { try { card.remove(); } catch (e) {} };
