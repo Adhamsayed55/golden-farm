@@ -14848,14 +14848,14 @@ if (!window.__gfUpgWhy) { window.__gfUpgWhy = 1;
       var row = rows[i], txt = row.textContent || "", key = null;
       for (var k in WY_NAMES) { if (txt.indexOf(WY_NAMES[k]) >= 0) key = WY_NAMES.hasOwnProperty(k) ? k : key; }
       var old = row.querySelector(".gf-why");
-      var line = key && WY_LINES[key] ? WY_LINES[key][s.upgrades[key] ?? 0] : null;
-      if (!line) { if (old) old.remove(); continue; }
-      var cost = (WY_COST[key] || [])[s.upgrades[key] ?? 0];
+      var _lv = s.upgrades[key] ?? 0, _gift = false; if (key === "irrigation" && _lv < 2 && levelOf(s.xp || 0) >= 18) { _lv = 2; _gift = true; } var line = key && WY_LINES[key] ? WY_LINES[key][_lv] : null;
+      if (!line && !_gift) { if (old) old.remove(); continue; }
+      var cost = (WY_COST[key] || [])[_lv];
       var tail = "";
       if (typeof s.coins === "number" && cost !== undefined) {
         tail = s.coins >= cost ? " \u2014 \u064a\u0641\u0636\u0644 \u0645\u0639\u0627\u0643 " + wyAr(s.coins - cost) : " \u2014 \u0646\u0627\u0642\u0635\u0643 " + wyAr(cost - s.coins);
       }
-      var html = "<b>\u0628\u0639\u062f \u0627\u0644\u062a\u0631\u0642\u064a\u0629:</b> " + line + tail;
+      var html = _gift ? "<b>\u0645\u0646 \u0645\u0633\u062a\u0648\u0649 \u0661\u0668:</b> \u0627\u0644\u0631\u064a\u0651 \u0628\u0642\u0649 \u062a\u0644\u0642\u0627\u0626\u064a \u0628\u0628\u0644\u0627\u0634 \u{1F381}" : "<b>\u0628\u0639\u062f \u0627\u0644\u062a\u0631\u0642\u064a\u0629:</b> " + line + tail;
       if (!old) { old = document.createElement("span"); old.className = "gf-why"; row.appendChild(old); }
       if (old.innerHTML !== html) old.innerHTML = html;
     }
