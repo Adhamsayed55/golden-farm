@@ -17446,13 +17446,13 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
   }
   try { setTimeout(faButton, 1500); } catch (e) {}
   var GF_PILE_CAP = 3;
-  var GF_EVERY = { chicken: 90, duck: 100, turkey: 130, ostrich: 180, goat: 120, sheep: 240, cow: 150, buffalo: 110, rabbit: 170 };
+  var GF_EVERY = { chicken: 90, duck: 100, turkey: 130, ostrich: 180, goat: 120, sheep: 240, cow: 150, buffalo: 110, rabbit: 170, peacock: 300 };
   var UNLOCKS = [
     { id: "eggplant", level: 3, kind: "crop", name: "\u0628\u0627\u0630\u0646\u062C\u0627\u0646", emoji: "\u{1F346}" },
     { id: "rabbit", level: 5, kind: "animal", name: "\u0623\u0631\u0646\u0628", emoji: "\u{1F407}" },
     { id: "land3", level: 52, kind: "land", name: "\u0623\u0631\u0636 \u0627\u0644\u0646\u062E\u064A\u0644", emoji: "\u{1F334}" }
   ];
-  var GF_ICON = { chicken: "\u{1F95A}", duck: "\u{1F95A}", turkey: "\u{1F95A}", ostrich: "\u{1F95A}", cow: "\u{1F95B}", buffalo: "\u{1F95B}", goat: "\u{1F95B}", sheep: "\u{1F411}", rabbit: "\u{1F407}" };
+  var GF_ICON = { chicken: "\u{1F95A}", duck: "\u{1F95A}", turkey: "\u{1F95A}", ostrich: "\u{1F95A}", cow: "\u{1F95B}", buffalo: "\u{1F95B}", goat: "\u{1F95B}", sheep: "\u{1F411}", rabbit: "\u{1F407}", peacock: "\u{1F99A}" };
   function gfBubbleInit() {
     if (typeof document === "undefined" || !document.body || document.getElementById("gf-bub")) return;
     const st = document.createElement("style");
@@ -18219,10 +18219,12 @@ function useLocalState2(key, initial) {
     { id: "butter", name: "زبدة بلدي", price: 70, emoji: "\u{1F9C8}" },
     { id: "fur", name: "\u0641\u0631\u0627\u0621", price: 55, emoji: "\u{1F407}" },
     { id: "feathers", name: "\u0631\u064A\u0634", price: 40, emoji: "\u{1FAB6}" },
-    { id: "squab", name: "\u0632\u063a\u0627\u0644\u064A\u0644", price: 60, emoji: "\u{1F426}" }
+    { id: "squab", name: "\u0632\u063a\u0627\u0644\u064A\u0644", price: 60, emoji: "\u{1F426}" },
+    { id: "peacockfeather", name: "\u0631\u064A\u0634\u0629 \u0637\u0627\u0648\u0648\u0633", price: 120, emoji: "\u{1FAB6}" }
   ];
   var goose_default = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGVsbGlwc2UgY3g9IjMwIiBjeT0iNDIiIHJ4PSIxOSIgcnk9IjEzIiBmaWxsPSIjZjdmN2YyIi8+PHBhdGggZD0iTTQwIDQwYzAtMTIgNC0yMCAxMC0yMiIgc3Ryb2tlPSIjZjdmN2YyIiBzdHJva2Utd2lkdGg9IjkiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjUxIiBjeT0iMTciIHI9IjciIGZpbGw9IiNmYmZiZjYiLz48cGF0aCBkPSJNNTcgMTVsNyAzLTcgM3oiIGZpbGw9IiNlODkxMmIiLz48Y2lyY2xlIGN4PSI1MiIgY3k9IjE1IiByPSIxLjYiIGZpbGw9IiMyYjJiMjgiLz48cGF0aCBkPSJNMTQgMzRjNi01IDE0LTYgMjEtMy03IDEtMTMgNC0xNyA5eiIgZmlsbD0iI2U0ZTRkYyIvPjxwYXRoIGQ9Ik0xNiA1NWg2TTI2IDU1aDZNMzYgNTVoNiIgc3Ryb2tlPSIjZTg5MTJiIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==";
   var pigeon_default = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGVsbGlwc2UgY3g9IjMwIiBjeT0iNDAiIHJ4PSIxNyIgcnk9IjEyIiBmaWxsPSIjOGY5YWE4Ii8+PHBhdGggZD0iTTIyIDM0YzQtNiAxMi04IDE4LTYtNiAxLTEyIDQtMTUgOXoiIGZpbGw9IiNhOWIzYmYiLz48Y2lyY2xlIGN4PSI0NCIgY3k9IjI0IiByPSI4IiBmaWxsPSIjN2I4Nzk3Ii8+PHBhdGggZD0iTTUxIDIzbDggMi04IDJ6IiBmaWxsPSIjZTg5MTJiIi8+PGNpcmNsZSBjeD0iNDYiIGN5PSIyMSIgcj0iMS43IiBmaWxsPSIjMjMyNjJiIi8+PHBhdGggZD0iTTE0IDM2YzYtNCAxMi01IDE4LTQtNiAxLTEyIDMtMTYgNnoiIGZpbGw9IiM2ZjdhODgiLz48cGF0aCBkPSJNMjQgNTFoNU0zNCA1MWg1IiBzdHJva2U9IiNlODkxMmIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+";
+  var peacock_default = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGVsbGlwc2UgY3g9IjMyIiBjeT0iMzQiIHJ4PSIyMCIgcnk9IjIyIiBmaWxsPSIjMWY3YThjIi8+PGVsbGlwc2UgY3g9IjMyIiBjeT0iMzQiIHJ4PSIxMyIgcnk9IjE1IiBmaWxsPSIjMmZhM2I4Ii8+PGVsbGlwc2UgY3g9IjMyIiBjeT0iMzYiIHJ4PSI2IiByeT0iOCIgZmlsbD0iIzEyM2M0NiIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMTQiIHI9IjYiIGZpbGw9IiMyZmEzYjgiLz48Y2lyY2xlIGN4PSIzMCIgY3k9IjEzIiByPSIxLjQiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIzNCIgY3k9IjEzIiByPSIxLjQiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMzIgOGwyIDNoLTR6IiBmaWxsPSIjZjBjNDE5Ii8+PC9zdmc+";
   var ANIMALS = [
     { id: "chicken", name: "\u0641\u0631\u062E\u0629", cost: 60, level: 1, feed: 1, every: 90, product: "egg", img: chicken_default },
     { id: "goat", name: "\u0645\u0627\u0639\u0632\u0629", cost: 120, level: 1, feed: 1, every: 120, product: "goatmilk", img: goat_default },
@@ -18234,7 +18236,8 @@ function useLocalState2(key, initial) {
     { id: "ostrich", name: "\u0646\u0639\u0627\u0645\u0629", cost: 450, level: 4, feed: 2, every: 180, product: "ostrichegg", img: ostrich_default },
     { id: "rabbit", name: "\u0623\u0631\u0646\u0628", cost: 400, level: 5, feed: 1, every: 170, product: "fur", img: rabbit_default },
     { id: "goose", name: "\u0625\u0648\u0632\u0629", cost: 180, level: 2, feed: 1, every: 210, product: "feathers", img: goose_default },
-    { id: "pigeon", name: "\u062d\u0645\u0627\u0645", cost: 200, level: 3, feed: 1, every: 240, product: "squab", img: pigeon_default }
+    { id: "pigeon", name: "\u062d\u0645\u0627\u0645", cost: 200, level: 3, feed: 1, every: 240, product: "squab", img: pigeon_default },
+    { id: "peacock", name: "\u0637\u0627\u0648\u0648\u0633", cost: 700, level: 58, feed: 2, every: 300, product: "peacockfeather", img: peacock_default }
   ];
   var UPGRADES = [
     {
@@ -18286,7 +18289,7 @@ function useLocalState2(key, initial) {
     { id: "fountain", name: "\u0646\u0627\u0641\u0648\u0631\u0629", emoji: "\u26F2", cost: 300, note: "+\u0663 \u0643\u0648\u064A\u0646\u0632 \u0645\u0639 \u0643\u0644 \u062D\u0635\u0627\u062F" }
   ];
   var hasDecor = (s, id2) => (s.decor ?? []).includes(id2);
-  var barnCapOf = (s) => (BARN_CAP[s.upgrades.barn] ?? 4) + (hasDecor(s, "fence") ? 2 : 0);
+  var barnCapOf = (s) => (BARN_CAP[s.upgrades.barn] ?? 4) + (hasDecor(s, "fence") ? 2 : 0) + (levelOf(s.xp || 0) >= 62 ? 10 : levelOf(s.xp || 0) >= 56 ? 5 : 0);
   var TABS = [
     { id: "home", name: "\u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629", emoji: "\u{1F3E1}" },
     { id: "barn", name: "\u0627\u0644\u062D\u0638\u064A\u0631\u0629", emoji: "\u{1F414}" },
@@ -18363,7 +18366,16 @@ function useLocalState2(key, initial) {
     { id: "quest5", name: "\u0645\u0646\u0641\u0630 \u0645\u0647\u0645\u0627\u062A", desc: "\u0643\u0645\u0651\u0644 \u0665 \u0645\u0647\u0645\u0627\u062A", reward: 100, test: (s) => (s.questIndex ?? 0) >= 5 },
     { id: "level8", name: "\u0623\u0633\u0637\u0648\u0631\u0629 \u0627\u0644\u0645\u0632\u0631\u0639\u0629", desc: "\u0627\u0648\u0635\u0644 \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0668", reward: 200, test: (s) => levelOf(s.xp) >= 8 },
     { id: "crops5", name: "خمسة محاصيل", desc: "احصد ٥ محاصيل مختلفة", reward: 120, test: (s) => Object.keys(s.seen || {}).length >= 5 },
-    { id: "crops10", name: "عشرة محاصيل", desc: "احصد ١٠ محاصيل مختلفة", reward: 300, test: (s) => Object.keys(s.seen || {}).length >= 10 }
+    { id: "crops10", name: "عشرة محاصيل", desc: "احصد ١٠ محاصيل مختلفة", reward: 300, test: (s) => Object.keys(s.seen || {}).length >= 10 },
+    { id: "level60", name: "\u0641\u0644\u0627\u062D \u0645\u062A\u0645\u0631\u0633", desc: "\u0627\u0648\u0635\u0644 \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0666\u0660", reward: 300, test: (s) => levelOf(s.xp) >= 60 },
+    { id: "level80", name: "\u0634\u064A\u062E \u0627\u0644\u0645\u0632\u0631\u0639\u0629", desc: "\u0627\u0648\u0635\u0644 \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0668\u0660", reward: 500, test: (s) => levelOf(s.xp) >= 80 },
+    { id: "level100", name: "\u0623\u0633\u0637\u0648\u0631\u0629 \u0627\u0644\u0648\u0627\u062F\u064A", desc: "\u0627\u0648\u0635\u0644 \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0661\u0660\u0660", reward: 1000, test: (s) => levelOf(s.xp) >= 100 },
+    { id: "harvest100", name: "\u0645\u064A\u0629 \u062D\u0635\u0627\u062F", desc: "\u0627\u062D\u0635\u062F \u0661\u0660\u0660 \u0645\u062D\u0635\u0648\u0644", reward: 150, test: (s) => (s.harvests || 0) >= 100 },
+    { id: "harvest500", name: "\u062E\u0645\u0633\u0645\u064A\u0629 \u062D\u0635\u0627\u062F", desc: "\u0627\u062D\u0635\u062F \u0665\u0660\u0660 \u0645\u062D\u0635\u0648\u0644", reward: 400, test: (s) => (s.harvests || 0) >= 500 },
+    { id: "harvest1000", name: "\u0623\u0644\u0641 \u062D\u0635\u0627\u062F", desc: "\u0627\u062D\u0635\u062F \u0661\u0660\u0660\u0660 \u0645\u062D\u0635\u0648\u0644", reward: 800, test: (s) => (s.harvests || 0) >= 1000 },
+    { id: "herd5", name: "\u062E\u0645\u0633 \u062D\u064A\u0648\u0627\u0646\u0627\u062A", desc: "\u0627\u0645\u062A\u0644\u0643 \u0665 \u062D\u064A\u0648\u0627\u0646\u0627\u062A", reward: 200, test: (s) => (s.animals || []).length >= 5 },
+    { id: "herd10", name: "\u0639\u0634\u0631 \u062D\u064A\u0648\u0627\u0646\u0627\u062A", desc: "\u0627\u0645\u062A\u0644\u0643 \u0661\u0660 \u062D\u064A\u0648\u0627\u0646\u0627\u062A", reward: 400, test: (s) => (s.animals || []).length >= 10 },
+    { id: "herd15", name: "\u0645\u0632\u0631\u0639\u0629 \u0643\u0628\u064A\u0631\u0629", desc: "\u0627\u0645\u062A\u0644\u0643 \u0661\u0665 \u062D\u064A\u0648\u0627\u0646\u0627\u062A", reward: 700, test: (s) => (s.animals || []).length >= 15 }
   ];
   var basePrices = {};
   CROPS.forEach((c) => {
@@ -18594,6 +18606,7 @@ function useLocalState2(key, initial) {
     }
     if (s.upgrades.irrigation >= 2) m *= 0.9;
     if (hasDecor(s, "lantern")) m *= 0.95;
+    if (levelOf(s.xp || 0) >= 58) m *= 0.95;
     return m;
   }
   var readyAtPlot = (plot, s) => {
