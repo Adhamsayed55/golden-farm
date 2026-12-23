@@ -22615,7 +22615,7 @@ try {
     var have2 = (save.inv && (save.inv[rec.id] || 0)) || 0;
     if (live) {
       box.innerHTML = title +
-        "<span>\u0648\u0635\u0644\u062a \u0627\u0644\u0633\u0627\u0639\u0629 " + clock + " \u0648\u0645\u0633\u062a\u0646\u064a\u0627\u0643. \u0628\u062a\u0634\u062a\u0631\u064a \u0645\u0646\u0643 " + ar(rec.n) + " " + (NAME[rec.id] || rec.id) + " \u0628\u0640 " + ar(pay) + " \u0643\u0648\u064a\u0646\u0632. " + leftTxt + "</span>" +
+        "<span>\u0648\u0635\u0644\u062a \u0627\u0644\u0633\u0627\u0639\u0629 " + clock + " \u0648\u0645\u0633\u062a\u0646\u064a\u0627\u0643. \u0628\u062a\u0634\u062a\u0631\u064a \u0645\u0646\u0643 " + ar(rec.n) + " " + (NAME[rec.id] || rec.id) + " \u0628\u0640 " + ar(pay) + " \u0643\u0648\u064a\u0646\u0632. " + "<span id=\"gf-car-left\">" + leftTxt + "</span>" + "</span>" +
         "<div class=\"gf-car-row\"><button class=\"gf-car-ok\">" + (have2 >= rec.n ? "\u0628\u064a\u0639 \u0648\u062e\u062f " + ar(pay) : "\u0645\u062d\u062a\u0627\u062c " + ar(rec.n) + " \u0648\u0645\u0639\u0627\u0643 " + ar(have2)) + "</button><button class=\"gf-car-no\">\u0633\u064a\u0628\u0647\u0627 \u062a\u0645\u0634\u064a</button></div>";
     } else {
       box.innerHTML = title +
@@ -22623,6 +22623,30 @@ try {
         "<div class=\"gf-car-row\"><button class=\"gf-car-no\">\u062a\u0645\u0627\u0645</button></div>";
     }
     document.body.appendChild(box);
+    if (live) {
+      var tk = setInterval(function () {
+        try {
+          var r2 = JSON.parse(localStorage.getItem(CKEY) || "null");
+          if (!r2 || r2.taken || r2.dismissed || !document.getElementById("gf-car")) { clearInterval(tk); return; }
+          var n2 = Date.now();
+          if (n2 >= r2.until) {
+            clearInterval(tk);
+            var b3 = document.getElementById("gf-car");
+            if (b3) {
+              b3.innerHTML = title + "<span>\u062c\u0627\u062a \u0627\u0644\u0633\u0627\u0639\u0629 " + clock + " \u0648\u0639\u062f\u0651\u062a. \u0627\u0644\u062c\u0627\u064a\u0629 \u0628\u0639\u062f \u064a\u0648\u0645.</span><div class=\"gf-car-row\"><button class=\"gf-car-no\">\u062a\u0645\u0627\u0645</button></div>";
+              var nb = b3.querySelector(".gf-car-no");
+              if (nb) nb.addEventListener("click", function () { r2.dismissed = true; r2.seen = true; try { localStorage.setItem(CKEY, JSON.stringify(r2)); } catch (e) {} b3.remove(); });
+            }
+            return;
+          }
+          var el = document.getElementById("gf-car-left");
+          if (el) {
+            var mm = Math.floor((r2.until - n2) / 60000);
+            el.textContent = mm >= 60 ? ("\u0628\u0627\u0642\u064a " + ar(Math.floor(mm / 60)) + "\u0633 " + ar(mm % 60) + "\u062f") : ("\u0628\u0627\u0642\u064a " + ar(mm) + "\u062f");
+          }
+        } catch (e) { clearInterval(tk); }
+      }, 30000);
+    }
     var ok = box.querySelector(".gf-car-ok");
     var no = box.querySelector(".gf-car-no");
     function dismiss() { rec.dismissed = true; rec.seen = true; try { localStorage.setItem(CKEY, JSON.stringify(rec)); } catch (e) {} box.remove(); }
