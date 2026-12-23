@@ -22943,7 +22943,7 @@ var ICON = {
       if (!c) return;
       var mine = s.coins || 0, his = s.rival || 0, ahead = his > mine;
       var d = Math.round(Math.abs(his - mine));
-      var sig = Math.round(his) + ":" + (ahead ? 1 : 0);
+      var sig = Math.round(his) + ":" + Math.round(mine) + ":" + (ahead ? 1 : 0);
       if (c.getAttribute("data-gfh") === sig && c.querySelector("img[data-gfh]")) return;
       c.setAttribute("data-gfh", sig);
       c.innerHTML = '<img data-gfh="1" src="' + FACE + '" alt="" style="width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-left:4px">حنفي ' + ar(his) + (ahead ? ' <b style="color:#c0392b">↑' + ar(d) + '</b>' : ' <b style="color:#2e7d32">↓' + ar(d) + '</b>');
@@ -22961,7 +22961,7 @@ var ICON = {
       el.style.display = "flex";
       var mine = s.coins || 0, his = s.rival || 0, ahead = his > mine;
       var d = Math.round(Math.abs(his - mine));
-      var sig = Math.round(his) + ":" + (ahead ? 1 : 0);
+      var sig = Math.round(his) + ":" + Math.round(mine) + ":" + (ahead ? 1 : 0);
       if (el.getAttribute("data-gfh") === sig) return;
       el.setAttribute("data-gfh", sig);
       el.className = ahead ? "ahead" : "";
@@ -22995,6 +22995,13 @@ var ICON = {
       hh.lastGrowAt = t;
       hh.lastSeen = t;
       var aheadNow = his > mine;
+      var prevMine = (hh.lastMine === undefined) ? mine : hh.lastMine;
+      if (mine < prevMine - 150 && aheadNow && (!hh.spendAt || t - hh.spendAt > 20 * 60000)) {
+        hh.spendAt = t;
+        showCard("\u0627\u0644\u0641\u0631\u0642 \u0643\u0628\u0631", "\u062d\u0646\u0641\u064a \u0644\u0633\u0647 \u0648\u0627\u0642\u0641 \u0645\u0643\u0627\u0646\u0647\u060c \u0627\u0644\u0641\u0631\u0642 \u0632\u0627\u062f \u0644\u0623\u0646\u0643 \u0627\u0646\u062a \u0627\u0644\u0644\u064a \u0635\u0631\u0641\u062a \u0645\u0634 \u0644\u0623\u0646\u0647 \u062c\u0631\u064a.");
+      }
+      hh.lastMine = mine;
+
       var wasAhead = !!hh.aheadAt && (t - hh.aheadAt) < 600000 && (t - (hh.initAt || 0)) > 15000;
       if (wasAhead && !aheadNow && (mine - his) >= 150) {
         if (!hh.passAt || t - hh.passAt > 30 * 60000) {
