@@ -18306,7 +18306,7 @@ function useLocalState2(key, initial) {
   ];
   var BARN_CAP = [5, 10, 16];
   var DECOR = [
-    { id: "flowerbed", name: "\u062D\u0648\u0636 \u0648\u0631\u062F", emoji: "\u{1F33B}", cost: 120, note: "+\u0661 \u0643\u0648\u064a\u0646\u0632 \u0639\u0644\u0649 \u0643\u0644 \u0645\u062d\u0635\u0648\u0644 \u0628\u062a\u0628\u064a\u0639\u0647\u060c \u0628\u062d\u062f \u0623\u0642\u0635\u0649 \u0661\u0665\u066a \u0645\u0646 \u0633\u0639\u0631\u0647" },
+    { id: "flowerbed", name: "\u062D\u0648\u0636 \u0648\u0631\u062F", emoji: "\u{1F33B}", cost: 120, sell: 1, note: "+١ على كل محصول بتبيعه — البونص كله بيتقف عند ١٥٪ من السعر" },
     { id: "lantern", name: "\u0641\u0627\u0646\u0648\u0633", emoji: "\u{1F3EE}", cost: 200, note: "\u0627\u0644\u0645\u062D\u0635\u0648\u0644 \u0628\u064A\u0646\u0645\u0648 \u0623\u0633\u0631\u0639 \u0665\u066A" },
     { id: "fence", name: "\u0633\u0648\u0631", emoji: "\u{1F6A7}", cost: 180, note: "+\u0662 \u0645\u0643\u0627\u0646 \u0641\u064A \u0627\u0644\u062D\u0638\u064A\u0631\u0629" },
     { id: "fountain", name: "\u0646\u0627\u0641\u0648\u0631\u0629", emoji: "\u26F2", cost: 300, note: "+\u0663 \u0643\u0648\u064A\u0646\u0632 \u0645\u0639 \u0643\u0644 \u062D\u0635\u0627\u062F" }
@@ -18314,10 +18314,14 @@ function useLocalState2(key, initial) {
     { id: "pigeontower", name: "برج حمام", emoji: "🕊", cost: 700, level: 24, note: "+٤ مكان في الحظيرة" },
     { id: "bigfountain", name: "نافورة كبيرة", emoji: "⛲", cost: 1100, level: 42, note: "+٦ كوينز مع كل حصاد" }
 ,
-    { id: "sakia", name: "ساقية", emoji: "🛞", cost: 420, level: 13, note: "+\u0662 \u0643\u0648\u064a\u0646\u0632 \u0639\u0644\u0649 \u0643\u0644 \u0645\u062d\u0635\u0648\u0644 \u0628\u062a\u0628\u064a\u0639\u0647\u060c \u0628\u062d\u062f \u0623\u0642\u0635\u0649 \u0661\u0665\u066a \u0645\u0646 \u0633\u0639\u0631\u0647" }
+    { id: "sakia", name: "ساقية", emoji: "🛞", cost: 420, sell: 1, level: 13, note: "+٢ على كل محصول بتبيعه — البونص كله بيتقف عند ١٥٪ من السعر" },
+    { id: "duckpond", name: "بركة بط", emoji: "🦆", cost: 260, level: 6, sell: 1, note: "+١ على كل محصول بتبيعه" },
+    { id: "windmill", name: "طاحونة هوا", emoji: "🌬", cost: 480, level: 11, note: "+٣ كوينز مع كل حصاد" },
+    { id: "watertank", name: "خزان مية", emoji: "🛢", cost: 650, level: 34, note: "المحصول بينمو أسرع ٥٪" },
+    { id: "statue", name: "تمثال", emoji: "🗿", cost: 1500, level: 54, sell: 1, note: "+٢ على كل محصول بتبيعه" }
   ];
   var hasDecor = (s, id2) => (s.decor ?? []).includes(id2);
-  var sellExtra = (s) => (hasDecor(s, "flowerbed") ? 1 : 0) + (hasDecor(s, "sakia") ? 2 : 0);
+  var sellExtra = (s) => (hasDecor(s, "flowerbed") ? 1 : 0) + (hasDecor(s, "sakia") ? 2 : 0) + (hasDecor(s, "duckpond") ? 1 : 0) + (hasDecor(s, "statue") ? 2 : 0);
   var sellBonus = (s, unit) => Math.min(sellExtra(s), Math.floor(Math.max(0, unit) * 0.15));
   var barnCapOf = (s) => (BARN_CAP[s.upgrades.barn] ?? 4) + (hasDecor(s, "fence") ? 2 : 0) + (hasDecor(s, "pigeontower") ? 4 : 0) + (levelOf(s.xp || 0) >= 62 ? 10 : levelOf(s.xp || 0) >= 56 ? 5 : 0);
   var TABS = [
@@ -18649,6 +18653,7 @@ function useLocalState2(key, initial) {
     }
     if (irrOf(s) >= 2) m *= 0.9;
     if (hasDecor(s, "lantern")) m *= 0.95;
+    if (hasDecor(s, "watertank")) m *= 0.95;
     if (levelOf(s.xp || 0) >= 58) m *= 0.95;
     return m;
   }
@@ -20289,7 +20294,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         xp: s.xp + 1,
         harvests: s.harvests + 1,
         seen: { ...(s.seen || {}), [crop.id]: 1 },
-        coins: s.coins + (hasDecor(s, "fountain") ? 3 : 0) + (hasDecor(s, "bigfountain") ? 6 : 0),
+        coins: s.coins + (hasDecor(s, "fountain") ? 3 : 0) + (hasDecor(s, "bigfountain") ? 6 : 0) + (hasDecor(s, "windmill") ? 3 : 0),
         inv: { ...s.inv, [crop.id]: (s.inv[crop.id] ?? 0) + count },
         msg: doubleUp ? `\u062D\u0635\u062F\u062A ${crop.name} \u0645\u0632\u062F\u0648\u062C! \u{1F389}` : `\u062D\u0635\u062F\u062A ${crop.name}\u060C \u0631\u0648\u062D \u0628\u064A\u0639\u0647 \u0641\u064A \u0627\u0644\u0633\u0648\u0642.`
       }, "harvest", 1);
@@ -22073,7 +22078,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
                   d.name
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-                  d.note,
+                  d.note + (d.sell ? " · بونصك الكلي دلوقتي +" + ar2(sellExtra(state)) + "، وبيتقف عند ١٥٪ من سعر المحصول" : ""),
                   owned ? " \xB7 \u0645\u0648\u062C\u0648\u062F\u0629 \u0641\u064A \u0627\u0644\u0645\u0632\u0631\u0639\u0629 \u2705" : ""
                 ] })
               ] }),
