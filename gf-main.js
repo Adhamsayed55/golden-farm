@@ -18778,12 +18778,12 @@ function useLocalState2(key, initial) {
       card.setAttribute("dir", "rtl");
       card.style.cssText = "position:fixed;top:0;left:0;right:0;height:46px;display:flex;align-items:center;gap:8px;box-sizing:border-box;padding:0 10px;z-index:9600;background:linear-gradient(180deg,#2f5c26,#16300f);border-bottom:2px solid #b9e33c;box-shadow:0 6px 14px rgba(0,0,0,.35);color:#fff;text-align:right;font:600 12px/1.3 system-ui,-apple-system,sans-serif";
       var title = document.createElement("div");
-      title.textContent = "\u{1F44B} \u0648\u062D\u0634\u062A\u0646\u064A";
+      title.textContent = "";
       title.style.cssText = "font:800 13px/1.3 system-ui,sans-serif";
       var line = document.createElement("div");
-      var parts = ["\u063A\u0628\u062A " + human(awayMs)];
-      if (info.crops) parts.push(info.crops === 2 ? "\u0645\u062D\u0635\u0648\u0644\u064A\u0646 \u062C\u0627\u0647\u0632\u064A\u0646" : ar2(info.crops) + " " + noun(info.crops, "\u0645\u062D\u0635\u0648\u0644", "\u0645\u062D\u0635\u0648\u0644\u064A\u0646", "\u0645\u062D\u0627\u0635\u064A\u0644") + " \u062C\u0627\u0647\u0632");
-      if (info.animals) parts.push(info.animals === 2 ? "\u062D\u064A\u0648\u0627\u0646\u064A\u0646 \u0645\u0633\u062A\u0646\u064A\u064A\u0646" : ar2(info.animals) + " " + noun(info.animals, "\u062D\u064A\u0648\u0627\u0646", "\u062D\u064A\u0648\u0627\u0646\u064A\u0646", "\u062D\u064A\u0648\u0627\u0646\u0627\u062A") + " \u0645\u0633\u062A\u0646\u064A");
+      var parts = [];
+      if (info.crops) parts.push(info.crops === 2 ? "\u0645\u062D\u0635\u0648\u0644\u064A\u0646 \u062C\u0627\u0647\u0632\u064A\u0646" : ar2(info.crops) + " " + noun(info.crops, "\u0645\u062D\u0635\u0648\u0644", "\u0645\u062D\u0635\u0648\u0644\u064A\u0646", "\u0645\u062D\u0627\u0635\u064A\u0644") + (info.crops >= 3 && info.crops <= 10 ? " \u062C\u0627\u0647\u0632\u0629" : " \u062C\u0627\u0647\u0632"));
+      if (info.animals) parts.push(info.animals === 2 ? "\u062D\u064A\u0648\u0627\u0646\u064A\u0646 \u0645\u0633\u062A\u0646\u064A\u064A\u0646" : ar2(info.animals) + " " + noun(info.animals, "\u062D\u064A\u0648\u0627\u0646", "\u062D\u064A\u0648\u0627\u0646\u064A\u0646", "\u062D\u064A\u0648\u0627\u0646\u0627\u062A") + (info.animals >= 3 && info.animals <= 10 ? " \u0645\u0633\u062A\u0646\u064A\u0629" : " \u0645\u0633\u062A\u0646\u064A"));
       line.textContent = parts.join(" \u00B7 ");
       line.style.cssText = "opacity:.9;font-size:11.5px";
       var row = document.createElement("div");
@@ -19852,7 +19852,7 @@ function useLocalState2(key, initial) {
           document.head.appendChild(st3);
           const card = document.createElement("div");
           card.id = "gf-back";
-          card.innerHTML = "<b>\u0648\u062D\u0634\u062A\u0646\u0627 \u{1F9FA}</b><span>" + (() => {const awayMs = (typeof GF_AWAY0 === "number" && GF_AWAY0 > 0) ? GF_AWAY0 : 0; const human = function (ms) { var m = Math.round(ms / 6e4); if (m < 60) return ar2(m) + " \u062F\u0642\u064A\u0642\u0629"; var h = Math.round(m / 60); if (h < 24) return ar2(h) + " \u0633\u0627\u0639\u0629"; return ar2(Math.round(h / 24)) + " \u064A\u0648\u0645"; }; return awayMs >= 6e4 ? "\u063A\u0628\u062A " + human(awayMs) + " \u00B7 " : ""; })() + "\u0645\u062D\u0627\u0635\u064A\u0644 \u062C\u0627\u0647\u0632\u0629: " + ar2(crops) + " \u00B7 \u0645\u0646\u062A\u062C\u0627\u062A \u062A\u0644\u0645\u0651\u0647\u0627 \u0627\u0644\u0622\u0646: " + ar2(piles) + "</span><button type=\"button\">\u0627\u0633\u062A\u0644\u0645 \u0627\u0644\u0643\u0644</button><button type=\"button\" class=\"gf-x\">\u2715</button>";
+          card.innerHTML = "<b>\u0648\u062D\u0634\u062A\u0646\u0627 \u{1F9FA}</b><span>" + (() => {const awayMs = (typeof GF_AWAY0 === "number" && GF_AWAY0 > 0) ? GF_AWAY0 : 0; const m = Math.round(awayMs / 6e4); const h = Math.round(m / 60); const d = Math.round(h / 24); const word = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : (n >= 3 && n <= 10) ? few : many; return m >= 1 ? "\u063A\u0628\u062A " + (m < 60 ? ar2(m) + " " + word(m, "\u062F\u0642\u064A\u0642\u0629", "\u062F\u0642\u064A\u0642\u062A\u064A\u0646", "\u062F\u0642\u0627\u064A\u0642", "\u062F\u0642\u064A\u0642\u0629") : h < 24 ? ar2(h) + " " + word(h, "\u0633\u0627\u0639\u0629", "\u0633\u0627\u0639\u062A\u064A\u0646", "\u0633\u0627\u0639\u0627\u062A", "\u0633\u0627\u0639\u0629") : ar2(d) + " " + word(d, "\u064A\u0648\u0645", "\u064A\u0648\u0645\u064A\u0646", "\u0623\u064A\u0627\u0645", "\u064A\u0648\u0645")) + " \u00B7 " : ""; })() + "\u0645\u062D\u0627\u0635\u064A\u0644 \u062C\u0627\u0647\u0632\u0629: " + ar2(crops) + " \u00B7 \u0645\u0646\u062A\u062C\u0627\u062A \u062A\u0644\u0645\u0651\u0647\u0627 \u0627\u0644\u0622\u0646: " + ar2(piles) + "</span><button type=\"button\">\u0627\u0633\u062A\u0644\u0645 \u0627\u0644\u0643\u0644</button><button type=\"button\" class=\"gf-x\">\u2715</button>";
           document.body.appendChild(card);
           try {
             const sp = card.querySelector("span");
