@@ -17510,7 +17510,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
           card.style.left = Math.round(r.left + 10) + "px";
           card.style.top = Math.round(top) + "px";
           const ea = (v) => String(v).replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[+d]);
-          card.textContent = wait > 0 ? `\u0637\u0644\u0628 \u062C\u062F\u064A\u062F \u0628\u0639\u062F ${ea(wait)}\u062B` : `\u{1F4E6} \u0637\u0644\u0628: ${ea(o.n)} ${it ? it.nm : ""} ${it ? it.ic : ""} \u2190 ${ea(o.pay)} \u{1FA99}`;
+          card.textContent = (wait > 0 ? `\u0637\u0644\u0628 \u062C\u062F\u064A\u062F \u0628\u0639\u062F ${ea(wait)}\u062B` : `\u{1F4E6} \u0637\u0644\u0628: ${ea(o.n)} ${it ? it.nm : ""} ${it ? it.ic : ""} \u2190 ${ea(o.pay)} \u{1FA99}`) + (function () { try { const o2 = readOrder2(); const lv2 = levelOf((JSON.parse(localStorage.getItem("golden-farm.v1") || "null") || {}).xp || 0); if (!o2 || !o2.kind || lv2 < 28) return ""; const it2 = ORDER_ITEMS.find((x) => x.kind === o2.kind); const w2 = Math.ceil(((o2.at || 0) - Date.now()) / 1e3); return " \u00B7 " + (w2 > 0 ? `\u0637\u0644\u0628 \u062A\u0627\u0646\u064A \u0628\u0639\u062F ${ea(w2)}\u062B` : `\u{1F4E6} \u0637\u0644\u0628 \u062A\u0627\u0646\u064A: ${ea(o2.n)} ${it2 ? it2.nm : ""} ${it2 ? it2.ic : ""} \u2190 ${ea(o2.pay)} \u{1FA99}`); } catch (e) { return ""; } })();
         } catch (e) {}
       };
       setInterval(upd, 700);
@@ -18692,6 +18692,7 @@ function useLocalState2(key, initial) {
     return (s.animals || []).some((a) => { const d = animalOf(a.type); return !!d && d.product === kind; });
   }
   var ORDER_KEY = "gf_order_v1";
+  var ORDER_KEY2 = "gf_order_v1b";
   var ORDER_GAP = 120 * 1e3;
   var ORDER_ITEMS = [
     { kind: "egg", n: 4, nm: "\u0628\u064A\u0636", ic: "\u{1F95A}" },
@@ -18703,6 +18704,12 @@ function useLocalState2(key, initial) {
   }
   function writeOrder(o) {
     try { localStorage.setItem(ORDER_KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  function readOrder2() {
+    try { return JSON.parse(localStorage.getItem(ORDER_KEY2) || "null"); } catch (e) { return null; }
+  }
+  function writeOrder2(o) {
+    try { localStorage.setItem(ORDER_KEY2, JSON.stringify(o)); } catch (e) {}
   }
   function rollOrder(s, now) {
     const _okOrders = ORDER_ITEMS.filter((x) => (s.inv[x.kind] ?? 0) >= x.n || (s.animals || []).some((a) => { const _d = animalOf(a.type); return !!_d && _d.product === x.kind; }));
@@ -19826,6 +19833,31 @@ function useLocalState2(key, initial) {
       }, 1e3);
       return () => clearInterval(t);
     }, [setState]);
+    (0, import_react2.useEffect)(() => {
+      const t = setInterval(() => {
+        try {
+          const cur = stateRef.current;
+          if (!readyRef.current || !cur) return;
+          if (levelOf(cur.xp || 0) < 28) { try { localStorage.removeItem(ORDER_KEY2); } catch (e) {} return; }
+          const now = Date.now();
+          let o = readOrder2();
+          if (!o || !o.kind) { const _n1 = rollOrder(cur, now); if (_n1) { _n1.at = now + ORDER_GAP; writeOrder2(_n1); } return; }
+          if (!orderCanSupply(cur, o.kind, o.n)) { const _n5 = rollOrder(cur, now); if (_n5) { _n5.at = now + ORDER_GAP; writeOrder2(_n5); } else writeOrder2(null); return; }
+          if (now < (o.at || 0)) return;
+          const have = cur.inv[o.kind] ?? 0;
+          const _oCust = cur.customer && cur.customer.kind === "crop" && (cur.customer.expiresAt ?? 0) > now ? cur.customer.want : null;
+          const _oKeep = _oCust && _oCust === o.kind ? Math.min(cur.customer.qty ?? 0, have) : 0;
+          if (have - _oKeep < o.n) return;
+          const paid = o.pay + (hasDecor(cur, "flowerbed") ? 1 : 0);
+          const next = { ...cur, coins: cur.coins + paid, inv: { ...cur.inv, [o.kind]: have - o.n } };
+          const o2 = rollOrder(next, now);
+          if (o2) { o2.at = now + ORDER_GAP; writeOrder2(o2); } else writeOrder2(null);
+          const it = ORDER_ITEMS.find((x) => x.kind === o.kind);
+          commitRef.current({ ...next, msg: `\u0627\u062A\u0633\u0644\u0645 \u0637\u0644\u0628 ${ar2(o.n)} ${it ? it.nm : ""} \u0648\u062E\u062F\u062A ${ar2(paid)} \u0643\u0648\u064A\u0646\u0632 \u{1F4E6}` });
+        } catch (e) {}
+      }, 1e3);
+      return () => clearInterval(t);
+    }, []);
     (0, import_react2.useEffect)(() => {
       const t = setInterval(() => {
         try {
