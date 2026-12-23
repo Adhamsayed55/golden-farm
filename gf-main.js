@@ -18398,7 +18398,19 @@ function useLocalState2(key, initial) {
     { id: "harvest1000", name: "\u0623\u0644\u0641 \u062D\u0635\u0627\u062F", desc: "\u0627\u062D\u0635\u062F \u0661\u0660\u0660\u0660 \u0645\u062D\u0635\u0648\u0644", reward: 800, test: (s) => (s.harvests || 0) >= 1000 },
     { id: "herd5", name: "\u062E\u0645\u0633 \u062D\u064A\u0648\u0627\u0646\u0627\u062A", desc: "\u0627\u0645\u062A\u0644\u0643 \u0665 \u062D\u064A\u0648\u0627\u0646\u0627\u062A", reward: 200, test: (s) => (s.animals || []).length >= 5 },
     { id: "herd10", name: "\u0639\u0634\u0631 \u062D\u064A\u0648\u0627\u0646\u0627\u062A", desc: "\u0627\u0645\u062A\u0644\u0643 \u0661\u0660 \u062D\u064A\u0648\u0627\u0646\u0627\u062A", reward: 400, test: (s) => (s.animals || []).length >= 10 },
-    { id: "herd15", name: "\u0645\u0632\u0631\u0639\u0629 \u0643\u0628\u064A\u0631\u0629", desc: "\u0627\u0645\u062A\u0644\u0643 \u0661\u0665 \u062D\u064A\u0648\u0627\u0646\u0627\u062A", reward: 700, test: (s) => (s.animals || []).length >= 15 }
+    { id: "herd15", name: "\u0645\u0632\u0631\u0639\u0629 \u0643\u0628\u064A\u0631\u0629", desc: "\u0627\u0645\u062A\u0644\u0643 \u0661\u0665 \u062D\u064A\u0648\u0627\u0646\u0627\u062A", reward: 700, test: (s) => (s.animals || []).length >= 15 },
+    { id: "save600", name: "\u0645\u062F\u062E\u0631", desc: "\u0627\u062C\u0645\u0639 \u0666\u0660\u0660 \u0643\u0648\u064A\u0646\u0632", reward: 50, test: (s) => (s.coins || 0) >= 600 },
+    { id: "coins1500", name: "\u0623\u0644\u0641 \u0648\u0646\u0635 \u0643\u0648\u064A\u0646\u0632", desc: "\u0627\u062C\u0645\u0639 \u0661\u0665\u0660\u0660 \u0643\u0648\u064A\u0646\u0632", reward: 100, test: (s) => (s.coins || 0) >= 1500 },
+    { id: "kinds5", name: "\u062E\u0645\u0633\u0629 \u0623\u0646\u0648\u0627\u0639", desc: "\u0627\u0645\u062A\u0644\u0643 \u0665 \u0623\u0646\u0648\u0627\u0639 \u062D\u064A\u0648\u0627\u0646\u0627\u062A", reward: 150, test: (s) => new Set((s.animals || []).map((a) => a.type)).size >= 5 },
+    { id: "harvest40", name: "\u0623\u0631\u0628\u0639\u064A\u0646 \u062D\u0635\u0627\u062F\u0629", desc: "\u0627\u062D\u0635\u062F \u0664\u0660 \u0645\u062D\u0635\u0648\u0644", reward: 100, test: (s) => (s.harvests || 0) >= 40 },
+    { id: "harvest150", name: "\u0645\u064A\u0629 \u0648\u062E\u0645\u0633\u064A\u0646", desc: "\u0627\u062D\u0635\u062F \u0661\u0665\u0660 \u0645\u062D\u0635\u0648\u0644", reward: 200, test: (s) => (s.harvests || 0) >= 150 },
+    { id: "harvest250", name: "\u0645\u064A\u062A\u064A\u0646 \u0648\u062E\u0645\u0633\u064A\u0646", desc: "\u0627\u062D\u0635\u062F \u0662\u0665\u0660 \u0645\u062D\u0635\u0648\u0644", reward: 300, test: (s) => (s.harvests || 0) >= 250 },
+    { id: "harvest400", name: "\u0623\u0631\u0628\u0639\u0645\u064A\u0629 \u062D\u0635\u0627\u062F", desc: "\u0627\u062D\u0635\u062F \u0664\u0660\u0660 \u0645\u062D\u0635\u0648\u0644", reward: 450, test: (s) => (s.harvests || 0) >= 400 },
+    { id: "quest20", name: "\u0639\u0634\u0631\u064A\u0646 \u0645\u0647\u0645\u0629", desc: "\u0643\u0645\u0651\u0644 \u0662\u0660 \u0645\u0647\u0645\u0629", reward: 300, test: (s) => (s.questIndex ?? 0) >= 20 },
+    { id: "herd8", name: "\u062A\u0645\u0627\u0646\u064A \u062D\u064A\u0648\u0627\u0646\u0627\u062A", desc: "\u0627\u0645\u062A\u0644\u0643 \u0668 \u062D\u064A\u0648\u0627\u0646\u0627\u062A", reward: 350, test: (s) => (s.animals || []).length >= 8 },
+    { id: "harvest750", name: "\u0667\u0665\u0660 \u062D\u0635\u0627\u062F", desc: "\u0627\u062D\u0635\u062F \u0667\u0665\u0660 \u0645\u062D\u0635\u0648\u0644", reward: 600, test: (s) => (s.harvests || 0) >= 750 },
+    { id: "herd12", name: "\u0627\u062A\u0646\u0627\u0634\u0631 \u062D\u064A\u0648\u0627\u0646", desc: "\u0627\u0645\u062A\u0644\u0643 \u0661\u0662 \u062D\u064A\u0648\u0627\u0646", reward: 500, test: (s) => (s.animals || []).length >= 12 },
+    { id: "harvest2000", name: "\u0623\u0644\u0641\u064A \u062D\u0635\u0627\u062F", desc: "\u0627\u062D\u0635\u062F \u0662\u0660\u0660\u0660 \u0645\u062D\u0635\u0648\u0644", reward: 1200, test: (s) => (s.harvests || 0) >= 2000 }
   ];
   var basePrices = {};
   CROPS.forEach((c) => {
