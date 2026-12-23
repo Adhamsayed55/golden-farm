@@ -18310,9 +18310,12 @@ function useLocalState2(key, initial) {
     { id: "lantern", name: "\u0641\u0627\u0646\u0648\u0633", emoji: "\u{1F3EE}", cost: 200, note: "\u0627\u0644\u0645\u062D\u0635\u0648\u0644 \u0628\u064A\u0646\u0645\u0648 \u0623\u0633\u0631\u0639 \u0665\u066A" },
     { id: "fence", name: "\u0633\u0648\u0631", emoji: "\u{1F6A7}", cost: 180, note: "+\u0662 \u0645\u0643\u0627\u0646 \u0641\u064A \u0627\u0644\u062D\u0638\u064A\u0631\u0629" },
     { id: "fountain", name: "\u0646\u0627\u0641\u0648\u0631\u0629", emoji: "\u26F2", cost: 300, note: "+\u0663 \u0643\u0648\u064A\u0646\u0632 \u0645\u0639 \u0643\u0644 \u062D\u0635\u0627\u062F" }
+,
+    { id: "pigeontower", name: "برج حمام", emoji: "🕊", cost: 700, level: 24, note: "+٤ مكان في الحظيرة" },
+    { id: "bigfountain", name: "نافورة كبيرة", emoji: "⛲", cost: 1100, level: 42, note: "+٦ كوينز مع كل حصاد" }
   ];
   var hasDecor = (s, id2) => (s.decor ?? []).includes(id2);
-  var barnCapOf = (s) => (BARN_CAP[s.upgrades.barn] ?? 4) + (hasDecor(s, "fence") ? 2 : 0) + (levelOf(s.xp || 0) >= 62 ? 10 : levelOf(s.xp || 0) >= 56 ? 5 : 0);
+  var barnCapOf = (s) => (BARN_CAP[s.upgrades.barn] ?? 4) + (hasDecor(s, "fence") ? 2 : 0) + (hasDecor(s, "pigeontower") ? 4 : 0) + (levelOf(s.xp || 0) >= 62 ? 10 : levelOf(s.xp || 0) >= 56 ? 5 : 0);
   var TABS = [
     { id: "home", name: "\u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629", emoji: "\u{1F3E1}" },
     { id: "barn", name: "\u0627\u0644\u062D\u0638\u064A\u0631\u0629", emoji: "\u{1F414}" },
@@ -20282,7 +20285,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         xp: s.xp + 1,
         harvests: s.harvests + 1,
         seen: { ...(s.seen || {}), [crop.id]: 1 },
-        coins: s.coins + (hasDecor(s, "fountain") ? 3 : 0),
+        coins: s.coins + (hasDecor(s, "fountain") ? 3 : 0) + (hasDecor(s, "bigfountain") ? 6 : 0),
         inv: { ...s.inv, [crop.id]: (s.inv[crop.id] ?? 0) + count },
         msg: doubleUp ? `\u062D\u0635\u062F\u062A ${crop.name} \u0645\u0632\u062F\u0648\u062C! \u{1F389}` : `\u062D\u0635\u062F\u062A ${crop.name}\u060C \u0631\u0648\u062D \u0628\u064A\u0639\u0647 \u0641\u064A \u0627\u0644\u0633\u0648\u0642.`
       }, "harvest", 1);
@@ -21011,7 +21014,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
     const buyDecor = (id2) => {
       const cur = stateRef.current;
       const def = DECOR.find((d) => d.id === id2);
-      if (!def || hasDecor(cur, id2) || cur.coins < def.cost) return;
+      if (!def || hasDecor(cur, id2) || cur.coins < def.cost || (def.level && levelOf(cur.xp || 0) < def.level)) return;
       commit({
         ...cur,
         coins: cur.coins - def.cost,
@@ -21802,7 +21805,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
                   /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "farm-struct-tag", children: "\u0627\u0644\u0641\u0631\u062D \u{1F38A}" })
                 ] })
               ] }) : null,
-              hasDecor(state, "fountain") ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "farm-decor", style: { insetInlineStart: 300, top: 300 + tier * 96 }, title: "\u0646\u0627\u0641\u0648\u0631\u0629: +\u0663 \u0643\u0648\u064A\u0646\u0632 \u0645\u0639 \u0643\u0644 \u062D\u0635\u0627\u062F", children: "\u26F2" }) : null,
+              hasDecor(state, "fountain") ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "farm-decor", style: { insetInlineStart: 300, top: 300 + tier * 96 }, title: "\u0646\u0627\u0641\u0648\u0631\u0629: +\u0663 \u0643\u0648\u064A\u0646\u0632 \u0645\u0639 \u0643\u0644 \u062D\u0635\u0627\u062F", children: "\u26F2" }) : null, hasDecor(state, "pigeontower") ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "farm-decor", style: { insetInlineStart: 380, top: 210 + tier * 96 }, title: "\u0628\u0631\u062c \u062d\u0645\u0627\u0645: +\u0664 \u0645\u0643\u0627\u0646 \u0641\u064a \u0627\u0644\u062d\u0638\u064a\u0631\u0629", children: "\\u{1F54A}" }) : null, hasDecor(state, "bigfountain") ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "farm-decor", style: { insetInlineStart: 150, top: 300 + tier * 96 }, title: "\u0646\u0627\u0641\u0648\u0631\u0629 \u0643\u0628\u064a\u0631\u0629: +\u0666 \u0643\u0648\u064a\u0646\u0632 \u0645\u0639 \u0643\u0644 \u062d\u0635\u0627\u062f", children: "\\u26F2" }) : null,
               hasDecor(state, "lantern") ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "farm-decor", style: { insetInlineStart: 24, top: 210 }, title: "\u0641\u0627\u0646\u0648\u0633: \u0646\u0645\u0648 \u0623\u0633\u0631\u0639 \u0665\u066A", children: "\u{1F3EE}" }) : null,
               hasDecor(state, "fence") ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "farm-decor", style: { insetInlineStart: 330, top: 440 + tier * 96 }, title: "\u0633\u0648\u0631: +\u0662 \u0645\u0643\u0627\u0646 \u0641\u064A \u0627\u0644\u062D\u0638\u064A\u0631\u0629", children: "\u{1F6A7}" }) : null,
               hasDecor(state, "flowerbed") ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "farm-decor", style: { insetInlineStart: 250, top: 400 + tier * 96 }, title: "\u062D\u0648\u0636 \u0648\u0631\u062F: +\u0661 \u0643\u0648\u064A\u0646\u0632 \u0645\u0639 \u0643\u0644 \u0628\u064A\u0639\u0629", children: "\u{1F33B}" }) : null,
@@ -22053,7 +22056,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileButton, { variant: "secondary", compact: true, disabled: state.hive || level < 4 || state.coins < HIVE_COST, onClick: buyHive, children: state.hive ? "\u0627\u062A\u0639\u0645\u0644 \u2705" : `\u062C\u064A\u0628\u0647 \u0628\u0640 ${ar2(HIVE_COST)}` })
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Group, { label: "\u0632\u064A\u0646\u0629 \u0627\u0644\u0645\u0632\u0631\u0639\u0629", heading: "\u{1F380} \u0632\u064A\u0651\u0646 \u0645\u0632\u0631\u0639\u062A\u0643 \u0648\u0643\u0644 \u0632\u064A\u0646\u0629 \u0644\u064A\u0647\u0627 \u0641\u0627\u064A\u062F\u0629", children: DECOR.map((d) => {
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Group, { label: "\u0632\u064A\u0646\u0629 \u0627\u0644\u0645\u0632\u0631\u0639\u0629", heading: "\u{1F380} \u0632\u064A\u0651\u0646 \u0645\u0632\u0631\u0639\u062A\u0643 \u0648\u0643\u0644 \u0632\u064A\u0646\u0629 \u0644\u064A\u0647\u0627 \u0641\u0627\u064A\u062F\u0629", children: DECOR.filter((d) => !d.level || levelOf(state.xp || 0) >= d.level).map((d) => {
             const owned = hasDecor(state, d.id);
             return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-upgrade", children: [
               /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-upgrade-text", children: [
