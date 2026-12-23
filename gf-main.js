@@ -18318,7 +18318,7 @@ function useLocalState2(key, initial) {
   ];
   var hasDecor = (s, id2) => (s.decor ?? []).includes(id2);
   var sellExtra = (s) => (hasDecor(s, "flowerbed") ? 1 : 0) + (hasDecor(s, "sakia") ? 2 : 0);
-  var sellBonus = (s, unit) => Math.min(sellExtra(s), Math.round(Math.max(0, unit) * 0.15));
+  var sellBonus = (s, unit) => Math.min(sellExtra(s), Math.floor(Math.max(0, unit) * 0.15));
   var barnCapOf = (s) => (BARN_CAP[s.upgrades.barn] ?? 4) + (hasDecor(s, "fence") ? 2 : 0) + (hasDecor(s, "pigeontower") ? 4 : 0) + (levelOf(s.xp || 0) >= 62 ? 10 : levelOf(s.xp || 0) >= 56 ? 5 : 0);
   var TABS = [
     { id: "home", name: "\u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629", emoji: "\u{1F3E1}" },
