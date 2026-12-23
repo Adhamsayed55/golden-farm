@@ -22559,3 +22559,89 @@ try {
     (document.head || document.documentElement).appendChild(s);
   })();
 } catch (e) {}
+
+/* ===== gf caravan: something that happens while you are away ===== */
+(function () {
+  try {
+    var CKEY = "gf_caravan_v1";
+    var SKEY = "golden-farm.v1";
+    var D = "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669";
+    var ar = function (n) { return String(n).replace(/[0-9]/g, function (d) { return D[+d]; }); };
+    var now = Date.now();
+    var away = 0;
+    try {
+      var mine = Number(localStorage.getItem("gf_car_last_seen_v1") || 0);
+      var ls = mine > 0 ? mine : Number(localStorage.getItem("gf_last_seen_v1") || 0);
+      away = ls > 0 ? Math.max(0, now - ls) : 0;
+      localStorage.setItem("gf_car_last_seen_v1", String(now));
+    } catch (e) {}
+    var rec = null;
+    try { rec = JSON.parse(localStorage.getItem(CKEY) || "null"); } catch (e) {}
+    var save = null;
+    try { save = JSON.parse(localStorage.getItem(SKEY) || "null"); } catch (e) {}
+    if (!save) return;
+    var lv = 1;
+    try { lv = (function (xp) { var XP_BASE = 208; if ((xp | 0) < XP_BASE) return Math.floor((xp | 0) / 4) + 1; var lv2 = 53, need = 6, rem = (xp | 0) - XP_BASE; while (rem >= need) { rem -= need; lv2++; need = Math.min(need + 1, 24); } return lv2; })(save.xp || 0); } catch (e) {}
+    var CROPS = [["wheat", 1], ["potato", 1], ["tomato", 1], ["corn", 2], ["onion", 2], ["beans", 2], ["cotton", 3], ["strawberry", 3], ["peas", 3], ["orange", 3], ["watermelon", 4], ["sugarcane", 4], ["grapes", 4], ["mango", 4], ["molokhia", 4], ["pepper", 5], ["okra", 9], ["cabbage", 20], ["radish", 30], ["artichoke", 40], ["mulberry", 47], ["pomegranate", 55], ["dates", 60], ["olive", 65]];
+    var NAME = { wheat: "\u0642\u0645\u062d", potato: "\u0628\u0637\u0627\u0637\u0633", tomato: "\u0637\u0645\u0627\u0637\u0645", corn: "\u0630\u0631\u0629", onion: "\u0628\u0635\u0644", beans: "\u0641\u0627\u0635\u0648\u0644\u064a\u0627", cotton: "\u0642\u0637\u0646", strawberry: "\u0641\u0631\u0627\u0648\u0644\u0629", peas: "\u0628\u0627\u0632\u0644\u0627\u0621", orange: "\u0628\u0631\u062a\u0642\u0627\u0644", watermelon: "\u0628\u0637\u064a\u062e", sugarcane: "\u0642\u0635\u0628 \u0633\u0643\u0631", grapes: "\u0639\u0646\u0628", mango: "\u0645\u0627\u0646\u062c\u0648", molokhia: "\u0645\u0644\u0648\u062e\u064a\u0629", pepper: "\u0641\u0644\u0641\u0644", okra: "\u0628\u0627\u0645\u064a\u0629", cabbage: "\u0643\u0631\u0646\u0628", radish: "\u0641\u062c\u0644", artichoke: "\u062e\u0631\u0634\u0648\u0641", mulberry: "\u062a\u0648\u062a", pomegranate: "\u0631\u0645\u0627\u0646", dates: "\u0628\u0644\u062d", olive: "\u0632\u064a\u062a\u0648\u0646" };
+    if (away >= 90 * 60 * 1000 && (!rec || (now - rec.at) > 6 * 3600 * 1000)) {
+      var pool = CROPS.filter(function (c) { return c[1] <= lv && save.prices && save.prices[c[0]] > 0; });
+      if (pool.length) {
+        var have = pool.filter(function (c) { return (save.inv && (save.inv[c[0]] || 0)) >= 8; });
+        var src = have.length ? have : pool;
+        var pick = src[Math.floor(Math.random() * src.length)];
+        var n = 8 + Math.floor(Math.random() * 8);
+        var at = now - Math.floor(away * (0.35 + Math.random() * 0.3));
+        rec = { at: at, until: at + 3 * 3600 * 1000, id: pick[0], n: n, mult: 2.2, taken: false, dismissed: false };
+        try { localStorage.setItem(CKEY, JSON.stringify(rec)); } catch (e) {}
+      }
+    }
+    if (!rec || rec.dismissed || rec.taken) return;
+    var live = rec.until > now;
+    if (!live && rec.seen) return;
+    var base = (save.prices && save.prices[rec.id]) || 0;
+    var pay = Math.max(1, Math.round(base * rec.mult * rec.n));
+    var hh = new Date(rec.at);
+    var clock = ar(hh.getHours()) + ":" + (hh.getMinutes() < 10 ? "0" : "") + ar(hh.getMinutes());
+    var leftMs = Math.max(0, rec.until - now);
+    var m = Math.floor(leftMs / 60000);
+    var leftTxt = m >= 60 ? ("\u0628\u0627\u0642\u064a " + ar(Math.floor(m / 60)) + "\u0633 " + ar(m % 60) + "\u062f") : ("\u0628\u0627\u0642\u064a " + ar(m) + "\u062f");
+    var css = document.createElement("style");
+    css.textContent = "#gf-car{position:fixed;left:8px;right:8px;top:70px;z-index:2147482000;background:#fffdf3;border:2px solid #b8860b;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.28);padding:10px 12px;font:600 13px/1.5 system-ui,-apple-system,sans-serif;color:#3b2f0b;direction:rtl;text-align:right}#gf-car b{display:block;font-size:14px;margin-bottom:2px}#gf-car .gf-car-row{display:flex;gap:8px;margin-top:8px}#gf-car button{flex:1;border:0;border-radius:10px;padding:9px 6px;font:800 13px system-ui,-apple-system,sans-serif;cursor:pointer}#gf-car .gf-car-ok{background:#2e7d32;color:#fff}#gf-car .gf-car-ok:disabled{background:#c9c4ae;color:#6b6552}#gf-car .gf-car-no{background:#efe9d2;color:#5b5330}";
+    document.head.appendChild(css);
+    var box = document.createElement("div");
+    box.id = "gf-car";
+    var title = "<b>\u{1F42A} \u0642\u0627\u0641\u0644\u0629 \u0627\u0644\u0644\u064a\u0644</b>";
+    var have2 = (save.inv && (save.inv[rec.id] || 0)) || 0;
+    if (live) {
+      box.innerHTML = title +
+        "<span>\u0648\u0635\u0644\u062a \u0627\u0644\u0633\u0627\u0639\u0629 " + clock + " \u0648\u0645\u0633\u062a\u0646\u064a\u0627\u0643. \u0628\u062a\u0634\u062a\u0631\u064a \u0645\u0646\u0643 " + ar(rec.n) + " " + (NAME[rec.id] || rec.id) + " \u0628\u0640 " + ar(pay) + " \u0643\u0648\u064a\u0646\u0632. " + leftTxt + "</span>" +
+        "<div class=\"gf-car-row\"><button class=\"gf-car-ok\">" + (have2 >= rec.n ? "\u0628\u064a\u0639 \u0648\u062e\u062f " + ar(pay) : "\u0645\u062d\u062a\u0627\u062c " + ar(rec.n) + " \u0648\u0645\u0639\u0627\u0643 " + ar(have2)) + "</button><button class=\"gf-car-no\">\u0633\u064a\u0628\u0647\u0627 \u062a\u0645\u0634\u064a</button></div>";
+    } else {
+      box.innerHTML = title +
+        "<span>\u062c\u0627\u062a \u0627\u0644\u0633\u0627\u0639\u0629 " + clock + " \u0648\u0639\u062f\u0651\u062a \u0642\u0628\u0644 \u0645\u0627 \u062a\u0641\u062a\u062d. \u0643\u0627\u0646\u062a \u0647\u062a\u0623\u062e\u062f " + ar(rec.n) + " " + (NAME[rec.id] || rec.id) + " \u0628\u0640 " + ar(pay) + " \u0643\u0648\u064a\u0646\u0632. \u0627\u0644\u062c\u0627\u064a\u0629 \u0628\u0639\u062f \u064a\u0648\u0645.</span>" +
+        "<div class=\"gf-car-row\"><button class=\"gf-car-no\">\u062a\u0645\u0627\u0645</button></div>";
+    }
+    document.body.appendChild(box);
+    var ok = box.querySelector(".gf-car-ok");
+    var no = box.querySelector(".gf-car-no");
+    function dismiss() { rec.dismissed = true; rec.seen = true; try { localStorage.setItem(CKEY, JSON.stringify(rec)); } catch (e) {} box.remove(); }
+    if (no) no.addEventListener("click", dismiss);
+    if (ok) ok.addEventListener("click", function () {
+      try {
+        var s2 = JSON.parse(localStorage.getItem(SKEY) || "null");
+        if (!s2 || (s2.inv[rec.id] || 0) < rec.n) return;
+        var b2 = (s2.prices && s2.prices[rec.id]) || 0;
+        var p2 = Math.max(1, Math.round(b2 * rec.mult * rec.n));
+        s2.inv[rec.id] = (s2.inv[rec.id] || 0) - rec.n;
+        s2.coins = (s2.coins || 0) + p2;
+        s2.msg = "\u{1F42A} \u0627\u0644\u0642\u0627\u0641\u0644\u0629 \u0627\u062e\u062f\u062a " + ar(rec.n) + " " + (NAME[rec.id] || rec.id) + " \u0628\u0640 " + ar(p2) + " \u0643\u0648\u064a\u0646\u0632";
+        if (typeof window.__gfCommit === "function") window.__gfCommit(s2);
+        else localStorage.setItem(SKEY, JSON.stringify(s2));
+        rec.taken = true; rec.dismissed = true;
+        try { localStorage.setItem(CKEY, JSON.stringify(rec)); } catch (e) {}
+        box.remove();
+      } catch (e) {}
+    });
+  } catch (e) {}
+})();
