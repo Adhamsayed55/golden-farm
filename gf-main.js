@@ -18656,6 +18656,7 @@ function useLocalState2(key, initial) {
     if (s.boostUntil > now) mult *= 1.3;
     if (id2 === featuredCropOf(s).id) mult *= SEASON_PRICE_MULT;
     if (id2 === nightMarketId(now)) mult *= 1.25;
+    if (levelOf(s.xp || 0) >= 48 && new Date(now).getHours() >= 20) mult *= 1.1;
     return Math.max(1, Math.round(base * mult));
   };
   var TRADER_NAMES = ["\u0639\u0645 \u0635\u0627\u0628\u0631 \u0627\u0644\u062A\u0627\u062C\u0631", "\u0627\u0644\u0645\u0639\u0644\u0645 \u0634\u0644\u0628\u064A", "\u0639\u0645 \u0639\u0648\u0636", "\u0627\u0644\u062D\u0627\u062C \u0631\u062C\u0628", "\u0633\u062A \u0623\u0645\u064A\u0646\u0629"];
