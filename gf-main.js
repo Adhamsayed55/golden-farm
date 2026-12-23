@@ -17446,13 +17446,13 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
   }
   try { setTimeout(faButton, 1500); } catch (e) {}
   var GF_PILE_CAP = 3;
-  var GF_EVERY = { chicken: 90, duck: 100, turkey: 130, ostrich: 180, goat: 120, sheep: 240, cow: 150, buffalo: 110, rabbit: 170, peacock: 300 };
+  var GF_EVERY = { chicken: 90, duck: 100, turkey: 130, ostrich: 180, goat: 120, sheep: 240, cow: 150, buffalo: 110, rabbit: 170, peacock: 300, guineafowl: 80, angora: 100, merino: 120, holstein: 110 };
   var UNLOCKS = [
     { id: "eggplant", level: 3, kind: "crop", name: "\u0628\u0627\u0630\u0646\u062C\u0627\u0646", emoji: "\u{1F346}" },
     { id: "rabbit", level: 5, kind: "animal", name: "\u0623\u0631\u0646\u0628", emoji: "\u{1F407}" },
     { id: "land3", level: 52, kind: "land", name: "\u0623\u0631\u0636 \u0627\u0644\u0646\u062E\u064A\u0644", emoji: "\u{1F334}" }
   ];
-  var GF_ICON = { chicken: "\u{1F95A}", duck: "\u{1F95A}", turkey: "\u{1F95A}", ostrich: "\u{1F95A}", cow: "\u{1F95B}", buffalo: "\u{1F95B}", goat: "\u{1F95B}", sheep: "\u{1F411}", rabbit: "\u{1F407}", peacock: "\u{1F99A}" };
+  var GF_ICON = { chicken: "\u{1F95A}", duck: "\u{1F95A}", turkey: "\u{1F95A}", ostrich: "\u{1F95A}", cow: "\u{1F95B}", buffalo: "\u{1F95B}", goat: "\u{1F95B}", sheep: "\u{1F411}", rabbit: "\u{1F407}", peacock: "\u{1F99A}", guineafowl: "\u{1F426}", angora: "\u{1F407}", merino: "\u{1F411}", holstein: "\u{1F95B}" };
   function gfBubbleInit() {
     if (typeof document === "undefined" || !document.body || document.getElementById("gf-bub")) return;
     const st = document.createElement("style");
@@ -18217,14 +18217,22 @@ function useLocalState2(key, initial) {
     { id: "cheese", name: "\u062C\u0628\u0646\u0629 \u0628\u0644\u062F\u064A", price: 120, emoji: "\u{1F9C0}" },
     { id: "cake", name: "كيك عسل", price: 320, emoji: "\u{1F370}" },
     { id: "butter", name: "زبدة بلدي", price: 70, emoji: "\u{1F9C8}" },
-    { id: "fur", name: "\u0641\u0631\u0627\u0621", price: 55, emoji: "\u{1F407}" },
+    { id: "fur", name: "\u0641\u0631\u0627\u0621", price: 85, emoji: "\u{1F407}" },
     { id: "feathers", name: "\u0631\u064A\u0634", price: 40, emoji: "\u{1FAB6}" },
     { id: "squab", name: "\u0632\u063a\u0627\u0644\u064A\u0644", price: 60, emoji: "\u{1F426}" },
-    { id: "peacockfeather", name: "\u0631\u064A\u0634\u0629 \u0637\u0627\u0648\u0648\u0633", price: 120, emoji: "\u{1FAB6}" }
+    { id: "peacockfeather", name: "\u0631\u064A\u0634\u0629 \u0637\u0627\u0648\u0648\u0633", price: 250, emoji: "\u{1FAB6}" },
+    { id: "guineaegg", name: "\u0628\u064A\u0636 \u062F\u064A\u0643 \u0647\u0646\u062F\u064A", price: 45, emoji: "\u{1F95A}" },
+    { id: "angorafur", name: "\u0635\u0648\u0641 \u0623\u0646\u063A\u0648\u0631\u0627", price: 60, emoji: "\u{1F9F6}" },
+    { id: "merinowool", name: "\u0635\u0648\u0641 \u0645\u064A\u0631\u064A\u0646\u0648", price: 85, emoji: "\u{1F9F6}" },
+    { id: "holsteinmilk", name: "\u0644\u0628\u0646 \u0647\u0648\u0644\u0634\u062A\u0627\u064A\u0646", price: 90, emoji: "\u{1F95B}" }
   ];
   var goose_default = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGVsbGlwc2UgY3g9IjMwIiBjeT0iNDIiIHJ4PSIxOSIgcnk9IjEzIiBmaWxsPSIjZjdmN2YyIi8+PHBhdGggZD0iTTQwIDQwYzAtMTIgNC0yMCAxMC0yMiIgc3Ryb2tlPSIjZjdmN2YyIiBzdHJva2Utd2lkdGg9IjkiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjUxIiBjeT0iMTciIHI9IjciIGZpbGw9IiNmYmZiZjYiLz48cGF0aCBkPSJNNTcgMTVsNyAzLTcgM3oiIGZpbGw9IiNlODkxMmIiLz48Y2lyY2xlIGN4PSI1MiIgY3k9IjE1IiByPSIxLjYiIGZpbGw9IiMyYjJiMjgiLz48cGF0aCBkPSJNMTQgMzRjNi01IDE0LTYgMjEtMy03IDEtMTMgNC0xNyA5eiIgZmlsbD0iI2U0ZTRkYyIvPjxwYXRoIGQ9Ik0xNiA1NWg2TTI2IDU1aDZNMzYgNTVoNiIgc3Ryb2tlPSIjZTg5MTJiIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==";
   var pigeon_default = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGVsbGlwc2UgY3g9IjMwIiBjeT0iNDAiIHJ4PSIxNyIgcnk9IjEyIiBmaWxsPSIjOGY5YWE4Ii8+PHBhdGggZD0iTTIyIDM0YzQtNiAxMi04IDE4LTYtNiAxLTEyIDQtMTUgOXoiIGZpbGw9IiNhOWIzYmYiLz48Y2lyY2xlIGN4PSI0NCIgY3k9IjI0IiByPSI4IiBmaWxsPSIjN2I4Nzk3Ii8+PHBhdGggZD0iTTUxIDIzbDggMi04IDJ6IiBmaWxsPSIjZTg5MTJiIi8+PGNpcmNsZSBjeD0iNDYiIGN5PSIyMSIgcj0iMS43IiBmaWxsPSIjMjMyNjJiIi8+PHBhdGggZD0iTTE0IDM2YzYtNCAxMi01IDE4LTQtNiAxLTEyIDMtMTYgNnoiIGZpbGw9IiM2ZjdhODgiLz48cGF0aCBkPSJNMjQgNTFoNU0zNCA1MWg1IiBzdHJva2U9IiNlODkxMmIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+";
   var peacock_default = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGVsbGlwc2UgY3g9IjMyIiBjeT0iMzQiIHJ4PSIyMCIgcnk9IjIyIiBmaWxsPSIjMWY3YThjIi8+PGVsbGlwc2UgY3g9IjMyIiBjeT0iMzQiIHJ4PSIxMyIgcnk9IjE1IiBmaWxsPSIjMmZhM2I4Ii8+PGVsbGlwc2UgY3g9IjMyIiBjeT0iMzYiIHJ4PSI2IiByeT0iOCIgZmlsbD0iIzEyM2M0NiIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMTQiIHI9IjYiIGZpbGw9IiMyZmEzYjgiLz48Y2lyY2xlIGN4PSIzMCIgY3k9IjEzIiByPSIxLjQiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIzNCIgY3k9IjEzIiByPSIxLjQiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMzIgOGwyIDNoLTR6IiBmaWxsPSIjZjBjNDE5Ii8+PC9zdmc+";
+  var guinea_default = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGVsbGlwc2UgY3g9IjMwIiBjeT0iNDAiIHJ4PSIxNyIgcnk9IjE0IiBmaWxsPSIjNGE0ZjU3Ii8+PGNpcmNsZSBjeD0iNDUiIGN5PSIyMiIgcj0iOSIgZmlsbD0iIzViNjI2YiIvPjxjaXJjbGUgY3g9IjQ1IiBjeT0iMTUiIHI9IjMiIGZpbGw9IiNjOTRiM2IiLz48Y2lyY2xlIGN4PSI0MiIgY3k9IjIyIiByPSIxLjYiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0OCIgY3k9IjIyIiByPSIxLjYiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyOCIgY3k9IjM4IiByPSIxLjYiIGZpbGw9IiNkZmU0ZWEiLz48Y2lyY2xlIGN4PSIzNCIgY3k9IjQ0IiByPSIxLjYiIGZpbGw9IiNkZmU0ZWEiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjQ0IiByPSIxLjYiIGZpbGw9IiNkZmU0ZWEiLz48cGF0aCBkPSJNMjIgNTJsLTMgNk0zOCA1MmwzIDYiIHN0cm9rZT0iI2UyYTMzYSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=";
+  var angora_default = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGVsbGlwc2UgY3g9IjMyIiBjeT0iMzgiIHJ4PSIxOSIgcnk9IjE3IiBmaWxsPSIjZjRmMWVhIi8+PGNpcmNsZSBjeD0iMzIiIGN5PSIyMSIgcj0iMTEiIGZpbGw9IiNmYmY5ZjQiLz48Y2lyY2xlIGN4PSIyNyIgY3k9IjIwIiByPSIxLjgiIGZpbGw9IiMzYTNhM2EiLz48Y2lyY2xlIGN4PSIzNyIgY3k9IjIwIiByPSIxLjgiIGZpbGw9IiMzYTNhM2EiLz48ZWxsaXBzZSBjeD0iMzIiIGN5PSIyNiIgcng9IjMiIHJ5PSIyIiBmaWxsPSIjZTZiOGMyIi8+PHBhdGggZD0iTTI0IDEyYy0yLTYgMi05IDUtNk00MCAxMmMyLTYtMi05LTUtNiIgc3Ryb2tlPSIjZjRmMWVhIiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==";
+  var merino_default = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMjQiIGN5PSIzNCIgcj0iMTEiIGZpbGw9IiNmN2Y1ZWYiLz48Y2lyY2xlIGN4PSIzOCIgY3k9IjMyIiByPSIxMiIgZmlsbD0iI2Y3ZjVlZiIvPjxjaXJjbGUgY3g9IjMxIiBjeT0iNDIiIHI9IjEyIiBmaWxsPSIjZjdmNWVmIi8+PGNpcmNsZSBjeD0iMzEiIGN5PSIyMCIgcj0iOSIgZmlsbD0iI2VmZWNlMyIvPjxjaXJjbGUgY3g9IjQxIiBjeT0iMTgiIHI9IjciIGZpbGw9IiNmN2Y1ZWYiLz48Y2lyY2xlIGN4PSI0MiIgY3k9IjIwIiByPSIxLjYiIGZpbGw9IiMzYTNhM2EiLz48ZWxsaXBzZSBjeD0iNDYiIGN5PSIyNCIgcng9IjMiIHJ5PSIyIiBmaWxsPSIjZTZjMWM2Ii8+PHBhdGggZD0iTTIyIDUwbC0yIDdNNDAgNTBsMiA3IiBzdHJva2U9IiM0YTRmNTciIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+";
+  var holstein_default = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGVsbGlwc2UgY3g9IjMyIiBjeT0iMzgiIHJ4PSIyMCIgcnk9IjE1IiBmaWxsPSIjZmJmYmY4Ii8+PGVsbGlwc2UgY3g9IjI0IiBjeT0iMzQiIHJ4PSI2IiByeT0iNSIgZmlsbD0iIzJmMmYzMyIvPjxlbGxpcHNlIGN4PSI0MCIgY3k9IjQyIiByeD0iNyIgcnk9IjUiIGZpbGw9IiMyZjJmMzMiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjI0IiByPSI5IiBmaWxsPSIjZmJmYmY4Ii8+PGNpcmNsZSBjeD0iNDYiIGN5PSIyNCIgcj0iNCIgZmlsbD0iIzJmMmYzMyIgb3BhY2l0eT0iLjI1Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSIyMiIgcj0iMS42IiBmaWxsPSIjMmYyZjMzIi8+PHBhdGggZD0iTTIyIDUxbC0yIDhNNDIgNTFsMiA4IiBzdHJva2U9IiMyZjJmMzMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTQwIDE3bDMtNU01MCAxN2wtMy01IiBzdHJva2U9IiNlMmQzYjAiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=";
   var ANIMALS = [
     { id: "chicken", name: "\u0641\u0631\u062E\u0629", cost: 60, level: 1, feed: 1, every: 90, product: "egg", img: chicken_default },
     { id: "goat", name: "\u0645\u0627\u0639\u0632\u0629", cost: 120, level: 1, feed: 1, every: 120, product: "goatmilk", img: goat_default },
@@ -18237,7 +18245,11 @@ function useLocalState2(key, initial) {
     { id: "rabbit", name: "\u0623\u0631\u0646\u0628", cost: 400, level: 5, feed: 1, every: 170, product: "fur", img: rabbit_default },
     { id: "goose", name: "\u0625\u0648\u0632\u0629", cost: 180, level: 2, feed: 1, every: 210, product: "feathers", img: goose_default },
     { id: "pigeon", name: "\u062d\u0645\u0627\u0645", cost: 200, level: 3, feed: 1, every: 240, product: "squab", img: pigeon_default },
-    { id: "peacock", name: "\u0637\u0627\u0648\u0648\u0633", cost: 700, level: 58, feed: 2, every: 300, product: "peacockfeather", img: peacock_default }
+    { id: "peacock", name: "\u0637\u0627\u0648\u0648\u0633", cost: 700, level: 58, feed: 2, every: 300, product: "peacockfeather", img: peacock_default },
+    { id: "guineafowl", name: "\u062F\u064A\u0643 \u0647\u0646\u062F\u064A", cost: 550, level: 16, feed: 1, every: 80, product: "guineaegg", img: guinea_default },
+    { id: "angora", name: "\u0623\u0631\u0646\u0628 \u0623\u0646\u063A\u0648\u0631\u0627", cost: 750, level: 26, feed: 1, every: 100, product: "angorafur", img: angora_default },
+    { id: "merino", name: "\u062E\u0631\u0648\u0641 \u0645\u064A\u0631\u064A\u0646\u0648", cost: 950, level: 36, feed: 2, every: 120, product: "merinowool", img: merino_default },
+    { id: "holstein", name: "\u0628\u0642\u0631\u0629 \u0647\u0648\u0644\u0634\u062A\u0627\u064A\u0646", cost: 1300, level: 46, feed: 2, every: 110, product: "holsteinmilk", img: holstein_default }
   ];
   var UPGRADES = [
     {
@@ -18317,7 +18329,7 @@ function useLocalState2(key, initial) {
   var DAIRY_COST = 280;
   var CHEESE_MILK = 3;
   var DAIRY_COOLDOWN = 45 * 1e3;
-  var MILK_IDS = ["milk", "buffalomilk", "goatmilk"];
+  var MILK_IDS = ["milk", "buffalomilk", "goatmilk", "holsteinmilk"];
   var BREED_MS = 60 * 1e3;
   var breedCostOf = (def) => Math.max(20, Math.round(def.cost * 0.4));
   var BAKERY_COST = 250;
