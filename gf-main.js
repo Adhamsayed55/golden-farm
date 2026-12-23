@@ -18306,7 +18306,7 @@ function useLocalState2(key, initial) {
   ];
   var BARN_CAP = [5, 10, 16];
   var DECOR = [
-    { id: "flowerbed", name: "\u062D\u0648\u0636 \u0648\u0631\u062F", emoji: "\u{1F33B}", cost: 120, note: "+\u0661 \u0643\u0648\u064a\u0646\u0632 \u0639\u0644\u0649 \u0643\u0644 \u0645\u062d\u0635\u0648\u0644 \u0628\u062a\u0628\u064a\u0639\u0647" },
+    { id: "flowerbed", name: "\u062D\u0648\u0636 \u0648\u0631\u062F", emoji: "\u{1F33B}", cost: 120, note: "+\u0661 \u0643\u0648\u064a\u0646\u0632 \u0639\u0644\u0649 \u0643\u0644 \u0645\u062d\u0635\u0648\u0644 \u0628\u062a\u0628\u064a\u0639\u0647\u060c \u0628\u062d\u062f \u0623\u0642\u0635\u0649 \u0661\u0665\u066a \u0645\u0646 \u0633\u0639\u0631\u0647" },
     { id: "lantern", name: "\u0641\u0627\u0646\u0648\u0633", emoji: "\u{1F3EE}", cost: 200, note: "\u0627\u0644\u0645\u062D\u0635\u0648\u0644 \u0628\u064A\u0646\u0645\u0648 \u0623\u0633\u0631\u0639 \u0665\u066A" },
     { id: "fence", name: "\u0633\u0648\u0631", emoji: "\u{1F6A7}", cost: 180, note: "+\u0662 \u0645\u0643\u0627\u0646 \u0641\u064A \u0627\u0644\u062D\u0638\u064A\u0631\u0629" },
     { id: "fountain", name: "\u0646\u0627\u0641\u0648\u0631\u0629", emoji: "\u26F2", cost: 300, note: "+\u0663 \u0643\u0648\u064A\u0646\u0632 \u0645\u0639 \u0643\u0644 \u062D\u0635\u0627\u062F" }
@@ -18314,10 +18314,11 @@ function useLocalState2(key, initial) {
     { id: "pigeontower", name: "برج حمام", emoji: "🕊", cost: 700, level: 24, note: "+٤ مكان في الحظيرة" },
     { id: "bigfountain", name: "نافورة كبيرة", emoji: "⛲", cost: 1100, level: 42, note: "+٦ كوينز مع كل حصاد" }
 ,
-    { id: "sakia", name: "ساقية", emoji: "🛞", cost: 420, level: 13, note: "+٢ كوينز على كل محصول بتبيعه" }
+    { id: "sakia", name: "ساقية", emoji: "🛞", cost: 420, level: 13, note: "+\u0662 \u0643\u0648\u064a\u0646\u0632 \u0639\u0644\u0649 \u0643\u0644 \u0645\u062d\u0635\u0648\u0644 \u0628\u062a\u0628\u064a\u0639\u0647\u060c \u0628\u062d\u062f \u0623\u0642\u0635\u0649 \u0661\u0665\u066a \u0645\u0646 \u0633\u0639\u0631\u0647" }
   ];
   var hasDecor = (s, id2) => (s.decor ?? []).includes(id2);
   var sellExtra = (s) => (hasDecor(s, "flowerbed") ? 1 : 0) + (hasDecor(s, "sakia") ? 2 : 0);
+  var sellBonus = (s, unit) => Math.min(sellExtra(s), Math.round(Math.max(0, unit) * 0.15));
   var barnCapOf = (s) => (BARN_CAP[s.upgrades.barn] ?? 4) + (hasDecor(s, "fence") ? 2 : 0) + (hasDecor(s, "pigeontower") ? 4 : 0) + (levelOf(s.xp || 0) >= 62 ? 10 : levelOf(s.xp || 0) >= 56 ? 5 : 0);
   var TABS = [
     { id: "home", name: "\u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629", emoji: "\u{1F3E1}" },
@@ -19846,7 +19847,7 @@ function useLocalState2(key, initial) {
         }
         const price = sellPriceOf(s, id2, t);
         if (price < (basePrices[id2] ?? 0)) continue;
-        const soldTotal = count * (price + sellExtra(s));
+        const soldTotal = count * (price + sellBonus(s, price));
         return {
           next: charge({ ...s, coins: s.coins + soldTotal, inv: { ...s.inv, [id2]: (s.inv[id2] ?? 0) - count } }),
           line: `\u0628\u0627\u0639 ${ar2(count)} ${itemName(id2)} \u0628\u0640 ${ar2(soldTotal)} \u{1F4B0}`
@@ -19877,7 +19878,7 @@ function useLocalState2(key, initial) {
           const _oCust = cur.customer && cur.customer.kind === "crop" && (cur.customer.expiresAt ?? 0) > now ? cur.customer.want : null;
           const _oKeep = _oCust && _oCust === o.kind ? Math.min(cur.customer.qty ?? 0, have) : 0;
           if (have - _oKeep < o.n) return;
-          const paid = o.pay + (hasDecor(cur, "flowerbed") ? 1 : 0);
+          const paid = o.pay + o.n * sellBonus(cur, sellPriceOf(cur, o.kind, now));
           const next = { ...cur, coins: cur.coins + paid, inv: { ...cur.inv, [o.kind]: have - o.n } };
           const o2 = rollOrder(next, now);
           if (o2) { o2.at = now + ORDER_GAP; writeOrder2(o2); } else writeOrder2(null);
@@ -19901,7 +19902,7 @@ function useLocalState2(key, initial) {
           const _oCust = cur.customer && cur.customer.kind === "crop" && (cur.customer.expiresAt ?? 0) > now ? cur.customer.want : null;
           const _oKeep = _oCust && _oCust === o.kind ? Math.min(cur.customer.qty ?? 0, have) : 0;
           if (have - _oKeep < o.n) return;
-          const paid = o.pay + (hasDecor(cur, "flowerbed") ? 1 : 0);
+          const paid = o.pay + o.n * sellBonus(cur, sellPriceOf(cur, o.kind, now));
           const next = { ...cur, coins: cur.coins + paid, inv: { ...cur.inv, [o.kind]: have - o.n } };
           const o2 = rollOrder(next, now);
           if (o2) { o2.at = now + ORDER_GAP; writeOrder(o2); }
@@ -20442,7 +20443,8 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       const _keep = id2 === _custId ? Math.min(state.customer.qty ?? 0, state.inv[id2] ?? 0) : 0;
       const count = (state.inv[id2] ?? 0) - _keep;
       if (count <= 0) { if (_keep > 0) commit({ ...state, msg: "الزبون مستني الكمية دي، مش هينفع تبيعها 🤝" }); return; }
-      const total = count * (sellPriceOf(state, id2, now) + sellExtra(state));
+      const _mu = sellPriceOf(state, id2, now);
+      const total = count * (_mu + sellBonus(state, _mu));
       commit(bumpQuest(bumpQuest({ ...state, coins: state.coins + total, inv: { ...state.inv, [id2]: _keep }, msg: `\u0628\u0639\u062A ${ar2(count)} ${itemName(id2)} \u0628\u0640 ${ar2(total)} \u0643\u0648\u064A\u0646\u0632 \u{1F4B0}` }, "earn", total), "sold", count));
       Snd.coin();
       spawnFloat(518, 380, `+${ar2(total)} \u0643\u0648\u064A\u0646\u0632 \u{1F4B0}`, "is-coin");
@@ -20463,7 +20465,8 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         const have = s.inv[id2] ?? 0;
         const c = id2 === custId ? Math.max(0, have - custQty) : have;
         if (!c) return;
-        total += c * (sellPriceOf(s, id2, t) + flower);
+        const _u = sellPriceOf(s, id2, t);
+        total += c * (_u + sellBonus(s, _u));
         units += c;
         kinds++;
       });
@@ -20852,7 +20855,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         spawnFloat(66, 306, `محتاج ${ar2(d.qty)} ${d.name} لطلب اليوم`);
         return;
       }
-      const dayTotal = d.pay + (hasDecor(cur, "flowerbed") ? 1 : 0);
+      const dayTotal = d.pay + d.qty * sellBonus(cur, sellPriceOf(cur, d.id, Date.now()));
       const inv = { ...cur.inv, [d.id]: have - d.qty };
       commit(bumpQuest({ ...cur, coins: cur.coins + dayTotal, inv, dord: day, msg: `طلب اليوم خلص: ${ar2(d.qty)} ${d.name} \u{1F3AF} (+${ar2(dayTotal)} كوينز)` }, "earn", dayTotal));
       Snd.fanfare();
@@ -20877,7 +20880,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
           const _qty2 = c.qty ?? 0;
           if (_qty2 <= 0 || _have < _qty2) return;
           if (c.extra && (state.inv[c.extra] ?? 0) < (c.extraQty ?? 0)) return;
-          const _total = c.offer + (hasDecor(state, "flowerbed") ? 1 : 0);
+          const _total = c.offer + (c.qty ?? 0) * sellBonus(state, sellPriceOf(state, c.want, Date.now()));
           commit(bumpQuest(bumpQuest({ ...state, coins: state.coins + _total, deals: state.deals + 1, inv: { ...state.inv, [c.want]: _have - _qty2, ...(c.extra ? { [c.extra]: Math.max(0, (state.inv[c.extra] ?? 0) - (c.extraQty ?? 0)) } : {}) }, customer: null, nextCustomerAt: now + (150 + Math.random() * 120) * 1e3, msg: `بعت ${ar2(_qty2)} ${itemName(c.want)} لـ ${c.name} بـ ${ar2(_total)} كوينز 🤝` }, "earn", _total), "sold", _qty2));
           Snd.coin();
           spawnFloat(518, 380, `+${ar2(_total)} كوينز 💰`, "is-coin");
@@ -20887,7 +20890,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         const idx = state.animals.findIndex((a) => a.type === c.want);
         if (idx < 0) return;
         const def = animalOf(c.want);
-        const dealTotal = c.offer + (hasDecor(state, "flowerbed") ? 1 : 0);
+        const dealTotal = c.offer + sellBonus(state, c.offer);
         commit({
           ...state,
           coins: state.coins + dealTotal,
@@ -21111,7 +21114,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       const t = cur.trader;
       if (!t || t.sellTaken) return;
       if ((cur.inv[t.sellId] ?? 0) < t.sellCount) return;
-      const soldTotal = t.sellPrice + (hasDecor(cur, "flowerbed") ? 1 : 0);
+      const soldTotal = t.sellPrice + t.sellCount * sellBonus(cur, sellPriceOf(cur, t.sellId, Date.now()));
       commit({
         ...cur,
         coins: cur.coins + soldTotal,
@@ -21987,7 +21990,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
           marketItems.map((item) => {
             const count = state.inv[item.id] ?? 0;
             const price = sellPriceOf(state, item.id, now);
-            const pay = price + sellExtra(state);
+            const pay = price + sellBonus(state, price);
             const prev = state.prevPrices[item.id] ?? price;
             const trend = price > prev ? "\u25B2" : price < prev ? "\u25BC" : "";
             return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-market-row", children: [
