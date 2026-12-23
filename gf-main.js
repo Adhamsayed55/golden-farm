@@ -18267,44 +18267,49 @@ function useLocalState2(key, initial) {
       key: "tools",
       name: "\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u062D\u0635\u0627\u062F",
       emoji: "\u{1F69C}",
-      levels: ["\u062D\u0635\u0627\u062F \u0628\u0627\u0644\u0625\u064A\u062F", "\u0645\u0646\u062C\u0644", "\u062C\u0631\u0627\u0631", "\u062D\u0635\u0627\u062F\u0629 \u062D\u062F\u064A\u062B\u0629"],
-      effects: ["\u062D\u0635\u0627\u062F \u0639\u0627\u062F\u064A \u062D\u062A\u0629 \u062D\u062A\u0629", "\u0641\u0631\u0635\u0629 \u0661\u0665\u066A \u0645\u062D\u0635\u0648\u0644 \u0645\u0632\u062F\u0648\u062C", "\u0632\u0631\u0627\u0631 \u064A\u062D\u0635\u062F \u0643\u0644 \u0627\u0644\u0623\u0631\u0636 + \u0661\u0665\u066A \u0645\u0632\u062F\u0648\u062C", "\u062D\u0635\u0627\u062F \u0627\u0644\u0643\u0644 + \u0663\u0660\u066A \u0645\u062D\u0635\u0648\u0644 \u0645\u0632\u062F\u0648\u062C"],
-      costs: [50, 150, 350]
+      levels: ["\u062D\u0635\u0627\u062F \u0628\u0627\u0644\u0625\u064A\u062F", "\u0645\u0646\u062C\u0644", "\u062C\u0631\u0627\u0631", "\u062D\u0635\u0627\u062F\u0629 \u062D\u062F\u064A\u062B\u0629", "حصادة آلية"],
+      effects: ["\u062D\u0635\u0627\u062F \u0639\u0627\u062F\u064A \u062D\u062A\u0629 \u062D\u062A\u0629", "\u0641\u0631\u0635\u0629 \u0661\u0665\u066A \u0645\u062D\u0635\u0648\u0644 \u0645\u0632\u062F\u0648\u062C", "\u0632\u0631\u0627\u0631 \u064A\u062D\u0635\u062F \u0643\u0644 \u0627\u0644\u0623\u0631\u0636 + \u0661\u0665\u066A \u0645\u0632\u062F\u0648\u062C", "\u062D\u0635\u0627\u062F \u0627\u0644\u0643\u0644 + \u0663\u0660\u066A \u0645\u062D\u0635\u0648\u0644 \u0645\u0632\u062F\u0648\u062C", "حصاد الكل + ٤٥٪ محصول مزدوج"],
+      costs: [50, 150, 350, 600],
+      lv: [1, 1, 1, 1, 15]
     },
     {
       key: "irrigation",
       name: "\u0627\u0644\u0631\u064A",
       emoji: "\u{1F4A7}",
-      levels: ["\u0633\u0642\u064A \u064A\u062F\u0648\u064A", "\u0631\u064A \u0628\u0627\u0644\u062A\u0646\u0642\u064A\u0637", "\u0631\u064A \u0630\u0643\u064A"],
-      effects: ["\u0644\u0627\u0632\u0645 \u062A\u0633\u0642\u064A \u0643\u0644 \u0632\u0631\u0639\u0629 \u0628\u0646\u0641\u0633\u0643", "\u0633\u0642\u064A \u062A\u0644\u0642\u0627\u0626\u064A \u0639\u0646\u062F \u0627\u0644\u0632\u0631\u0627\u0639\u0629", "\u062A\u0644\u0642\u0627\u0626\u064A + \u0646\u0645\u0648 \u0623\u0633\u0631\u0639 \u0661\u0660\u066A"],
-      costs: [80, 250]
+      levels: ["\u0633\u0642\u064A \u064A\u062F\u0648\u064A", "\u0631\u064A \u0628\u0627\u0644\u062A\u0646\u0642\u064A\u0637", "\u0631\u064A \u0630\u0643\u064A", "ري بالرش"],
+      effects: ["\u0644\u0627\u0632\u0645 \u062A\u0633\u0642\u064A \u0643\u0644 \u0632\u0631\u0639\u0629 \u0628\u0646\u0641\u0633\u0643", "\u0633\u0642\u064A \u062A\u0644\u0642\u0627\u0626\u064A \u0639\u0646\u062F \u0627\u0644\u0632\u0631\u0627\u0639\u0629", "\u062A\u0644\u0642\u0627\u0626\u064A + \u0646\u0645\u0648 \u0623\u0633\u0631\u0639 \u0661\u0660\u066A", "نمو أسرع ٢٠٪"],
+      costs: [80, 250, 500],
+      lv: [1, 1, 1, 22]
     },
     {
       key: "barn",
       name: "\u0627\u0644\u062D\u0638\u064A\u0631\u0629",
       emoji: "\u{1F3E0}",
-      levels: ["\u062D\u0638\u064A\u0631\u0629 \u0635\u063A\u064A\u0631\u0629", "\u062D\u0638\u064A\u0631\u0629 \u0645\u062A\u0648\u0633\u0637\u0629", "\u062D\u0638\u064A\u0631\u0629 \u0643\u0628\u064A\u0631\u0629"],
-      effects: ["\u0645\u0643\u0627\u0646 \u0644\u0640 \u0665 \u062D\u064A\u0648\u0627\u0646\u0627\u062A", "\u0645\u0643\u0627\u0646 \u0644\u0640 \u0661\u0660 \u062D\u064A\u0648\u0627\u0646\u0627\u062A", "\u0645\u0643\u0627\u0646 \u0644\u0640 \u0661\u0666 \u062D\u064A\u0648\u0627\u0646"],
-      costs: [100, 250]
+      levels: ["\u062D\u0638\u064A\u0631\u0629 \u0635\u063A\u064A\u0631\u0629", "\u062D\u0638\u064A\u0631\u0629 \u0645\u062A\u0648\u0633\u0637\u0629", "\u062D\u0638\u064A\u0631\u0629 \u0643\u0628\u064A\u0631\u0629", "حظيرة كبيرة جداً"],
+      effects: ["\u0645\u0643\u0627\u0646 \u0644\u0640 \u0665 \u062D\u064A\u0648\u0627\u0646\u0627\u062A", "\u0645\u0643\u0627\u0646 \u0644\u0640 \u0661\u0660 \u062D\u064A\u0648\u0627\u0646\u0627\u062A", "\u0645\u0643\u0627\u0646 \u0644\u0640 \u0661\u0666 \u062D\u064A\u0648\u0627\u0646", "مكان لـ ٢٤ حيوان"],
+      costs: [100, 250, 1500],
+      lv: [1, 1, 1, 32]
     },
     {
       key: "warehouse",
       name: "\u0627\u0644\u0645\u062E\u0632\u0646",
       emoji: "\u{1F4E6}",
-      levels: ["\u0645\u062E\u0632\u0646 \u0639\u0627\u062F\u064A", "\u0645\u062E\u0632\u0646 \u0645\u0628\u0631\u062F", "\u0645\u062E\u0632\u0646 \u062D\u062F\u064A\u062B"],
-      effects: ["\u0628\u064A\u0639 \u0628\u0627\u0644\u0633\u0639\u0631 \u0627\u0644\u0639\u0627\u062F\u064A", "\u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u0628\u064A\u0639 +\u0661\u0660\u066A", "\u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u0628\u064A\u0639 +\u0662\u0665\u066A"],
-      costs: [100, 250]
+      levels: ["\u0645\u062E\u0632\u0646 \u0639\u0627\u062F\u064A", "\u0645\u062E\u0632\u0646 \u0645\u0628\u0631\u062F", "\u0645\u062E\u0632\u0646 \u062D\u062F\u064A\u062B", "مخزن استراتيجي"],
+      effects: ["\u0628\u064A\u0639 \u0628\u0627\u0644\u0633\u0639\u0631 \u0627\u0644\u0639\u0627\u062F\u064A", "\u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u0628\u064A\u0639 +\u0661\u0660\u066A", "\u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u0628\u064A\u0639 +\u0662\u0665\u066A", "أسعار البيع +٤٠٪"],
+      costs: [100, 250, 2500],
+      lv: [1, 1, 1, 50]
     },
     {
       key: "greenhouse",
       name: "\u0627\u0644\u0635\u0648\u0628\u0629",
       emoji: "\u{1F33F}",
-      levels: ["\u0645\u0641\u064A\u0634 \u0635\u0648\u0628\u0629", "\u0635\u0648\u0628\u0629 \u0632\u0631\u0627\u0639\u064A\u0629"],
-      effects: ["\u0627\u0644\u0637\u0642\u0633 \u0648\u0627\u0644\u0641\u0635\u0648\u0644 \u0628\u064A\u0623\u062B\u0631\u0648\u0627 \u0639\u0644\u0649 \u0627\u0644\u0646\u0645\u0648", "\u0645\u0646\u0627\u0639\u0629 \u0643\u0627\u0645\u0644\u0629 \u0645\u0646 \u0627\u0644\u0637\u0642\u0633 \u0648\u0627\u0644\u0641\u0635\u0648\u0644 \u0648\u0627\u0644\u062C\u0631\u0627\u062F"],
-      costs: [300]
+      levels: ["\u0645\u0641\u064A\u0634 \u0635\u0648\u0628\u0629", "\u0635\u0648\u0628\u0629 \u0632\u0631\u0627\u0639\u064A\u0629", "صوبة ذكية"],
+      effects: ["\u0627\u0644\u0637\u0642\u0633 \u0648\u0627\u0644\u0641\u0635\u0648\u0644 \u0628\u064A\u0623\u062B\u0631\u0648\u0627 \u0639\u0644\u0649 \u0627\u0644\u0646\u0645\u0648", "\u0645\u0646\u0627\u0639\u0629 \u0643\u0627\u0645\u0644\u0629 \u0645\u0646 \u0627\u0644\u0637\u0642\u0633 \u0648\u0627\u0644\u0641\u0635\u0648\u0644 \u0648\u0627\u0644\u062C\u0631\u0627\u062F", "مناعة + نمو أسرع ١٠٪"],
+      costs: [300, 1200],
+      lv: [1, 1, 63]
     }
   ];
-  var BARN_CAP = [5, 10, 16];
+  var BARN_CAP = [5, 10, 16, 24];
   var DECOR = [
     { id: "flowerbed", name: "\u062D\u0648\u0636 \u0648\u0631\u062F", emoji: "\u{1F33B}", cost: 120, sell: 1, note: "+١ على كل محصول بتبيعه — البونص كله بيتقف عند ١٥٪ من السعر" },
     { id: "lantern", name: "\u0641\u0627\u0646\u0648\u0633", emoji: "\u{1F3EE}", cost: 200, note: "\u0627\u0644\u0645\u062D\u0635\u0648\u0644 \u0628\u064A\u0646\u0645\u0648 \u0623\u0633\u0631\u0639 \u0665\u066A" },
@@ -18333,8 +18338,8 @@ function useLocalState2(key, initial) {
     { id: "board", name: "\u0627\u0644\u062A\u0631\u062A\u064A\u0628", emoji: "\u{1F3C6}" },
     { id: "me", name: "\u0645\u0632\u0631\u0639\u062A\u064A", emoji: "\u{1F464}" }
   ];
-  var WAREHOUSE_MULT = [1, 1.1, 1.25];
-  var DOUBLE_CHANCE = [0, 0.15, 0.15, 0.3];
+  var WAREHOUSE_MULT = [1, 1.1, 1.25, 1.4];
+  var DOUBLE_CHANCE = [0, 0.15, 0.15, 0.3, 0.45];
   var CUSTOMER_NAMES = ["\u0639\u0645 \u0631\u0645\u0636\u0627\u0646", "\u0639\u0645 \u0634\u0639\u0628\u0627\u0646", "\u0627\u0644\u062D\u0627\u062C \u0645\u062A\u0648\u0644\u064A", "\u0633\u062A \u0646\u0641\u064A\u0633\u0629", "\u0627\u0644\u062D\u0627\u062C\u0629 \u0643\u0631\u064A\u0645\u0629", "\u0639\u0645 \u0641\u0631\u063A\u0644\u064A", "\u0633\u062A \u0641\u0627\u0637\u0645\u0629", "\u0639\u0645 \u0633\u0644\u064A\u0645\u0627\u0646"];
   var BULK_NAMES = ["مطعم الكشري الأمير", "فندق النيل", "مطعم الشرقاوي", "بيت الكباب", "مطعم الصياد", "بقالة الحاج سيد"];
   var FEED_NAMES = ["\u0641\u0644\u0627\u062D \u0642\u0646\u0627", "\u0633\u062A \u0632\u064A\u0646\u0628", "\u0639\u0645 \u0639\u0627\u0628\u062F", "\u0643\u0627\u0628\u062A\u0646 \u0631\u0645\u0636\u0627\u0646", "\u0627\u0644\u062D\u0627\u062C \u0635\u0627\u0628\u0631", "\u0633\u062A \u0646\u0639\u0645\u0629", "\u0639\u0645 \u062A\u0648\u0641\u064A\u0642", "\u0628\u0646\u062A \u0627\u0644\u0628\u0644\u062F"];
@@ -18651,7 +18656,9 @@ function useLocalState2(key, initial) {
       else if (s.weather === "cloudy") m *= 1.15;
       else if (s.weather === "rain") m *= 0.9;
     }
-    if (irrOf(s) >= 2) m *= 0.9;
+    if (s.upgrades.greenhouse >= 2) m *= 0.9;
+    if (irrOf(s) >= 3) m *= 0.8;
+    else if (irrOf(s) >= 2) m *= 0.9;
     if (hasDecor(s, "lantern")) m *= 0.95;
     if (hasDecor(s, "watertank")) m *= 0.95;
     if (levelOf(s.xp || 0) >= 58) m *= 0.95;
@@ -20844,6 +20851,8 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       if (!def) return;
       const cur = state.upgrades[key];
       const cost = def.costs[cur];
+      const needLv = def.lv ? (def.lv[cur + 1] ?? 1) : 1;
+      if (levelOf(state.xp || 0) < needLv) return;
       if (cost === void 0 || state.coins < cost) return;
       commit(bumpQuest({ ...state, coins: state.coins - cost, upgrades: { ...state.upgrades, [key]: cur + 1 }, msg: `\u0637\u0648\u0631\u062A ${def.name} \u0644\u0640 \xAB${def.levels[cur + 1]}\xBB \u2705` }, "upgrades", 1));
       Snd.fanfare();
@@ -22018,6 +22027,8 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
           /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Group, { label: "\u0627\u0644\u062A\u0631\u0642\u064A\u0627\u062A", heading: "\u0637\u0648\u0631 \u0645\u0632\u0631\u0639\u062A\u0643 \u0645\u0646 \u0627\u0644\u0636\u0639\u064A\u0641 \u0644\u0644\u0642\u0648\u064A", children: [
             UPGRADES.map((u) => {
               const cur = u.key === "irrigation" ? irrOf(state) : state.upgrades[u.key];
+              const needLv = u.lv ? (u.lv[cur + 1] ?? 1) : 1;
+              const locked = levelOf(state.xp || 0) < needLv;
               const maxed = cur >= u.levels.length - 1;
               const cost = u.costs[cur];
               return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-upgrade", children: [
@@ -22034,7 +22045,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
                     !maxed ? ` \u2190 \u0627\u0644\u062A\u0627\u0644\u064A: ${u.levels[cur + 1]} (${u.effects[cur + 1]})` : ""
                   ] })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileButton, { variant: "secondary", compact: true, disabled: maxed || cost === void 0 || state.coins < cost, onClick: () => buyUpgrade(u.key), children: maxed ? "\u0623\u0642\u0635\u0649 \u0645\u0633\u062A\u0648\u0649 \u2705" : `\u0637\u0648\u0631 \u0628\u0640 ${ar2(cost ?? 0)}` })
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileButton, { variant: "secondary", compact: true, disabled: maxed || locked || cost === void 0 || state.coins < cost, onClick: () => buyUpgrade(u.key), children: maxed ? "\u0623\u0642\u0635\u0649 \u0645\u0633\u062A\u0648\u0649 \u2705" : locked ? `\u064a\u0648\u0635\u0644 \u0639\u0646\u062f \u0645\u0633\u062a\u0648\u0649 ${ar2(needLv)}` : `\u0637\u0648\u0631 \u0628\u0640 ${ar2(cost ?? 0)}` })
               ] }, u.key);
             }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-upgrade", children: [
