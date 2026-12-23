@@ -22879,6 +22879,7 @@ var ICON = {
     };
     var css = document.createElement("style");
     css.textContent = "#gf-han{position:fixed;left:8px;right:8px;top:70px;z-index:2147482050;background:#fffdf3;border:2px solid #b8860b;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.28);padding:9px 12px;font:600 13px/1.5 system-ui,-apple-system,sans-serif;color:#3b2f0b;direction:rtl;text-align:right;display:flex;align-items:center;gap:9px}#gf-han img{width:34px;height:34px;border-radius:50%;background:#f3e6c8;flex:0 0 auto}#gf-han .tx{flex:1}#gf-han .tx b{display:block;font-size:14px;margin-bottom:1px}#gf-han button{border:0;border-radius:9px;padding:7px 10px;font:800 12px system-ui;background:#efe9d2;color:#5b5330;cursor:pointer;flex:0 0 auto}";
+        css.textContent += "#gf-hanp{position:fixed;left:8px;bottom:calc(112px + env(safe-area-inset-bottom,0px));z-index:2147482100;display:none;align-items:center;gap:5px;background:#fffdf3;border:2px solid #b8860b;border-radius:999px;padding:3px 9px 3px 4px;font:800 12px/1 system-ui,-apple-system,sans-serif;color:#3b2f0b;direction:rtl;box-shadow:0 4px 12px rgba(0,0,0,.28);-webkit-tap-highlight-color:transparent}#gf-hanp img{width:22px;height:22px;border-radius:50%;background:#f3e6c8;display:block}#gf-hanp b{color:#2e7d32;font-weight:800}#gf-hanp.ahead{border-color:#c0392b;background:#fff4f1;transform:scale(1.14);transform-origin:left bottom}#gf-hanp.ahead b{color:#c0392b}";
     document.head.appendChild(css);
     var main = function () {
     var now = Date.now();
@@ -22947,6 +22948,25 @@ var ICON = {
       c.setAttribute("data-gfh", sig);
       c.innerHTML = '<img data-gfh="1" src="' + FACE + '" alt="" style="width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-left:4px">حنفي ' + ar(his) + (ahead ? ' <b style="color:#c0392b">↑' + ar(d) + '</b>' : ' <b style="color:#2e7d32">↓' + ar(d) + '</b>');
     };
+    var pill = function () {
+      var s = getSave();
+      if (!s) return;
+      var el = document.getElementById("gf-hanp");
+      if (!document.body.classList.contains("gf-focus")) { if (el) el.style.display = "none"; return; }
+      if (!el || !document.body.contains(el)) {
+        el = document.createElement("div");
+        el.id = "gf-hanp";
+        document.body.appendChild(el);
+      }
+      el.style.display = "flex";
+      var mine = s.coins || 0, his = s.rival || 0, ahead = his > mine;
+      var d = Math.round(Math.abs(his - mine));
+      var sig = Math.round(his) + ":" + (ahead ? 1 : 0);
+      if (el.getAttribute("data-gfh") === sig) return;
+      el.setAttribute("data-gfh", sig);
+      el.className = ahead ? "ahead" : "";
+      el.innerHTML = '<img src="' + FACE + '" alt=""><b>' + (ahead ? '\u2191' : '\u2193') + ar(d) + '</b>';
+    };
     var tick = function () {
       var s = getSave();
       if (!s) return;
@@ -22986,8 +23006,10 @@ var ICON = {
       hh.ahead = aheadNow;
       writeH(hh);
       paint();
+      pill();
     };
       tick();
+      try { pill(); } catch (e) {}
       setInterval(tick, 5000);
     };
     var booted = false;
