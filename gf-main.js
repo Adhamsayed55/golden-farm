@@ -19917,7 +19917,7 @@ function useLocalState2(key, initial) {
           if (!fresh.length) return;
           try { localStorage.setItem("gf_unlock_v1", JSON.stringify(seen.concat(fresh.map((u) => u.id)))); } catch (e) {}
           if (fresh.some((u) => u.kind === "land") && !s.land2) {
-            try { commit({ ...s, land2: true, plots2: Array.from({ length: LAND2_PLOTS }, () => ({ status: "empty", fast: true })), msg: "\u{1F334} \u0623\u0631\u0636 \u0627\u0644\u0646\u062E\u064A\u0644 \u0628\u0642\u062A \u0644\u064A\u0643 \u2014 \u0623\u0631\u0628\u0639 \u0642\u0637\u0639 \u0648\u0627\u0644\u0645\u062D\u0635\u0648\u0644 \u0628\u064A\u0646\u0645\u0648 \u0623\u0633\u0631\u0639" }); } catch (e) {}
+            try { const C = window.__gfCommit; if (C) C({ ...s, land2: true, plots2: Array.from({ length: LAND2_PLOTS }, () => ({ status: "empty", fast: true })), msg: "\u{1F334} \u0623\u0631\u0636 \u0627\u0644\u0646\u062E\u064A\u0644 \u0628\u0642\u062A \u0644\u064A\u0643 \u2014 \u0623\u0631\u0628\u0639 \u0642\u0637\u0639 \u0648\u0627\u0644\u0645\u062D\u0635\u0648\u0644 \u0628\u064A\u0646\u0645\u0648 \u0623\u0633\u0631\u0639" }); } catch (e) {}
           }
           const st4 = document.createElement("style");
           st4.textContent = "#gf-unlock{position:fixed;z-index:9600;left:50%;top:50%;transform:translate(-50%,-50%);width:min(300px,86vw);display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,#22301f,#18231a);border:1px solid #b9e33c;border-radius:14px;padding:12px 14px;color:#f6eed6;font:700 13px/1.45 system-ui,-apple-system,sans-serif;direction:rtl;box-shadow:0 10px 30px rgba(0,0,0,.45)}#gf-unlock b{color:#d7f36a;font-size:15px}#gf-unlock span{color:#cfe0bf}#gf-unlock i{color:#9db18f;font-style:normal;font-size:11px}#gf-unlock button{margin-top:4px;background:#b9e33c;color:#1b2612;border:0;border-radius:10px;padding:9px 10px;font:800 14px system-ui;cursor:pointer}";
@@ -20118,7 +20118,7 @@ function useLocalState2(key, initial) {
       }
       setState(final);
     };
-    commitRef.current = commit;
+    commitRef.current = commit; try { window.__gfCommit = commit; } catch (e) {}
     const start = () => {
       if (!saved.ready) return;
       Snd.ac();
