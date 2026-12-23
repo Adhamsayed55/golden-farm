@@ -18491,7 +18491,7 @@ function useLocalState2(key, initial) {
     streak: savedStreak.streak,
     lastClaimDay: savedStreak.lastClaimDay,
     bestStreak: savedStreak.best,
-    rival: 600,
+    rival: 300,
     msg: "",
     muted: false,
     playerName: "\u0623\u062F\u0647\u0645",
@@ -19161,10 +19161,7 @@ function useLocalState2(key, initial) {
       changed = true;
       if (!msg) msg = `مولود جديد في الحظيرة: ${bornDef?.name ?? "حيوان"} 🐣`;
     }
-    if (Math.random() < 0.05) {
-      next.rival = next.rival + 1 + Math.random() * 4;
-      changed = true;
-    }
+    /* rival growth now lives in the appended hanafi block */
     if (changed) {
       const res = checkAchievements(next);
       if (res.unlocked.length) {
@@ -22861,5 +22858,135 @@ var ICON = {
     };
     load().then(tick);
     setInterval(tick, 3000);
+  } catch (e) {}
+})();
+
+/* ===== gf hanafi: a rival who is a person ===== */
+(function () {
+  try {
+    var SKEY = "golden-farm.v1", HKEY = "gf_hanafi_v1";
+    var DD = "٠١٢٣٤٥٦٧٨٩";
+    var ar = function (n) { return String(Math.round(n)).replace(/[0-9]/g, function (d) { return DD[+d]; }); };
+    var FACE = "data:image/svg+xml;base64," + "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzNCIgcj0iMTgiIGZpbGw9IiNlOGI5OGEiLz48cGF0aCBkPSJNMTIgMjZoNDBsLTQtOEgxNnoiIGZpbGw9IiNkOWE0NDEiLz48cGF0aCBkPSJNMTQgMjZoMzZhNCA0IDAgMCAxIDAgNEgxNGE0IDQgMCAwIDEgMC00eiIgZmlsbD0iI2MwOGEyZSIvPjxjaXJjbGUgY3g9IjI2IiBjeT0iMzYiIHI9IjIiIGZpbGw9IiMzYjJmMjQiLz48Y2lyY2xlIGN4PSIzOCIgY3k9IjM2IiByPSIyIiBmaWxsPSIjM2IyZjI0Ii8+PHBhdGggZD0iTTI2IDQ0YzIgMiA0IDMgNiAzczQtMSA2LTMiIHN0cm9rZT0iIzhhNWEyYiIgc3Ryb2tlLXdpZHRoPSIyLjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==";
+    var getSave = function () { try { return JSON.parse(localStorage.getItem(SKEY) || "null"); } catch (e) { return null; } };
+    var readH = function () { try { return JSON.parse(localStorage.getItem(HKEY) || "null") || {}; } catch (e) { return {}; } };
+    var writeH = function (h) { try { localStorage.setItem(HKEY, JSON.stringify(h)); } catch (e) {} };
+    var commitRival = function (v) {
+      var s = getSave();
+      if (!s) return;
+      s.rival = v;
+      try { if (typeof window.__gfCommit === "function") window.__gfCommit(s); else localStorage.setItem(SKEY, JSON.stringify(s)); } catch (e) {}
+    };
+    var css = document.createElement("style");
+    css.textContent = "#gf-han{position:fixed;left:8px;right:8px;top:70px;z-index:2147482050;background:#fffdf3;border:2px solid #b8860b;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.28);padding:9px 12px;font:600 13px/1.5 system-ui,-apple-system,sans-serif;color:#3b2f0b;direction:rtl;text-align:right;display:flex;align-items:center;gap:9px}#gf-han img{width:34px;height:34px;border-radius:50%;background:#f3e6c8;flex:0 0 auto}#gf-han .tx{flex:1}#gf-han .tx b{display:block;font-size:14px;margin-bottom:1px}#gf-han button{border:0;border-radius:9px;padding:7px 10px;font:800 12px system-ui;background:#efe9d2;color:#5b5330;cursor:pointer;flex:0 0 auto}";
+    document.head.appendChild(css);
+    var now = Date.now();
+    var h = readH();
+    var s0 = getSave();
+    if (!s0) return;
+    var coins = s0.coins || 0;
+    var rival = s0.rival || 0;
+    var away = h.lastSeen ? Math.max(0, now - h.lastSeen) : 0;
+    var rate = h.rate || 0;
+    var passedAway = false;
+    if (away > 5 * 60000) {
+      var rRate = Math.max(600, rate * 0.4);
+      var cap0 = coins * 1.25;
+      var target = rival + rRate * away / 3600000;
+      if (cap0 > rival) target = Math.min(target, cap0);
+      else target = rival;
+      if (target > rival) {
+        passedAway = (rival <= coins) && (target > coins);
+        rival = target;
+        commitRival(rival);
+      }
+    }
+    h.rival = Math.max(rival, h.rival || 0);
+    h.initAt = now;
+    h.lastSeen = now;
+    h.lastGrowAt = now;
+    h.lastCoins = coins;
+    h.lastRateAt = now;
+    h.ahead = rival > coins;
+    if (h.ahead) h.aheadAt = now;
+    writeH(h);
+    var card = null;
+    var showCard = function (title, line) {
+      if (!card || !document.body.contains(card)) {
+        card = document.createElement("div");
+        card.id = "gf-han";
+        document.body.appendChild(card);
+      }
+      var car = document.getElementById("gf-car");
+      card.style.top = car ? (70 + car.offsetHeight + 8) + "px" : "70px";
+      card.innerHTML = '<img src="' + FACE + '" alt=""><div class="tx"><b>' + title + '</b><span>' + line + '</span></div><button type="button">تمام</button>';
+      card.querySelector("button").addEventListener("click", function () { card.remove(); card = null; });
+    };
+    if (passedAway) {
+      var gap = Math.round(rival - coins);
+      showCard("حنفي سبقك", "وصل " + ar(rival) + " كوينز وانت بعيد. قدامك " + ar(gap) + " كوينز عشان تعديه.");
+    }
+    var chip = function () {
+      var cs = document.querySelectorAll(".farm-chip");
+      for (var i = 0; i < cs.length; i++) {
+        var t = cs[i].textContent || "";
+        if (t.indexOf("حنفي") >= 0 || t.indexOf("كاسب") >= 0 || t.indexOf("🏁") >= 0) return cs[i];
+      }
+      return null;
+    };
+    var paint = function () {
+      var s = getSave();
+      if (!s) return;
+      var c = chip();
+      if (!c) return;
+      var mine = s.coins || 0, his = s.rival || 0, ahead = his > mine;
+      var d = Math.round(Math.abs(his - mine));
+      var sig = Math.round(his) + ":" + (ahead ? 1 : 0);
+      if (c.getAttribute("data-gfh") === sig && c.querySelector("img[data-gfh]")) return;
+      c.setAttribute("data-gfh", sig);
+      c.innerHTML = '<img data-gfh="1" src="' + FACE + '" alt="" style="width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-left:4px">حنفي ' + ar(his) + (ahead ? ' <b style="color:#c0392b">↑' + ar(d) + '</b>' : ' <b style="color:#2e7d32">↓' + ar(d) + '</b>');
+    };
+    var tick = function () {
+      var s = getSave();
+      if (!s) return;
+      var t = Date.now();
+      var hh = readH();
+      var dt = Math.max(0, t - (hh.lastGrowAt || t));
+      if (dt > 300000) dt = 300000;
+      var dc = (s.coins || 0) - (hh.lastCoins || 0);
+      if (dt > 45000 && hh.lastCoins !== undefined) {
+        var inst = dc > 0 ? dc / (dt / 3600000) : 0;
+        if (inst > 60000) inst = 60000;
+        hh.rate = hh.rate ? hh.rate * 0.7 + inst * 0.3 : inst;
+        hh.lastCoins = s.coins || 0;
+      }
+      var his = Math.max(s.rival || 0, hh.rival || 0), mine = s.coins || 0;
+      var rRate = Math.max(600, (hh.rate || 0) * 0.4);
+      var cap = mine * 1.25;
+      var next = his + rRate * dt / 3600000;
+      if (cap > his) next = Math.min(next, cap);
+      else next = his;
+      if (Math.round(next) !== Math.round(his)) {
+        commitRival(next);
+        his = next;
+      }
+      hh.rival = his;
+      hh.lastGrowAt = t;
+      hh.lastSeen = t;
+      var aheadNow = his > mine;
+      var wasAhead = !!hh.aheadAt && (t - hh.aheadAt) < 600000 && (t - (hh.initAt || 0)) > 15000;
+      if (wasAhead && !aheadNow && (mine - his) >= 150) {
+        if (!hh.passAt || t - hh.passAt > 30 * 60000) {
+          hh.passAt = t;
+          showCard("عدّيت حنفي 🏁", "بقى وراك بـ" + ar(mine - his) + " كوينز.");
+        }
+      }
+      if (aheadNow) hh.aheadAt = t;
+      hh.ahead = aheadNow;
+      writeH(hh);
+      paint();
+    };
+    tick();
+    setInterval(tick, 5000);
   } catch (e) {}
 })();
