@@ -18630,6 +18630,7 @@ function useLocalState2(key, initial) {
   var xpIntoLevel = (xp2) => (xp2 | 0) < XP_BASE ? ((xp2 | 0) % 4 + 4) % 4 : xpCurve(xp2).into;
   var xpNeed = (xp2) => (xp2 | 0) < XP_BASE ? 4 : xpCurve(xp2).need;
   var levelOf = (xp2) => (xp2 | 0) < XP_BASE ? Math.floor((xp2 | 0) / 4) + 1 : xpCurve(xp2).lv;
+  var irrOf = (s) => { var u = (s && s.upgrades && (s.upgrades.irrigation || 0)) || 0; if (u >= 2) return u; return levelOf((s && s.xp) || 0) >= 18 ? 2 : u; };
   var plotCost = (count) => Math.min(300, 40 + (count - 4) * 30);
   function growthMult(crop, s) {
     let m = 1;
@@ -18639,7 +18640,7 @@ function useLocalState2(key, initial) {
       else if (s.weather === "cloudy") m *= 1.15;
       else if (s.weather === "rain") m *= 0.9;
     }
-    if (s.upgrades.irrigation >= 2) m *= 0.9;
+    if (irrOf(s) >= 2) m *= 0.9;
     if (hasDecor(s, "lantern")) m *= 0.95;
     if (levelOf(s.xp || 0) >= 58) m *= 0.95;
     return m;
@@ -19817,7 +19818,7 @@ function useLocalState2(key, initial) {
         if (options.length) {
           const best = (s.inv.wheat ?? 0) < wheatNeed && options.some((c) => c.id === "wheat") ? cropOf("wheat") : options.slice().sort((a, b) => sellPriceOf(s, b.id, t) - sellPriceOf(s, a.id, t))[0];
           const plots = plotsOf(s, emptyArea).slice();
-          const auto = s.upgrades.irrigation >= 1;
+          const auto = irrOf(s) >= 1;
           const fast = emptyArea === "oasis" || (plots[empty] && plots[empty].lastCrop && plots[empty].lastCrop !== best.id) ? true : void 0;
           plots[empty] = auto ? { status: "growing", crop: best.id, wateredAt: t, fast } : { status: "needsWater", crop: best.id, fast };
           return { next: charge({ ...withPlots(s, emptyArea, plots), coins: s.coins - seedCostOf(s, best) }), line: `\u0632\u0631\u0639 ${best.name} \u{1F331}` };
@@ -20255,7 +20256,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       const cost = crop ? seedCostOf(s, crop) : 0;
       if (!crop || s.coins < cost || levelOf(s.xp) < crop.level) return;
       const plots = plotsOf(s, area).slice();
-      const auto = s.upgrades.irrigation >= 1;
+      const auto = irrOf(s) >= 1;
       const _rot = !!(plots[i] && plots[i].lastCrop && plots[i].lastCrop !== crop.id);
       const fast = area === "oasis" || _rot ? true : void 0;
       plots[i] = auto ? { status: "growing", crop: crop.id, wateredAt: Date.now(), fast } : { status: "needsWater", crop: crop.id, fast };
@@ -20322,7 +20323,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       if (!crop) return 0;
       const cost = seedCostOf(s0, crop);
       if (levelOf(s0.xp) < crop.level) return 0;
-      const auto = s0.upgrades.irrigation >= 1;
+      const auto = irrOf(s0) >= 1;
       let s = s0;
       let n = 0;
       ["main", "oasis"].forEach((area) => {
@@ -22001,7 +22002,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         tab === "upgrades" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-panel", children: [
           /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Group, { label: "\u0627\u0644\u062A\u0631\u0642\u064A\u0627\u062A", heading: "\u0637\u0648\u0631 \u0645\u0632\u0631\u0639\u062A\u0643 \u0645\u0646 \u0627\u0644\u0636\u0639\u064A\u0641 \u0644\u0644\u0642\u0648\u064A", children: [
             UPGRADES.map((u) => {
-              const cur = state.upgrades[u.key];
+              const cur = u.key === "irrigation" ? irrOf(state) : state.upgrades[u.key];
               const maxed = cur >= u.levels.length - 1;
               const cost = u.costs[cur];
               return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "farm-upgrade", children: [
