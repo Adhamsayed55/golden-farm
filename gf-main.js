@@ -22592,7 +22592,11 @@ try {
         var pick = src[Math.floor(Math.random() * src.length)];
         var n = 8 + Math.floor(Math.random() * 8);
         var at = now - Math.floor(away * (0.35 + Math.random() * 0.3));
-        rec = { at: at, until: at + 3 * 3600 * 1000, id: pick[0], n: n, mult: 2.2, taken: false, dismissed: false };
+        var CNAME = ["سالم التاجي", "عم فتحي", "الحاج رجب", "سيد أبو خليل", "محمود الدسوقي", "عماد الشامي"];
+    var CFROM = ["الشرقية", "الفيوم", "أسوان", "المنوفية", "بني سويف", "الإسماعيلية", "دمنهور", "أسيوط"];
+    var CWHY = ["سمع عن محصولك من جارك في السوق.", "كان رايح السوق الكبير ولقى الطريق سادد.", "بيشتري لواحد في القاهرة عايز الحاجة طازة.", "عنده عربية راجعة فاضية ومش عايز يسيبها كده.", "شاف المزرعة من فوق التل وقال يعدي.", "بيجهز لعزيمة بكرة وعايز الحاجة من عندك بالذات."];
+    var cpick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+    rec = { at: at, until: at + 3 * 3600 * 1000, id: pick[0], n: n, mult: 2.2, taken: false, dismissed: false, who: cpick(CNAME), from: cpick(CFROM), why: cpick(CWHY) };
         try { localStorage.setItem(CKEY, JSON.stringify(rec)); } catch (e) {}
       }
     }
@@ -22611,11 +22615,11 @@ try {
     document.head.appendChild(css);
     var box = document.createElement("div");
     box.id = "gf-car";
-    var title = "<b>\u{1F42A} \u0642\u0627\u0641\u0644\u0629 \u0627\u0644\u0644\u064a\u0644</b>";
+    var title = "<b>\u{1F42A} " + (rec.who || "\u0642\u0627\u0641\u0644\u0629 \u0627\u0644\u0644\u064a\u0644") + "</b>" + (rec.from ? "<i style=\"display:block;font:600 11px system-ui,sans-serif;color:#8a6d1f;font-style:normal\">\u0645\u0646 " + rec.from + "</i>" : "");
     var have2 = (save.inv && (save.inv[rec.id] || 0)) || 0;
     if (live) {
       box.innerHTML = title +
-        "<span>\u0648\u0635\u0644\u062a \u0627\u0644\u0633\u0627\u0639\u0629 " + clock + " \u0648\u0645\u0633\u062a\u0646\u064a\u0627\u0643. \u0628\u062a\u0634\u062a\u0631\u064a \u0645\u0646\u0643 " + ar(rec.n) + " " + (NAME[rec.id] || rec.id) + " \u0628\u0640 " + ar(pay) + " \u0643\u0648\u064a\u0646\u0632. " + "<span id=\"gf-car-left\">" + leftTxt + "</span>" + "</span>" +
+        "<span>" + (rec.why ? rec.why + " " : "") + "\u0648\u0635\u0644\u062a \u0627\u0644\u0633\u0627\u0639\u0629 " + clock + " \u0648\u0645\u0633\u062a\u0646\u064a\u0627\u0643. \u0628\u062a\u0634\u062a\u0631\u064a \u0645\u0646\u0643 " + ar(rec.n) + " " + (NAME[rec.id] || rec.id) + " \u0628\u0640 " + ar(pay) + " \u0643\u0648\u064a\u0646\u0632. " + "<span id=\"gf-car-left\">" + leftTxt + "</span>" + "</span>" +
         "<div class=\"gf-car-row\"><button class=\"gf-car-ok\">" + (have2 >= rec.n ? "\u0628\u064a\u0639 \u0648\u062e\u062f " + ar(pay) : "\u0645\u062d\u062a\u0627\u062c " + ar(rec.n) + " \u0648\u0645\u0639\u0627\u0643 " + ar(have2)) + "</button><button class=\"gf-car-no\">\u0633\u064a\u0628\u0647\u0627 \u062a\u0645\u0634\u064a</button></div>";
     } else {
       box.innerHTML = title +
@@ -22659,7 +22663,7 @@ try {
         var p2 = Math.max(1, Math.round(b2 * rec.mult * rec.n));
         s2.inv[rec.id] = (s2.inv[rec.id] || 0) - rec.n;
         s2.coins = (s2.coins || 0) + p2;
-        s2.msg = "\u{1F42A} \u0627\u0644\u0642\u0627\u0641\u0644\u0629 \u0627\u062e\u062f\u062a " + ar(rec.n) + " " + (NAME[rec.id] || rec.id) + " \u0628\u0640 " + ar(p2) + " \u0643\u0648\u064a\u0646\u0632";
+        s2.msg = "\u{1F42A} " + (rec.who ? rec.who + " \u0627\u062e\u062f " : "\u0627\u0644\u0642\u0627\u0641\u0644\u0629 \u0627\u062e\u062f\u062a ") + ar(rec.n) + " " + (NAME[rec.id] || rec.id) + " \u0628\u0640 " + ar(p2) + " \u0643\u0648\u064a\u0646\u0632";
         if (typeof window.__gfCommit === "function") window.__gfCommit(s2);
         else localStorage.setItem(SKEY, JSON.stringify(s2));
         rec.taken = true; rec.dismissed = true;
