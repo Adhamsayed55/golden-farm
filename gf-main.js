@@ -22880,6 +22880,7 @@ var ICON = {
     var css = document.createElement("style");
     css.textContent = "#gf-han{position:fixed;left:8px;right:8px;top:70px;z-index:2147482050;background:#fffdf3;border:2px solid #b8860b;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.28);padding:9px 12px;font:600 13px/1.5 system-ui,-apple-system,sans-serif;color:#3b2f0b;direction:rtl;text-align:right;display:flex;align-items:center;gap:9px}#gf-han img{width:34px;height:34px;border-radius:50%;background:#f3e6c8;flex:0 0 auto}#gf-han .tx{flex:1}#gf-han .tx b{display:block;font-size:14px;margin-bottom:1px}#gf-han button{border:0;border-radius:9px;padding:7px 10px;font:800 12px system-ui;background:#efe9d2;color:#5b5330;cursor:pointer;flex:0 0 auto}";
     document.head.appendChild(css);
+    var main = function () {
     var now = Date.now();
     var h = readH();
     var s0 = getSave();
@@ -22986,7 +22987,20 @@ var ICON = {
       writeH(hh);
       paint();
     };
-    tick();
-    setInterval(tick, 5000);
+      tick();
+      setInterval(tick, 5000);
+    };
+    var booted = false;
+    var boot = function () {
+      if (booted) return;
+      if (!getSave()) return;
+      booted = true;
+      try { main(); } catch (e) {}
+    };
+    boot();
+    var bootIv = setInterval(function () {
+      if (booted) { clearInterval(bootIv); return; }
+      boot();
+    }, 2000);
   } catch (e) {}
 })();
