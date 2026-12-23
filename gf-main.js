@@ -17450,6 +17450,7 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
   var UNLOCKS = [
     { id: "eggplant", level: 3, kind: "crop", name: "\u0628\u0627\u0630\u0646\u062C\u0627\u0646", emoji: "\u{1F346}" },
     { id: "rabbit", level: 5, kind: "animal", name: "\u0623\u0631\u0646\u0628", emoji: "\u{1F407}" },
+    { id: "plot44", level: 44, kind: "plot", name: "\u0642\u0637\u0639\u0629 \u0623\u0631\u0636", emoji: "\u{1F331}" },
     { id: "land3", level: 52, kind: "land", name: "\u0623\u0631\u0636 \u0627\u0644\u0646\u062E\u064A\u0644", emoji: "\u{1F334}" }
   ];
   var GF_ICON = { chicken: "\u{1F95A}", duck: "\u{1F95A}", turkey: "\u{1F95A}", ostrich: "\u{1F95A}", cow: "\u{1F95B}", buffalo: "\u{1F95B}", goat: "\u{1F95B}", sheep: "\u{1F411}", rabbit: "\u{1F407}", peacock: "\u{1F99A}", guineafowl: "\u{1F426}", angora: "\u{1F407}", merino: "\u{1F411}", holstein: "\u{1F95B}" };
@@ -19951,6 +19952,9 @@ function useLocalState2(key, initial) {
           const fresh = UNLOCKS.filter((u) => lv >= u.level && seen.indexOf(u.id) < 0);
           if (!fresh.length) return;
           try { localStorage.setItem("gf_unlock_v1", JSON.stringify(seen.concat(fresh.map((u) => u.id)))); } catch (e) {}
+          if (fresh.some((u) => u.kind === "plot") && (s.plots || []).length < maxPlotsOf(s.landTier ?? 0)) {
+            try { const C = window.__gfCommit; if (C) C({ ...s, plots: [...s.plots, { status: "empty" }], msg: "\u{1F331} \u0648\u0633\u0651\u0639\u062A \u0627\u0644\u0623\u0631\u0636 \u2014 \u0642\u0637\u0639\u0629 \u0632\u064A\u0627\u062F\u0629 \u0645\u0646 \u0627\u0644\u0645\u0633\u062A\u0648\u0649 " + ar2(lv) }); } catch (e) {}
+          }
           if (fresh.some((u) => u.kind === "land") && !s.land2) {
             try { const C = window.__gfCommit; if (C) C({ ...s, land2: true, plots2: Array.from({ length: LAND2_PLOTS }, () => ({ status: "empty", fast: true })), msg: "\u{1F334} \u0623\u0631\u0636 \u0627\u0644\u0646\u062E\u064A\u0644 \u0628\u0642\u062A \u0644\u064A\u0643 \u2014 \u0623\u0631\u0628\u0639 \u0642\u0637\u0639 \u0648\u0627\u0644\u0645\u062D\u0635\u0648\u0644 \u0628\u064A\u0646\u0645\u0648 \u0623\u0633\u0631\u0639" }); } catch (e) {}
           }
@@ -20443,7 +20447,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         ...cur,
         coins: cur.coins - cost,
         breedType: id2,
-        breedAt: Date.now() + BREED_MS,
+        breedAt: Date.now() + (levelOf(cur.xp || 0) >= 38 ? 30e3 : BREED_MS),
         msg: `\u062C\u0648\u0651\u0632\u062A ${def.name}! \u{1F423} \u0627\u0633\u062A\u0646\u0649 \u062F\u0642\u064A\u0642\u0629 \u0648\u0647\u062A\u0644\u0627\u0642\u064A \u0645\u0648\u0644\u0648\u062F \u062C\u062F\u064A\u062F \u0641\u064A \u0627\u0644\u062D\u0638\u064A\u0631\u0629.`
       });
       Snd.coin();
