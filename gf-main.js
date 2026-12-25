@@ -23041,7 +23041,7 @@ var ICON = {
       { key: "\u0627\u0644\u0631\u0628\u064a\u0639", color: "#f9a8c8", size: 8, dur: [11, 16], op: 0.95, anim: "gf-fall", round: "60% 0 60% 0" },
       { key: "\u0627\u0644\u0635\u064a\u0641", color: "#ffd76a", size: 5, dur: [16, 24], op: 0.9, anim: "gf-drift", round: "50%" },
       { key: "\u0627\u0644\u062e\u0631\u064a\u0641", color: "#d98324", size: 9, dur: [9, 14], op: 0.9, anim: "gf-fall", round: "2px" },
-      { key: "\u0627\u0644\u0634\u062a\u0627\u0621", color: "#ffffff", size: 7, dur: [8, 13], op: 0.95, anim: "gf-fall", round: "50%" }
+      { key: "\u0627\u0644\u0634\u062a\u0627", color: "#ffffff", size: 7, dur: [8, 13], op: 0.95, anim: "gf-fall", round: "50%" }
     ];
     var RAIN = "\u0645\u0645\u0637\u0631", HEAT = "\u0645\u0648\u062c\u0629 \u062d\u0631";
     if (!document.getElementById("gf-fx-css")) {
