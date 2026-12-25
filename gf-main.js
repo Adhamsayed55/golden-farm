@@ -23370,9 +23370,9 @@ var ICON = {
       css.id = "gf-cs-css";
       css.textContent = "#gf-cs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}" +
         ".gf-cs{position:absolute;width:var(--w,52%);height:var(--h,34%);border-radius:50%;" +
-        "background:radial-gradient(closest-side at 36% 44%,rgba(16,24,46,.17),rgba(16,24,46,.09) 52%,rgba(16,24,46,0) 78%)," +
-        "radial-gradient(closest-side at 64% 60%,rgba(16,24,46,.14),rgba(16,24,46,.07) 54%,rgba(16,24,46,0) 80%)," +
-        "radial-gradient(closest-side at 52% 34%,rgba(16,24,46,.10),rgba(16,24,46,.05) 56%,rgba(16,24,46,0) 82%);" +
+        "background:radial-gradient(closest-side at 36% 44%,rgba(16,24,46,.23),rgba(16,24,46,.12) 52%,rgba(16,24,46,0) 78%)," +
+        "radial-gradient(closest-side at 64% 60%,rgba(16,24,46,.19),rgba(16,24,46,.09) 54%,rgba(16,24,46,0) 80%)," +
+        "radial-gradient(closest-side at 52% 34%,rgba(16,24,46,.13),rgba(16,24,46,.06) 56%,rgba(16,24,46,0) 82%);" +
         "will-change:transform;animation:gf-csx var(--d,64s) linear both}" +
         "@keyframes gf-csx{from{transform:translate3d(-70%,-14%,0)}to{transform:translate3d(190%,20%,0)}}";
       document.head.appendChild(css);
@@ -23384,13 +23384,13 @@ var ICON = {
       host = document.getElementById("gf-cs");
       if (!host) { host = document.createElement("div"); host.id = "gf-cs"; }
       if (host.parentNode !== sc) sc.appendChild(host);
-      var n = 1 + Math.floor(Math.random() * 2);
+      var n = 1 + (Math.random() < 0.4 ? 1 : 0);
       for (var i = 0; i < n; i++) {
         var d = document.createElement("div");
         d.className = "gf-cs";
         d.style.top = (-8 + Math.random() * 62).toFixed(0) + "%";
-        d.style.setProperty("--w", (38 + Math.random() * 26).toFixed(0) + "%");
-        d.style.setProperty("--h", (24 + Math.random() * 18).toFixed(0) + "%");
+        d.style.setProperty("--w", (54 + Math.random() * 22).toFixed(0) + "%");
+        d.style.setProperty("--h", (20 + Math.random() * 12).toFixed(0) + "%");
         var dur = 58 + Math.random() * 34;
         d.style.setProperty("--d", dur.toFixed(1) + "s");
         d.style.animationDelay = (-Math.random() * dur).toFixed(1) + "s";
@@ -23399,6 +23399,6 @@ var ICON = {
       }
     };
     setTimeout(seed, 1800);
-    setInterval(seed, 30000 + Math.random() * 12000);
+    setInterval(seed, 34000 + Math.random() * 12000);
   } catch (e) {}
 })();
