@@ -23254,3 +23254,48 @@ var ICON = {
     }, 2000);
   } catch (e) {}
 })();
+
+/* ===== gf birds: a little life in the sky ===== */
+(function () {
+  try {
+    if (!document.getElementById("gf-birds-css")) {
+      var css = document.createElement("style");
+      css.id = "gf-birds-css";
+      css.textContent = "#gf-birds{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}" +
+        ".gf-bird{position:absolute;left:0;filter:drop-shadow(0 1px 0 rgba(255,255,255,.22));width:var(--sz,20px);height:calc(var(--sz,20px) * .5);color:rgba(26,20,42,.62);" +
+        "animation:gf-bfly var(--d,14s) linear both;will-change:transform}" +
+        ".gf-bird u{display:block;position:relative;width:100%;height:100%;animation:gf-flap var(--fl,.5s) ease-in-out infinite alternate}" +
+        ".gf-bird u:before,.gf-bird u:after{content:\"\";position:absolute;top:50%;width:50%;height:calc(var(--sz,20px) * .1);border-radius:3px;background:currentColor}" +
+        ".gf-bird u:before{left:0;transform-origin:100% 50%;transform:rotate(-18deg)}" +
+        ".gf-bird u:after{right:0;transform-origin:0 50%;transform:rotate(18deg)}" +
+        "@keyframes gf-bfly{0%{transform:translateX(-16vw)}100%{transform:translateX(114vw)}}" +
+        "@keyframes gf-flap{from{transform:scaleY(.5)}to{transform:scaleY(1.15)}}";
+      document.head.appendChild(css);
+    }
+    var host = null;
+    var scene = function () { return document.querySelector(".farm-scene"); };
+    var flock = function () {
+      var sc = scene();
+      if (!sc) return;
+      host = document.getElementById("gf-birds");
+      if (!host) { host = document.createElement("div"); host.id = "gf-birds"; }
+      if (host.parentNode !== sc) sc.appendChild(host);
+      var n = 2 + Math.floor(Math.random() * 3);
+      for (var k = 0; k < n; k++) {
+        var b = document.createElement("div");
+        b.className = "gf-bird";
+        var dur = 11 + Math.random() * 7;
+        b.style.top = (14 + Math.random() * 16).toFixed(1) + "%";
+        b.style.setProperty("--d", dur.toFixed(2) + "s");
+        b.style.setProperty("--sz", (20 + Math.random() * 12).toFixed(0) + "px");
+        b.style.setProperty("--fl", (0.4 + Math.random() * 0.3).toFixed(2) + "s");
+        b.style.animationDelay = (k * 0.6 + Math.random() * 0.5).toFixed(2) + "s";
+        b.innerHTML = "<u></u>";
+        host.appendChild(b);
+        (function (el, ms) { setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, ms); })(b, (dur + 4) * 1000);
+      }
+    };
+    setTimeout(flock, 2500);
+    setInterval(flock, 17000 + Math.random() * 6000);
+  } catch (e) {}
+})();
