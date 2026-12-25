@@ -17963,7 +17963,7 @@ function useLocalState2(key, initial) {
       }
       
       if (parsedSave && !parsedSave.__rankSeed) { try { var _u = parsedSave.upgrades || {}, _us = 0; for (var _k in _u) { _us += (_u[_k] | 0); } var _pl = (parsedSave.plots || []).length + (parsedSave.plots2 || []).length; var _an = (parsedSave.animals || []).length; var _ac = (parsedSave.ach || []).length; var _sd = _us * 8 + _pl * 6 + _an * 10 + _ac * 5; if (_sd > 0) { parsedSave.xp = (parsedSave.xp | 0) + _sd; } parsedSave.__rankSeed = 1; } catch (e) {} }
-      if (parsedSave) { try { var _xp2 = parsedSave.xp | 0, _lv2; if (_xp2 < 208) { _lv2 = Math.floor(_xp2 / 4) + 1; } else { var _n2 = 6, _r2 = _xp2 - 208, _l2 = 53; while (_r2 >= _n2) { _r2 -= _n2; _l2++; _n2 = Math.min(_n2 + 1, 24); } _lv2 = _l2; } var _had2 = (parsedSave.__plotBase >= 0); if (!_had2) { parsedSave.__plotBase = (parsedSave.plots || []).length; } var _ex2 = 0; [40, 50, 60, 70, 80].forEach(function (m2) { if (_lv2 >= m2) { _ex2 += 2; } }); var _want2 = parsedSave.__plotBase + _ex2; parsedSave.plots = parsedSave.plots || []; if (_had2) { while (parsedSave.plots.length < _want2) { parsedSave.plots.push({ status: "empty" }); } } } catch (e) {} }
+      if (parsedSave) { try { var _xp2 = parsedSave.xp | 0, _lv2; if (_xp2 < 208) { _lv2 = Math.floor(_xp2 / 4) + 1; } else { var _n2 = 6, _r2 = _xp2 - 208, _l2 = 53; while (_r2 >= _n2) { _r2 -= _n2; _l2++; _n2 = Math.min(_n2 + 1, 24); } _lv2 = _l2; } var _had2 = (parsedSave.__plotBase >= 0); if (!_had2) { parsedSave.__plotBase = (parsedSave.plots || []).length; } var _ex2 = 0; [40, 50, 60, 70, 80, 90, 100].forEach(function (m2) { if (_lv2 >= m2) { _ex2 += 2; } }); var _want2 = parsedSave.__plotBase + _ex2; parsedSave.plots = parsedSave.plots || []; if (_had2) { while (parsedSave.plots.length < _want2) { parsedSave.plots.push({ status: "empty" }); } } } catch (e) {} }
 if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
       setSaved({ ready: true, message: recovered ? "Recovered the last good save" : "Saved on this device" });
       if (recovered) gfSavedNotice();
@@ -23841,7 +23841,7 @@ var ICON = {
     var levelOf = function(xp){ xp = xp | 0; if (xp < 208) return Math.floor(xp / 4) + 1; return curve(xp).lv; };
     var intoOf = function(xp){ xp = xp | 0; if (xp < 208) return ((xp % 4) + 4) % 4; return curve(xp).into; };
     var needOf = function(xp){ xp = xp | 0; if (xp < 208) return 4; return curve(xp).need; };
-    var MS = [[2, '\u062E\u0631\u0648\u0641'], [3, '\u0642\u0637\u0646'], [4, '\u0628\u0637\u064A\u062E'], [5, '\u0641\u0644\u0641\u0644'], [9, '\u0628\u0627\u0645\u064A\u0629'], [16, '\u062F\u062C\u0627\u062C \u063A\u064A\u0646\u064A\u0627'], [20, '\u0643\u0631\u0646\u0628'], [30, '\u0641\u062C\u0644'], [40, '\u062E\u0631\u0634\u0648\u0641 + \u0623\u0631\u0636\u064A\u0646'], [47, '\u062A\u0648\u062A'], [50, '\u0623\u0631\u0636\u064A\u0646'], [55, '\u0631\u0645\u0627\u0646'], [60, '\u0628\u0644\u062D + \u0623\u0631\u0636\u064A\u0646'], [65, '\u0632\u064A\u062A\u0648\u0646'], [70, '\u0623\u0631\u0636\u064A\u0646']];
+    var MS = [[2, '\u062E\u0631\u0648\u0641'], [3, '\u0642\u0637\u0646'], [4, '\u0628\u0637\u064A\u062E'], [5, '\u0641\u0644\u0641\u0644'], [9, '\u0628\u0627\u0645\u064A\u0629'], [16, '\u062F\u062C\u0627\u062C \u063A\u064A\u0646\u064A\u0627'], [20, '\u0643\u0631\u0646\u0628'], [30, '\u0641\u062C\u0644'], [40, '\u062E\u0631\u0634\u0648\u0641 + \u0623\u0631\u0636\u064A\u0646'], [47, '\u062A\u0648\u062A'], [50, '\u0623\u0631\u0636\u064A\u0646'], [55, '\u0631\u0645\u0627\u0646'], [60, '\u0628\u0644\u062D + \u0623\u0631\u0636\u064A\u0646'], [65, '\u0632\u064A\u062A\u0648\u0646'], [70, '\u0623\u0631\u0636\u064A\u0646'], [80, '\u0623\u0631\u0636\u064A\u0646'], [90, '\u0623\u0631\u0636\u064A\u0646'], [100, '\u0623\u0631\u0636\u064A\u0646']];
     var css = '#gf-rank{position:fixed;left:12px;top:44px;z-index:40;pointer-events:none;display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:12px;background:rgba(10,24,16,.66);border:1px solid rgba(185,227,60,.30);box-shadow:0 2px 8px rgba(0,0,0,.35);font:700 11.5px/1.25 system-ui,-apple-system,sans-serif;color:#eafff0;direction:rtl}' +
       '#gf-rank b{color:#c6f04a;font-weight:800;font-size:12px}' +
       '#gf-rank .bar{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden}' +
@@ -23885,3 +23885,27 @@ var ICON = {
   }catch(e){}
 })();
 
+
+/* ===== gf road: what comes after the next milestone ===== */
+(function () {
+  if (window.__gfRoad) return; window.__gfRoad = 1;
+  var D = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
+  function ar(n) { n = Math.round(n || 0); var s = '' + Math.abs(n), o = ''; for (var i = 0; i < s.length; i++) { var c = s.charAt(i); o += (c >= '0' && c <= '9') ? D.charAt(+c) : c; } return (n < 0 ? '-' : '') + o; }
+  var ROAD = [[2, '\u062E\u0631\u0648\u0641'], [3, '\u0642\u0637\u0646'], [4, '\u0628\u0637\u064A\u062E'], [5, '\u0641\u0644\u0641\u0644'], [9, '\u0628\u0627\u0645\u064A\u0629'], [16, '\u062F\u062C\u0627\u062C \u063A\u064A\u0646\u064A\u0627'], [20, '\u0643\u0631\u0646\u0628'], [30, '\u0641\u062C\u0644'], [40, '\u062E\u0631\u0634\u0648\u0641 + \u0623\u0631\u0636\u064A\u0646'], [47, '\u062A\u0648\u062A'], [50, '\u0623\u0631\u0636\u064A\u0646'], [55, '\u0631\u0645\u0627\u0646'], [60, '\u0628\u0644\u062D + \u0623\u0631\u0636\u064A\u0646'], [65, '\u0632\u064A\u062A\u0648\u0646'], [70, '\u0623\u0631\u0636\u064A\u0646'], [80, '\u0623\u0631\u0636\u064A\u0646'], [90, '\u0623\u0631\u0636\u064A\u0646'], [100, '\u0623\u0631\u0636\u064A\u0646']];
+  function lvOf(xp) { xp = xp | 0; if (xp < 208) return Math.floor(xp / 4) + 1; var n = 6, r = xp - 208, l = 53; while (r >= n) { r -= n; l++; n = Math.min(n + 1, 24); } return l; }
+  var st = document.createElement('style'); st.id = 'gf-road-css';
+  st.textContent = '#gf-road{position:fixed;left:12px;top:72px;z-index:40;pointer-events:none;padding:3px 8px;border-radius:10px;background:rgba(10,24,16,.52);border:1px solid rgba(185,227,60,.18);font:600 10px/1.2 system-ui,-apple-system,sans-serif;color:#9fe8b0;direction:rtl;opacity:.92;max-width:252px}';
+  document.head.appendChild(st);
+  var el = document.createElement('div'); el.id = 'gf-road'; document.body.appendChild(el);
+  function tick() {
+    try {
+      var raw = localStorage.getItem('golden-farm.v1'); if (!raw) return;
+      var s = JSON.parse(raw); var lv = lvOf(s.xp || 0);
+      var nx = [];
+      for (var i = 0; i < ROAD.length && nx.length < 3; i++) { if (ROAD[i][0] > lv) nx.push(ROAD[i][1] + ' ' + ar(ROAD[i][0])); }
+      var txt = nx.length ? ('\u0628\u0639\u062F\u0647: ' + nx.join(' \u00B7 ')) : '\u0622\u062E\u0631 \u0645\u062D\u0637\u0629';
+      if (el.textContent !== txt) el.textContent = txt;
+    } catch (e) { }
+  }
+  tick(); setInterval(tick, 1500);
+})();
