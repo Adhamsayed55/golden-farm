@@ -23092,3 +23092,67 @@ var ICON = {
     }, 2000);
   } catch (e) {}
 })();
+
+/* ===== gf coins: show the change when it happens ===== */
+(function () {
+  try {
+    var SKEY = "golden-farm.v1";
+    var DD = "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669";
+    var ar = function (n) { return String(Math.round(n)).replace(/[0-9]/g, function (d) { return DD[+d]; }); };
+    if (!document.getElementById("gf-cfx-css")) {
+      var css = document.createElement("style");
+      css.id = "gf-cfx-css";
+      css.textContent = "#gf-cfx{position:fixed;inset:0;pointer-events:none;z-index:2147482200}" +
+        "#gf-cfx span{position:absolute;transform:translate(-50%,0);font:800 15px/1 system-ui,-apple-system,sans-serif;" +
+        "text-shadow:0 1px 3px rgba(0,0,0,.55);animation:gf-cfloat 1.15s ease-out forwards;white-space:nowrap}" +
+        "#gf-cfx span.up{color:#8ff08f}#gf-cfx span.down{color:#ff9a8f}" +
+        "@keyframes gf-cfloat{0%{opacity:0;transform:translate(-50%,6px) scale(.9)}18%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-36px) scale(1)}}";
+      document.head.appendChild(css);
+    }
+    var coins = function () {
+      try { var s = JSON.parse(localStorage.getItem(SKEY) || "null"); return s ? (s.coins || 0) : null; } catch (e) { return null; }
+    };
+    var anchor = function () {
+      var fb = document.getElementById("gf-focusbar");
+      if (document.body.classList.contains("gf-focus") && fb) {
+        var c = fb.querySelector(".gf-fc");
+        if (c) { var r = c.getBoundingClientRect(); if (r.width > 0) return r; }
+      }
+      var cs = document.querySelectorAll(".farm-chip");
+      for (var i = 0; i < cs.length; i++) {
+        var t = cs[i].textContent || "";
+        if (t.indexOf("\uD83D\uDCB0") >= 0) { var q = cs[i].getBoundingClientRect(); if (q.width > 0) return q; }
+      }
+      return null;
+    };
+    var box = null;
+    var pop = function (d) {
+      var r = anchor();
+      if (!r) return;
+      if (!box || !document.body.contains(box)) {
+        box = document.createElement("div");
+        box.id = "gf-cfx";
+        document.body.appendChild(box);
+      }
+      var s = document.createElement("span");
+      s.className = d > 0 ? "up" : "down";
+      s.textContent = (d > 0 ? "+" : "\u2212") + ar(Math.abs(d));
+      s.style.left = Math.round(r.left + r.width / 2) + "px";
+      s.style.top = Math.round(r.top - 20) + "px";
+      box.appendChild(s);
+      setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 1250);
+    };
+    var last = null;
+    var tick = function () {
+      var c = coins();
+      if (c === null) return;
+      if (last !== null) {
+        var d = c - last;
+        if (Math.abs(d) >= 10) pop(d);
+      }
+      last = c;
+    };
+    tick();
+    setInterval(tick, 1200);
+  } catch (e) {}
+})();
