@@ -23407,7 +23407,7 @@ var ICON = {
   try{
     if (window.__gfShelter) return;
     var BASE = [196, 189];
-    var IN = [[182, 190], [196, 192], [209, 187]];
+    var IN = [[175, 189], [209, 187], [190, 183]];
     window.__gfShelter = { x: BASE[0], y: BASE[1], inside: IN };
     var CT = 'rotateZ(calc(-1 * var(--rz, 0deg))) rotateX(calc(-1 * var(--rx, 0deg)))';
     var css = [
