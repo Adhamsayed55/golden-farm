@@ -23434,7 +23434,7 @@ var ICON = {
       '#gf-hens.rain{opacity:0}'
     ].join('');
     var art = '<i class="sh"></i><i class="lg x"></i><i class="lg y"></i><i class="tl"></i><i class="tl2"></i><i class="bd"></i><i class="hd"></i><i class="ey"></i><i class="bk"></i><i class="cb"></i>';
-    var spots = [['a', 217, 238], ['b', 240, 290], ['c', 285, 255]];
+    var spots = [['a', 166, 216], ['b', 184, 216], ['c', 209, 203]];
     var markup = spots.map(function(s){ return '<b class="hn ' + s[0] + '" style="left:' + s[1] + 'px;top:' + s[2] + 'px"><span class="bb"><span class="pk">' + art + '</span></span></b>'; }).join('');
     var layer = null, gr = null, lastTf = '';
     var build = function(){
@@ -23479,7 +23479,7 @@ var ICON = {
       var k = hids[Math.floor(Math.random() * hids.length)];
       var el = document.querySelector('#gf-hens .hn.' + k);
       if (!el || !home[k]) return;
-      var dx = (Math.random() * 2 - 1) * 24, dy = (Math.random() * 2 - 1) * 14;
+      var dx = (Math.random() * 2 - 1) * 7, dy = (Math.random() * 2 - 1) * 6;
       var bb = el.querySelector('.bb');
       if (bb) bb.style.setProperty('--flip', dx < 0 ? -1 : 1);
       el.style.left = Math.round(home[k][0] + dx) + 'px';
@@ -23514,19 +23514,19 @@ var ICON = {
       '#gf-rooster .tl{position:absolute;left:-4px;bottom:9px;width:8px;height:20px;border-radius:60% 40% 50% 50%/70% 40% 60% 30%;background:linear-gradient(150deg,#1f5a4a,#123a30 60%,#0d2a24);transform:rotate(-26deg);transform-origin:100% 100%;box-shadow:inset -1px 0 1px rgba(255,255,255,.18)}',
       '#gf-rooster .tl2{position:absolute;left:0;bottom:8px;width:7px;height:17px;border-radius:60% 40% 50% 50%/70% 40% 60% 30%;background:linear-gradient(150deg,#2a6b57,#123a30);transform:rotate(-8deg);transform-origin:100% 100%}',
       '#gf-rooster .tl3{position:absolute;left:1px;bottom:8px;width:6px;height:14px;border-radius:60% 40% 50% 50%/70% 40% 60% 30%;background:linear-gradient(150deg,#8a4a1c,#5a2c0e);transform:rotate(8deg);transform-origin:100% 100%}',
-      '#gf-rooster .bd{position:absolute;left:4px;bottom:5px;width:24px;height:17px;border-radius:52% 46% 44% 50%/62% 66% 40% 40%;background:linear-gradient(155deg,#2b5f4e 0%,#1c463a 46%,#10281f 100%);box-shadow:inset -1px -1px 2px rgba(0,0,0,.5),0 0 0 1px rgba(8,16,12,.55)}',
+      '#gf-rooster .bd{position:absolute;left:4px;bottom:5px;width:22px;height:16px;border-radius:52% 46% 44% 50%/62% 66% 40% 40%;background:linear-gradient(155deg,#2b5f4e 0%,#1c463a 46%,#10281f 100%);box-shadow:inset -1px -1px 2px rgba(0,0,0,.5),0 0 0 1px rgba(8,16,12,.55)}',
       '#gf-rooster .bs{position:absolute;right:8px;bottom:7px;width:11px;height:11px;border-radius:50% 40% 40% 50%/60% 55% 45% 40%;background:linear-gradient(150deg,#c8642a,#8a3a12);opacity:.82}',
-      '#gf-rooster .nk{position:absolute;right:2px;bottom:14px;width:10px;height:12px;border-radius:50% 40% 30% 50%;background:linear-gradient(150deg,#d8842e,#9c4a12);transform:rotate(-14deg)}',
-      '#gf-rooster .hd{position:absolute;right:0;bottom:21px;width:9px;height:9px;border-radius:50%;background:linear-gradient(150deg,#e6a03c,#b8621e);box-shadow:0 0 0 .8px rgba(40,16,4,.5)}',
-      '#gf-rooster .ey{position:absolute;right:2px;bottom:25px;width:2px;height:2px;border-radius:50%;background:#1a0f04}',
-      '#gf-rooster .bk{position:absolute;right:-5px;bottom:22px;width:6px;height:4px;background:#f0b23c;clip-path:polygon(0 0,100% 50%,0 100%)}',
-      '#gf-rooster .cb{position:absolute;right:0.5px;bottom:28px;width:9px;height:6px;background:#cf2f1c;border-radius:60% 60% 30% 30%;box-shadow:inset 0 1px 1px rgba(255,180,150,.5)}',
-      '#gf-rooster .wt{position:absolute;right:2px;bottom:18px;width:4px;height:5px;background:#c22a18;border-radius:50% 50% 50% 50%/40% 40% 60% 60%}',
+      '#gf-rooster .nk{position:absolute;right:2px;bottom:16px;width:10px;height:11px;border-radius:50% 40% 30% 50%;background:linear-gradient(150deg,#d8842e,#9c4a12);transform:rotate(-14deg)}',
+      '#gf-rooster .hd{position:absolute;right:0;bottom:23px;width:9px;height:9px;border-radius:50%;background:linear-gradient(150deg,#e6a03c,#b8621e);box-shadow:0 0 0 .8px rgba(40,16,4,.5)}',
+      '#gf-rooster .ey{position:absolute;right:2px;bottom:27px;width:2px;height:2px;border-radius:50%;background:#1a0f04}',
+      '#gf-rooster .bk{position:absolute;right:-5px;bottom:24px;width:6px;height:4px;background:#f0b23c;clip-path:polygon(0 0,100% 50%,0 100%)}',
+      '#gf-rooster .cb{position:absolute;right:0.5px;bottom:30px;width:9px;height:6px;background:#cf2f1c;border-radius:60% 60% 30% 30%;box-shadow:inset 0 1px 1px rgba(255,180,150,.5)}',
+      '#gf-rooster .wt{position:absolute;right:2px;bottom:20px;width:4px;height:5px;background:#c22a18;border-radius:50% 50% 50% 50%/40% 40% 60% 60%}',
       '@keyframes gf-rkcrow{0%,80%{transform:none}83%{transform:rotate(-7deg) translateY(-1px)}86%{transform:rotate(-9deg) translateY(-2px)}89%{transform:rotate(-7deg)}92%,100%{transform:none}}',
       '#gf-rooster.rain{opacity:0}'
     ].join('');
     var art = '<i class="sh"></i><i class="lg x"></i><i class="lg y"></i><i class="tl"></i><i class="tl2"></i><i class="tl3"></i><i class="bd"></i><i class="bs"></i><i class="nk"></i><i class="hd"></i><i class="ey"></i><i class="bk"></i><i class="cb"></i><i class="wt"></i>';
-    var spot = [252, 214];
+    var spot = [192, 201];
     var markup = '<b class="rn" style="left:' + spot[0] + 'px;top:' + spot[1] + 'px"><span class="bb"><span class="pk">' + art + '</span></span></b>';
     var layer = null, gr = null, lastTf = '';
     var build = function(){
