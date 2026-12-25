@@ -23408,8 +23408,8 @@ var ICON = {
     if (window.__gfHens) return;
     window.__gfHens = 1;
     var css = [
-      '#gf-hens{position:absolute;pointer-events:none;z-index:2;transform-style:preserve-3d}',
-      '#gf-hens .hn{position:absolute;width:26px;height:21px;margin:-21px 0 0 -13px;transform-style:preserve-3d;transition:left 1.1s linear,top 1.1s linear}',
+      '#gf-hens{position:absolute;pointer-events:none;z-index:2;transform-style:preserve-3d;transition:left 1.1s linear,top 1.1s linear}',
+      '#gf-hens .hn{position:absolute;width:26px;height:21px;margin:-21px 0 0 -13px;transform-style:preserve-3d}',
       '#gf-hens .bb{position:absolute;inset:0;transform-origin:50% 100%;transform-style:preserve-3d;transform:rotateZ(calc(-1 * var(--rz, 0deg))) rotateX(calc(-1 * var(--rx, 0deg))) scaleX(var(--flip,1))}',
       '#gf-hens .pk{position:absolute;inset:0;transform-origin:72% 100%;transform-style:preserve-3d;animation:gf-hnpk 4.2s ease-in-out infinite}',
       '#gf-hens .hn.b .pk{animation-duration:3.1s;animation-delay:-1.2s}',
@@ -23475,6 +23475,28 @@ var ICON = {
     setInterval(function(){ if (!document.getElementById('gf-hens') || !layer || layer.parentNode !== document.querySelector('.farm-scene')) build(); }, 1200);
     var home = {}, hids = ['a', 'b', 'c'];
     spots.forEach(function(sp){ home[sp[0]] = [sp[1], sp[2]]; });
+    window.__gfHensGather = function(gx, gy){
+      var offs = { a: [-15, 4], b: [13, 5], c: [-1, -9] };
+      hids.forEach(function(k){
+        var el = document.querySelector('#gf-hens .hn.' + k);
+        home[k] = [Math.round(gx + offs[k][0]), Math.round(gy + offs[k][1])];
+        if (el) {
+          el.style.left = home[k][0] + 'px';
+          el.style.top = home[k][1] + 'px';
+          var bb = el.querySelector('.bb');
+          if (bb) bb.style.setProperty('--flip', offs[k][0] < 0 ? -1 : 1);
+        }
+      });
+    };
+    window.__gfHensBoxes = function(){
+      var out = [];
+      var all = document.querySelectorAll('#gf-hens .hn');
+      for (var i = 0; i < all.length; i++) {
+        var el = all[i], r = el.getBoundingClientRect();
+        out.push({ x: parseFloat(el.style.left), y: parseFloat(el.style.top), r: [r.x, r.y, r.width, r.height] });
+      }
+      return out;
+    };
     setInterval(function(){
       var k = hids[Math.floor(Math.random() * hids.length)];
       var el = document.querySelector('#gf-hens .hn.' + k);
@@ -23497,6 +23519,7 @@ var ICON = {
     loop();
   }catch(e){}
 })();
+
 /* ===== gf rooster: the cockerel standing by the hens ===== */
 (function(){
   try{
@@ -23575,6 +23598,101 @@ var ICON = {
       requestAnimationFrame(loop);
     };
     loop();
+  }catch(e){}
+})();
+
+
+/* ===== gf feed: tap the flock and they come to the grain ===== */
+(function(){
+  try{
+    if (window.__gfFeed) return;
+    window.__gfFeed = 1;
+    var KEY = 'gf_feed_v1';
+    var css = [
+      '#gf-hens .gr{position:absolute;width:2.4px;height:2.4px;border-radius:50%;background:#f2d27a;box-shadow:0 0 1.5px rgba(90,60,10,.75);animation:gf-grain 6.5s ease-out forwards}',
+      '@keyframes gf-grain{0%{opacity:0;transform:translateY(-5px) scale(.5)}14%{opacity:1;transform:none}72%{opacity:1}100%{opacity:0}}',
+      '#gf-feedhint{position:absolute;z-index:5;pointer-events:none;background:rgba(26,19,7,.88);color:#ffe9b0;border:1px solid rgba(224,178,74,.8);border-radius:999px;padding:5px 12px;font:700 12px/1.2 system-ui,sans-serif;white-space:nowrap;transform:translate(-50%,-100%);box-shadow:0 3px 10px rgba(0,0,0,.4);animation:gf-hintin .5s ease-out both}',
+      '@keyframes gf-hintin{0%{opacity:0;transform:translate(-50%,-80%)}100%{opacity:1;transform:translate(-50%,-100%)}}',
+      '@keyframes gf-feedcrow{0%,100%{transform:none}22%{transform:rotate(-8deg) translateY(-2px)}48%{transform:rotate(-9deg) translateY(-3px)}72%{transform:rotate(-5deg) translateY(-1px)}}',
+      '#gf-rooster.crow .pk{animation:gf-feedcrow .95s ease-in-out}'
+    ].join('');
+    if (!document.getElementById('gf-feed-css')) {
+      var st = document.createElement('style');
+      st.id = 'gf-feed-css';
+      st.textContent = css;
+      document.head.appendChild(st);
+    }
+    var read = function(){ try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } };
+    var write = function(p){ try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {} };
+    var hint = null;
+    var placeHint = function(){
+      var host = document.getElementById('gf-hens');
+      if (!host) return;
+      if (!hint) {
+        hint = document.createElement('div');
+        hint.id = 'gf-feedhint';
+        hint.textContent = 'دوس على الفراخ';
+        host.appendChild(hint);
+      }
+      var a = host.querySelector('.hn.a');
+      if (!a) return;
+      hint.style.left = (parseFloat(a.style.left) + 2) + 'px';
+      hint.style.top = (parseFloat(a.style.top) - 34) + 'px';
+    };
+    var dropHint = function(){ if (hint && hint.parentNode) hint.parentNode.removeChild(hint); hint = null; };
+    var feed = function(gx, gy){
+      var host = document.getElementById('gf-hens');
+      if (!host) return;
+      for (var i = 0; i < 14; i++) {
+        var d = document.createElement('i');
+        d.className = 'gr';
+        d.style.left = (gx + (Math.random() * 24 - 12)).toFixed(1) + 'px';
+        d.style.top = (gy + 3 + (Math.random() * 10 - 5)).toFixed(1) + 'px';
+        d.style.animationDelay = (Math.random() * 0.4).toFixed(2) + 's';
+        host.appendChild(d);
+        (function(el){ setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 7400); })(d);
+      }
+      if (window.__gfHensGather) window.__gfHensGather(gx, gy);
+      var rk = document.getElementById('gf-rooster');
+      if (rk) {
+        rk.classList.remove('crow');
+        void rk.offsetWidth;
+        rk.classList.add('crow');
+        setTimeout(function(){ rk.classList.remove('crow'); }, 1000);
+      }
+      var p = read();
+      p.n = (p.n || 0) + 1;
+      p.x = Math.round(gx);
+      p.y = Math.round(gy);
+      p.t = Date.now();
+      write(p);
+      dropHint();
+    };
+    var down = null;
+    document.addEventListener('pointerdown', function(e){ down = [e.clientX, e.clientY, Date.now()]; }, true);
+    document.addEventListener('pointerup', function(e){
+      if (!down) return;
+      var dx = e.clientX - down[0], dy = e.clientY - down[1], dt = Date.now() - down[2];
+      down = null;
+      if (Math.abs(dx) > 10 || Math.abs(dy) > 10 || dt > 800) return;
+      if (!window.__gfHensBoxes) return;
+      var boxes = window.__gfHensBoxes(), hit = null;
+      for (var i = 0; i < boxes.length; i++) {
+        var r = boxes[i].r, pad = 18;
+        if (e.clientX >= r[0] - pad && e.clientX <= r[0] + r[2] + pad && e.clientY >= r[1] - pad && e.clientY <= r[1] + r[3] + pad) hit = boxes[i];
+      }
+      if (!hit) return;
+      feed(hit.x, hit.y);
+    }, true);
+    var boot = function(){
+      var host = document.getElementById('gf-hens');
+      if (!host || !window.__gfHensGather) { setTimeout(boot, 600); return; }
+      var p = read();
+      if (p && p.n && p.x != null) window.__gfHensGather(p.x, p.y);
+      else placeHint();
+      setInterval(function(){ if (hint && hint.parentNode) placeHint(); }, 1500);
+    };
+    boot();
   }catch(e){}
 })();
 
