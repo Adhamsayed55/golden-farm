@@ -23201,3 +23201,56 @@ var ICON = {
     setInterval(tick, 1200);
   } catch (e) {}
 })();
+
+/* ===== gf album dot: something new to look at ===== */
+(function () {
+  try {
+    var KEY = "gf_album_seen_v1";
+    var DD = "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669";
+    var num = function (s) { return parseInt(String(s).replace(/[\u0660-\u0669]/g, function (d) { return String(DD.indexOf(d)); }), 10); };
+    if (!document.getElementById("gf-adot-css")) {
+      var css = document.createElement("style");
+      css.id = "gf-adot-css";
+      css.textContent = "#gf-adot{position:absolute;top:-3px;left:-3px;width:11px;height:11px;border-radius:50%;" +
+        "background:#e23b3b;border:2px solid #fffdf3;box-shadow:0 0 0 1px rgba(0,0,0,.15);animation:gf-adot 1.6s ease-in-out infinite}" +
+        "@keyframes gf-adot{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}";
+      document.head.appendChild(css);
+    }
+    var seen = function () { try { var v = localStorage.getItem(KEY); return v === null ? null : parseInt(v, 10); } catch (e) { return null; } };
+    var save = function (n) { try { localStorage.setItem(KEY, String(n)); } catch (e) {} };
+    var tick = function () {
+      var b = document.getElementById("gf-alb-btn");
+      if (!b) return;
+      var t = (b.textContent || "");
+      var m = t.match(/([\u0660-\u0669]+)\s*\/\s*([\u0660-\u0669]+)/);
+      if (!m) return;
+      var have = num(m[1]);
+      if (isNaN(have)) return;
+      var last = seen();
+      var dot = document.getElementById("gf-adot");
+      if (last === null) { save(have); return; }
+      if (have > last) {
+        if (!dot) {
+          dot = document.createElement("span");
+          dot.id = "gf-adot";
+          b.appendChild(dot);
+        }
+        if (!b.getAttribute("data-gfadot")) {
+          b.setAttribute("data-gfadot", "1");
+          b.addEventListener("click", function () {
+            var bb = document.getElementById("gf-alb-btn");
+            var mm = ((bb && bb.textContent) || "").match(/([\u0660-\u0669]+)\s*\//);
+            if (mm) save(num(mm[1]));
+            var d = document.getElementById("gf-adot");
+            if (d) d.remove();
+          }, true);
+        }
+      } else if (dot) {
+        dot.remove();
+      }
+    };
+    var boot = setInterval(function () {
+      if (document.getElementById("gf-alb-btn")) { clearInterval(boot); tick(); setInterval(tick, 4000); }
+    }, 2000);
+  } catch (e) {}
+})();
