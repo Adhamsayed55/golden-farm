@@ -23402,6 +23402,93 @@ var ICON = {
     setInterval(seed, 34000 + Math.random() * 12000);
   } catch (e) {}
 })();
+/* ===== gf lean-to: a small open shelter for the flock ===== */
+(function(){
+  try{
+    if (window.__gfShelter) return;
+    var BASE = [196, 189];
+    var IN = [[182, 190], [196, 192], [209, 187]];
+    window.__gfShelter = { x: BASE[0], y: BASE[1], inside: IN };
+    var CT = 'rotateZ(calc(-1 * var(--rz, 0deg))) rotateX(calc(-1 * var(--rx, 0deg)))';
+    var css = [
+      '#gf-leanto,#gf-leanto-rf{position:absolute;pointer-events:none;transform-style:preserve-3d}',
+      '#gf-leanto{z-index:1}',
+      '#gf-leanto-rf{z-index:3}',
+      '#gf-leanto .bx,#gf-leanto-rf .bx{position:absolute;left:0;bottom:0;margin-left:-33px;width:66px;height:46px;transform-origin:50% 100%;transform:'+CT+'}',
+      '#gf-leanto .sh{position:absolute;left:2px;bottom:-3px;width:62px;height:9px;border-radius:50%;background:rgba(28,20,6,.32);filter:blur(2px)}',
+      '#gf-leanto .bw{position:absolute;left:7px;top:13px;width:52px;height:21px;border-radius:1px 1px 0 0;background:linear-gradient(180deg,#8d5c2c,#6d431f 60%,#57341a);box-shadow:inset 0 1px 0 rgba(255,228,185,.22),inset 0 -3px 4px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.3)}',
+      '#gf-leanto .bw:after{content:"";position:absolute;left:5px;right:5px;top:8px;bottom:0;border-radius:2px 2px 0 0;background:linear-gradient(180deg,rgba(26,15,5,.62),rgba(26,15,5,.3));box-shadow:inset 0 2px 3px rgba(0,0,0,.5)}',
+      '#gf-leanto .p1,#gf-leanto .p2{position:absolute;top:15px;width:4px;height:30px;border-radius:1px;background:linear-gradient(180deg,#7f5126,#553115)}',
+      '#gf-leanto .p1{left:5px}',
+      '#gf-leanto .p2{left:58px}',
+      '#gf-leanto .hay{position:absolute;left:12px;bottom:0;width:42px;height:8px;border-radius:50%;background:radial-gradient(closest-side,rgba(216,180,92,.9),rgba(178,140,62,.4) 72%,rgba(150,115,45,0) 100%)}',
+      '#gf-leanto-rf .rf{position:absolute;left:-4px;top:4px;width:74px;height:11px;border-radius:3px 3px 1px 1px;background:linear-gradient(180deg,#c08a45 0%,#a06a30 40%,#7f5225 74%,#6a4119 100%),repeating-linear-gradient(84deg,rgba(70,42,14,.22) 0 1px,rgba(255,255,255,0) 1px 7px);box-shadow:inset 0 1px 0 rgba(255,240,205,.5),inset 0 -2px 3px rgba(0,0,0,.32),0 2px 3px rgba(0,0,0,.32);transform:skewX(-7deg)}',
+      '#gf-leanto-rf .rs{position:absolute;left:-4px;top:14px;width:74px;height:5px;border-radius:0 0 2px 2px;background:linear-gradient(180deg,rgba(38,22,8,.55),rgba(38,22,8,0));transform:skewX(-7deg)}',
+      '#gf-leanto-rf .rfe{position:absolute;left:-4px;top:12px;width:74px;height:3px;border-radius:0 0 2px 2px;background:linear-gradient(180deg,#5b3717,#4a2c12);transform:skewX(-7deg)}'
+    ].join('');
+    if (!document.getElementById('gf-leanto-css')) {
+      var st = document.createElement('style');
+      st.id = 'gf-leanto-css';
+      st.textContent = css;
+      document.head.appendChild(st);
+    }
+    var back = null, front = null, gr = null, lastTf = '';
+    var mk = function(id, html, before){
+      var d = document.createElement('div');
+      d.id = id;
+      d.setAttribute('aria-hidden','true');
+      d.innerHTML = '<div class="bx">' + html + '</div>';
+      return d;
+    };
+    var build = function(){
+      var sc = document.querySelector('.farm-scene');
+      gr = document.querySelector('.farm-ground');
+      if (!sc || !gr) return false;
+      var host = document.getElementById('gf-hens');
+      back = document.getElementById('gf-leanto');
+      if (!back) {
+        back = mk('gf-leanto', '<i class="sh"></i><i class="hay"></i><i class="bw"></i><i class="p1"></i><i class="p2"></i>');
+        if (host && host.parentNode === sc) sc.insertBefore(back, host); else sc.appendChild(back);
+      }
+      front = document.getElementById('gf-leanto-rf');
+      if (!front) {
+        front = mk('gf-leanto-rf', '<i class="rs"></i><i class="rf"></i><i class="rfe"></i>');
+        if (host && host.parentNode === sc) sc.insertBefore(front, host.nextSibling); else sc.appendChild(front);
+      }
+      var cs = getComputedStyle(gr);
+      [back, front].forEach(function(l){
+        l.style.left = cs.left; l.style.top = cs.top;
+        l.style.width = cs.width; l.style.height = cs.height;
+        l.style.transformOrigin = cs.transformOrigin;
+        l.style.transform = gr.style.transform || cs.transform;
+        var bx = l.querySelector('.bx');
+        bx.style.left = BASE[0] + 'px';
+        bx.style.top = (BASE[1] - 46) + 'px';
+        bx.style.bottom = 'auto';
+      });
+      lastTf = (back.style.transform || '');
+      return true;
+    };
+    var tries = 0;
+    var boot = function(){ if (!build()) { if (++tries < 40) setTimeout(boot, 400); } };
+    boot();
+    var sync = function(){
+      try{
+        if (!back || !back.parentNode) { build(); return; }
+        var sc = document.querySelector('.farm-scene');
+        if (front && front.parentNode !== sc) build();
+        var tf = gr && gr.style.transform;
+        if (tf && tf !== lastTf) {
+          back.style.transform = tf; if (front) front.style.transform = tf; lastTf = tf;
+        }
+      }catch(e){}
+    };
+    setInterval(sync, 700);
+    var loop = function(){ sync(); requestAnimationFrame(loop); };
+    loop();
+  }catch(e){}
+})();
+
 /* ===== gf hens: chickens on the ground, anchored like the plots ===== */
 (function(){
   try{
@@ -23511,8 +23598,10 @@ var ICON = {
         var cx = 0, cy = 0;
         hids.forEach(function(k){ cx += dryHomes[k][0]; cy += dryHomes[k][1]; });
         cx = cx / hids.length; cy = cy / hids.length;
-        var tight = [[-11, 3], [11, 4], [0, -7]];
-        hids.forEach(function(k, i){ home[k] = [Math.round(cx + tight[i][0]), Math.round(cy + tight[i][1])]; place(k, home[k][0], home[k][1]); });
+        var sh = null;
+        try { sh = window.__gfShelter; } catch (e) {}
+        var tight = sh && sh.inside ? sh.inside : [[Math.round(cx - 11), Math.round(cy + 3)], [Math.round(cx + 11), Math.round(cy + 4)], [Math.round(cx), Math.round(cy - 7)]];
+        hids.forEach(function(k, i){ home[k] = [Math.round(tight[i][0]), Math.round(tight[i][1])]; place(k, home[k][0], home[k][1]); });
       } else if (dryHomes) {
         hids.forEach(function(k){ home[k] = dryHomes[k].slice(); place(k, dryHomes[k][0], dryHomes[k][1]); });
         dryHomes = null;
