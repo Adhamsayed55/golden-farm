@@ -23033,3 +23033,62 @@ var ICON = {
     }, 2000);
   } catch (e) {}
 })();
+
+/* ===== gf weather: a little life in the air ===== */
+(function () {
+  try {
+    var SEASONS = [
+      { key: "\u0627\u0644\u0631\u0628\u064a\u0639", color: "#f9a8c8", size: 8, dur: [11, 16], op: 0.95, anim: "gf-fall", round: "60% 0 60% 0" },
+      { key: "\u0627\u0644\u0635\u064a\u0641", color: "#ffd76a", size: 5, dur: [16, 24], op: 0.9, anim: "gf-drift", round: "50%" },
+      { key: "\u0627\u0644\u062e\u0631\u064a\u0641", color: "#d98324", size: 9, dur: [9, 14], op: 0.9, anim: "gf-fall", round: "2px" },
+      { key: "\u0627\u0644\u0634\u062a\u0627\u0621", color: "#ffffff", size: 7, dur: [8, 13], op: 0.95, anim: "gf-fall", round: "50%" }
+    ];
+    if (!document.getElementById("gf-fx-css")) {
+      var css = document.createElement("style");
+      css.id = "gf-fx-css";
+      css.textContent = "#gf-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}" +
+        "#gf-fx i{position:absolute;top:-10%;display:block;will-change:transform,opacity}" +
+        "@keyframes gf-fall{0%{transform:translate3d(0,-12vh,0) rotate(0deg)}100%{transform:translate3d(5vw,112vh,0) rotate(240deg)}}" +
+        "@keyframes gf-drift{0%{transform:translate3d(0,0,0);opacity:.15}25%{transform:translate3d(2vw,-6vh,0);opacity:.9}50%{transform:translate3d(-1vw,-11vh,0);opacity:.35}75%{transform:translate3d(-2vw,-5vh,0);opacity:.85}100%{transform:translate3d(0,0,0);opacity:.15}}";
+      document.head.appendChild(css);
+    }
+    var cur = "";
+    var build = function (s) {
+      var sc = document.querySelector(".farm-scene");
+      if (!sc) return;
+      var fx = document.getElementById("gf-fx");
+      if (!fx || !sc.contains(fx)) {
+        fx = document.createElement("div");
+        fx.id = "gf-fx";
+        sc.appendChild(fx);
+      }
+      fx.innerHTML = "";
+      for (var i = 0; i < 24; i++) {
+        var el = document.createElement("i");
+        var dur = s.dur[0] + Math.random() * (s.dur[1] - s.dur[0]);
+        el.style.left = (Math.random() * 98).toFixed(1) + "%";
+        if (s.anim === "gf-drift") el.style.top = (8 + Math.random() * 78).toFixed(1) + "%";
+        el.style.width = s.size + "px";
+        el.style.height = s.size + "px";
+        el.style.background = s.color;
+        el.style.borderRadius = s.round;
+        el.style.opacity = s.op;
+        el.style.animation = s.anim + " " + dur.toFixed(1) + "s linear " + (-Math.random() * dur).toFixed(1) + "s infinite";
+        fx.appendChild(el);
+      }
+    };
+    var tick = function () {
+      var cs = document.querySelectorAll(".farm-chip"), t = "";
+      for (var i = 0; i < cs.length; i++) t += (cs[i].textContent || "");
+      var found = null;
+      for (var j = 0; j < SEASONS.length; j++) if (t.indexOf(SEASONS[j].key) >= 0) { found = SEASONS[j]; break; }
+      var fx = document.getElementById("gf-fx");
+      if (!found) { if (fx) fx.remove(); cur = ""; return; }
+      var sc = document.querySelector(".farm-scene");
+      if (found.key !== cur || !fx || !sc || !sc.contains(fx)) { cur = found.key; build(found); }
+    };
+    var boot = setInterval(function () {
+      if (document.querySelector(".farm-scene")) { clearInterval(boot); tick(); setInterval(tick, 6000); }
+    }, 2000);
+  } catch (e) {}
+})();
