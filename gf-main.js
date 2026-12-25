@@ -23497,4 +23497,84 @@ var ICON = {
     loop();
   }catch(e){}
 })();
+/* ===== gf rooster: the cockerel standing by the hens ===== */
+(function(){
+  try{
+    if (window.__gfRooster) return;
+    window.__gfRooster = 1;
+    var css = [
+      '#gf-rooster{position:absolute;pointer-events:none;z-index:2;transform-style:preserve-3d}',
+      '#gf-rooster .rn{position:absolute;width:36px;height:30px;margin:-30px 0 0 -18px;transform-style:preserve-3d}',
+      '#gf-rooster .bb{position:absolute;inset:0;transform-origin:50% 100%;transform-style:preserve-3d;transform:rotateZ(calc(-1 * var(--rz, 0deg))) rotateX(calc(-1 * var(--rx, 0deg))) scaleX(var(--flip,1))}',
+      '#gf-rooster .pk{position:absolute;inset:0;transform-origin:70% 100%;transform-style:preserve-3d;animation:gf-rkcrow 17s ease-in-out infinite}',
+      '#gf-rooster .sh{position:absolute;left:2px;bottom:-1px;width:30px;height:7px;border-radius:50%;background:rgba(32,24,8,.26);filter:blur(1.4px)}',
+      '#gf-rooster .lg{position:absolute;bottom:0;width:2px;height:7px;background:#cf8a2c;border-radius:1px}',
+      '#gf-rooster .lg.x{left:13px}',
+      '#gf-rooster .lg.y{left:20px}',
+      '#gf-rooster .tl{position:absolute;left:-4px;bottom:9px;width:8px;height:20px;border-radius:60% 40% 50% 50%/70% 40% 60% 30%;background:linear-gradient(150deg,#1f5a4a,#123a30 60%,#0d2a24);transform:rotate(-26deg);transform-origin:100% 100%;box-shadow:inset -1px 0 1px rgba(255,255,255,.18)}',
+      '#gf-rooster .tl2{position:absolute;left:0;bottom:8px;width:7px;height:17px;border-radius:60% 40% 50% 50%/70% 40% 60% 30%;background:linear-gradient(150deg,#2a6b57,#123a30);transform:rotate(-8deg);transform-origin:100% 100%}',
+      '#gf-rooster .tl3{position:absolute;left:1px;bottom:8px;width:6px;height:14px;border-radius:60% 40% 50% 50%/70% 40% 60% 30%;background:linear-gradient(150deg,#8a4a1c,#5a2c0e);transform:rotate(8deg);transform-origin:100% 100%}',
+      '#gf-rooster .bd{position:absolute;left:4px;bottom:5px;width:24px;height:17px;border-radius:52% 46% 44% 50%/62% 66% 40% 40%;background:linear-gradient(155deg,#2b5f4e 0%,#1c463a 46%,#10281f 100%);box-shadow:inset -1px -1px 2px rgba(0,0,0,.5),0 0 0 1px rgba(8,16,12,.55)}',
+      '#gf-rooster .bs{position:absolute;right:8px;bottom:7px;width:11px;height:11px;border-radius:50% 40% 40% 50%/60% 55% 45% 40%;background:linear-gradient(150deg,#c8642a,#8a3a12);opacity:.82}',
+      '#gf-rooster .nk{position:absolute;right:2px;bottom:14px;width:10px;height:12px;border-radius:50% 40% 30% 50%;background:linear-gradient(150deg,#d8842e,#9c4a12);transform:rotate(-14deg)}',
+      '#gf-rooster .hd{position:absolute;right:0;bottom:21px;width:9px;height:9px;border-radius:50%;background:linear-gradient(150deg,#e6a03c,#b8621e);box-shadow:0 0 0 .8px rgba(40,16,4,.5)}',
+      '#gf-rooster .ey{position:absolute;right:2px;bottom:25px;width:2px;height:2px;border-radius:50%;background:#1a0f04}',
+      '#gf-rooster .bk{position:absolute;right:-5px;bottom:22px;width:6px;height:4px;background:#f0b23c;clip-path:polygon(0 0,100% 50%,0 100%)}',
+      '#gf-rooster .cb{position:absolute;right:0.5px;bottom:28px;width:9px;height:6px;background:#cf2f1c;border-radius:60% 60% 30% 30%;box-shadow:inset 0 1px 1px rgba(255,180,150,.5)}',
+      '#gf-rooster .wt{position:absolute;right:2px;bottom:18px;width:4px;height:5px;background:#c22a18;border-radius:50% 50% 50% 50%/40% 40% 60% 60%}',
+      '@keyframes gf-rkcrow{0%,80%{transform:none}83%{transform:rotate(-7deg) translateY(-1px)}86%{transform:rotate(-9deg) translateY(-2px)}89%{transform:rotate(-7deg)}92%,100%{transform:none}}',
+      '#gf-rooster.rain{opacity:0}'
+    ].join('');
+    var art = '<i class="sh"></i><i class="lg x"></i><i class="lg y"></i><i class="tl"></i><i class="tl2"></i><i class="tl3"></i><i class="bd"></i><i class="bs"></i><i class="nk"></i><i class="hd"></i><i class="ey"></i><i class="bk"></i><i class="cb"></i><i class="wt"></i>';
+    var spot = [252, 214];
+    var markup = '<b class="rn" style="left:' + spot[0] + 'px;top:' + spot[1] + 'px"><span class="bb"><span class="pk">' + art + '</span></span></b>';
+    var layer = null, gr = null, lastTf = '';
+    var build = function(){
+      var sc = document.querySelector('.farm-scene');
+      gr = document.querySelector('.farm-ground');
+      if (!sc || !gr) return false;
+      if (!document.getElementById('gf-rooster-css')) {
+        var st = document.createElement('style');
+        st.id = 'gf-rooster-css';
+        st.textContent = css;
+        document.head.appendChild(st);
+      }
+      layer = document.getElementById('gf-rooster');
+      if (!layer) {
+        layer = document.createElement('div');
+        layer.id = 'gf-rooster';
+        layer.setAttribute('aria-hidden','true');
+        layer.innerHTML = markup;
+      }
+      if (layer.parentNode !== sc) sc.appendChild(layer);
+      var cs = getComputedStyle(gr);
+      layer.style.left = cs.left;
+      layer.style.top = cs.top;
+      layer.style.width = cs.width;
+      layer.style.height = cs.height;
+      layer.style.transformOrigin = cs.transformOrigin;
+      layer.style.transform = gr.style.transform || cs.transform;
+      lastTf = layer.style.transform;
+      var wet = false;
+      var ch = document.querySelectorAll('.farm-chip');
+      for (var i = 0; i < ch.length; i++) { if ((ch[i].textContent || '').indexOf('ممطر') >= 0) { wet = true; break; } }
+      layer.classList.toggle('rain', wet);
+      return true;
+    };
+    var tries = 0;
+    var boot = function(){ if (!build()) { if (++tries < 40) setTimeout(boot, 400); } };
+    boot();
+    setInterval(function(){ if (!document.getElementById('gf-rooster') || !layer || layer.parentNode !== document.querySelector('.farm-scene')) build(); }, 1200);
+    var loop = function(){
+      try {
+        if (layer && gr) {
+          var tf = gr.style.transform;
+          if (tf && tf !== lastTf) { layer.style.transform = tf; lastTf = tf; }
+        }
+      } catch (e) {}
+      requestAnimationFrame(loop);
+    };
+    loop();
+  }catch(e){}
+})();
 
