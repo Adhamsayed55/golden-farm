@@ -23147,12 +23147,12 @@ var ICON = {
       css.textContent = "#gf-cfx{position:fixed;inset:0;pointer-events:none;z-index:2147482200}" +
         "#gf-cfx span{position:absolute;transform:translate(-50%,0);font:800 15px/1 system-ui,-apple-system,sans-serif;" +
         "text-shadow:0 1px 3px rgba(0,0,0,.55);animation:gf-cfloat 1.15s ease-out forwards;white-space:nowrap}" +
-        "#gf-cfx span.up{color:#8ff08f}#gf-cfx span.down{color:#ff9a8f}" +
+        "#gf-cfx span.up{color:#8ff08f}#gf-cfx span.down{color:#ff9a8f}#gf-cfx span.xp{color:#d9c6ff;font-size:13px}" +
         "@keyframes gf-cfloat{0%{opacity:0;transform:translate(-50%,6px) scale(.9)}18%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-36px) scale(1)}}";
       document.head.appendChild(css);
     }
-    var coins = function () {
-      try { var s = JSON.parse(localStorage.getItem(SKEY) || "null"); return s ? (s.coins || 0) : null; } catch (e) { return null; }
+    var read = function (k) {
+      try { var s = JSON.parse(localStorage.getItem(SKEY) || "null"); return s ? (s[k] || 0) : null; } catch (e) { return null; }
     };
     var anchor = function () {
       var fb = document.getElementById("gf-focusbar");
@@ -23168,7 +23168,7 @@ var ICON = {
       return null;
     };
     var box = null;
-    var pop = function (d) {
+    var pop = function (d, xp) {
       var r = anchor();
       if (!r) return;
       if (!box || !document.body.contains(box)) {
@@ -23177,22 +23177,25 @@ var ICON = {
         document.body.appendChild(box);
       }
       var s = document.createElement("span");
-      s.className = d > 0 ? "up" : "down";
-      s.textContent = (d > 0 ? "+" : "\u2212") + ar(Math.abs(d));
+      s.className = xp ? "xp" : (d > 0 ? "up" : "down");
+      s.textContent = xp ? "\u2B50 " + (d > 0 ? "+" : "\u2212") + ar(Math.abs(d)) : (d > 0 ? "+" : "\u2212") + ar(Math.abs(d));
       s.style.left = Math.round(r.left + r.width / 2) + "px";
       s.style.top = Math.round(r.top - 20) + "px";
       box.appendChild(s);
       setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 1250);
     };
-    var last = null;
+    var lastC = null, lastX = null;
     var tick = function () {
-      var c = coins();
-      if (c === null) return;
-      if (last !== null) {
-        var d = c - last;
-        if (Math.abs(d) >= 10) pop(d);
+      var c = read("coins");
+      if (c !== null) {
+        if (lastC !== null) { var d = c - lastC; if (Math.abs(d) >= 10) pop(d, false); }
+        lastC = c;
       }
-      last = c;
+      var x = read("xp");
+      if (x !== null) {
+        if (lastX !== null) { var dx = x - lastX; if (dx > 0) pop(dx, true); }
+        lastX = x;
+      }
     };
     tick();
     setInterval(tick, 1200);
