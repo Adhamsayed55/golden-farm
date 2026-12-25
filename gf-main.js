@@ -23262,7 +23262,7 @@ var ICON = {
       var css = document.createElement("style");
       css.id = "gf-birds-css";
       css.textContent = "#gf-birds{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}" +
-        ".gf-bird{position:absolute;left:0;filter:drop-shadow(0 1px 0 rgba(255,255,255,.22));width:var(--sz,20px);height:calc(var(--sz,20px) * .5);color:rgba(26,20,42,.62);" +
+        ".gf-bird{position:absolute;left:0;filter:drop-shadow(0 1px 0 rgba(255,255,255,.5));width:var(--sz,20px);height:calc(var(--sz,20px) * .5);color:rgba(20,14,32,.8);" +
         "animation:gf-bfly var(--d,14s) linear both;will-change:transform}" +
         ".gf-bird u{display:block;position:relative;width:100%;height:100%;animation:gf-flap var(--fl,.5s) ease-in-out infinite alternate}" +
         ".gf-bird u:before,.gf-bird u:after{content:\"\";position:absolute;top:50%;width:50%;height:calc(var(--sz,20px) * .1);border-radius:3px;background:currentColor}" +
@@ -23285,9 +23285,9 @@ var ICON = {
         var b = document.createElement("div");
         b.className = "gf-bird";
         var dur = 11 + Math.random() * 7;
-        b.style.top = (14 + Math.random() * 16).toFixed(1) + "%";
+        b.style.top = (30 + Math.random() * 18).toFixed(1) + "%";
         b.style.setProperty("--d", dur.toFixed(2) + "s");
-        b.style.setProperty("--sz", (20 + Math.random() * 12).toFixed(0) + "px");
+        b.style.setProperty("--sz", (22 + Math.random() * 12).toFixed(0) + "px");
         b.style.setProperty("--fl", (0.4 + Math.random() * 0.3).toFixed(2) + "s");
         b.style.animationDelay = (k * 0.6 + Math.random() * 0.5).toFixed(2) + "s";
         b.innerHTML = "<u></u>";
