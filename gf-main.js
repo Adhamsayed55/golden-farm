@@ -18180,14 +18180,14 @@ function useLocalState2(key, initial) {
   var artichoke_default = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzOCIgcj0iMTgiIGZpbGw9IiM1ZjhmNGEiLz48cGF0aCBkPSJNMzIgMjBjNiA2IDkgMTIgOSAxOE0zMiAyMGMtNiA2LTkgMTItOSAxOE0yMCAzNGM0IDggNyAxMiAxMiAxNE00NCAzNGMtNCA4LTcgMTItMTIgMTQiIHN0cm9rZT0iIzNmNmIzMiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMzIgMjB2LTgiIHN0cm9rZT0iIzNmNmIzMiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjggMTBjMi00IDYtNCA4IDAiIHN0cm9rZT0iIzdiYmY1YSIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=";
   var mulberry_default = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMjYiIGN5PSIzNCIgcj0iOCIgZmlsbD0iIzZiMmQ1YyIvPjxjaXJjbGUgY3g9IjM4IiBjeT0iMzAiIHI9IjciIGZpbGw9IiM3ZDNhNmEiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjQ0IiByPSI4IiBmaWxsPSIjNWEyNDUwIi8+PGNpcmNsZSBjeD0iMjQiIGN5PSIzMiIgcj0iMi40IiBmaWxsPSIjYTA2YTkyIiBvcGFjaXR5PSIuOCIvPjxjaXJjbGUgY3g9IjM2IiBjeT0iMjgiIHI9IjIiIGZpbGw9IiNhMDZhOTIiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTMyIDIyYzItNiA2LTkgMTItOSIgc3Ryb2tlPSIjM2Y3YTJlIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==";
   var CROPS = [
-    { id: "okra", name: "\u0628\u0627\u0645\u064A\u0629", cost: 60, grow: 50, price: 120, season: "summer", level: 9, img: okra_default },
-    { id: "cabbage", name: "\u0643\u0631\u0646\u0628", cost: 90, grow: 70, price: 175, season: "winter", level: 20, img: cabbage_default },
-    { id: "radish", name: "\u0641\u062C\u0644", cost: 115, grow: 85, price: 220, season: "autumn", level: 30, img: radish_default },
-    { id: "artichoke", name: "\u062E\u0631\u0634\u0648\u0641", cost: 140, grow: 100, price: 265, season: "spring", level: 40, img: artichoke_default },
-    { id: "mulberry", name: "\u062A\u0648\u062A", cost: 170, grow: 120, price: 322, season: "spring", level: 47, img: mulberry_default },
-    { id: "pomegranate", name: "\u0631\u0645\u0627\u0646", cost: 200, grow: 240, price: 520, season: "summer", level: 55, img: pomegranate_default },
-    { id: "dates", name: "\u0628\u0644\u062D", cost: 350, grow: 420, price: 940, season: "autumn", level: 60, img: dates_default },
-    { id: "olive", name: "\u0632\u064A\u062A\u0648\u0646", cost: 600, grow: 600, price: 1500, season: "winter", level: 65, img: olive_default },
+    { id: "okra", name: "\u0628\u0627\u0645\u064A\u0629", cost: 60, grow: 50, price: 124, season: "summer", level: 9, img: okra_default },
+    { id: "cabbage", name: "\u0643\u0631\u0646\u0628", cost: 90, grow: 70, price: 207, season: "winter", level: 20, img: cabbage_default },
+    { id: "radish", name: "\u0641\u062C\u0644", cost: 115, grow: 85, price: 289, season: "autumn", level: 30, img: radish_default },
+    { id: "artichoke", name: "\u062E\u0631\u0634\u0648\u0641", cost: 140, grow: 100, price: 381, season: "spring", level: 40, img: artichoke_default },
+    { id: "mulberry", name: "\u062A\u0648\u062A", cost: 170, grow: 120, price: 490, season: "spring", level: 47, img: mulberry_default },
+    { id: "pomegranate", name: "\u0631\u0645\u0627\u0646", cost: 200, grow: 240, price: 912, season: "summer", level: 55, img: pomegranate_default },
+    { id: "dates", name: "\u0628\u0644\u062D", cost: 350, grow: 420, price: 1673, season: "autumn", level: 60, img: dates_default },
+    { id: "olive", name: "\u0632\u064A\u062A\u0648\u0646", cost: 600, grow: 600, price: 2600, season: "winter", level: 65, img: olive_default },
     { id: "wheat", name: "\u0642\u0645\u062D", cost: 5, grow: 10, price: 12, season: "winter", level: 1, img: wheat_default },
     { id: "potato", name: "\u0628\u0637\u0627\u0637\u0633", cost: 7, grow: 14, price: 16, season: "autumn", level: 1, img: potato_default },
     { id: "tomato", name: "\u0637\u0645\u0627\u0637\u0645", cost: 10, grow: 18, price: 24, season: "spring", level: 1, img: tomato_default },
@@ -18198,7 +18198,7 @@ function useLocalState2(key, initial) {
     { id: "sugarcane", name: "\u0642\u0635\u0628 \u0633\u0643\u0631", cost: 45, grow: 70, price: 125, season: "autumn", level: 4, img: sugarcane_default },
     { id: "onion", name: "\u0628\u0635\u0644", cost: 12, grow: 22, price: 30, season: "autumn", level: 2, img: onion_default },
     { id: "beans", name: "\u0641\u0627\u0635\u0648\u0644\u064A\u0627", cost: 14, grow: 25, price: 34, season: "spring", level: 2, img: beans_default },
-    { id: "peas", name: "\u0628\u0627\u0632\u0644\u0627\u0621", cost: 22, grow: 32, price: 55, season: "winter", level: 3, img: peas_default },
+    { id: "peas", name: "\u0628\u0627\u0632\u0644\u0627\u0621", cost: 22, grow: 32, price: 56, season: "winter", level: 3, img: peas_default },
     { id: "orange", name: "\u0628\u0631\u062A\u0642\u0627\u0644", cost: 28, grow: 40, price: 72, season: "winter", level: 3, img: orange_default },
     { id: "grapes", name: "\u0639\u0646\u0628", cost: 50, grow: 80, price: 135, season: "summer", level: 4, img: grapes_default },
     { id: "mango", name: "\u0645\u0627\u0646\u062C\u0648", cost: 55, grow: 85, price: 150, season: "summer", level: 4, img: mango_default },
@@ -18206,7 +18206,7 @@ function useLocalState2(key, initial) {
     { id: "carrot", name: "جزر", cost: 12, grow: 20, price: 30, season: "winter", level: 2, img: carrot_thumb },
     { id: "molokhia", name: "ملوخية", cost: 45, grow: 40, price: 90, season: "summer", level: 4, img: molokhia_thumb },
     { id: "arugula", name: "جرجير", cost: 18, grow: 25, price: 40, season: "spring", level: 1, img: arugula_thumb, regrow: true },
-    { id: "pepper", name: "فلفل", cost: 26, grow: 35, price: 58, season: "summer", level: 5, img: pepper_thumb },
+    { id: "pepper", name: "فلفل", cost: 26, grow: 35, price: 65, season: "summer", level: 5, img: pepper_thumb },
     { id: "cucumber", name: "\u062e\u064a\u0627\u0631", cost: 22, grow: 22, price: 38, season: "summer", level: 2, img: cucumber_thumb, regrow: true }
   ];
   var SEASON_ORDER = ["spring", "summer", "autumn", "winter"];
@@ -18269,7 +18269,7 @@ function useLocalState2(key, initial) {
       emoji: "\u{1F69C}",
       levels: ["\u062D\u0635\u0627\u062F \u0628\u0627\u0644\u0625\u064A\u062F", "\u0645\u0646\u062C\u0644", "\u062C\u0631\u0627\u0631", "\u062D\u0635\u0627\u062F\u0629 \u062D\u062F\u064A\u062B\u0629", "حصادة آلية"],
       effects: ["\u062D\u0635\u0627\u062F \u0639\u0627\u062F\u064A \u062D\u062A\u0629 \u062D\u062A\u0629", "\u0641\u0631\u0635\u0629 \u0661\u0665\u066A \u0645\u062D\u0635\u0648\u0644 \u0645\u0632\u062F\u0648\u062C", "\u0632\u0631\u0627\u0631 \u064A\u062D\u0635\u062F \u0643\u0644 \u0627\u0644\u0623\u0631\u0636 + \u0661\u0665\u066A \u0645\u0632\u062F\u0648\u062C", "\u062D\u0635\u0627\u062F \u0627\u0644\u0643\u0644 + \u0663\u0660\u066A \u0645\u062D\u0635\u0648\u0644 \u0645\u0632\u062F\u0648\u062C", "حصاد الكل + ٤٥٪ محصول مزدوج"],
-      costs: [50, 150, 350, 600],
+      costs: [50, 400, 1600, 4800],
       lv: [1, 1, 1, 1, 15]
     },
     {
@@ -18278,7 +18278,7 @@ function useLocalState2(key, initial) {
       emoji: "\u{1F4A7}",
       levels: ["\u0633\u0642\u064A \u064A\u062F\u0648\u064A", "\u0631\u064A \u0628\u0627\u0644\u062A\u0646\u0642\u064A\u0637", "\u0631\u064A \u0630\u0643\u064A", "ري بالرش"],
       effects: ["\u0644\u0627\u0632\u0645 \u062A\u0633\u0642\u064A \u0643\u0644 \u0632\u0631\u0639\u0629 \u0628\u0646\u0641\u0633\u0643", "\u0633\u0642\u064A \u062A\u0644\u0642\u0627\u0626\u064A \u0639\u0646\u062F \u0627\u0644\u0632\u0631\u0627\u0639\u0629", "\u062A\u0644\u0642\u0627\u0626\u064A + \u0646\u0645\u0648 \u0623\u0633\u0631\u0639 \u0661\u0660\u066A", "نمو أسرع ٢٠٪"],
-      costs: [80, 250, 500],
+      costs: [80, 600, 2400],
       lv: [1, 1, 1, 22]
     },
     {
@@ -18287,7 +18287,7 @@ function useLocalState2(key, initial) {
       emoji: "\u{1F3E0}",
       levels: ["\u062D\u0638\u064A\u0631\u0629 \u0635\u063A\u064A\u0631\u0629", "\u062D\u0638\u064A\u0631\u0629 \u0645\u062A\u0648\u0633\u0637\u0629", "\u062D\u0638\u064A\u0631\u0629 \u0643\u0628\u064A\u0631\u0629", "حظيرة كبيرة جداً"],
       effects: ["\u0645\u0643\u0627\u0646 \u0644\u0640 \u0665 \u062D\u064A\u0648\u0627\u0646\u0627\u062A", "\u0645\u0643\u0627\u0646 \u0644\u0640 \u0661\u0660 \u062D\u064A\u0648\u0627\u0646\u0627\u062A", "\u0645\u0643\u0627\u0646 \u0644\u0640 \u0661\u0666 \u062D\u064A\u0648\u0627\u0646", "مكان لـ ٢٤ حيوان"],
-      costs: [100, 250, 1500],
+      costs: [100, 700, 3200],
       lv: [1, 1, 1, 32]
     },
     {
@@ -18296,7 +18296,7 @@ function useLocalState2(key, initial) {
       emoji: "\u{1F4E6}",
       levels: ["\u0645\u062E\u0632\u0646 \u0639\u0627\u062F\u064A", "\u0645\u062E\u0632\u0646 \u0645\u0628\u0631\u062F", "\u0645\u062E\u0632\u0646 \u062D\u062F\u064A\u062B", "مخزن استراتيجي"],
       effects: ["\u0628\u064A\u0639 \u0628\u0627\u0644\u0633\u0639\u0631 \u0627\u0644\u0639\u0627\u062F\u064A", "\u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u0628\u064A\u0639 +\u0661\u0660\u066A", "\u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u0628\u064A\u0639 +\u0662\u0665\u066A", "أسعار البيع +٤٠٪"],
-      costs: [100, 250, 2500],
+      costs: [100, 700, 3800],
       lv: [1, 1, 1, 50]
     },
     {
@@ -18305,7 +18305,7 @@ function useLocalState2(key, initial) {
       emoji: "\u{1F33F}",
       levels: ["\u0645\u0641\u064A\u0634 \u0635\u0648\u0628\u0629", "\u0635\u0648\u0628\u0629 \u0632\u0631\u0627\u0639\u064A\u0629", "صوبة ذكية"],
       effects: ["\u0627\u0644\u0637\u0642\u0633 \u0648\u0627\u0644\u0641\u0635\u0648\u0644 \u0628\u064A\u0623\u062B\u0631\u0648\u0627 \u0639\u0644\u0649 \u0627\u0644\u0646\u0645\u0648", "\u0645\u0646\u0627\u0639\u0629 \u0643\u0627\u0645\u0644\u0629 \u0645\u0646 \u0627\u0644\u0637\u0642\u0633 \u0648\u0627\u0644\u0641\u0635\u0648\u0644 \u0648\u0627\u0644\u062C\u0631\u0627\u062F", "مناعة + نمو أسرع ١٠٪"],
-      costs: [300, 1200],
+      costs: [300, 2200],
       lv: [1, 1, 63]
     }
   ];
@@ -18344,7 +18344,7 @@ function useLocalState2(key, initial) {
   var BULK_NAMES = ["مطعم الكشري الأمير", "فندق النيل", "مطعم الشرقاوي", "بيت الكباب", "مطعم الصياد", "بقالة الحاج سيد"];
   var FEED_NAMES = ["\u0641\u0644\u0627\u062D \u0642\u0646\u0627", "\u0633\u062A \u0632\u064A\u0646\u0628", "\u0639\u0645 \u0639\u0627\u0628\u062F", "\u0643\u0627\u0628\u062A\u0646 \u0631\u0645\u0636\u0627\u0646", "\u0627\u0644\u062D\u0627\u062C \u0635\u0627\u0628\u0631", "\u0633\u062A \u0646\u0639\u0645\u0629", "\u0639\u0645 \u062A\u0648\u0641\u064A\u0642", "\u0628\u0646\u062A \u0627\u0644\u0628\u0644\u062F"];
   var RIVAL = "\u0639\u0645 \u062D\u0646\u0641\u064A (\u0645\u0632\u0631\u0639\u0629 \u062C\u0646\u0628\u0643)";
-  var LAND_COSTS = [1200, 3e3, 6e3];
+  var LAND_COSTS = [2600, 7e3, 16e3];
   var colsOf = (t) => 6 + 2 * t;
   var maxPlotsOf = (t) => colsOf(t) * (3 + t);
   var PET_COST = 150;
