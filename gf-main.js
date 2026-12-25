@@ -23902,7 +23902,7 @@ var ICON = {
       var raw = localStorage.getItem('golden-farm.v1'); if (!raw) return;
       var s = JSON.parse(raw); var lv = lvOf(s.xp || 0);
       var nx = [];
-      for (var i = 0; i < ROAD.length && nx.length < 3; i++) { if (ROAD[i][0] > lv) nx.push(ROAD[i][1] + ' ' + ar(ROAD[i][0])); }
+      var seen = 0; for (var i = 0; i < ROAD.length && nx.length < 2; i++) { if (ROAD[i][0] > lv) { seen++; if (seen > 1) nx.push(ROAD[i][1] + ' ' + ar(ROAD[i][0])); } }
       var txt = nx.length ? ('\u0628\u0639\u062F\u0647: ' + nx.join(' \u00B7 ')) : '\u0622\u062E\u0631 \u0645\u062D\u0637\u0629';
       if (el.textContent !== txt) el.textContent = txt;
     } catch (e) { }
