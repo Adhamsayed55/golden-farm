@@ -23335,7 +23335,7 @@ var ICON = {
       host = document.getElementById("gf-btf");
       if (!host) { host = document.createElement("div"); host.id = "gf-btf"; }
       if (host.parentNode !== sc) sc.appendChild(host);
-      var n = 2 + Math.floor(Math.random() * 2);
+      var n = 3 + Math.floor(Math.random() * 2);
       for (var k = 0; k < n; k++) {
         var b = document.createElement("div");
         b.className = "gf-btf";
@@ -23343,7 +23343,7 @@ var ICON = {
         var left = 12 + Math.random() * 70;
         b.style.left = left.toFixed(1) + "%";
         b.style.top = (46 + Math.random() * 32).toFixed(1) + "%";
-        b.style.setProperty("--s", (12 + Math.random() * 6).toFixed(0) + "px");
+        b.style.setProperty("--s", (20 + Math.random() * 9).toFixed(0) + "px");
         b.style.setProperty("--d", dur.toFixed(2) + "s");
         b.style.setProperty("--dx", ((Math.random() < 0.5 ? -1 : 1) * (90 + Math.random() * 110)).toFixed(0) + "px");
         b.style.setProperty("--c", cols[Math.floor(Math.random() * cols.length)]);
