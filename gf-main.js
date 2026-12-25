@@ -23361,3 +23361,44 @@ var ICON = {
     setInterval(drift, 11000 + Math.random() * 7000);
   } catch (e) {}
 })();
+
+/* ===== gf cloud shadow: shade drifting over the field ===== */
+(function () {
+  try {
+    if (!document.getElementById("gf-cs-css")) {
+      var css = document.createElement("style");
+      css.id = "gf-cs-css";
+      css.textContent = "#gf-cs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}" +
+        ".gf-cs{position:absolute;width:var(--w,52%);height:var(--h,34%);border-radius:50%;" +
+        "background:radial-gradient(closest-side at 36% 44%,rgba(16,24,46,.17),rgba(16,24,46,.09) 52%,rgba(16,24,46,0) 78%)," +
+        "radial-gradient(closest-side at 64% 60%,rgba(16,24,46,.14),rgba(16,24,46,.07) 54%,rgba(16,24,46,0) 80%)," +
+        "radial-gradient(closest-side at 52% 34%,rgba(16,24,46,.10),rgba(16,24,46,.05) 56%,rgba(16,24,46,0) 82%);" +
+        "will-change:transform;animation:gf-csx var(--d,64s) linear both}" +
+        "@keyframes gf-csx{from{transform:translate3d(-70%,-14%,0)}to{transform:translate3d(190%,20%,0)}}";
+      document.head.appendChild(css);
+    }
+    var host = null;
+    var seed = function () {
+      var sc = document.querySelector(".farm-scene");
+      if (!sc) return;
+      host = document.getElementById("gf-cs");
+      if (!host) { host = document.createElement("div"); host.id = "gf-cs"; }
+      if (host.parentNode !== sc) sc.appendChild(host);
+      var n = 1 + Math.floor(Math.random() * 2);
+      for (var i = 0; i < n; i++) {
+        var d = document.createElement("div");
+        d.className = "gf-cs";
+        d.style.top = (-8 + Math.random() * 62).toFixed(0) + "%";
+        d.style.setProperty("--w", (38 + Math.random() * 26).toFixed(0) + "%");
+        d.style.setProperty("--h", (24 + Math.random() * 18).toFixed(0) + "%");
+        var dur = 58 + Math.random() * 34;
+        d.style.setProperty("--d", dur.toFixed(1) + "s");
+        d.style.animationDelay = (-Math.random() * dur).toFixed(1) + "s";
+        host.appendChild(d);
+        (function (el, ms) { setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, ms); })(d, (dur + 2) * 1000);
+      }
+    };
+    setTimeout(seed, 1800);
+    setInterval(seed, 30000 + Math.random() * 12000);
+  } catch (e) {}
+})();
