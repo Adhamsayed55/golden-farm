@@ -17961,7 +17961,9 @@ function useLocalState2(key, initial) {
           }
         }
       }
-      if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
+      
+      if (parsedSave && !parsedSave.__rankSeed) { try { var _u = parsedSave.upgrades || {}, _us = 0; for (var _k in _u) { _us += (_u[_k] | 0); } var _pl = (parsedSave.plots || []).length + (parsedSave.plots2 || []).length; var _an = (parsedSave.animals || []).length; var _ac = (parsedSave.ach || []).length; var _sd = _us * 8 + _pl * 6 + _an * 10 + _ac * 5; if (_sd > 0) { parsedSave.xp = (parsedSave.xp | 0) + _sd; } parsedSave.__rankSeed = 1; } catch (e) {} }
+if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
       setSaved({ ready: true, message: recovered ? "Recovered the last good save" : "Saved on this device" });
       if (recovered) gfSavedNotice();
     }, [key]);
@@ -23823,6 +23825,62 @@ var ICON = {
       setInterval(function(){ if (hint && hint.parentNode) placeHint(); }, 1500);
     };
     boot();
+  }catch(e){}
+})();
+
+
+/* ===== gf rank: the farm rank on screen, and what it unlocks next ===== */
+(function(){
+  try{
+    if (window.__gfRank) return;
+    window.__gfRank = 1;
+    var DD = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
+    var ar = function(n){ n = Math.round(n || 0); var t = String(Math.abs(n)), s = ''; for (var i = 0; i < t.length; i++) s += DD[+t[i]]; return (n < 0 ? '-' : '') + s; };
+    var curve = function(xp){ xp = xp | 0; var lv = 53, need = 6, rem = xp - 208; while (rem >= need) { rem -= need; lv++; need = Math.min(need + 1, 24); } return { lv: lv, into: rem, need: need }; };
+    var levelOf = function(xp){ xp = xp | 0; if (xp < 208) return Math.floor(xp / 4) + 1; return curve(xp).lv; };
+    var intoOf = function(xp){ xp = xp | 0; if (xp < 208) return ((xp % 4) + 4) % 4; return curve(xp).into; };
+    var needOf = function(xp){ xp = xp | 0; if (xp < 208) return 4; return curve(xp).need; };
+    var MS = [[2, '\u062E\u0631\u0648\u0641'], [3, '\u0642\u0637\u0646'], [4, '\u0628\u0637\u064A\u062E'], [5, '\u0641\u0644\u0641\u0644'], [9, '\u0628\u0627\u0645\u064A\u0629'], [20, '\u0643\u0631\u0646\u0628'], [30, '\u0641\u062C\u0644'], [40, '\u062E\u0631\u0634\u0648\u0641'], [47, '\u062A\u0648\u062A'], [55, '\u0631\u0645\u0627\u0646'], [60, '\u0628\u0644\u062D'], [65, '\u0632\u064A\u062A\u0648\u0646']];
+    var css = '#gf-rank{position:fixed;left:12px;top:44px;z-index:40;pointer-events:none;display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:12px;background:rgba(10,24,16,.66);border:1px solid rgba(185,227,60,.30);box-shadow:0 2px 8px rgba(0,0,0,.35);font:700 11.5px/1.25 system-ui,-apple-system,sans-serif;color:#eafff0;direction:rtl}' +
+      '#gf-rank b{color:#c6f04a;font-weight:800;font-size:12px}' +
+      '#gf-rank .bar{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden}' +
+      '#gf-rank .bar i{display:block;height:100%;background:#b9e33c;border-radius:3px}' +
+      '#gf-rank .nx{font-weight:600;font-size:10.5px;color:#9fe8b0;opacity:.95}' +
+      '#gf-rank .nx b{color:#ffd45e;font-size:10.5px}';
+    var el = null, last = '';
+    var seedXp = function(s){
+      try{
+        var u = s.upgrades || {}, us = 0;
+        for (var k in u) us += (u[k] | 0);
+        var pl = (s.plots || []).length + (s.plots2 || []).length;
+        var an = (s.animals || []).length;
+        var ac = (s.ach || []).length;
+        return us * 8 + pl * 6 + an * 10 + ac * 5;
+      }catch(e){ return 0; }
+    };
+    var tick = function(){
+      if (!document.body) return;
+      if (!el) { el = document.createElement('div'); el.id = 'gf-rank'; el.setAttribute('aria-hidden','true'); document.body.appendChild(el); }
+      var s = null;
+      try{ s = JSON.parse(localStorage.getItem('golden-farm.v1') || 'null'); }catch(e){}
+      if (!s) { el.style.display = 'none'; return; }
+      el.style.display = 'flex';
+      var xp = (s.xp | 0) + (s.__rankSeed ? 0 : seedXp(s));
+      var lv = levelOf(xp), into = intoOf(xp), need = needOf(xp);
+      var next = null;
+      for (var i = 0; i < MS.length; i++) { if (MS[i][0] > lv) { next = MS[i]; break; } }
+      var key = lv + '|' + into + '|' + need + '|' + (next ? next[0] : 0);
+      if (key === last) return;
+      last = key;
+      var pct = Math.max(4, Math.min(100, Math.round(into / need * 100)));
+      var tail = next ? ('\u0627\u0644\u062A\u0627\u0644\u064A: ' + next[1] + ' \u2014 ' + ar(next[0])) : '\u0622\u062E\u0631 \u0645\u062D\u0635\u0648\u0644 \u0645\u0641\u062A\u0648\u062D';
+      el.innerHTML = '<b>\u2B50 ' + ar(lv) + '</b><div class="bar"><i style="width:' + pct + '%"></i></div><span class="nx">' + tail + '</span>';
+    };
+    if (!document.getElementById('gf-rank-css')) {
+      var st = document.createElement('style'); st.id = 'gf-rank-css'; st.textContent = css; document.head.appendChild(st);
+    }
+    tick();
+    setInterval(tick, 1500);
   }catch(e){}
 })();
 
