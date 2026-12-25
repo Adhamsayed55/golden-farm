@@ -23307,16 +23307,21 @@ var ICON = {
       var css = document.createElement("style");
       css.id = "gf-btf-css";
       css.textContent = "#gf-btf{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}" +
-        ".gf-btf{position:absolute;width:var(--s,14px);height:var(--s,14px);will-change:transform;animation:gf-btfpath var(--d,9s) ease-in-out both}" +
+        ".gf-btf{position:absolute;width:var(--s,24px);height:var(--s,24px);will-change:transform;animation:gf-btfpath var(--d,9s) ease-in-out both}" +
         ".gf-btf b{position:absolute;inset:0;display:block;animation:gf-btfw .24s ease-in-out infinite alternate}" +
-        ".gf-btf b:before,.gf-btf b:after{content:\"\";position:absolute;top:6%;width:47%;height:88%;background:var(--c,#f08a3c);" +
-        "box-shadow:0 0 0 1px rgba(255,255,255,.12)}" +
-        ".gf-btf b:before{left:0;border-radius:70% 20% 60% 25%}" +
-        ".gf-btf b:after{right:0;border-radius:20% 70% 25% 60%}" +
+        ".gf-btf b i{position:absolute;display:block}" +
+        ".gf-btf b i.w{top:4%;left:0;width:50%;height:92%;background:var(--c,#f08a3c);" +
+        "clip-path:polygon(100% 45%,73% 13%,34% 0%,8% 13%,0% 42%,11% 69%,35% 95%,71% 91%,100% 63%);" +
+        "filter:drop-shadow(0 0 1px rgba(255,255,255,.3))}" +
+        ".gf-btf b i.w.r{left:50%;transform:scaleX(-1)}" +
+        ".gf-btf b i.bd{left:44%;top:9%;width:12%;height:64%;background:rgba(28,19,28,.9);border-radius:50%}" +
+        ".gf-btf b i.bd:before,.gf-btf b i.bd:after{content:\"\";position:absolute;top:-9px;left:0;width:1px;height:7px;background:rgba(28,19,28,.85);border-radius:1px}" +
+        ".gf-btf b i.bd:before{transform-origin:bottom center;transform:rotate(-28deg)}" +
+        ".gf-btf b i.bd:after{transform-origin:bottom center;transform:rotate(28deg)}" +
         "@keyframes gf-btfpath{0%{transform:translate(0,0)}25%{transform:translate(calc(var(--dx,120px) * .25),-16px)}" +
         "50%{transform:translate(calc(var(--dx,120px) * .5),7px)}75%{transform:translate(calc(var(--dx,120px) * .75),-13px)}" +
         "100%{transform:translate(var(--dx,120px),-3px)}}" +
-        "@keyframes gf-btfw{from{transform:scaleX(1)}to{transform:scaleX(.4)}}";
+        "@keyframes gf-btfw{from{transform:scaleX(1)}to{transform:scaleX(.42)}}";
       document.head.appendChild(css);
     }
     var host = null;
@@ -23347,7 +23352,7 @@ var ICON = {
         b.style.setProperty("--d", dur.toFixed(2) + "s");
         b.style.setProperty("--dx", ((Math.random() < 0.5 ? -1 : 1) * (90 + Math.random() * 110)).toFixed(0) + "px");
         b.style.setProperty("--c", cols[Math.floor(Math.random() * cols.length)]);
-        b.innerHTML = "<b></b>";
+        b.innerHTML = '<b><i class="w"></i><i class="w r"></i><i class="bd"></i></b>';
         host.appendChild(b);
         (function (el, ms) { setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, ms); })(b, (dur + 2) * 1000);
       }
