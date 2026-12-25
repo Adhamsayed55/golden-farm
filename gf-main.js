@@ -23409,8 +23409,8 @@ var ICON = {
     window.__gfHens = 1;
     var css = [
       '#gf-hens{position:absolute;pointer-events:none;z-index:2;transform-style:preserve-3d}',
-      '#gf-hens .hn{position:absolute;width:26px;height:21px;margin:-21px 0 0 -13px;transform-style:preserve-3d}',
-      '#gf-hens .bb{position:absolute;inset:0;transform-origin:50% 100%;transform-style:preserve-3d;transform:rotateZ(calc(-1 * var(--rz, 0deg))) rotateX(calc(-1 * var(--rx, 0deg)))}',
+      '#gf-hens .hn{position:absolute;width:26px;height:21px;margin:-21px 0 0 -13px;transform-style:preserve-3d;transition:left 1.1s linear,top 1.1s linear}',
+      '#gf-hens .bb{position:absolute;inset:0;transform-origin:50% 100%;transform-style:preserve-3d;transform:rotateZ(calc(-1 * var(--rz, 0deg))) rotateX(calc(-1 * var(--rx, 0deg))) scaleX(var(--flip,1))}',
       '#gf-hens .pk{position:absolute;inset:0;transform-origin:72% 100%;transform-style:preserve-3d;animation:gf-hnpk 4.2s ease-in-out infinite}',
       '#gf-hens .hn.b .pk{animation-duration:3.1s;animation-delay:-1.2s}',
       '#gf-hens .hn.c .pk{animation-duration:5.6s;animation-delay:-3.4s}',
@@ -23473,6 +23473,18 @@ var ICON = {
     var boot = function(){ if (!build()) { if (++tries < 40) setTimeout(boot, 400); } };
     boot();
     setInterval(function(){ if (!document.getElementById('gf-hens') || !layer || layer.parentNode !== document.querySelector('.farm-scene')) build(); }, 1200);
+    var home = {}, hids = ['a', 'b', 'c'];
+    spots.forEach(function(sp){ home[sp[0]] = [sp[1], sp[2]]; });
+    setInterval(function(){
+      var k = hids[Math.floor(Math.random() * hids.length)];
+      var el = document.querySelector('#gf-hens .hn.' + k);
+      if (!el || !home[k]) return;
+      var dx = (Math.random() * 2 - 1) * 24, dy = (Math.random() * 2 - 1) * 14;
+      var bb = el.querySelector('.bb');
+      if (bb) bb.style.setProperty('--flip', dx < 0 ? -1 : 1);
+      el.style.left = Math.round(home[k][0] + dx) + 'px';
+      el.style.top = Math.round(home[k][1] + dy) + 'px';
+    }, 2200);
     var loop = function(){
       try {
         if (layer && gr) {
