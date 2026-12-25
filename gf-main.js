@@ -23315,13 +23315,13 @@ var ICON = {
         "filter:drop-shadow(0 0 1px rgba(255,255,255,.3))}" +
         ".gf-btf b i.w.r{left:50%;transform:scaleX(-1)}" +
         ".gf-btf b i.bd{left:44%;top:9%;width:12%;height:64%;background:rgba(28,19,28,.9);border-radius:50%}" +
-        ".gf-btf b i.bd:before,.gf-btf b i.bd:after{content:\"\";position:absolute;top:-9px;left:0;width:1px;height:7px;background:rgba(28,19,28,.85);border-radius:1px}" +
+        ".gf-btf b i.bd:before,.gf-btf b i.bd:after{content:\"\";position:absolute;top:-7px;left:0;width:1px;height:8px;background:rgba(28,19,28,.85);border-radius:1px}" +
         ".gf-btf b i.bd:before{transform-origin:bottom center;transform:rotate(-28deg)}" +
         ".gf-btf b i.bd:after{transform-origin:bottom center;transform:rotate(28deg)}" +
         "@keyframes gf-btfpath{0%{transform:translate(0,0)}25%{transform:translate(calc(var(--dx,120px) * .25),-16px)}" +
         "50%{transform:translate(calc(var(--dx,120px) * .5),7px)}75%{transform:translate(calc(var(--dx,120px) * .75),-13px)}" +
         "100%{transform:translate(var(--dx,120px),-3px)}}" +
-        "@keyframes gf-btfw{from{transform:scaleX(1)}to{transform:scaleX(.42)}}";
+        "@keyframes gf-btfw{from{transform:scaleX(1)}to{transform:scaleX(.55)}}";
       document.head.appendChild(css);
     }
     var host = null;
