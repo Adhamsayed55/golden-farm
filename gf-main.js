@@ -23299,3 +23299,60 @@ var ICON = {
     setInterval(flock, 17000 + Math.random() * 6000);
   } catch (e) {}
 })();
+
+/* ===== gf butterflies: life on the ground too ===== */
+(function () {
+  try {
+    if (!document.getElementById("gf-btf-css")) {
+      var css = document.createElement("style");
+      css.id = "gf-btf-css";
+      css.textContent = "#gf-btf{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}" +
+        ".gf-btf{position:absolute;width:var(--s,14px);height:var(--s,14px);will-change:transform;animation:gf-btfpath var(--d,9s) ease-in-out both}" +
+        ".gf-btf b{position:absolute;inset:0;display:block;animation:gf-btfw .24s ease-in-out infinite alternate}" +
+        ".gf-btf b:before,.gf-btf b:after{content:\"\";position:absolute;top:6%;width:47%;height:88%;background:var(--c,#f08a3c);" +
+        "box-shadow:0 0 0 1px rgba(255,255,255,.12)}" +
+        ".gf-btf b:before{left:0;border-radius:70% 20% 60% 25%}" +
+        ".gf-btf b:after{right:0;border-radius:20% 70% 25% 60%}" +
+        "@keyframes gf-btfpath{0%{transform:translate(0,0)}25%{transform:translate(calc(var(--dx,120px) * .25),-16px)}" +
+        "50%{transform:translate(calc(var(--dx,120px) * .5),7px)}75%{transform:translate(calc(var(--dx,120px) * .75),-13px)}" +
+        "100%{transform:translate(var(--dx,120px),-3px)}}" +
+        "@keyframes gf-btfw{from{transform:scaleX(1)}to{transform:scaleX(.4)}}";
+      document.head.appendChild(css);
+    }
+    var host = null;
+    var cols = ["#f08a3c", "#e86fa8", "#f3d05a", "#8fc9ff"];
+    var wet = function () {
+      var cs = document.querySelectorAll(".farm-chip");
+      for (var i = 0; i < cs.length; i++) {
+        if ((cs[i].textContent || "").indexOf("\u0645\u0645\u0637\u0631") >= 0) return true;
+      }
+      return false;
+    };
+    var drift = function () {
+      if (wet()) return;
+      var sc = document.querySelector(".farm-scene");
+      if (!sc) return;
+      host = document.getElementById("gf-btf");
+      if (!host) { host = document.createElement("div"); host.id = "gf-btf"; }
+      if (host.parentNode !== sc) sc.appendChild(host);
+      var n = 2 + Math.floor(Math.random() * 2);
+      for (var k = 0; k < n; k++) {
+        var b = document.createElement("div");
+        b.className = "gf-btf";
+        var dur = 7 + Math.random() * 5;
+        var left = 12 + Math.random() * 70;
+        b.style.left = left.toFixed(1) + "%";
+        b.style.top = (46 + Math.random() * 32).toFixed(1) + "%";
+        b.style.setProperty("--s", (12 + Math.random() * 6).toFixed(0) + "px");
+        b.style.setProperty("--d", dur.toFixed(2) + "s");
+        b.style.setProperty("--dx", ((Math.random() < 0.5 ? -1 : 1) * (90 + Math.random() * 110)).toFixed(0) + "px");
+        b.style.setProperty("--c", cols[Math.floor(Math.random() * cols.length)]);
+        b.innerHTML = "<b></b>";
+        host.appendChild(b);
+        (function (el, ms) { setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, ms); })(b, (dur + 2) * 1000);
+      }
+    };
+    setTimeout(drift, 4000);
+    setInterval(drift, 11000 + Math.random() * 7000);
+  } catch (e) {}
+})();
