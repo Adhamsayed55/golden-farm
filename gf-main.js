@@ -23493,7 +23493,6 @@ var ICON = {
         }
       });
     };
-    var rainHomes = [[76, 455], [101, 457], [125, 455]];
     var dryHomes = null, wetNow = null;
     var place = function(k, x, y){
       var el = document.querySelector('#gf-hens .hn.' + k);
@@ -23509,7 +23508,11 @@ var ICON = {
       if (layer) layer.classList.toggle('rain', wet);
       if (wet) {
         if (!dryHomes) { dryHomes = {}; hids.forEach(function(k){ dryHomes[k] = home[k].slice(); }); }
-        hids.forEach(function(k, i){ home[k] = rainHomes[i].slice(); place(k, rainHomes[i][0], rainHomes[i][1]); });
+        var cx = 0, cy = 0;
+        hids.forEach(function(k){ cx += dryHomes[k][0]; cy += dryHomes[k][1]; });
+        cx = cx / hids.length; cy = cy / hids.length;
+        var tight = [[-11, 3], [11, 4], [0, -7]];
+        hids.forEach(function(k, i){ home[k] = [Math.round(cx + tight[i][0]), Math.round(cy + tight[i][1])]; place(k, home[k][0], home[k][1]); });
       } else if (dryHomes) {
         hids.forEach(function(k){ home[k] = dryHomes[k].slice(); place(k, dryHomes[k][0], dryHomes[k][1]); });
         dryHomes = null;
