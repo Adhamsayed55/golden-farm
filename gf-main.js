@@ -18927,6 +18927,40 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
       setTimeout(function () { if (card.parentNode) drop(); }, 45e3);
     }, 500);
   })();
+  (function () {
+    if (window.__gfPlotChip) return; window.__gfPlotChip = 1;
+    var DD = '٠١٢٣٤٥٦٧٨٩';
+    function arn(n) { return String(Math.round(n || 0)).replace(/[0-9]/g, function (d) { return DD[+d]; }); }
+    var st = document.createElement('style'); st.id = 'gf-plotbuy-css';
+    st.textContent = '#gf-plotbuy{position:fixed;left:12px;top:200px;z-index:57;display:none;background:rgba(18,24,16,.88);color:#f4efe0;border:1px solid rgba(232,195,74,.55);border-radius:12px;padding:7px 11px;font:700 13px/1.2 system-ui;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.4)}#gf-plotbuy.on{display:block}';
+    document.head.appendChild(st);
+    var btn = document.createElement('button'); btn.id = 'gf-plotbuy'; btn.type = 'button';
+    document.body.appendChild(btn);
+    function save() { try { return JSON.parse(localStorage.getItem('golden-farm.v1') || 'null'); } catch (e) { return null; } }
+    function tick() {
+      try {
+        var s = save(); if (!s || !s.started) { btn.classList.remove('on'); return; }
+        var now = Date.now();
+        var ripe = (s.plots || []).filter(function (p) { return p && p.status === 'growing' && readyAtPlot(p, s) <= now; }).length;
+        var car = document.getElementById('gf-car');
+        var busy = ripe > 0 || !!document.getElementById('gf-back') || (car && getComputedStyle(car).display !== 'none');
+        var n = (s.plots || []).length, cap = maxPlotsOf(s.landTier || 0), cost = plotCost(n);
+        if (busy || n >= cap || (s.coins | 0) < cost) { btn.classList.remove('on'); return; }
+        var label = '\uFF0B \u0623\u0631\u0636 ' + arn(cost) + ' \u{1F4B0}';
+        if (btn.textContent !== label) btn.textContent = label;
+        btn.classList.add('on');
+      } catch (e) {}
+    }
+    btn.addEventListener('click', function () {
+      var s = save(); if (!s) return;
+      var n = (s.plots || []).length, cap = maxPlotsOf(s.landTier || 0), cost = plotCost(n);
+      if (n >= cap || (s.coins | 0) < cost) return;
+      var next = Object.assign({}, s, { coins: (s.coins | 0) - cost, plots: (s.plots || []).concat([{ status: 'empty' }]), msg: '\u0648\u0633\u0639\u062A \u0645\u0632\u0631\u0639\u062A\u0643 \u0628\u0642\u0637\u0639\u0629 \u0623\u0631\u0636 \u062C\u062F\u064A\u062F\u0629 \u{1F331}' });
+      try { if (window.__gfCommit) window.__gfCommit(next); else localStorage.setItem('golden-farm.v1', JSON.stringify(next)); } catch (e) {}
+      tick();
+    });
+    tick(); setInterval(tick, 1500);
+  })();
   function advance(s, now) {
     if (!s.started) return [s, false];
     let next = { ...s };
