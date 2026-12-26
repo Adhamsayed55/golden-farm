@@ -17963,7 +17963,7 @@ function useLocalState2(key, initial) {
       }
       
       if (parsedSave && !parsedSave.__rankSeed) { try { var _u = parsedSave.upgrades || {}, _us = 0; for (var _k in _u) { _us += (_u[_k] | 0); } var _pl = (parsedSave.plots || []).length + (parsedSave.plots2 || []).length; var _an = (parsedSave.animals || []).length; var _ac = (parsedSave.ach || []).length; var _sd = _us * 8 + _pl * 6 + _an * 10 + _ac * 5; if (_sd > 0) { parsedSave.xp = (parsedSave.xp | 0) + _sd; } parsedSave.__rankSeed = 1; } catch (e) {} }
-      if (parsedSave) { try { var _xp2 = parsedSave.xp | 0, _lv2; if (_xp2 < 208) { _lv2 = Math.floor(_xp2 / 4) + 1; } else { var _n2 = 6, _r2 = _xp2 - 208, _l2 = 53; while (_r2 >= _n2) { _r2 -= _n2; _l2++; _n2 = Math.min(_n2 + 1, 24); } _lv2 = _l2; } var _had2 = (parsedSave.__plotBase >= 0); if (!_had2) { parsedSave.__plotBase = (parsedSave.plots || []).length; } var _ex2 = 0; [40, 50, 60, 72, 83, 92, 97].forEach(function (m2) { if (_lv2 >= m2) { _ex2 += 2; } }); var _want2 = parsedSave.__plotBase + _ex2; parsedSave.plots = parsedSave.plots || []; if (_had2) { while (parsedSave.plots.length < _want2) { parsedSave.plots.push({ status: "empty" }); } } if (_lv2 >= 70 && !parsedSave.manager) { parsedSave.manager = true; parsedSave.managerOn = true; parsedSave.__farmhand = 1; parsedSave.managerLog = (parsedSave.managerLog || []).concat(["\u0627\u0644\u0645\u062F\u064A\u0631 \u0627\u062A\u0639\u064A\u0651\u0646 \u0645\u0639 \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0667\u0660 \u{1F468}\u200D\u{1F33E}"]); } } catch (e) {} }
+      if (parsedSave) { try { var _xp2 = parsedSave.xp | 0, _lv2; if (_xp2 < 208) { _lv2 = Math.floor(_xp2 / 4) + 1; } else { var _n2 = 6, _r2 = _xp2 - 208, _l2 = 53; while (_r2 >= _n2) { _r2 -= _n2; _l2++; _n2 = Math.min(_n2 + 1, 24); } _lv2 = _l2; } var _had2 = (parsedSave.__plotBase >= 0); if (!_had2) { parsedSave.__plotBase = (parsedSave.plots || []).length; } var _ex2 = 0; [40, 50, 60, 72, 83, 92, 97].forEach(function (m2) { if (_lv2 >= m2) { _ex2 += 2; } }); var _want2 = parsedSave.__plotBase + _ex2; parsedSave.plots = parsedSave.plots || []; if (_had2) { while (parsedSave.plots.length < _want2) { parsedSave.plots.push({ status: "empty" }); } } if (_lv2 >= 70 && !parsedSave.manager) { parsedSave.manager = true; parsedSave.managerOn = true; parsedSave.__farmhand = 1; if (_lv2 >= 95) { try { var _seen = +(localStorage.getItem("gf_last_seen_v1") || 0); var _away = Math.min(Date.now() - _seen, 14400e3); if (_seen && _away > 12e4) { var _h = 0; var _parr = parsedSave.plots || []; for (var _i2 = 0; _i2 < _parr.length; _i2++) { var _p2 = _parr[_i2]; if (!_p2 || _p2.status !== "growing") continue; var _cr = cropOf(_p2.crop); if (!_cr || _p2.wateredAt === void 0) continue; var _cy = _cr.grow * 1e3 * growthMult(_cr, parsedSave); if (!(_cy > 0)) continue; var _nh = Math.min(3, Math.floor(_away / _cy)); if (_nh <= 0) continue; _h += _nh; parsedSave.inv = parsedSave.inv || {}; parsedSave.inv[_cr.id] = (parsedSave.inv[_cr.id] || 0) + _nh; parsedSave.xp = (parsedSave.xp | 0) + _nh; _p2.wateredAt = Date.now() - _cy - 1000; } if (_h > 0) { parsedSave.__away = { h: _h, at: Date.now(), ms: _away }; } } } catch (e) {} } parsedSave.managerLog = (parsedSave.managerLog || []).concat(["\u0627\u0644\u0645\u062F\u064A\u0631 \u0627\u062A\u0639\u064A\u0651\u0646 \u0645\u0639 \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0667\u0660 \u{1F468}\u200D\u{1F33E}"]); } } catch (e) {} }
 if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
       setSaved({ ready: true, message: recovered ? "Recovered the last good save" : "Saved on this device" });
       if (recovered) gfSavedNotice();
@@ -23929,4 +23929,29 @@ var ICON = {
     } catch (e) { }
   }
   tick(); setInterval(tick, 1500);
+})();
+
+/* ===== gf handaway: what the farmhand did while the phone was off ===== */
+(function () {
+  if (window.__gfHandAway) return; window.__gfHandAway = 1;
+  var D = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
+  function ar(n) { n = Math.round(n || 0); var s = '' + Math.abs(n), o = ''; for (var i = 0; i < s.length; i++) { var c = s.charAt(i); o += (c >= '0' && c <= '9') ? D.charAt(+c) : c; } return o; }
+  var st = document.createElement('style'); st.id = 'gf-handaway-css';
+  st.textContent = '#gf-handaway{position:fixed;left:50%;transform:translateX(-50%);bottom:88px;z-index:45;background:rgba(12,26,18,.93);border:1px solid rgba(185,227,60,.45);color:#eafff0;border-radius:14px;padding:10px 14px;font:700 13px/1.35 system-ui,-apple-system,sans-serif;direction:rtl;display:none;box-shadow:0 6px 20px rgba(0,0,0,.45);max-width:80vw}#gf-handaway.on{display:flex;align-items:center;gap:10px}#gf-handaway button{background:rgba(255,255,255,.12);border:0;color:#c6f04a;font:800 12px system-ui;border-radius:8px;padding:5px 9px;cursor:pointer}';
+  document.head.appendChild(st);
+  var el = document.createElement('div'); el.id = 'gf-handaway'; document.body.appendChild(el);
+  var shown = false;
+  function tick() {
+    if (shown) return;
+    try {
+      var raw = localStorage.getItem('golden-farm.v1'); if (!raw) return;
+      var s = JSON.parse(raw); var a = s.__away;
+      if (!a || !a.h || Date.now() - (a.at || 0) > 6e5) return;
+      el.innerHTML = '<span>\u{1F468}\u200D\u{1F33E} \u0627\u0644\u0645\u062F\u064A\u0631 \u0627\u0634\u062A\u063A\u0644 \u0648\u0627\u0646\u062A \u0628\u0639\u064A\u062F: \u062D\u0635\u062F ' + ar(a.h) + ' \u0645\u062D\u0635\u0648\u0644 \u{1F33E}</span>';
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = '\u062A\u0645\u0627\u0645';
+      b.onclick = function () { el.classList.remove('on'); shown = true; };
+      el.appendChild(b); el.classList.add('on'); shown = true;
+    } catch (e) { }
+  }
+  tick(); setInterval(tick, 2000);
 })();
