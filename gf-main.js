@@ -23957,6 +23957,7 @@ var ICON = {
 })();
 
 
+
 /* ===== gf first: one action at a time for a brand new player ===== */
 (function () {
   if (window.__gfFirst) return; window.__gfFirst = 1;
@@ -23965,22 +23966,28 @@ var ICON = {
   document.head.appendChild(st);
   var el = document.createElement('div'); el.id = 'gf-first'; document.body.appendChild(el);
   function S() { try { return JSON.parse(localStorage.getItem('golden-farm.v1') || 'null'); } catch (e) { return null; } }
-  function ready(p, s) { try { return readyAtPlot(p, s) <= Date.now(); } catch (e) { return false; } }
   function tick() {
     var s = S();
     if (!s || !s.started || (s.harvests || 0) >= 2) { el.classList.remove('on'); return; }
-    var plots = s.plots || [], planted = 0, ripe = 0, dry = 0;
+    var plots = s.plots || [], planted = 0, dry = 0;
     for (var i = 0; i < plots.length; i++) {
       var p = plots[i]; if (!p) continue;
-      if (p.status === 'growing') { planted++; if (ready(p, s)) ripe++; }
+      if (p.status === 'growing') planted++;
       else if (p.status === 'needsWater') { planted++; dry++; }
     }
+    var ripe = 0;
+    try {
+      var tiles = document.querySelectorAll('.farm-tile');
+      for (var k = 0; k < tiles.length; k++) { if ((tiles[k].innerText || '').indexOf('\u062C\u0627\u0647\u0632') >= 0) ripe++; }
+    } catch (e) { }
+    var has = 0;
+    try { for (var key in (s.inv || {})) { if ((s.inv[key] || 0) > 0 && ['wheat', 'potato', 'tomato', 'arugula', 'onion', 'carrot', 'bean', 'corn'].indexOf(key) >= 0) { has += s.inv[key]; } } } catch (e) { }
     var msg;
-    if (!planted) msg = '1 \u00B7 \u062F\u0648\u0633 \u0639\u0644\u0649 <b>\u0627\u0644\u0642\u0645\u062D</b> \u0641\u064A \u0627\u0644\u0634\u0631\u064A\u0637 \u062A\u062D\u062A\u060C \u0648\u0628\u0639\u062F\u064A\u0646 \u0639\u0644\u0649 \u0627\u0644\u0623\u0631\u0636 \u{1F33E}';
+    if (has > 0 && !ripe) msg = '5 \u00B7 \u0627\u0641\u062A\u062D <b>\u0627\u0644\u0633\u0648\u0642</b> \u0648\u0628\u064A\u0639 \u{1F4B0}';
+    else if (!planted) msg = '1 \u00B7 \u062F\u0648\u0633 \u0639\u0644\u0649 <b>\u0627\u0644\u0642\u0645\u062D</b> \u0641\u064A \u0627\u0644\u0634\u0631\u064A\u0637 \u062A\u062D\u062A\u060C \u0648\u0628\u0639\u062F\u064A\u0646 \u0639\u0644\u0649 \u0627\u0644\u0623\u0631\u0636 \u{1F33E}';
     else if (dry) msg = '2 \u00B7 \u062F\u0648\u0633 \u0639\u0644\u0649 \u0627\u0644\u0623\u0631\u0636 \u062A\u0627\u0646\u064A \u0639\u0634\u0627\u0646 \u062A\u0633\u0642\u064A\u0647\u0627 \u{1F4A7}';
     else if (!ripe) msg = '3 \u00B7 \u0627\u0633\u062A\u0646\u0649 \u0644\u062D\u062F \u0645\u0627 \u062A\u0637\u0644\u0639 <b>\u062C\u0627\u0647\u0632</b> \u23F3';
-    else if (!(s.inv && s.inv.wheat)) msg = '4 \u00B7 \u062F\u0648\u0633 \u0639\u0644\u0649 \u0627\u0644\u0623\u0631\u0636 <b>\u0627\u0644\u062C\u0627\u0647\u0632\u0629</b> \u0648\u0627\u062D\u0635\u062F\u0647\u0627 \u270B';
-    else msg = '5 \u00B7 \u0627\u0641\u062A\u062D <b>\u0627\u0644\u0633\u0648\u0642</b> \u0648\u0628\u064A\u0639 \u{1F4B0}';
+    else msg = '4 \u00B7 \u062F\u0648\u0633 \u0639\u0644\u0649 \u0627\u0644\u0623\u0631\u0636 <b>\u0627\u0644\u062C\u0627\u0647\u0632\u0629</b> \u0648\u0627\u062D\u0635\u062F\u0647\u0627 \u270B';
     if (el.innerHTML !== msg) el.innerHTML = msg;
     el.classList.add('on');
   }
