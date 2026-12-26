@@ -19837,7 +19837,7 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
         if (options.length) {
           const best = (s.inv.wheat ?? 0) < wheatNeed && options.some((c) => c.id === "wheat") ? cropOf("wheat") : options.slice().sort((a, b) => sellPriceOf(s, b.id, t) - sellPriceOf(s, a.id, t))[0];
           const plots = plotsOf(s, emptyArea).slice();
-          const auto = irrOf(s) >= 1;
+          const auto = irrOf(s) >= 1 || levelOf(s.xp || 0) <= 5;
           const fast = emptyArea === "oasis" || (plots[empty] && plots[empty].lastCrop && plots[empty].lastCrop !== best.id) ? true : void 0;
           plots[empty] = auto ? { status: "growing", crop: best.id, wateredAt: t, fast } : { status: "needsWater", crop: best.id, fast };
           return { next: charge({ ...withPlots(s, emptyArea, plots), coins: s.coins - seedCostOf(s, best) }), line: `\u0632\u0631\u0639 ${best.name} \u{1F331}` };
@@ -20275,7 +20275,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       const cost = crop ? seedCostOf(s, crop) : 0;
       if (!crop || s.coins < cost || levelOf(s.xp) < crop.level) return;
       const plots = plotsOf(s, area).slice();
-      const auto = irrOf(s) >= 1;
+      const auto = irrOf(s) >= 1 || levelOf(s.xp || 0) <= 5;
       const _rot = !!(plots[i] && plots[i].lastCrop && plots[i].lastCrop !== crop.id);
       const fast = area === "oasis" || _rot ? true : void 0;
       plots[i] = auto ? { status: "growing", crop: crop.id, wateredAt: Date.now(), fast } : { status: "needsWater", crop: crop.id, fast };
@@ -23958,6 +23958,7 @@ var ICON = {
 
 
 
+
 /* ===== gf first: one action at a time for a brand new player ===== */
 (function () {
   if (window.__gfFirst) return; window.__gfFirst = 1;
@@ -23983,11 +23984,10 @@ var ICON = {
     var has = 0;
     try { for (var key in (s.inv || {})) { if ((s.inv[key] || 0) > 0 && ['wheat', 'potato', 'tomato', 'arugula', 'onion', 'carrot', 'bean', 'corn'].indexOf(key) >= 0) { has += s.inv[key]; } } } catch (e) { }
     var msg;
-    if (has > 0 && !ripe) msg = '5 \u00B7 \u0627\u0641\u062A\u062D <b>\u0627\u0644\u0633\u0648\u0642</b> \u0648\u0628\u064A\u0639 \u{1F4B0}';
+    if (has > 0 && !ripe) msg = '4 \u00B7 \u0627\u0641\u062A\u062D <b>\u0627\u0644\u0633\u0648\u0642</b> \u0648\u0628\u064A\u0639 \u{1F4B0}';
     else if (!planted) msg = '1 \u00B7 \u062F\u0648\u0633 \u0639\u0644\u0649 <b>\u0627\u0644\u0642\u0645\u062D</b> \u0641\u064A \u0627\u0644\u0634\u0631\u064A\u0637 \u062A\u062D\u062A\u060C \u0648\u0628\u0639\u062F\u064A\u0646 \u0639\u0644\u0649 \u0627\u0644\u0623\u0631\u0636 \u{1F33E}';
-    else if (dry) msg = '2 \u00B7 \u062F\u0648\u0633 \u0639\u0644\u0649 \u0627\u0644\u0623\u0631\u0636 \u062A\u0627\u0646\u064A \u0639\u0634\u0627\u0646 \u062A\u0633\u0642\u064A\u0647\u0627 \u{1F4A7}';
-    else if (!ripe) msg = '3 \u00B7 \u0627\u0633\u062A\u0646\u0649 \u0644\u062D\u062F \u0645\u0627 \u062A\u0637\u0644\u0639 <b>\u062C\u0627\u0647\u0632</b> \u23F3';
-    else msg = '4 \u00B7 \u062F\u0648\u0633 \u0639\u0644\u0649 \u0627\u0644\u0623\u0631\u0636 <b>\u0627\u0644\u062C\u0627\u0647\u0632\u0629</b> \u0648\u0627\u062D\u0635\u062F\u0647\u0627 \u270B';
+    else if (!ripe) msg = '2 \u00B7 \u0627\u0633\u062A\u0646\u0649 \u0644\u062D\u062F \u0645\u0627 \u062A\u0637\u0644\u0639 <b>\u062C\u0627\u0647\u0632</b> \u23F3';
+    else msg = '3 \u00B7 \u062F\u0648\u0633 \u0639\u0644\u0649 \u0627\u0644\u0623\u0631\u0636 <b>\u0627\u0644\u062C\u0627\u0647\u0632\u0629</b> \u0648\u0627\u062D\u0635\u062F\u0647\u0627 \u270B';
     if (el.innerHTML !== msg) el.innerHTML = msg;
     el.classList.add('on');
   }
