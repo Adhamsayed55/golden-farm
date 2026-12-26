@@ -23910,14 +23910,23 @@ var ICON = {
   tick(); setInterval(tick, 1500);
 })();
 
+
 /* ===== gf gold: level 100 lights the farm gold ===== */
 (function () {
   if (window.__gfGold) return; window.__gfGold = 1;
   var st = document.createElement('style'); st.id = 'gf-gold-css';
-  st.textContent = '#gf-gold{position:fixed;inset:0;pointer-events:none;z-index:6;opacity:0;transition:opacity .8s ease;background:radial-gradient(125% 95% at 50% 0%,rgba(255,206,92,.30),rgba(255,170,40,.13) 46%,rgba(255,150,30,0) 74%)}#gf-gold.on{opacity:1}';
+  st.textContent = '#gf-gold{position:fixed;pointer-events:none;z-index:6;opacity:0;transition:opacity .8s ease;border-radius:16px;background:radial-gradient(78% 72% at 50% 52%,rgba(255,206,92,.34),rgba(255,172,42,.16) 56%,rgba(255,150,30,0) 86%)}#gf-gold.on{opacity:1}';
   document.head.appendChild(st);
   var el = document.createElement('div'); el.id = 'gf-gold'; document.body.appendChild(el);
   function lvOf(xp) { xp = xp | 0; if (xp < 208) return Math.floor(xp / 4) + 1; var n = 6, r = xp - 208, l = 53; while (r >= n) { r -= n; l++; n = Math.min(n + 1, 24); } return l; }
-  function tick() { try { var raw = localStorage.getItem('golden-farm.v1'); if (!raw) return; var s = JSON.parse(raw); if (lvOf(s.xp || 0) >= 100) el.classList.add('on'); else el.classList.remove('on'); } catch (e) { } }
-  tick(); setInterval(tick, 2000);
+  function tick() {
+    try {
+      var sc = document.querySelector('.farm-scene');
+      if (sc) { var r = sc.getBoundingClientRect(); el.style.left = Math.round(r.left) + 'px'; el.style.top = Math.round(r.top) + 'px'; el.style.width = Math.round(r.width) + 'px'; el.style.height = Math.round(r.height) + 'px'; }
+      var raw = localStorage.getItem('golden-farm.v1'); if (!raw) return;
+      var s = JSON.parse(raw);
+      if (lvOf(s.xp || 0) >= 100) el.classList.add('on'); else el.classList.remove('on');
+    } catch (e) { }
+  }
+  tick(); setInterval(tick, 1500);
 })();
