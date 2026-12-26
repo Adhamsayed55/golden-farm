@@ -18649,7 +18649,7 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
   var productOf = (id2) => PRODUCTS.find((p) => p.id === id2);
   var itemName = (id2) => cropOf(id2)?.name ?? productOf(id2)?.name ?? id2;
   var XP_BASE = 208, XP_STEP0 = 6, XP_STEP_CAP = 24;
-  var xpCurve = (xp2) => { var lv = 53, need = XP_STEP0, rem = (xp2 | 0) - XP_BASE; if (rem < 0) rem = 0; while (rem >= need) { rem -= need; lv++; need = Math.min(need + 1, XP_STEP_CAP); } return { lv: lv, into: rem, need: need }; };
+  var xpCurve = (xp2) => { var lv = 53, need = XP_STEP0 * 10, rem = (xp2 | 0) - XP_BASE; if (rem < 0) rem = 0; while (rem >= need) { rem -= need; lv++; need = Math.min(need + 10, XP_STEP_CAP * 10); } return { lv: lv, into: rem, need: need }; };
   var xpIntoLevel = (xp2) => (xp2 | 0) < XP_BASE ? ((xp2 | 0) % 4 + 4) % 4 : xpCurve(xp2).into;
   var xpNeed = (xp2) => (xp2 | 0) < XP_BASE ? 4 : xpCurve(xp2).need;
   var levelOf = (xp2) => (xp2 | 0) < XP_BASE ? Math.floor((xp2 | 0) / 4) + 1 : xpCurve(xp2).lv;
