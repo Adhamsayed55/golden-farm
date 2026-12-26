@@ -24144,7 +24144,7 @@ var ICON = {
 /* ===== gf animal jobs: every kind either produces or hatches ===== */
 (function () {
   if (window.__gfJobs) return; window.__gfJobs = 1;
-  var M = {"chicken": {"n": "فرخة", "c": 60, "lv": 1, "every": 90}, "goat": {"n": "ماعزة", "c": 120, "lv": 1, "every": 120}, "sheep": {"n": "خروف", "c": 160, "lv": 2, "every": 240}, "cow": {"n": "بقرة", "c": 220, "lv": 2, "every": 150}, "duck": {"n": "بطة", "c": 80, "lv": 1, "every": 100}, "turkey": {"n": "ديك رومي", "c": 140, "lv": 2, "every": 130}, "buffalo": {"n": "جاموسة", "c": 300, "lv": 3, "every": 110}, "ostrich": {"n": "نعامة", "c": 450, "lv": 4, "every": 180}, "rabbit": {"n": "أرنب", "c": 400, "lv": 5, "every": 170}, "goose": {"n": "إوزة", "c": 180, "lv": 2, "every": 210}, "pigeon": {"n": "حمام", "c": 200, "lv": 3, "every": 240}, "peacock": {"n": "طاووس", "c": 700, "lv": 58, "every": 300}, "guineafowl": {"n": "ديك هندي", "c": 550, "lv": 16, "every": 80}, "angora": {"n": "أرنب أنغورا", "c": 750, "lv": 26, "every": 100}, "merino": {"n": "خروف ميرينو", "c": 950, "lv": 36, "every": 120}, "holstein": {"n": "بقرة هولشتاين", "c": 1300, "lv": 46, "every": 110}};
+  var M = {"chicken": {"n": "فرخة", "c": 60, "lv": 1, "every": 90, "p": "بيض", "pp": 9, "f": 1}, "goat": {"n": "ماعزة", "c": 120, "lv": 1, "every": 120, "p": "لبن ماعز", "pp": 18, "f": 1}, "sheep": {"n": "خروف", "c": 160, "lv": 2, "every": 240}, "cow": {"n": "بقرة", "c": 220, "lv": 2, "every": 150}, "duck": {"n": "بطة", "c": 80, "lv": 1, "every": 100, "p": "بيض بط", "pp": 14, "f": 1}, "turkey": {"n": "ديك رومي", "c": 140, "lv": 2, "every": 130}, "buffalo": {"n": "جاموسة", "c": 300, "lv": 3, "every": 110}, "ostrich": {"n": "نعامة", "c": 450, "lv": 4, "every": 180}, "rabbit": {"n": "أرنب", "c": 400, "lv": 5, "every": 170}, "goose": {"n": "إوزة", "c": 180, "lv": 2, "every": 210}, "pigeon": {"n": "حمام", "c": 200, "lv": 3, "every": 240}, "peacock": {"n": "طاووس", "c": 700, "lv": 58, "every": 300}, "guineafowl": {"n": "ديك هندي", "c": 550, "lv": 16, "every": 80}, "angora": {"n": "أرنب أنغورا", "c": 750, "lv": 26, "every": 100}, "merino": {"n": "خروف ميرينو", "c": 950, "lv": 36, "every": 120}, "holstein": {"n": "بقرة هولشتاين", "c": 1300, "lv": 46, "every": 110}};
   var CAP = [5, 10, 16, 24];
   var DD = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
   function ar(n) { n = Math.round(n || 0); var t = String(Math.abs(n)), s = ''; for (var i = 0; i < t.length; i++) s += DD[+t[i]]; return (n < 0 ? '-' : '') + s; }
@@ -24213,6 +24213,7 @@ var ICON = {
         var d = M[t]; if (!d) return;
         var ok = lv(s.xp || 0) >= d.lv && (s.coins | 0) >= d.c;
         html += '<div class="row"><b>' + d.n + '</b><span style="opacity:.75">' + ar(d.c) + ' \u{1F4B0}</span><button data-buy="' + t + '"' + (ok ? '' : ' disabled style="opacity:.45"') + '>\u0627\u0634\u062A\u0631\u064A</button></div>';
+        if (d.p) html += '<div class="note" style="margin:-3px 0 3px;font-size:10px">' + d.p + ' ' + ar(d.pp) + ' \u{1F4B0} · كل ' + ar(d.every) + ' ث · ' + ar(d.f) + ' \u{1F33E}</div>';
       });
     }
     types.forEach(function (t) {
