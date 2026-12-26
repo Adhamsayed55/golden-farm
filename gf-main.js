@@ -23874,7 +23874,7 @@ var ICON = {
       if (key === last) return;
       last = key;
       var pct = Math.max(4, Math.min(100, Math.round(into / need * 100)));
-      var tail = next ? ('\u0627\u0644\u062A\u0627\u0644\u064A: ' + next[1] + ' \u2014 ' + ar(next[0])) : '\u0622\u062E\u0631 \u0645\u062D\u0635\u0648\u0644 \u0645\u0641\u062A\u0648\u062D';
+      var tail = next ? ('\u0627\u0644\u062A\u0627\u0644\u064A: ' + next[1] + ' \u2014 ' + ar(next[0])) : '\u0642\u0645\u0629 \u0627\u0644\u0645\u0632\u0631\u0639\u0629 \u{1F451}';
       el.innerHTML = '<b>\u2B50 ' + ar(lv) + '</b><div class="bar"><i style="width:' + pct + '%"></i></div><span class="nx">' + tail + '</span>';
     };
     if (!document.getElementById('gf-rank-css')) {
