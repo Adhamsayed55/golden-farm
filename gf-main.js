@@ -24207,7 +24207,9 @@ var ICON = {
     }
     var c = counts(s), jobs = s.animalJobs || {}, inc = s.animalInc || {}, now = Date.now();
     var types = Object.keys(c);
-    var html = '<h4>\u{1F423} \u0634\u063A\u0644 \u0627\u0644\u062D\u0638\u064A\u0631\u0629</h4>';
+    var _cap = capOf(s), _have = (s.animals || []).length;
+    var html = '<h4>\u{1F423} \u0634\u063A\u0644 \u0627\u0644\u062D\u0638\u064A\u0631\u0629 <span style="opacity:.6;font-size:11px;font-weight:400">\u00B7 ' + ar(_have) + ' \u0645\u0646 ' + ar(_cap) + '</span></h4>';
+    if (_have >= _cap) html += '<div class="note" style="color:#ffb86b">\u0627\u0644\u062D\u0638\u064A\u0631\u0629 \u0645\u0644\u064A\u0627\u0646\u0629 \u2014 \u0627\u0644\u0645\u0648\u0644\u0648\u062F \u0628\u064A\u0633\u062A\u0646\u0649 \u0645\u0643\u0627\u0646</div>';
     if (!types.length) {
       html += '<div class="note">\u0645\u0641\u064A\u0634 \u062D\u064A\u0648\u0627\u0646\u0627\u062A \u0644\u0633\u0647 \u2014 \u0627\u0628\u062F\u0627 \u0628\u0648\u0627\u062D\u062F:</div>';
       ['chicken', 'duck', 'goat'].forEach(function (t) {
@@ -24224,7 +24226,7 @@ var ICON = {
       var _inv = (s.inv && def.k) ? (s.inv[def.k] | 0) : 0;
       var _due = 0;
       (s.animals || []).forEach(function (a) { if (a && a.type === t && a.readyAt && a.readyAt > now && (!_due || a.readyAt < _due)) _due = a.readyAt; });
-      var _next = on ? '' : (_due ? ' \xB7 \u0628\u0639\u062F ' + fmt(_due - now) : ' \xB7 \u062C\u0627\u0647\u0632');
+      var _next = on ? (' \xB7 \u0627\u0644\u0645\u0648\u0644\u0648\u062F ' + ar(def.c) + ' \u{1F4B0}') : (_due ? ' \xB7 \u0628\u0639\u062F ' + fmt(_due - now) : ' \xB7 \u062C\u0627\u0647\u0632');
       html += '<div class="row"><b>' + def.n + ' \u00D7 ' + ar(c[t]) + '</b>' +
         (on ? '<span style="opacity:.8">\u{1F423} ' + (left > 0 ? '\u0641\u0627\u0636\u0644 ' + fmt(left) : '\u0627\u0633\u062A\u0644\u0645') + '</span>' : '<span style="opacity:.8">\u{1F95A} \u0628\u062A\u0646\u062A\u062C</span>') +
         '<button data-t="' + t + '" class="' + (on ? 'on' : '') + '">' + (on ? '\u062E\u0644\u064A\u0647\u0627 \u062A\u0646\u062A\u062C' : '\u062E\u0644\u064A\u0647\u0627 \u062A\u062D\u0636\u0646') + '</button></div>';
