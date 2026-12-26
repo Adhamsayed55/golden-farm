@@ -23955,3 +23955,28 @@ var ICON = {
   }
   tick(); setInterval(tick, 2000);
 })();
+
+/* ===== gf first: one action at a time for a brand new player ===== */
+(function () {
+  if (window.__gfFirst) return; window.__gfFirst = 1;
+  var st = document.createElement('style'); st.id = 'gf-first-css';
+  st.textContent = '#gf-first{position:fixed;left:50%;transform:translateX(-50%);bottom:152px;z-index:44;pointer-events:none;background:rgba(12,26,18,.94);border:1px solid rgba(198,240,74,.55);color:#eafff0;border-radius:14px;padding:9px 14px;font:800 14px/1.3 system-ui,-apple-system,sans-serif;direction:rtl;box-shadow:0 8px 24px rgba(0,0,0,.5);display:none;max-width:86vw;text-align:center}#gf-first.on{display:block}#gf-first b{color:#c6f04a}';
+  document.head.appendChild(st);
+  var el = document.createElement('div'); el.id = 'gf-first'; document.body.appendChild(el);
+  function S() { try { return JSON.parse(localStorage.getItem('golden-farm.v1') || 'null'); } catch (e) { return null; } }
+  function ready(p, s) { try { return readyAtPlot(p, s) <= Date.now(); } catch (e) { return false; } }
+  function tick() {
+    var s = S();
+    if (!s || !s.started || (s.harvests || 0) >= 2) { el.classList.remove('on'); return; }
+    var plots = s.plots || [], planted = 0, ripe = 0;
+    for (var i = 0; i < plots.length; i++) { var p = plots[i]; if (!p) continue; if (p.status === 'growing') { planted++; if (ready(p, s)) ripe++; } }
+    var msg;
+    if (!planted) msg = '1 \u00B7 \u062F\u0648\u0633 \u0639\u0644\u0649 <b>\u0627\u0644\u0642\u0645\u062D</b> \u0641\u064A \u0627\u0644\u0634\u0631\u064A\u0637 \u062A\u062D\u062A \u{1F33E}';
+    else if (!ripe) msg = '2 \u00B7 \u0627\u0633\u062A\u0646\u0649 \u0644\u062D\u062F \u0645\u0627 \u062A\u0637\u0644\u0639 <b>\u062C\u0627\u0647\u0632</b> \u23F3';
+    else if (!(s.inv && s.inv.wheat)) msg = '3 \u00B7 \u062F\u0648\u0633 \u0639\u0644\u0649 \u0627\u0644\u0623\u0631\u0636 <b>\u0627\u0644\u062C\u0627\u0647\u0632\u0629</b> \u0648\u0627\u062D\u0635\u062F\u0647\u0627 \u270B';
+    else msg = '4 \u00B7 \u0627\u0641\u062A\u062D <b>\u0627\u0644\u0633\u0648\u0642</b> \u0648\u0628\u064A\u0639 \u{1F4B0}';
+    if (el.innerHTML !== msg) el.innerHTML = msg;
+    el.classList.add('on');
+  }
+  tick(); setInterval(tick, 1200);
+})();
