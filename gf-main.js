@@ -17456,6 +17456,14 @@ if (!window.__gfHarvestAll) { window.__gfHarvestAll = 1; const st6 = document.cr
     { id: "rabbit", level: 5, kind: "animal", name: "\u0623\u0631\u0646\u0628", emoji: "\u{1F407}" },
     { id: "plot44", level: 44, kind: "plot", name: "\u0642\u0637\u0639\u0629 \u0623\u0631\u0636", emoji: "\u{1F331}" },
     { id: "land3", level: 52, kind: "land", name: "\u0623\u0631\u0636 \u0627\u0644\u0646\u062E\u064A\u0644", emoji: "\u{1F334}" }
+,
+    { id: "ab70", level: 70, kind: "ability", name: "\u0645\u062F\u064A\u0631", emoji: "\u{1F468}\u200D\u{1F33E}" },
+    { id: "ab75", level: 75, kind: "ability", name: "\u0623\u0633\u0639\u0627\u0631 \u0623\u062D\u0633\u0646", emoji: "\u{1F4B0}" },
+    { id: "ab80", level: 80, kind: "ability", name: "\u0637\u0644\u0628\u0627\u062A \u0641\u0648\u0631\u064A\u0629", emoji: "\u{1F4E6}" },
+    { id: "ab85", level: 85, kind: "ability", name: "\u0635\u0648\u0628\u0629 \u0634\u063A\u0627\u0644\u0629", emoji: "\u{1F33F}" },
+    { id: "ab90", level: 90, kind: "ability", name: "\u0632\u0631\u0639 \u0623\u0648\u062A\u0648\u0645\u0627\u062A\u064A\u0643", emoji: "\u{1F331}" },
+    { id: "ab95", level: 95, kind: "ability", name: "\u0634\u063A\u0644 \u0648\u0627\u0646\u062A \u0628\u0639\u064A\u062F", emoji: "\u{1F319}" },
+    { id: "ab100", level: 100, kind: "ability", name: "\u0645\u0638\u0647\u0631 \u062C\u062F\u064A\u062F", emoji: "\u{1F451}" }
   ];
   var GF_ICON = { chicken: "\u{1F95A}", duck: "\u{1F95A}", turkey: "\u{1F95A}", ostrich: "\u{1F95A}", cow: "\u{1F95B}", buffalo: "\u{1F95B}", goat: "\u{1F95B}", sheep: "\u{1F411}", rabbit: "\u{1F407}", peacock: "\u{1F99A}", guineafowl: "\u{1F426}", angora: "\u{1F407}", merino: "\u{1F411}", holstein: "\u{1F95B}" };
   function gfBubbleInit() {
@@ -18659,7 +18667,7 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
   var plotCost = (count) => Math.min(300, 40 + (count - 4) * 30);
   function growthMult(crop, s) {
     let m = 1;
-    if (!s.upgrades.greenhouse) {
+    if (!s.upgrades.greenhouse && levelOf(s.xp || 0) < 85) {
       m *= seasonOf(s.season).id === crop.season ? 0.75 : 1.2;
       if (s.weather === "heat") m *= 1.3;
       else if (s.weather === "cloudy") m *= 1.15;
@@ -19131,7 +19139,7 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
         }
         msg = `\u0645\u0637\u0631 \u062E\u064A\u0631 \u0646\u0632\u0644 \u0641\u062C\u0623\u0629 \u0648\u0633\u0642\u0649 ${ar2(watered)} \u0632\u0631\u0639\u0629 \u{1F327}\uFE0F`;
       } else {
-        if (next.upgrades.greenhouse) {
+        if (next.upgrades.greenhouse || levelOf(next.xp || 0) >= 85) {
           msg = "\u062C\u0631\u0627\u062F \u0639\u062F\u0649 \u062C\u0646\u0628 \u0627\u0644\u0645\u0632\u0631\u0639\u0629 \u0645\u0646 \u063A\u064A\u0631 \u0645\u0627 \u064A\u0636\u0631 \u062D\u0627\u062C\u0629\u060C \u0627\u0644\u0635\u0648\u0628\u0629 \u062D\u0645\u062A\u0643 \u{1F33F}";
         } else if (next.pet) {
           msg = "\u062C\u0631\u0627\u062F \u062D\u0627\u0648\u0644 \u064A\u0642\u0631\u0628 \u0645\u0646 \u0627\u0644\u0632\u0631\u0639\u060C \u0628\u0633 \u0643\u0644\u0628\u0643 \u0646\u0628\u062D \u0648\u0637\u0631\u062F\u0647\u0645 \u0643\u0644\u0647\u0645 \u{1F415}";
@@ -20044,8 +20052,8 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
           document.head.appendChild(st4);
           const card = document.createElement("div");
           card.id = "gf-unlock";
-          const names = fresh.map((u) => u.emoji + " " + u.name + " " + (u.kind === "crop" ? "\u0645\u062D\u0635\u0648\u0644 \u062C\u062F\u064A\u062F" : u.kind === "animal" ? "\u062D\u064A\u0648\u0627\u0646 \u062C\u062F\u064A\u062F" : "\u0623\u0631\u0636 \u062C\u062F\u064A\u062F\u0629")).join(" \u00B7 ");
-          card.innerHTML = "<b>\u{1F389} \u0627\u062A\u0641\u062A\u062D \u0644\u0643 \u062C\u062F\u064A\u062F!</b><span>\u0627\u0644\u0645\u0633\u062A\u0648\u0649 " + ar2(lv) + " \u00B7 " + names + "</span><i>\u0647\u062A\u0644\u0627\u0642\u064A\u0647\u0645 \u062A\u062D\u062A \u0641\u064A \u0634\u0631\u064A\u0637 \u0627\u0644\u0628\u0630\u0648\u0631 \u0648\u0634\u0631\u064A\u0637 \u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A</i><button type=\"button\">\u062A\u0645\u0627\u0645</button>";
+          const names = fresh.map((u) => u.emoji + " " + u.name + " " + (u.kind === "crop" ? "\u0645\u062D\u0635\u0648\u0644 \u062C\u062F\u064A\u062F" : u.kind === "animal" ? "\u062D\u064A\u0648\u0627\u0646 \u062C\u062F\u064A\u062F" : (u.kind === "ability" ? "\u0642\u062F\u0631\u0629 \u062C\u062F\u064A\u062F\u0629" : "\u0623\u0631\u0636 \u062C\u062F\u064A\u062F\u0629"))).join(" \u00B7 ");
+          card.innerHTML = "<b>\u{1F389} \u0627\u062A\u0641\u062A\u062D \u0644\u0643 \u062C\u062F\u064A\u062F!</b><span>\u0627\u0644\u0645\u0633\u062A\u0648\u0649 " + ar2(lv) + " \u00B7 " + names + "</span><i>" + (fresh.every((u) => u.kind === "ability") ? "\u0634\u063A\u0627\u0644\u0629 \u0645\u0646 \u062F\u0644\u0648\u0642\u062A\u064A \u0639\u0644\u0649 \u0637\u0648\u0644\u060C \u0645\u0646 \u063A\u064A\u0631 \u0645\u0627 \u062A\u062F\u0641\u0639 \u062D\u0627\u062C\u0629" : "\u0647\u062A\u0644\u0627\u0642\u064A\u0647\u0645 \u062A\u062D\u062A \u0641\u064A \u0634\u0631\u064A\u0637 \u0627\u0644\u0628\u0630\u0648\u0631 \u0648\u0634\u0631\u064A\u0637 \u0627\u0644\u062D\u064A\u0648\u0627\u0646\u0627\u062A") + "</i><button type=\"button\">\u062A\u0645\u0627\u0645</button>";
           document.body.appendChild(card);
           const close = () => { try { card.remove(); } catch (e) {} };
           card.querySelector("button").addEventListener("click", close);
@@ -20220,7 +20228,15 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
       const lvPaid = final.lvReward ?? lvNow;
       if (lvNow > lvPaid) {
         const lvBonus = 10;
-        final = { ...final, coins: final.coins + lvBonus, lvReward: lvNow, msg: `مستوى جديد ${ar2(lvNow)} \u{1F389} (+${ar2(lvBonus)} كوينز)` };
+        const _MSL = [[40, "\u{1F331}", "أرضين", 1], [50, "\u{1F331}", "أرضين", 1], [60, "\u{1F331}", "بلح + أرضين", 1], [70, "\u{1F468}\u200D\u{1F33E}", "مدير", 0], [72, "\u{1F331}", "أرضين", 1], [75, "\u{1F4B0}", "أسعار أحسن", 0], [80, "\u{1F4E6}", "طلبات فورية", 0], [83, "\u{1F331}", "أرضين", 1], [85, "\u{1F33F}", "صوبة شغالة", 0], [90, "\u{1F331}", "زرع أوتوماتيك", 0], [92, "\u{1F331}", "أرضين", 1], [95, "\u{1F319}", "شغل وانت بعيد", 0], [97, "\u{1F331}", "أرضين", 1], [100, "\u{1F451}", "مظهر جديد", 0]];
+        const _hit = _MSL.filter((x) => lvNow >= x[0] && lvPaid < x[0]);
+        const _names = _hit.map((x) => x[1] + " " + x[2]).join(" \xB7 ");
+        const _wantP = (final.__plotBase >= 0 ? final.__plotBase : (final.plots || []).length) + _MSL.filter((x) => x[3] && lvNow >= x[0]).length * 2;
+        let _next = { ...final, coins: final.coins + lvBonus, lvReward: lvNow };
+        if ((final.plots || []).length < _wantP) _next = { ..._next, plots: (final.plots || []).concat(Array.from({ length: _wantP - (final.plots || []).length }, () => ({ status: "empty" }))) };
+        if (lvNow >= 70 && !final.manager) _next = { ..._next, manager: true, managerOn: true, __farmhand: 1 };
+        _next.msg = `مستوى جديد ${ar2(lvNow)} \u{1F389} (+${ar2(lvBonus)} كوينز)` + (_names ? " \xB7 " + _names : "");
+        final = _next;
         Snd.fanfare();
         buzz(30);
         try {
@@ -23848,7 +23864,7 @@ var ICON = {
     var levelOf = function(xp){ xp = xp | 0; if (xp < 208) return Math.floor(xp / 4) + 1; return curve(xp).lv; };
     var intoOf = function(xp){ xp = xp | 0; if (xp < 208) return ((xp % 4) + 4) % 4; return curve(xp).into; };
     var needOf = function(xp){ xp = xp | 0; if (xp < 208) return 4; return curve(xp).need; };
-    var MS = [[2, '\u062E\u0631\u0648\u0641'], [3, '\u0642\u0637\u0646'], [4, '\u0628\u0637\u064A\u062E'], [5, '\u0641\u0644\u0641\u0644'], [9, '\u0628\u0627\u0645\u064A\u0629'], [16, '\u062F\u062C\u0627\u062C \u063A\u064A\u0646\u064A\u0627'], [20, '\u0643\u0631\u0646\u0628'], [30, '\u0641\u062C\u0644'], [40, '\u062E\u0631\u0634\u0648\u0641 + \u0623\u0631\u0636\u064A\u0646'], [47, '\u062A\u0648\u062A'], [50, '\u0623\u0631\u0636\u064A\u0646'], [55, '\u0631\u0645\u0627\u0646'], [60, '\u0628\u0644\u062D + \u0623\u0631\u0636\u064A\u0646'], [65, '\u0632\u064A\u062A\u0648\u0646'], [70, '\u0645\u062F\u064A\u0631'], [72, '\u0623\u0631\u0636\u064A\u0646'], [75, '\u0623\u0633\u0639\u0627\u0631 \u0623\u062D\u0633\u0646'], [80, '\u0637\u0644\u0628\u0627\u062A \u0641\u0648\u0631\u064A\u0629'], [83, '\u0623\u0631\u0636\u064A\u0646'], [90, '\u0632\u0631\u0639 \u0623\u0648\u062A\u0648\u0645\u0627\u062A\u064A\u0643'], [92, '\u0623\u0631\u0636\u064A\u0646'], [95, '\u0634\u063A\u0644 \u0648\u0627\u0646\u062A \u0628\u0639\u064A\u062F'], [97, '\u0623\u0631\u0636\u064A\u0646'], [100, '\u0645\u0638\u0647\u0631 \u062C\u062F\u064A\u062F']];
+    var MS = [[2, '\u062E\u0631\u0648\u0641'], [3, '\u0642\u0637\u0646'], [4, '\u0628\u0637\u064A\u062E'], [5, '\u0641\u0644\u0641\u0644'], [9, '\u0628\u0627\u0645\u064A\u0629'], [16, '\u062F\u062C\u0627\u062C \u063A\u064A\u0646\u064A\u0627'], [20, '\u0643\u0631\u0646\u0628'], [30, '\u0641\u062C\u0644'], [40, '\u062E\u0631\u0634\u0648\u0641 + \u0623\u0631\u0636\u064A\u0646'], [47, '\u062A\u0648\u062A'], [50, '\u0623\u0631\u0636\u064A\u0646'], [55, '\u0631\u0645\u0627\u0646'], [60, '\u0628\u0644\u062D + \u0623\u0631\u0636\u064A\u0646'], [65, '\u0632\u064A\u062A\u0648\u0646'], [70, '\u0645\u062F\u064A\u0631'], [72, '\u0623\u0631\u0636\u064A\u0646'], [75, '\u0623\u0633\u0639\u0627\u0631 \u0623\u062D\u0633\u0646'], [80, '\u0637\u0644\u0628\u0627\u062A \u0641\u0648\u0631\u064A\u0629'], [83, '\u0623\u0631\u0636\u064A\u0646'], [85, '\u0635\u0648\u0628\u0629 \u0634\u063A\u0627\u0644\u0629'], [90, '\u0632\u0631\u0639 \u0623\u0648\u062A\u0648\u0645\u0627\u062A\u064A\u0643'], [92, '\u0623\u0631\u0636\u064A\u0646'], [95, '\u0634\u063A\u0644 \u0648\u0627\u0646\u062A \u0628\u0639\u064A\u062F'], [97, '\u0623\u0631\u0636\u064A\u0646'], [100, '\u0645\u0638\u0647\u0631 \u062C\u062F\u064A\u062F']];
     var css = '#gf-rank{position:fixed;left:12px;top:44px;z-index:40;pointer-events:none;display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:12px;background:rgba(10,24,16,.66);border:1px solid rgba(185,227,60,.30);box-shadow:0 2px 8px rgba(0,0,0,.35);font:700 11.5px/1.25 system-ui,-apple-system,sans-serif;color:#eafff0;direction:rtl}' +
       '#gf-rank b{color:#c6f04a;font-weight:800;font-size:12px}' +
       '#gf-rank .bar{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden}' +
@@ -23898,7 +23914,7 @@ var ICON = {
   if (window.__gfRoad) return; window.__gfRoad = 1;
   var D = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
   function ar(n) { n = Math.round(n || 0); var s = '' + Math.abs(n), o = ''; for (var i = 0; i < s.length; i++) { var c = s.charAt(i); o += (c >= '0' && c <= '9') ? D.charAt(+c) : c; } return (n < 0 ? '-' : '') + o; }
-  var ROAD = [[2, '\u062E\u0631\u0648\u0641'], [3, '\u0642\u0637\u0646'], [4, '\u0628\u0637\u064A\u062E'], [5, '\u0641\u0644\u0641\u0644'], [9, '\u0628\u0627\u0645\u064A\u0629'], [16, '\u062F\u062C\u0627\u062C \u063A\u064A\u0646\u064A\u0627'], [20, '\u0643\u0631\u0646\u0628'], [30, '\u0641\u062C\u0644'], [40, '\u062E\u0631\u0634\u0648\u0641 + \u0623\u0631\u0636\u064A\u0646'], [47, '\u062A\u0648\u062A'], [50, '\u0623\u0631\u0636\u064A\u0646'], [55, '\u0631\u0645\u0627\u0646'], [60, '\u0628\u0644\u062D + \u0623\u0631\u0636\u064A\u0646'], [65, '\u0632\u064A\u062A\u0648\u0646'], [70, '\u0645\u062F\u064A\u0631'], [72, '\u0623\u0631\u0636\u064A\u0646'], [75, '\u0623\u0633\u0639\u0627\u0631 \u0623\u062D\u0633\u0646'], [80, '\u0637\u0644\u0628\u0627\u062A \u0641\u0648\u0631\u064A\u0629'], [83, '\u0623\u0631\u0636\u064A\u0646'], [90, '\u0632\u0631\u0639 \u0623\u0648\u062A\u0648\u0645\u0627\u062A\u064A\u0643'], [92, '\u0623\u0631\u0636\u064A\u0646'], [95, '\u0634\u063A\u0644 \u0648\u0627\u0646\u062A \u0628\u0639\u064A\u062F'], [97, '\u0623\u0631\u0636\u064A\u0646'], [100, '\u0645\u0638\u0647\u0631 \u062C\u062F\u064A\u062F']];
+  var ROAD = [[2, '\u062E\u0631\u0648\u0641'], [3, '\u0642\u0637\u0646'], [4, '\u0628\u0637\u064A\u062E'], [5, '\u0641\u0644\u0641\u0644'], [9, '\u0628\u0627\u0645\u064A\u0629'], [16, '\u062F\u062C\u0627\u062C \u063A\u064A\u0646\u064A\u0627'], [20, '\u0643\u0631\u0646\u0628'], [30, '\u0641\u062C\u0644'], [40, '\u062E\u0631\u0634\u0648\u0641 + \u0623\u0631\u0636\u064A\u0646'], [47, '\u062A\u0648\u062A'], [50, '\u0623\u0631\u0636\u064A\u0646'], [55, '\u0631\u0645\u0627\u0646'], [60, '\u0628\u0644\u062D + \u0623\u0631\u0636\u064A\u0646'], [65, '\u0632\u064A\u062A\u0648\u0646'], [70, '\u0645\u062F\u064A\u0631'], [72, '\u0623\u0631\u0636\u064A\u0646'], [75, '\u0623\u0633\u0639\u0627\u0631 \u0623\u062D\u0633\u0646'], [80, '\u0637\u0644\u0628\u0627\u062A \u0641\u0648\u0631\u064A\u0629'], [83, '\u0623\u0631\u0636\u064A\u0646'], [85, '\u0635\u0648\u0628\u0629 \u0634\u063A\u0627\u0644\u0629'], [90, '\u0632\u0631\u0639 \u0623\u0648\u062A\u0648\u0645\u0627\u062A\u064A\u0643'], [92, '\u0623\u0631\u0636\u064A\u0646'], [95, '\u0634\u063A\u0644 \u0648\u0627\u0646\u062A \u0628\u0639\u064A\u062F'], [97, '\u0623\u0631\u0636\u064A\u0646'], [100, '\u0645\u0638\u0647\u0631 \u062C\u062F\u064A\u062F']];
   function lvOf(xp) { xp = xp | 0; if (xp < 208) return Math.floor(xp / 4) + 1; var n = 60, r = xp - 208, l = 53; while (r >= n) { r -= n; l++; n = Math.min(n + 10, 240); } return l; }
   var st = document.createElement('style'); st.id = 'gf-road-css';
   st.textContent = '#gf-road{position:fixed;left:232px;top:46px;z-index:40;pointer-events:none;padding:3px 8px;border-radius:10px;background:rgba(10,24,16,.52);border:1px solid rgba(185,227,60,.18);font:600 10px/1.2 system-ui,-apple-system,sans-serif;color:#9fe8b0;direction:rtl;opacity:.92;max-width:252px}';
