@@ -18385,16 +18385,16 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
   var STREAK_REWARDS = [50, 70, 90, 120, 150, 200, 300];
   var dayIndex = (t) => Math.floor((t - new Date(t).getTimezoneOffset() * 6e4) / 864e5);
   var QUESTS = [
-    { id: "q1", name: "\u0627\u062D\u0635\u062F \u0663 \u0645\u062D\u0627\u0635\u064A\u0644", kind: "harvest", target: 3, reward: 40 },
-    { id: "q2", name: "\u0627\u0643\u0633\u0628 \u0661\u0665\u0660 \u0643\u0648\u064A\u0646\u0632 \u0645\u0646 \u0627\u0644\u0628\u064A\u0639", kind: "earn", target: 150, reward: 60 },
-    { id: "q3", name: "\u0627\u0634\u062A\u0631\u064A \u062D\u064A\u0648\u0627\u0646\u064A\u0646", kind: "animals", target: 2, reward: 50 },
-    { id: "q4", name: "\u0627\u062D\u0635\u062F \u0661\u0660 \u0645\u062D\u0627\u0635\u064A\u0644", kind: "harvest", target: 10, reward: 100 },
-    { id: "q5", name: "\u0627\u0643\u0633\u0628 \u0664\u0660\u0660 \u0643\u0648\u064A\u0646\u0632 \u0645\u0646 \u0627\u0644\u0628\u064A\u0639", kind: "earn", target: 400, reward: 120 },
-    { id: "q6", name: "\u0627\u0634\u062A\u0631\u064A \u062A\u0631\u0642\u064A\u062A\u064A\u0646", kind: "upgrades", target: 2, reward: 150 },
-    { id: "q7", name: "\u0627\u062D\u0635\u062F \u0662\u0665 \u0645\u062D\u0635\u0648\u0644", kind: "harvest", target: 25, reward: 250 },
-    { id: "q8", name: "\u0631\u0628\u0651\u064A \u0664 \u062D\u064A\u0648\u0627\u0646\u0627\u062A", kind: "animals", target: 4, reward: 200 },
-    { id: "q9", name: "\u0627\u0643\u0633\u0628 \u0661\u0660\u0660\u0660 \u0643\u0648\u064A\u0646\u0632 \u0645\u0646 \u0627\u0644\u0628\u064A\u0639", kind: "earn", target: 1e3, reward: 300 },
-    { id: "q10", name: "\u0627\u062D\u0635\u062F \u0665\u0660 \u0645\u062D\u0635\u0648\u0644", kind: "harvest", target: 50, reward: 500 }
+    { id: "q1", name: "\u0627\u062D\u0635\u062F \u0663 \u0645\u062D\u0627\u0635\u064A\u0644", kind: "harvest", target: 3, reward: 10 },
+    { id: "q2", name: "\u0627\u0643\u0633\u0628 \u0661\u0665\u0660 \u0643\u0648\u064A\u0646\u0632 \u0645\u0646 \u0627\u0644\u0628\u064A\u0639", kind: "earn", target: 150, reward: 15 },
+    { id: "q3", name: "\u0627\u0634\u062A\u0631\u064A \u062D\u064A\u0648\u0627\u0646\u064A\u0646", kind: "animals", target: 2, reward: 15 },
+    { id: "q4", name: "\u0627\u062D\u0635\u062F \u0661\u0660 \u0645\u062D\u0627\u0635\u064A\u0644", kind: "harvest", target: 10, reward: 25 },
+    { id: "q5", name: "\u0627\u0643\u0633\u0628 \u0664\u0660\u0660 \u0643\u0648\u064A\u0646\u0632 \u0645\u0646 \u0627\u0644\u0628\u064A\u0639", kind: "earn", target: 400, reward: 40 },
+    { id: "q6", name: "\u0627\u0634\u062A\u0631\u064A \u062A\u0631\u0642\u064A\u062A\u064A\u0646", kind: "upgrades", target: 2, reward: 60 },
+    { id: "q7", name: "\u0627\u062D\u0635\u062F \u0662\u0665 \u0645\u062D\u0635\u0648\u0644", kind: "harvest", target: 25, reward: 120 },
+    { id: "q8", name: "\u0631\u0628\u0651\u064A \u0664 \u062D\u064A\u0648\u0627\u0646\u0627\u062A", kind: "animals", target: 4, reward: 100 },
+    { id: "q9", name: "\u0627\u0643\u0633\u0628 \u0661\u0660\u0660\u0660 \u0643\u0648\u064A\u0646\u0632 \u0645\u0646 \u0627\u0644\u0628\u064A\u0639", kind: "earn", target: 1e3, reward: 200 },
+    { id: "q10", name: "\u0627\u062D\u0635\u062F \u0665\u0660 \u0645\u062D\u0635\u0648\u0644", kind: "harvest", target: 50, reward: 400 }
   ];
   var ACHIEVEMENTS = [
     { id: "plant1", name: "\u0623\u0648\u0644 \u0632\u0631\u0639\u0629", desc: "\u0627\u0632\u0631\u0639 \u0623\u0648\u0644 \u0645\u062D\u0635\u0648\u0644", reward: 15, test: (s) => s.plots.some((p) => p.status !== "empty") || s.harvests > 0 },
@@ -20217,7 +20217,7 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
       const lvNow = levelOf(final.xp ?? 0);
       const lvPaid = final.lvReward ?? lvNow;
       if (lvNow > lvPaid) {
-        const lvBonus = Math.min(300, 40 * lvNow);
+        const lvBonus = 10;
         final = { ...final, coins: final.coins + lvBonus, lvReward: lvNow, msg: `مستوى جديد ${ar2(lvNow)} \u{1F389} (+${ar2(lvBonus)} كوينز)` };
         Snd.fanfare();
         buzz(30);
