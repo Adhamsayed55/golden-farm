@@ -24128,7 +24128,7 @@ var ICON = {
 /* ===== gf animal jobs: every kind either produces or hatches ===== */
 (function () {
   if (window.__gfJobs) return; window.__gfJobs = 1;
-  var M = {"chicken": {"n": "فرخة", "every": 90}, "goat": {"n": "ماعزة", "every": 120}, "sheep": {"n": "خروف", "every": 240}, "cow": {"n": "بقرة", "every": 150}, "duck": {"n": "بطة", "every": 100}, "turkey": {"n": "ديك رومي", "every": 130}, "buffalo": {"n": "جاموسة", "every": 110}, "ostrich": {"n": "نعامة", "every": 180}, "rabbit": {"n": "أرنب", "every": 170}, "goose": {"n": "إوزة", "every": 210}, "pigeon": {"n": "حمام", "every": 240}, "peacock": {"n": "طاووس", "every": 300}, "guineafowl": {"n": "ديك هندي", "every": 80}, "angora": {"n": "أرنب أنغورا", "every": 100}, "merino": {"n": "خروف ميرينو", "every": 120}, "holstein": {"n": "بقرة هولشتاين", "every": 110}};
+  var M = {"chicken": {"n": "فرخة", "c": 60, "lv": 1, "every": 90}, "goat": {"n": "ماعزة", "c": 120, "lv": 1, "every": 120}, "sheep": {"n": "خروف", "c": 160, "lv": 2, "every": 240}, "cow": {"n": "بقرة", "c": 220, "lv": 2, "every": 150}, "duck": {"n": "بطة", "c": 80, "lv": 1, "every": 100}, "turkey": {"n": "ديك رومي", "c": 140, "lv": 2, "every": 130}, "buffalo": {"n": "جاموسة", "c": 300, "lv": 3, "every": 110}, "ostrich": {"n": "نعامة", "c": 450, "lv": 4, "every": 180}, "rabbit": {"n": "أرنب", "c": 400, "lv": 5, "every": 170}, "goose": {"n": "إوزة", "c": 180, "lv": 2, "every": 210}, "pigeon": {"n": "حمام", "c": 200, "lv": 3, "every": 240}, "peacock": {"n": "طاووس", "c": 700, "lv": 58, "every": 300}, "guineafowl": {"n": "ديك هندي", "c": 550, "lv": 16, "every": 80}, "angora": {"n": "أرنب أنغورا", "c": 750, "lv": 26, "every": 100}, "merino": {"n": "خروف ميرينو", "c": 950, "lv": 36, "every": 120}, "holstein": {"n": "بقرة هولشتاين", "c": 1300, "lv": 46, "every": 110}};
   var CAP = [5, 10, 16, 24];
   var DD = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
   function ar(n) { n = Math.round(n || 0); var t = String(Math.abs(n)), s = ''; for (var i = 0; i < t.length; i++) s += DD[+t[i]]; return (n < 0 ? '-' : '') + s; }
@@ -24140,6 +24140,16 @@ var ICON = {
   function read() { try { return JSON.parse(localStorage.getItem('golden-farm.v1') || 'null'); } catch (e) { return null; } }
   function commit(s) { if (typeof window.__gfCommit === 'function') window.__gfCommit(s); else { try { localStorage.setItem('golden-farm.v1', JSON.stringify(s)); } catch (e) { } } }
   var INC = 6; // incubation takes six production cycles
+  function buy(type) {
+    var s = read(); if (!s) return;
+    var d = M[type]; if (!d) return;
+    if (lv(s.xp || 0) < d.lv || (s.coins | 0) < d.c) return;
+    if ((s.animals || []).length >= capOf(s)) { s.msg = '\u0627\u0644\u062D\u0638\u064A\u0631\u0629 \u0645\u0644\u064A\u0627\u0646\u0629'; commit(s); return; }
+    s.coins = (s.coins | 0) - d.c;
+    s.animals = (s.animals || []).concat([{ type: type, readyAt: Date.now() + d.every * 1000 }]);
+    s.msg = '\u{1F43E} \u0627\u0634\u062A\u0631\u064A\u062A ' + d.n + ' \u0628\u0640 ' + ar(d.c) + ' \u0643\u0648\u064A\u0646\u0632';
+    commit(s);
+  }
   function counts(s) { var c = {}; (s.animals || []).forEach(function (a) { c[a.type] = (c[a.type] || 0) + 1; }); return c; }
   function setJob(type, job) {
     var s = read(); if (!s) return;
@@ -24181,7 +24191,14 @@ var ICON = {
     var c = counts(s), jobs = s.animalJobs || {}, inc = s.animalInc || {}, now = Date.now();
     var types = Object.keys(c);
     var html = '<h4>\u{1F423} \u0634\u063A\u0644 \u0627\u0644\u062D\u0638\u064A\u0631\u0629</h4>';
-    if (!types.length) html += '<div class="note">\u0645\u0641\u064A\u0634 \u062D\u064A\u0648\u0627\u0646\u0627\u062A \u0644\u0633\u0647 \u2014 \u0627\u0634\u062A\u0631\u064A \u0645\u0646 \u0627\u0644\u062D\u0638\u064A\u0631\u0629</div>';
+    if (!types.length) {
+      html += '<div class="note">\u0645\u0641\u064A\u0634 \u062D\u064A\u0648\u0627\u0646\u0627\u062A \u0644\u0633\u0647 \u2014 \u0627\u0628\u062F\u0627 \u0628\u0648\u0627\u062D\u062F:</div>';
+      ['chicken', 'duck', 'goat'].forEach(function (t) {
+        var d = M[t]; if (!d) return;
+        var ok = lv(s.xp || 0) >= d.lv && (s.coins | 0) >= d.c;
+        html += '<div class="row"><b>' + d.n + '</b><span style="opacity:.75">' + ar(d.c) + ' \u{1F4B0}</span><button data-buy="' + t + '"' + (ok ? '' : ' disabled style="opacity:.45"') + '>\u0627\u0634\u062A\u0631\u064A</button></div>';
+      });
+    }
     types.forEach(function (t) {
       var def = M[t] || { n: t, every: 90 };
       var on = jobs[t] === 'breed';
@@ -24192,6 +24209,9 @@ var ICON = {
     });
     html += '<div class="note">\u0627\u0644\u0644\u064A \u0628\u062A\u062D\u0636\u0646 \u0628\u062A\u0648\u0642\u0641 \u0625\u0646\u062A\u0627\u062C\u0647\u0627 \u0648\u0628\u062A\u062C\u064A\u0628 \u0645\u0648\u0644\u0648\u062F \u062C\u062F\u064A\u062F \u0628\u0639\u062F ' + INC + ' \u062F\u0648\u0631\u0627\u062A.</div>';
     if (panel.innerHTML !== html) panel.innerHTML = html;
+    Array.prototype.forEach.call(panel.querySelectorAll('button[data-buy]'), function (b) {
+      b.onclick = function () { buy(b.getAttribute('data-buy')); setTimeout(render, 80); };
+    });
     Array.prototype.forEach.call(panel.querySelectorAll('button[data-t]'), function (b) {
       b.onclick = function () { var t = b.getAttribute('data-t'); setJob(t, (jobs[t] === 'breed') ? 'eggs' : 'breed'); setTimeout(render, 60); };
     });
