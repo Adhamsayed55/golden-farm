@@ -18944,18 +18944,25 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
         var ripe = (s.plots || []).filter(function (p) { return p && p.status === 'growing' && readyAtPlot(p, s) <= now; }).length;
         var car = document.getElementById('gf-car');
         var busy = ripe > 0 || !!document.getElementById('gf-back') || (car && getComputedStyle(car).display !== 'none');
-        var n = (s.plots || []).length, cap = maxPlotsOf(s.landTier || 0), cost = plotCost(n);
-        if (busy || n >= cap || (s.coins | 0) < cost) { btn.classList.remove('on'); return; }
-        var label = '\uFF0B \u0623\u0631\u0636 ' + arn(cost) + ' \u{1F4B0}';
-        if (btn.textContent !== label) btn.textContent = label;
+        var n = (s.plots || []).length, tier = (s.landTier || 0), cap = maxPlotsOf(tier), lcost = LAND_COSTS[tier];
+        var isLand = n >= cap && lcost !== void 0;
+        var cost = isLand ? lcost : plotCost(n);
+        if (busy || (!isLand && n >= cap) || (s.coins | 0) < cost) { btn.classList.remove('on'); return; }
+        var label = isLand ? ('\u{1F3DE}\uFE0F \u0648\u0633\u0651\u0639 \u0627\u0644\u0623\u0631\u0636 ' + arn(cost) + ' \u{1F4B0}') : ('\uFF0B \u0623\u0631\u0636 ' + arn(cost) + ' \u{1F4B0}');
+        btn.textContent = label;
         btn.classList.add('on');
       } catch (e) {}
     }
     btn.addEventListener('click', function () {
       var s = save(); if (!s) return;
-      var n = (s.plots || []).length, cap = maxPlotsOf(s.landTier || 0), cost = plotCost(n);
-      if (n >= cap || (s.coins | 0) < cost) return;
-      var next = Object.assign({}, s, { coins: (s.coins | 0) - cost, plots: (s.plots || []).concat([{ status: 'empty' }]), msg: '\u0648\u0633\u0639\u062A \u0645\u0632\u0631\u0639\u062A\u0643 \u0628\u0642\u0637\u0639\u0629 \u0623\u0631\u0636 \u062C\u062F\u064A\u062F\u0629 \u{1F331}' });
+      var n = (s.plots || []).length, tier = (s.landTier || 0), cap = maxPlotsOf(tier), lcost = LAND_COSTS[tier];
+      var isLand = n >= cap && lcost !== void 0;
+      var cost = isLand ? lcost : plotCost(n);
+      if (!isLand && n >= cap) return;
+      if ((s.coins | 0) < cost) return;
+      var next = isLand
+        ? Object.assign({}, s, { coins: (s.coins | 0) - cost, landTier: tier + 1, msg: '\u0627\u0634\u062A\u0631\u064A\u062A \u0642\u0637\u0639\u0629 \u0623\u0631\u0636 \u0643\u0628\u064A\u0631\u0629 \u062C\u0646\u0628 \u0627\u0644\u0645\u0632\u0631\u0639\u0629 \u{1F3DE}\uFE0F' })
+        : Object.assign({}, s, { coins: (s.coins | 0) - cost, plots: (s.plots || []).concat([{ status: 'empty' }]), msg: '\u0648\u0633\u0639\u062A \u0645\u0632\u0631\u0639\u062A\u0643 \u0628\u0642\u0637\u0639\u0629 \u0623\u0631\u0636 \u062C\u062F\u064A\u062F\u0629 \u{1F331}' });
       try { if (window.__gfCommit) window.__gfCommit(next); else localStorage.setItem('golden-farm.v1', JSON.stringify(next)); } catch (e) {}
       tick();
     });
