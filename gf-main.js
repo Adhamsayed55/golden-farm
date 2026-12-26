@@ -24011,3 +24011,38 @@ var ICON = {
   }
   tick(); setInterval(tick, 1500);
 })();
+
+/* ===== gf land: the start button is always in reach ===== */
+(function () {
+  if (window.__gfLand) return; window.__gfLand = 1;
+  var done = false;
+  function tick() {
+    if (done) return;
+    var bs = document.querySelectorAll('button'), b = null;
+    for (var i = 0; i < bs.length; i++) { if ((bs[i].innerText || '').indexOf('\u0627\u0628\u062F\u0623 \u0627\u0644\u0632\u0631\u0627\u0639\u0629') >= 0) { b = bs[i]; break; } }
+    if (!b) return;
+    done = true;
+    b.style.position = 'fixed';
+    b.style.bottom = '18px';
+    b.style.left = '50%';
+    b.style.transform = 'translateX(-50%)';
+    b.style.zIndex = '60';
+    b.style.minWidth = 'min(78vw, 320px)';
+    b.style.padding = '14px 22px';
+    b.style.fontSize = '17px';
+    b.style.borderRadius = '14px';
+    b.style.boxShadow = '0 10px 28px rgba(0,0,0,.45)';
+    var imgs = document.querySelectorAll('img');
+    for (var k = 0; k < imgs.length; k++) {
+      var im = imgs[k];
+      if (im.naturalWidth > 400 || (im.getAttribute('src') || '').slice(0, 10) === 'data:image') {
+        im.style.maxHeight = '42vh';
+        im.style.width = '100%';
+        im.style.objectFit = 'cover';
+        im.style.borderRadius = '14px';
+      }
+    }
+    document.body.style.paddingBottom = '86px';
+  }
+  tick(); setInterval(tick, 800);
+})();
