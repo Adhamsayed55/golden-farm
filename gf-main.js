@@ -18667,6 +18667,7 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
   var plotCost = (count) => Math.min(300, 40 + (count - 4) * 30);
   function growthMult(crop, s) {
     let m = 1;
+    /* 85 = greenhouse tier 1 for free. Code-reviewed only: never measured in a running game. */
     if (!s.upgrades.greenhouse && levelOf(s.xp || 0) < 85) {
       m *= seasonOf(s.season).id === crop.season ? 0.75 : 1.2;
       if (s.weather === "heat") m *= 1.3;
@@ -24144,7 +24145,7 @@ var ICON = {
 /* ===== gf animal jobs: every kind either produces or hatches ===== */
 (function () {
   if (window.__gfJobs) return; window.__gfJobs = 1;
-  var M = {"chicken": {"n": "فرخة", "c": 60, "lv": 1, "every": 90, "p": "بيض", "pp": 9, "f": 1}, "goat": {"n": "ماعزة", "c": 120, "lv": 1, "every": 120, "p": "لبن ماعز", "pp": 18, "f": 1}, "sheep": {"n": "خروف", "c": 160, "lv": 2, "every": 240}, "cow": {"n": "بقرة", "c": 220, "lv": 2, "every": 150}, "duck": {"n": "بطة", "c": 80, "lv": 1, "every": 100, "p": "بيض بط", "pp": 14, "f": 1}, "turkey": {"n": "ديك رومي", "c": 140, "lv": 2, "every": 130}, "buffalo": {"n": "جاموسة", "c": 300, "lv": 3, "every": 110}, "ostrich": {"n": "نعامة", "c": 450, "lv": 4, "every": 180}, "rabbit": {"n": "أرنب", "c": 400, "lv": 5, "every": 170}, "goose": {"n": "إوزة", "c": 180, "lv": 2, "every": 210}, "pigeon": {"n": "حمام", "c": 200, "lv": 3, "every": 240}, "peacock": {"n": "طاووس", "c": 700, "lv": 58, "every": 300}, "guineafowl": {"n": "ديك هندي", "c": 550, "lv": 16, "every": 80}, "angora": {"n": "أرنب أنغورا", "c": 750, "lv": 26, "every": 100}, "merino": {"n": "خروف ميرينو", "c": 950, "lv": 36, "every": 120}, "holstein": {"n": "بقرة هولشتاين", "c": 1300, "lv": 46, "every": 110}};
+  var M = {"chicken": {"n": "فرخة", "c": 60, "lv": 1, "every": 90, "k": "egg", "p": "بيض", "pp": 9, "f": 1}, "goat": {"n": "ماعزة", "c": 120, "lv": 1, "every": 120, "k": "goatmilk", "p": "لبن ماعز", "pp": 18, "f": 1}, "sheep": {"n": "خروف", "c": 160, "lv": 2, "every": 240, "k": "wool", "p": "صوف", "pp": 38, "f": 1}, "cow": {"n": "بقرة", "c": 220, "lv": 2, "every": 150, "k": "milk", "p": "لبن", "pp": 26, "f": 2}, "duck": {"n": "بطة", "c": 80, "lv": 1, "every": 100, "k": "duckegg", "p": "بيض بط", "pp": 14, "f": 1}, "turkey": {"n": "ديك رومي", "c": 140, "lv": 2, "every": 130, "k": "turkeyegg", "p": "بيض رومي", "pp": 20, "f": 1}, "buffalo": {"n": "جاموسة", "c": 300, "lv": 3, "every": 110, "k": "buffalomilk", "p": "لبن جاموس", "pp": 45, "f": 3}, "ostrich": {"n": "نعامة", "c": 450, "lv": 4, "every": 180, "k": "ostrichegg", "p": "بيض نعام", "pp": 90, "f": 2}, "rabbit": {"n": "أرنب", "c": 400, "lv": 5, "every": 170, "k": "fur", "p": "فراء", "pp": 85, "f": 1}, "goose": {"n": "إوزة", "c": 180, "lv": 2, "every": 210, "k": "feathers", "p": "", "pp": 0, "f": 1}, "pigeon": {"n": "حمام", "c": 200, "lv": 3, "every": 240, "k": "squab", "p": "", "pp": 0, "f": 1}, "peacock": {"n": "طاووس", "c": 700, "lv": 58, "every": 300, "k": "peacockfeather", "p": "", "pp": 0, "f": 2}, "guineafowl": {"n": "ديك هندي", "c": 550, "lv": 16, "every": 80, "k": "guineaegg", "p": "", "pp": 0, "f": 1}, "angora": {"n": "أرنب أنغورا", "c": 750, "lv": 26, "every": 100, "k": "angorafur", "p": "", "pp": 0, "f": 1}, "merino": {"n": "خروف ميرينو", "c": 950, "lv": 36, "every": 120, "k": "merinowool", "p": "", "pp": 0, "f": 2}, "holstein": {"n": "بقرة هولشتاين", "c": 1300, "lv": 46, "every": 110, "k": "holsteinmilk", "p": "", "pp": 0, "f": 2}};
   var CAP = [5, 10, 16, 24];
   var DD = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
   function ar(n) { n = Math.round(n || 0); var t = String(Math.abs(n)), s = ''; for (var i = 0; i < t.length; i++) s += DD[+t[i]]; return (n < 0 ? '-' : '') + s; }
@@ -24220,9 +24221,14 @@ var ICON = {
       var def = M[t] || { n: t, every: 90 };
       var on = jobs[t] === 'breed';
       var left = on && inc[t] ? Math.max(0, inc[t] - now) : 0;
+      var _inv = (s.inv && def.k) ? (s.inv[def.k] | 0) : 0;
+      var _due = 0;
+      (s.animals || []).forEach(function (a) { if (a && a.type === t && a.readyAt && a.readyAt > now && (!_due || a.readyAt < _due)) _due = a.readyAt; });
+      var _next = on ? '' : (_due ? ' \xB7 \u0628\u0639\u062F ' + fmt(_due - now) : ' \xB7 \u062C\u0627\u0647\u0632');
       html += '<div class="row"><b>' + def.n + ' \u00D7 ' + ar(c[t]) + '</b>' +
         (on ? '<span style="opacity:.8">\u{1F423} ' + (left > 0 ? '\u0641\u0627\u0636\u0644 ' + fmt(left) : '\u0627\u0633\u062A\u0644\u0645') + '</span>' : '<span style="opacity:.8">\u{1F95A} \u0628\u062A\u0646\u062A\u062C</span>') +
         '<button data-t="' + t + '" class="' + (on ? 'on' : '') + '">' + (on ? '\u062E\u0644\u064A\u0647\u0627 \u062A\u0646\u062A\u062C' : '\u062E\u0644\u064A\u0647\u0627 \u062A\u062D\u0636\u0646') + '</button></div>';
+      if (def.p) html += '<div class="note" style="margin:-2px 0 5px;font-size:12px;line-height:1.5"><b style="font-size:13px;color:#ffd45e">' + def.p + ' ' + ar(def.pp) + ' \u{1F4B0}</b><span style="opacity:.65"> \xB7 \u0645\u0639\u0627\u0643 ' + ar(_inv) + _next + '</span></div>';
     });
     if (types.length) html += '<div class="note">\u0627\u0644\u0644\u064A \u0628\u062A\u062D\u0636\u0646 \u0628\u062A\u0648\u0642\u0641 \u0625\u0646\u062A\u0627\u062C\u0647\u0627 \u0648\u0628\u062A\u062C\u064A\u0628 \u0645\u0648\u0644\u0648\u062F \u062C\u062F\u064A\u062F \u0628\u0639\u062F ' + INC + ' \u062F\u0648\u0631\u0627\u062A.</div>';
     else html += '<div class="note">\u062F\u0648\u0633 \u0627\u0634\u062A\u0631\u064A\u060C \u0648\u0627\u0644\u062D\u064A\u0648\u0627\u0646 \u064A\u0628\u0642\u0649 \u0641\u064A \u0627\u0644\u062D\u0638\u064A\u0631\u0629 \u0639\u0644\u0649 \u0637\u0648\u0644.</div>';
