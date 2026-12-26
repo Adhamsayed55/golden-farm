@@ -17967,7 +17967,9 @@ function useLocalState2(key, initial) {
       }
       
       if (parsedSave && !parsedSave.__rankSeed) { try { var _u = parsedSave.upgrades || {}, _us = 0; for (var _k in _u) { _us += (_u[_k] | 0); } var _pl = (parsedSave.plots || []).length + (parsedSave.plots2 || []).length; var _an = (parsedSave.animals || []).length; var _ac = (parsedSave.ach || []).length; var _sd = _us * 8 + _pl * 6 + _an * 10 + _ac * 5; if (_sd > 0) { parsedSave.xp = (parsedSave.xp | 0) + _sd; } parsedSave.__rankSeed = 1; } catch (e) {} }
-      if (parsedSave) { try { var _xp2 = parsedSave.xp | 0, _lv2; if (_xp2 < 208) { _lv2 = Math.floor(_xp2 / 4) + 1; } else { var _n2 = 6, _r2 = _xp2 - 208, _l2 = 53; while (_r2 >= _n2) { _r2 -= _n2; _l2++; _n2 = Math.min(_n2 + 1, 24); } _lv2 = _l2; } var _had2 = (parsedSave.__plotBase >= 0); if (!_had2) { parsedSave.__plotBase = (parsedSave.plots || []).length; } var _ex2 = 0; [40, 50, 60, 72, 83, 92, 97].forEach(function (m2) { if (_lv2 >= m2) { _ex2 += 2; } }); var _want2 = parsedSave.__plotBase + _ex2; parsedSave.plots = parsedSave.plots || []; if (_had2) { while (parsedSave.plots.length < _want2) { parsedSave.plots.push({ status: "empty" }); } } if (_lv2 >= 95) { try { var _seenv = +(localStorage.getItem("gf_seen_v1") || 0); var _away = Math.min(_seenv ? Date.now() - _seenv : 0, 14400e3); if (_away > 12e4) { var _h = 0; var _parr = parsedSave.plots || []; for (var _i2 = 0; _i2 < _parr.length; _i2++) { var _p2 = _parr[_i2]; if (!_p2 || _p2.status !== "growing") continue; var _cr = cropOf(_p2.crop); if (!_cr || _p2.wateredAt === void 0) continue; var _cy = _cr.grow * 1e3 * growthMult(_cr, parsedSave); if (!(_cy > 0)) continue; var _nh = Math.min(3, Math.floor(_away / _cy)); if (_nh <= 0) continue; _h += _nh; parsedSave.inv = parsedSave.inv || {}; parsedSave.inv[_cr.id] = (parsedSave.inv[_cr.id] || 0) + _nh; parsedSave.xp = (parsedSave.xp | 0) + _nh; _p2.wateredAt = Date.now() - _cy - 1000; } if (_h > 0) { parsedSave.__away = { h: _h, at: Date.now(), ms: _away }; } } } catch (e) {} } if (_lv2 >= 70 && !parsedSave.manager) { parsedSave.manager = true; parsedSave.managerOn = true; parsedSave.__farmhand = 1;  parsedSave.managerLog = (parsedSave.managerLog || []).concat(["\u0627\u0644\u0645\u062F\u064A\u0631 \u0627\u062A\u0639\u064A\u0651\u0646 \u0645\u0639 \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0667\u0660 \u{1F468}\u200D\u{1F33E}"]); } } catch (e) {} }
+      if (parsedSave) { try { var _xp2 = parsedSave.xp | 0, _lv2; if (_xp2 < 208) { _lv2 = Math.floor(_xp2 / 4) + 1; } else { var _n2 = 60, _r2 = _xp2 - 208, _l2 = 53; while (_r2 >= _n2) { _r2 -= _n2; _l2++; _n2 = Math.min(_n2 + 10, 240); } _lv2 = _l2; } var _had2 = (parsedSave.__plotBase >= 0); if (!_had2) { parsedSave.__plotBase = (parsedSave.plots || []).length; } var _ex2 = 0; [40, 50, 60, 72, 83, 92, 97].forEach(function (m2) { if (_lv2 >= m2) { _ex2 += 2; } }); var _want2 = parsedSave.__plotBase + _ex2; parsedSave.plots = parsedSave.plots || []; if (_had2) { while (parsedSave.plots.length < _want2) { parsedSave.plots.push({ status: "empty" }); } } if (_lv2 >= 95) { try { var _seenv = +(localStorage.getItem("gf_seen_v1") || 0); var _away = Math.min(_seenv ? Date.now() - _seenv : 0, 14400e3); if (_away > 12e4) { var _h = 0; var _parr = parsedSave.plots || []; for (var _i2 = 0; _i2 < _parr.length; _i2++) { var _p2 = _parr[_i2]; if (!_p2 || _p2.status !== "growing") continue; var _cr = cropOf(_p2.crop); if (!_cr || _p2.wateredAt === void 0) continue; var _cy = _cr.grow * 1e3 * growthMult(_cr, parsedSave); if (!(_cy > 0)) continue; var _nh = Math.min(3, Math.floor(_away / _cy)); if (_nh <= 0) continue; _h += _nh; parsedSave.inv = parsedSave.inv || {}; parsedSave.inv[_cr.id] = (parsedSave.inv[_cr.id] || 0) + _nh; parsedSave.xp = (parsedSave.xp | 0) + _nh; _p2.wateredAt = Date.now() - _cy - 1000; } if (_h > 0) { parsedSave.__away = { h: _h, at: Date.now(), ms: _away }; } } } catch (e) {} } if (_lv2 >= 70 && !parsedSave.manager) { parsedSave.manager = true; parsedSave.managerOn = true; parsedSave.__farmhand = 1;  parsedSave.managerLog = (parsedSave.managerLog || []).concat(["\u0627\u0644\u0645\u062F\u064A\u0631 \u0627\u062A\u0639\u064A\u0651\u0646 \u0645\u0639 \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0667\u0660 \u{1F468}\u200D\u{1F33E}"]); }
+try { localStorage.setItem("gf_land_dbg", String(_lv2) + "|" + (parsedSave.__landBuys | 0) + "|" + (parsedSave.coins | 0) + "|" + (localStorage.getItem("gf_land_pending_v1") || "-")); } catch (e) {}
+if (_lv2 >= 60) { try { var _pend = +(localStorage.getItem("gf_land_pending_v1") || 0); if (_pend) { localStorage.removeItem("gf_land_pending_v1"); var _buys = parsedSave.__landBuys | 0; var _prices = [4e4, 9e4, 2e5]; var _minLv = [60, 75, 90]; if (_buys < 3 && _lv2 >= _minLv[_buys] && (parsedSave.coins | 0) >= _prices[_buys]) { parsedSave.coins = (parsedSave.coins | 0) - _prices[_buys]; parsedSave.plots = parsedSave.plots || []; parsedSave.plots.push({ status: "empty" }, { status: "empty" }); parsedSave.__plotBase = (parsedSave.__plotBase | 0) + 2; parsedSave.__landBuys = _buys + 1; parsedSave.managerLog = (parsedSave.managerLog || []).concat(["\u{1F33E} \u0623\u0631\u0636\u064A\u0646 \u062C\u062F\u0627\u062F \u0627\u062A\u0634\u0631\u0648\u0627"]); } } } catch (e) {} } } catch (e) {} }
 if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
       setSaved({ ready: true, message: recovered ? "Recovered the last good save" : "Saved on this device" });
       if (recovered) gfSavedNotice();
@@ -24082,4 +24084,42 @@ var ICON = {
     el.addEventListener('click', function () { if (el.parentNode) el.parentNode.removeChild(el); });
   }
   tick(); setInterval(tick, 1200);
+})();
+
+/* ===== gf land buy: more land above 60 ===== */
+(function () {
+  if (window.__gfLandBuy) return; window.__gfLandBuy = 1;
+  var PRICES = [40000, 90000, 200000], MINLV = [60, 75, 90];
+  function lvOf(xp) {
+    if (xp < 208) return Math.floor(xp / 4) + 1;
+    var lv = 53, need = 60, rem = xp - 208;
+    while (rem >= need) { rem -= need; lv++; need = Math.min(need + 10, 240); }
+    return lv;
+  }
+  function read() { try { return JSON.parse(localStorage.getItem('golden-farm.v1') || 'null'); } catch (e) { return null; } }
+  var el = null;
+  function tick() {
+    var s = read();
+    if (!s || !s.started) { if (el && el.parentNode) el.parentNode.removeChild(el); el = null; return; }
+    var buys = s.__landBuys | 0, lv = lvOf(s.xp || 0);
+    if (buys >= 3 || lv < MINLV[buys]) { if (el && el.parentNode) el.parentNode.removeChild(el); el = null; return; }
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'gf-landbuy';
+      el.style.cssText = 'position:fixed;left:12px;top:88px;z-index:58;background:rgba(18,24,16,.88);color:#f4efe0;border:1px solid rgba(232,195,74,.55);border-radius:12px;padding:7px 11px;font:700 13px/1.2 system-ui;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.4)';
+      el.addEventListener('click', function () {
+        var st = read(); if (!st) return;
+        var b = st.__landBuys | 0;
+        if (b >= 3 || lvOf(st.xp || 0) < MINLV[b] || (st.coins | 0) < PRICES[b]) return;
+        try { localStorage.setItem('gf_land_pending_v1', '1'); } catch (e) { }
+        location.reload();
+      });
+      document.body.appendChild(el);
+    }
+    var price = PRICES[buys], can = (s.coins | 0) >= price;
+    var txt = '\u{1F33E} \u0623\u0631\u0636\u064A\u0646 \u2014 ' + String(price).replace(/[0-9]/g, function (d) { return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]; });
+    if (el.textContent !== txt) el.textContent = txt;
+    el.style.opacity = can ? '1' : '.5';
+  }
+  tick(); setInterval(tick, 1500);
 })();
