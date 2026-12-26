@@ -24207,7 +24207,8 @@ var ICON = {
         (on ? '<span style="opacity:.8">\u{1F423} ' + (left > 0 ? '\u0641\u0627\u0636\u0644 ' + fmt(left) : '\u0627\u0633\u062A\u0644\u0645') + '</span>' : '<span style="opacity:.8">\u{1F95A} \u0628\u062A\u0646\u062A\u062C</span>') +
         '<button data-t="' + t + '" class="' + (on ? 'on' : '') + '">' + (on ? '\u062E\u0644\u064A\u0647\u0627 \u062A\u0646\u062A\u062C' : '\u062E\u0644\u064A\u0647\u0627 \u062A\u062D\u0636\u0646') + '</button></div>';
     });
-    html += '<div class="note">\u0627\u0644\u0644\u064A \u0628\u062A\u062D\u0636\u0646 \u0628\u062A\u0648\u0642\u0641 \u0625\u0646\u062A\u0627\u062C\u0647\u0627 \u0648\u0628\u062A\u062C\u064A\u0628 \u0645\u0648\u0644\u0648\u062F \u062C\u062F\u064A\u062F \u0628\u0639\u062F ' + INC + ' \u062F\u0648\u0631\u0627\u062A.</div>';
+    if (types.length) html += '<div class="note">\u0627\u0644\u0644\u064A \u0628\u062A\u062D\u0636\u0646 \u0628\u062A\u0648\u0642\u0641 \u0625\u0646\u062A\u0627\u062C\u0647\u0627 \u0648\u0628\u062A\u062C\u064A\u0628 \u0645\u0648\u0644\u0648\u062F \u062C\u062F\u064A\u062F \u0628\u0639\u062F ' + INC + ' \u062F\u0648\u0631\u0627\u062A.</div>';
+    else html += '<div class="note">\u062F\u0648\u0633 \u0627\u0634\u062A\u0631\u064A\u060C \u0648\u0627\u0644\u062D\u064A\u0648\u0627\u0646 \u064A\u0628\u0642\u0649 \u0641\u064A \u0627\u0644\u062D\u0638\u064A\u0631\u0629 \u0639\u0644\u0649 \u0637\u0648\u0644.</div>';
     if (panel.innerHTML !== html) panel.innerHTML = html;
     Array.prototype.forEach.call(panel.querySelectorAll('button[data-buy]'), function (b) {
       b.onclick = function () { buy(b.getAttribute('data-buy')); setTimeout(render, 80); };
