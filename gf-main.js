@@ -24213,7 +24213,7 @@ var ICON = {
         var d = M[t]; if (!d) return;
         var ok = lv(s.xp || 0) >= d.lv && (s.coins | 0) >= d.c;
         html += '<div class="row"><b>' + d.n + '</b><span style="opacity:.75">' + ar(d.c) + ' \u{1F4B0}</span><button data-buy="' + t + '"' + (ok ? '' : ' disabled style="opacity:.45"') + '>\u0627\u0634\u062A\u0631\u064A</button></div>';
-        if (d.p) html += '<div class="note" style="margin:-3px 0 3px;font-size:10px">' + d.p + ' ' + ar(d.pp) + ' \u{1F4B0} · كل ' + ar(d.every) + ' ث · ' + ar(d.f) + ' \u{1F33E}</div>';
+        if (d.p) html += '<div class="note" style="margin:-2px 0 5px;font-size:12px;line-height:1.5"><b style="font-size:13px;color:#ffd45e">' + d.p + ' ' + ar(d.pp) + ' \u{1F4B0}</b><span style="opacity:.65"> · كل ' + ar(d.every) + ' ث · ' + ar(d.f) + ' \u{1F33E}</span></div>';
       });
     }
     types.forEach(function (t) {
