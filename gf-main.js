@@ -24124,3 +24124,93 @@ var ICON = {
   }
   tick(); setInterval(tick, 1500);
 })();
+
+/* ===== gf animal jobs: every kind either produces or hatches ===== */
+(function () {
+  if (window.__gfJobs) return; window.__gfJobs = 1;
+  var M = {"chicken": {"n": "فرخة", "every": 90}, "goat": {"n": "ماعزة", "every": 120}, "sheep": {"n": "خروف", "every": 240}, "cow": {"n": "بقرة", "every": 150}, "duck": {"n": "بطة", "every": 100}, "turkey": {"n": "ديك رومي", "every": 130}, "buffalo": {"n": "جاموسة", "every": 110}, "ostrich": {"n": "نعامة", "every": 180}, "rabbit": {"n": "أرنب", "every": 170}, "goose": {"n": "إوزة", "every": 210}, "pigeon": {"n": "حمام", "every": 240}, "peacock": {"n": "طاووس", "every": 300}, "guineafowl": {"n": "ديك هندي", "every": 80}, "angora": {"n": "أرنب أنغورا", "every": 100}, "merino": {"n": "خروف ميرينو", "every": 120}, "holstein": {"n": "بقرة هولشتاين", "every": 110}};
+  var CAP = [5, 10, 16, 24];
+  var DD = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
+  function ar(n) { n = Math.round(n || 0); var t = String(Math.abs(n)), s = ''; for (var i = 0; i < t.length; i++) s += DD[+t[i]]; return (n < 0 ? '-' : '') + s; }
+  function lv(xp) { xp = xp | 0; if (xp < 208) return Math.floor(xp / 4) + 1; var n = 60, r = xp - 208, l = 53; while (r >= n) { r -= n; l++; n = Math.min(n + 10, 240); } return l; }
+  function capOf(s) {
+    var d = s.decor || [];
+    return (CAP[(s.upgrades && s.upgrades.barn) || 0] || 5) + (d.indexOf('fence') >= 0 ? 2 : 0) + (d.indexOf('pigeontower') >= 0 ? 4 : 0) + (lv(s.xp || 0) >= 62 ? 10 : lv(s.xp || 0) >= 56 ? 5 : 0);
+  }
+  function read() { try { return JSON.parse(localStorage.getItem('golden-farm.v1') || 'null'); } catch (e) { return null; } }
+  function commit(s) { if (typeof window.__gfCommit === 'function') window.__gfCommit(s); else { try { localStorage.setItem('golden-farm.v1', JSON.stringify(s)); } catch (e) { } } }
+  var INC = 6; // incubation takes six production cycles
+  function counts(s) { var c = {}; (s.animals || []).forEach(function (a) { c[a.type] = (c[a.type] || 0) + 1; }); return c; }
+  function setJob(type, job) {
+    var s = read(); if (!s) return;
+    var def = M[type] || { every: 90 };
+    s.animalJobs = s.animalJobs || {}; s.animalInc = s.animalInc || {};
+    s.animalJobs[type] = job;
+    var now = Date.now();
+    s.animals = (s.animals || []).map(function (a) {
+      if (a.type !== type) return a;
+      if (job === 'breed') return { type: a.type, readyAt: now + def.every * 1000 * INC };
+      return { type: a.type, readyAt: now + def.every * 1000 };
+    });
+    if (job === 'breed') { if (!s.animalInc[type]) s.animalInc[type] = now + def.every * 1000 * INC; }
+    else { delete s.animalInc[type]; }
+    s.msg = job === 'breed' ? '\u{1F423} ' + (M[type] ? M[type].n : type) + ' بقت تحضن \u2014 مش هتنتج لحد ما المولود يوصل' : '\u{1F95A} ' + (M[type] ? M[type].n : type) + ' رجعت تنتج';
+    commit(s);
+  }
+  var btn = null, panel = null;
+  function style() {
+    var st = document.createElement('style'); st.id = 'gf-jobs-css';
+    st.textContent = '#gf-jobs-btn{position:fixed;left:12px;top:128px;z-index:58;background:rgba(18,24,16,.88);color:#f4efe0;border:1px solid rgba(232,195,74,.55);border-radius:12px;padding:7px 11px;font:700 13px/1.2 system-ui;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.4)}' +
+      '#gf-jobs{position:fixed;left:12px;top:166px;z-index:59;width:min(88vw,320px);max-height:min(66vh,240px);overflow:auto;background:rgba(12,18,12,.96);border:1px solid rgba(232,195,74,.4);border-radius:14px;padding:10px 12px;color:#f4efe0;font:13px/1.5 system-ui;direction:rtl;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}' +
+      '#gf-jobs.on{display:block}#gf-jobs h4{margin:0 0 6px;font-size:13px;color:#ffd45e}' +
+      '#gf-jobs .row{display:flex;align-items:center;gap:6px;justify-content:space-between;padding:4px 0;border-top:1px solid rgba(255,255,255,.08)}' +
+      '#gf-jobs .row:first-of-type{border-top:0}#gf-jobs .row b{font-weight:700}' +
+      '#gf-jobs button{background:#2c3a22;color:#eafff0;border:1px solid rgba(185,227,60,.4);border-radius:9px;padding:5px 9px;font:700 12px system-ui;cursor:pointer}' +
+      '#gf-jobs button.on{background:#b9e33c;color:#182010;border-color:#b9e33c}#gf-jobs .note{font-size:11px;opacity:.75;margin-top:6px}';
+    document.head.appendChild(st);
+  }
+  function render() {
+    var s = read(); if (!s || !s.started) { if (panel) panel.classList.remove('on'); return; }
+    if (!panel) {
+      style();
+      btn = document.createElement('div'); btn.id = 'gf-jobs-btn'; btn.textContent = '\u{1F3E1} \u0634\u063A\u0644 \u0627\u0644\u062D\u0638\u064A\u0631\u0629';
+      btn.addEventListener('click', function () { panel.classList.toggle('on'); render(); });
+      document.body.appendChild(btn);
+      panel = document.createElement('div'); panel.id = 'gf-jobs'; document.body.appendChild(panel);
+    }
+    var c = counts(s), jobs = s.animalJobs || {}, inc = s.animalInc || {}, now = Date.now();
+    var types = Object.keys(c);
+    var html = '<h4>\u{1F423} \u0634\u063A\u0644 \u0627\u0644\u062D\u0638\u064A\u0631\u0629</h4>';
+    if (!types.length) html += '<div class="note">\u0645\u0641\u064A\u0634 \u062D\u064A\u0648\u0627\u0646\u0627\u062A \u0644\u0633\u0647 \u2014 \u0627\u0634\u062A\u0631\u064A \u0645\u0646 \u0627\u0644\u062D\u0638\u064A\u0631\u0629</div>';
+    types.forEach(function (t) {
+      var def = M[t] || { n: t, every: 90 };
+      var on = jobs[t] === 'breed';
+      var left = on && inc[t] ? Math.max(0, inc[t] - now) : 0;
+      html += '<div class="row"><b>' + def.n + ' \u00D7 ' + ar(c[t]) + '</b>' +
+        (on ? '<span style="opacity:.8">\u{1F423} ' + (left > 0 ? '\u0641\u0627\u0636\u0644 ' + fmt(left) : '\u0627\u0633\u062A\u0644\u0645') + '</span>' : '<span style="opacity:.8">\u{1F95A} \u0628\u062A\u0646\u062A\u062C</span>') +
+        '<button data-t="' + t + '" class="' + (on ? 'on' : '') + '">' + (on ? '\u062E\u0644\u064A\u0647\u0627 \u062A\u0646\u062A\u062C' : '\u062E\u0644\u064A\u0647\u0627 \u062A\u062D\u0636\u0646') + '</button></div>';
+    });
+    html += '<div class="note">\u0627\u0644\u0644\u064A \u0628\u062A\u062D\u0636\u0646 \u0628\u062A\u0648\u0642\u0641 \u0625\u0646\u062A\u0627\u062C\u0647\u0627 \u0648\u0628\u062A\u062C\u064A\u0628 \u0645\u0648\u0644\u0648\u062F \u062C\u062F\u064A\u062F \u0628\u0639\u062F ' + INC + ' \u062F\u0648\u0631\u0627\u062A.</div>';
+    if (panel.innerHTML !== html) panel.innerHTML = html;
+    Array.prototype.forEach.call(panel.querySelectorAll('button[data-t]'), function (b) {
+      b.onclick = function () { var t = b.getAttribute('data-t'); setJob(t, (jobs[t] === 'breed') ? 'eggs' : 'breed'); setTimeout(render, 60); };
+    });
+  }
+  function fmt(ms) { var s2 = Math.ceil(ms / 1000), m = Math.floor(s2 / 60); s2 = s2 % 60; return ar(m) + ':' + (s2 < 10 ? '0' : '') + ar(s2); }
+  function tick() {
+    render();
+    var s = read(); if (!s || !s.started) return;
+    var jobs = s.animalJobs || {}, inc = s.animalInc || {}, now = Date.now();
+    var due = null;
+    for (var t in inc) { if (jobs[t] === 'breed' && inc[t] <= now) { due = t; break; } }
+    if (!due) return;
+    var cap = capOf(s);
+    if ((s.animals || []).length >= cap) return;   // barn full: wait, do not punish
+    var def = M[due] || { every: 90 };
+    s.animals = (s.animals || []).concat([{ type: due, readyAt: now + def.every * 1000 }]);
+    s.animalInc[due] = now + def.every * 1000 * INC;
+    s.msg = '\u{1F423} \u0645\u0648\u0644\u0648\u062F ' + def.n + ' \u0648\u0635\u0644 \u0627\u0644\u062D\u0638\u064A\u0631\u0629';
+    commit(s);
+  }
+  tick(); setInterval(tick, 2000);
+})();
