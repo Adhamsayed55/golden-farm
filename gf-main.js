@@ -23844,7 +23844,7 @@ var ICON = {
     window.__gfRank = 1;
     var DD = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
     var ar = function(n){ n = Math.round(n || 0); var t = String(Math.abs(n)), s = ''; for (var i = 0; i < t.length; i++) s += DD[+t[i]]; return (n < 0 ? '-' : '') + s; };
-    var curve = function(xp){ xp = xp | 0; var lv = 53, need = 6, rem = xp - 208; while (rem >= need) { rem -= need; lv++; need = Math.min(need + 1, 24); } return { lv: lv, into: rem, need: need }; };
+    var curve = function(xp){ xp = xp | 0; var lv = 53, need = 60, rem = xp - 208; while (rem >= need) { rem -= need; lv++; need = Math.min(need + 10, 240); } return { lv: lv, into: rem, need: need }; };
     var levelOf = function(xp){ xp = xp | 0; if (xp < 208) return Math.floor(xp / 4) + 1; return curve(xp).lv; };
     var intoOf = function(xp){ xp = xp | 0; if (xp < 208) return ((xp % 4) + 4) % 4; return curve(xp).into; };
     var needOf = function(xp){ xp = xp | 0; if (xp < 208) return 4; return curve(xp).need; };
@@ -23899,7 +23899,7 @@ var ICON = {
   var D = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
   function ar(n) { n = Math.round(n || 0); var s = '' + Math.abs(n), o = ''; for (var i = 0; i < s.length; i++) { var c = s.charAt(i); o += (c >= '0' && c <= '9') ? D.charAt(+c) : c; } return (n < 0 ? '-' : '') + o; }
   var ROAD = [[2, '\u062E\u0631\u0648\u0641'], [3, '\u0642\u0637\u0646'], [4, '\u0628\u0637\u064A\u062E'], [5, '\u0641\u0644\u0641\u0644'], [9, '\u0628\u0627\u0645\u064A\u0629'], [16, '\u062F\u062C\u0627\u062C \u063A\u064A\u0646\u064A\u0627'], [20, '\u0643\u0631\u0646\u0628'], [30, '\u0641\u062C\u0644'], [40, '\u062E\u0631\u0634\u0648\u0641 + \u0623\u0631\u0636\u064A\u0646'], [47, '\u062A\u0648\u062A'], [50, '\u0623\u0631\u0636\u064A\u0646'], [55, '\u0631\u0645\u0627\u0646'], [60, '\u0628\u0644\u062D + \u0623\u0631\u0636\u064A\u0646'], [65, '\u0632\u064A\u062A\u0648\u0646'], [70, '\u0645\u062F\u064A\u0631'], [72, '\u0623\u0631\u0636\u064A\u0646'], [75, '\u0623\u0633\u0639\u0627\u0631 \u0623\u062D\u0633\u0646'], [80, '\u0637\u0644\u0628\u0627\u062A \u0641\u0648\u0631\u064A\u0629'], [83, '\u0623\u0631\u0636\u064A\u0646'], [90, '\u0632\u0631\u0639 \u0623\u0648\u062A\u0648\u0645\u0627\u062A\u064A\u0643'], [92, '\u0623\u0631\u0636\u064A\u0646'], [95, '\u0634\u063A\u0644 \u0648\u0627\u0646\u062A \u0628\u0639\u064A\u062F'], [97, '\u0623\u0631\u0636\u064A\u0646'], [100, '\u0645\u0638\u0647\u0631 \u062C\u062F\u064A\u062F']];
-  function lvOf(xp) { xp = xp | 0; if (xp < 208) return Math.floor(xp / 4) + 1; var n = 6, r = xp - 208, l = 53; while (r >= n) { r -= n; l++; n = Math.min(n + 1, 24); } return l; }
+  function lvOf(xp) { xp = xp | 0; if (xp < 208) return Math.floor(xp / 4) + 1; var n = 60, r = xp - 208, l = 53; while (r >= n) { r -= n; l++; n = Math.min(n + 10, 240); } return l; }
   var st = document.createElement('style'); st.id = 'gf-road-css';
   st.textContent = '#gf-road{position:fixed;left:232px;top:46px;z-index:40;pointer-events:none;padding:3px 8px;border-radius:10px;background:rgba(10,24,16,.52);border:1px solid rgba(185,227,60,.18);font:600 10px/1.2 system-ui,-apple-system,sans-serif;color:#9fe8b0;direction:rtl;opacity:.92;max-width:252px}';
   document.head.appendChild(st);
@@ -23908,8 +23908,9 @@ var ICON = {
     try {
       var raw = localStorage.getItem('golden-farm.v1'); if (!raw) return;
       var s = JSON.parse(raw); var lv = lvOf(s.xp || 0);
-      var nx = [];
-      var seen = 0; for (var i = 0; i < ROAD.length && nx.length < 2; i++) { if (ROAD[i][0] > lv) { seen++; if (seen > 1) nx.push(ROAD[i][1] + ' ' + ar(ROAD[i][0])); } }
+      var ahead = []; for (var i = 0; i < ROAD.length; i++) { if (ROAD[i][0] > lv) ahead.push(ROAD[i]); }
+      var nx = ahead.slice(1, 3).map(function (m) { return m[1] + ' ' + ar(m[0]); });
+      if (!nx.length && ahead.length) nx = [ahead[0][1] + ' ' + ar(ahead[0][0])];
       var txt = nx.length ? ('\u0628\u0639\u062F\u0647: ' + nx.join(' \u00B7 ')) : '\u0622\u062E\u0631 \u0645\u062D\u0637\u0629';
       if (el.textContent !== txt) el.textContent = txt; var ch = document.getElementById('gf-rank'); if (ch) { var cr = ch.getBoundingClientRect(); el.style.left = Math.round(cr.right + 8) + 'px'; el.style.top = Math.round(cr.top + 2) + 'px'; }
     } catch (e) { }
@@ -23925,7 +23926,7 @@ var ICON = {
   st.textContent = '#gf-gold{position:fixed;pointer-events:none;z-index:6;opacity:0;transition:opacity .8s ease;border-radius:16px;background:radial-gradient(78% 72% at 50% 52%,rgba(255,206,92,.34),rgba(255,172,42,.16) 56%,rgba(255,150,30,0) 86%)}#gf-gold.on{opacity:1}';
   document.head.appendChild(st);
   var el = document.createElement('div'); el.id = 'gf-gold'; document.body.appendChild(el);
-  function lvOf(xp) { xp = xp | 0; if (xp < 208) return Math.floor(xp / 4) + 1; var n = 6, r = xp - 208, l = 53; while (r >= n) { r -= n; l++; n = Math.min(n + 1, 24); } return l; }
+  function lvOf(xp) { xp = xp | 0; if (xp < 208) return Math.floor(xp / 4) + 1; var n = 60, r = xp - 208, l = 53; while (r >= n) { r -= n; l++; n = Math.min(n + 10, 240); } return l; }
   function tick() {
     try {
       var sc = document.querySelector('.farm-scene');
