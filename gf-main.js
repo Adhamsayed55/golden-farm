@@ -23894,7 +23894,7 @@ var ICON = {
   var ROAD = [[2, '\u062E\u0631\u0648\u0641'], [3, '\u0642\u0637\u0646'], [4, '\u0628\u0637\u064A\u062E'], [5, '\u0641\u0644\u0641\u0644'], [9, '\u0628\u0627\u0645\u064A\u0629'], [16, '\u062F\u062C\u0627\u062C \u063A\u064A\u0646\u064A\u0627'], [20, '\u0643\u0631\u0646\u0628'], [30, '\u0641\u062C\u0644'], [40, '\u062E\u0631\u0634\u0648\u0641 + \u0623\u0631\u0636\u064A\u0646'], [47, '\u062A\u0648\u062A'], [50, '\u0623\u0631\u0636\u064A\u0646'], [55, '\u0631\u0645\u0627\u0646'], [60, '\u0628\u0644\u062D + \u0623\u0631\u0636\u064A\u0646'], [65, '\u0632\u064A\u062A\u0648\u0646'], [70, '\u0623\u0631\u0636\u064A\u0646'], [80, '\u0623\u0631\u0636\u064A\u0646'], [90, '\u0623\u0631\u0636\u064A\u0646'], [100, '\u0623\u0631\u0636\u064A\u0646']];
   function lvOf(xp) { xp = xp | 0; if (xp < 208) return Math.floor(xp / 4) + 1; var n = 6, r = xp - 208, l = 53; while (r >= n) { r -= n; l++; n = Math.min(n + 1, 24); } return l; }
   var st = document.createElement('style'); st.id = 'gf-road-css';
-  st.textContent = '#gf-road{position:fixed;left:216px;top:44px;z-index:40;pointer-events:none;padding:3px 8px;border-radius:10px;background:rgba(10,24,16,.52);border:1px solid rgba(185,227,60,.18);font:600 10px/1.2 system-ui,-apple-system,sans-serif;color:#9fe8b0;direction:rtl;opacity:.92;max-width:252px}';
+  st.textContent = '#gf-road{position:fixed;left:232px;top:46px;z-index:40;pointer-events:none;padding:3px 8px;border-radius:10px;background:rgba(10,24,16,.52);border:1px solid rgba(185,227,60,.18);font:600 10px/1.2 system-ui,-apple-system,sans-serif;color:#9fe8b0;direction:rtl;opacity:.92;max-width:252px}';
   document.head.appendChild(st);
   var el = document.createElement('div'); el.id = 'gf-road'; document.body.appendChild(el);
   function tick() {
@@ -23904,7 +23904,7 @@ var ICON = {
       var nx = [];
       var seen = 0; for (var i = 0; i < ROAD.length && nx.length < 2; i++) { if (ROAD[i][0] > lv) { seen++; if (seen > 1) nx.push(ROAD[i][1] + ' ' + ar(ROAD[i][0])); } }
       var txt = nx.length ? ('\u0628\u0639\u062F\u0647: ' + nx.join(' \u00B7 ')) : '\u0622\u062E\u0631 \u0645\u062D\u0637\u0629';
-      if (el.textContent !== txt) el.textContent = txt;
+      if (el.textContent !== txt) el.textContent = txt; var ch = document.getElementById('gf-rank'); if (ch) { var cr = ch.getBoundingClientRect(); el.style.left = Math.round(cr.right + 8) + 'px'; el.style.top = Math.round(cr.top + 2) + 'px'; }
     } catch (e) { }
   }
   tick(); setInterval(tick, 1500);
