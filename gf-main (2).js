@@ -18839,6 +18839,7 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
     }
   })();
   (function () {
+    return; /* removed: duplicate welcome-back strip that drew under the nav bar (#gf-away) */
     var awayMs = GF_AWAY0;
     if (!(awayMs >= 12e5)) return;
     try {
@@ -19957,7 +19958,9 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
           const s = stateRef.current;
           if (!s) return;
           const now = Date.now();
-          const crops = (s.plots || []).filter((p) => p.status === "growing" && readyAtPlot(p, s) <= now).length;
+          const _ripe = (s.plots || []).filter((p) => p.status === "growing" && readyAtPlot(p, s) <= now);
+          const crops = _ripe.length;
+          const worth = _ripe.reduce((a, p) => a + ((cropOf(p.crop) || {}).price || 0), 0);
           let piles = 0, locked = 0;
           let feedLeft = (s.inv && s.inv.wheat) || 0;
           for (const a of s.animals || []) {
@@ -19979,7 +19982,7 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
           document.head.appendChild(st3);
           const card = document.createElement("div");
           card.id = "gf-back";
-          card.innerHTML = "<b>\u0648\u062D\u0634\u062A\u0646\u0627 \u{1F9FA}</b><span>" + (() => {const awayMs = (typeof GF_AWAY0 === "number" && GF_AWAY0 > 0) ? GF_AWAY0 : 0; const m = Math.round(awayMs / 6e4); const h = Math.round(m / 60); const d = Math.round(h / 24); const word = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : (n >= 3 && n <= 10) ? few : many; return m >= 1 ? "\u063A\u0628\u062A " + (m < 60 ? ar2(m) + " " + word(m, "\u062F\u0642\u064A\u0642\u0629", "\u062F\u0642\u064A\u0642\u062A\u064A\u0646", "\u062F\u0642\u0627\u064A\u0642", "\u062F\u0642\u064A\u0642\u0629") : h < 24 ? ar2(h) + " " + word(h, "\u0633\u0627\u0639\u0629", "\u0633\u0627\u0639\u062A\u064A\u0646", "\u0633\u0627\u0639\u0627\u062A", "\u0633\u0627\u0639\u0629") : ar2(d) + " " + word(d, "\u064A\u0648\u0645", "\u064A\u0648\u0645\u064A\u0646", "\u0623\u064A\u0627\u0645", "\u064A\u0648\u0645")) + " \u00B7 " : ""; })() + "\u0645\u062D\u0627\u0635\u064A\u0644 \u062C\u0627\u0647\u0632\u0629: " + ar2(crops) + " \u00B7 \u0645\u0646\u062A\u062C\u0627\u062A \u062A\u0644\u0645\u0651\u0647\u0627 \u0627\u0644\u0622\u0646: " + ar2(piles) + "</span><button type=\"button\">\u0627\u0633\u062A\u0644\u0645 \u0627\u0644\u0643\u0644</button><button type=\"button\" class=\"gf-x\">\u2715</button>"; document.body.classList.add("gf-cardopen");
+          card.innerHTML = "<b>\u0648\u062D\u0634\u062A\u0646\u0627 \u{1F9FA}</b><span>" + (() => {const awayMs = (typeof GF_AWAY0 === "number" && GF_AWAY0 > 0) ? GF_AWAY0 : 0; const m = Math.round(awayMs / 6e4); const h = Math.round(m / 60); const d = Math.round(h / 24); const word = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : (n >= 3 && n <= 10) ? few : many; return m >= 1 ? "\u063A\u0628\u062A " + (m < 60 ? ar2(m) + " " + word(m, "\u062F\u0642\u064A\u0642\u0629", "\u062F\u0642\u064A\u0642\u062A\u064A\u0646", "\u062F\u0642\u0627\u064A\u0642", "\u062F\u0642\u064A\u0642\u0629") : h < 24 ? ar2(h) + " " + word(h, "\u0633\u0627\u0639\u0629", "\u0633\u0627\u0639\u062A\u064A\u0646", "\u0633\u0627\u0639\u0627\u062A", "\u0633\u0627\u0639\u0629") : ar2(d) + " " + word(d, "\u064A\u0648\u0645", "\u064A\u0648\u0645\u064A\u0646", "\u0623\u064A\u0627\u0645", "\u064A\u0648\u0645")) + " \u00B7 " : ""; })() + (worth ? "\u0645\u062D\u0627\u0635\u064A\u0644 \u0645\u0633\u062A\u0646\u064A\u0629 \u0628\u0640 " + ar2(worth) + " \u{1F4B0}" : (crops ? "\u0645\u062D\u0627\u0635\u064A\u0644 \u062C\u0627\u0647\u0632\u0629: " + ar2(crops) : "")) + (piles ? " \u00B7 \u0645\u0646\u062A\u062C\u0627\u062A \u062A\u0644\u0645\u0651\u0647\u0627 \u0627\u0644\u0622\u0646: " + ar2(piles) : "") + "</span><button type=\"button\">\u0627\u0633\u062A\u0644\u0645 \u0627\u0644\u0643\u0644</button><button type=\"button\" class=\"gf-x\">\u2715</button>"; document.body.classList.add("gf-cardopen");
           document.body.appendChild(card);
           try {
             const sp = card.querySelector("span");
@@ -22651,6 +22654,13 @@ try {
         "<div class=\"gf-car-row\"><button class=\"gf-car-no\">\u062a\u0645\u0627\u0645</button></div>";
     }
     document.body.appendChild(box);
+    try {
+      var _gfGuard = setInterval(function () {
+        if (!box.parentNode) { clearInterval(_gfGuard); return; }
+        var back = document.getElementById("gf-back");
+        box.style.display = back ? "none" : "";
+      }, 800);
+    } catch (e) {}
     if (live) {
       var tk = setInterval(function () {
         try {
@@ -24260,3 +24270,5 @@ var ICON = {
   }
   tick(); setInterval(tick, 2000);
 })();
+
+/* gf9 */
