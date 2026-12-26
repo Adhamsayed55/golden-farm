@@ -24280,9 +24280,11 @@ var ICON = {
         if (d.p) html += '<div class="note" style="margin:-2px 0 5px;font-size:12px;line-height:1.5"><b style="font-size:13px;color:#ffd45e">' + d.p + ' ' + ar(d.pp) + ' \u{1F4B0}</b><span style="opacity:.65"> · كل ' + ar(d.every) + ' ث · ' + ar(d.f) + ' \u{1F33E}</span></div>';
       });
     }
+    var _hd = [];
     types.forEach(function (t) {
       var def = M[t] || { n: t, every: 90 };
       var on = jobs[t] === 'breed';
+      _hd.push(def.n + ' ' + ar(def.every * INC / 60) + ' \u062F');
       var left = on && inc[t] ? Math.max(0, inc[t] - now) : 0;
       var _inv = (s.inv && def.k) ? (s.inv[def.k] | 0) : 0;
       var _due = 0;
@@ -24297,7 +24299,7 @@ var ICON = {
         '<button data-t="' + t + '" class="' + (on ? 'on' : '') + '">' + (on ? '\u062E\u0644\u064A\u0647\u0627 \u062A\u0646\u062A\u062C' : '\u062E\u0644\u064A\u0647\u0627 \u062A\u062D\u0636\u0646') + '</button></div>';
       if (def.p) html += '<div class="note" style="margin:-2px 0 5px;font-size:12px;line-height:1.5"><b style="font-size:13px;color:#ffd45e">' + def.p + ' ' + ar(def.pp) + ' \u{1F4B0}</b><span style="opacity:.65"> \xB7 \u0645\u0639\u0627\u0643 ' + ar(_inv) + _next + '</span></div>';
     });
-    if (types.length) html += '<div class="note">\u0627\u0644\u0644\u064A \u0628\u062A\u062D\u0636\u0646 \u0628\u062A\u0648\u0642\u0641 \u0625\u0646\u062A\u0627\u062C\u0647\u0627 \u0648\u0628\u062A\u062C\u064A\u0628 \u0645\u0648\u0644\u0648\u062F \u062C\u062F\u064A\u062F \u0628\u0639\u062F ' + INC + ' \u062F\u0648\u0631\u0627\u062A.</div>';
+    if (types.length) html += '<div class="note">\u0627\u0644\u0644\u064A \u0628\u062A\u062D\u0636\u0646 \u0628\u062A\u0648\u0642\u0641 \u0625\u0646\u062A\u0627\u062C\u0647\u0627\u060C \u0648\u0627\u0644\u0645\u0648\u0644\u0648\u062F \u0628\u0639\u062F: ' + _hd.join(' \xB7 ') + '.</div>';
     else html += '<div class="note">\u062F\u0648\u0633 \u0627\u0634\u062A\u0631\u064A\u060C \u0648\u0627\u0644\u062D\u064A\u0648\u0627\u0646 \u064A\u0628\u0642\u0649 \u0641\u064A \u0627\u0644\u062D\u0638\u064A\u0631\u0629 \u0639\u0644\u0649 \u0637\u0648\u0644.</div>';
     if (panel.innerHTML !== html) panel.innerHTML = html;
     Array.prototype.forEach.call(panel.querySelectorAll('button[data-buy]'), function (b) {
