@@ -23974,7 +23974,7 @@ var ICON = {
   function S() { try { return JSON.parse(localStorage.getItem('golden-farm.v1') || 'null'); } catch (e) { return null; } }
   function tick() {
     var s = S();
-    if (!s || !s.started || (s.harvests || 0) >= 2) { el.classList.remove('on'); return; }
+    if (!s || !s.started || (s.harvests || 0) >= 2 || (s.xp || 0) >= 8 || (s.ach || []).length) { el.classList.remove('on'); return; }
     var plots = s.plots || [], planted = 0, dry = 0;
     for (var i = 0; i < plots.length; i++) {
       var p = plots[i]; if (!p) continue;
@@ -24009,7 +24009,7 @@ var ICON = {
     try {
       var s = JSON.parse(localStorage.getItem('golden-farm.v1') || 'null');
       if (!s || !s.started) { document.body.classList.remove('gf-new'); return; }
-      if ((s.harvests || 0) < 1) document.body.classList.add('gf-new');
+      if ((s.harvests || 0) < 1 && (s.xp || 0) < 8 && !(s.ach || []).length) document.body.classList.add('gf-new');
       else document.body.classList.remove('gf-new');
     } catch (e) { }
   }
@@ -24052,4 +24052,34 @@ var ICON = {
     document.body.style.paddingBottom = '86px';
   }
   tick(); setInterval(tick, 800);
+})();
+
+/* ===== gf away tip: his plots keep growing while he is gone ===== */
+(function () {
+  if (window.__gfAwayTip) return; window.__gfAwayTip = 1;
+  var KEY = 'gf_away_tip_v1', shown = false;
+  try { if (localStorage.getItem(KEY) === '1') return; } catch (e) { }
+  function tick() {
+    if (shown) return;
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem('golden-farm.v1') || 'null'); } catch (e) { }
+    if (!s || !s.started) return;
+    if ((s.harvests || 0) < 2 && (s.xp || 0) < 8) return;
+    var ps = s.plots || [], growing = 0;
+    for (var i = 0; i < ps.length; i++) { if (ps[i] && ps[i].status === 'growing') growing++; }
+    if (!growing) return;
+    var stamp = 0;
+    try { stamp = +(localStorage.getItem('gf_seen_v1') || 0); } catch (e) { }
+    if (!stamp || Date.now() - stamp < 180000) return;
+    shown = true;
+    try { localStorage.setItem(KEY, '1'); } catch (e) { }
+    var el = document.createElement('div');
+    el.id = 'gf-away-tip';
+    el.textContent = '\u0632\u0631\u0639\u0643 \u0628\u064A\u0643\u0645\u0644 \u0646\u0645\u0648 \u0648\u0627\u0646\u062A \u0628\u0639\u064A\u062F \u0648\u0645\u0641\u064A\u0634 \u062D\u0627\u062C\u0629 \u0628\u062A\u0645\u0648\u062A \u2014 \u0627\u0631\u062C\u0639 \u062A\u0644\u0627\u0642\u064A\u0647 \u0645\u0633\u062A\u0646\u064A.';
+    el.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:152px;z-index:61;max-width:min(86vw,340px);background:rgba(18,24,16,.93);color:#f4efe0;border:1px solid rgba(232,195,74,.55);border-radius:14px;padding:10px 14px;font:14px/1.7 system-ui;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.45)';
+    document.body.appendChild(el);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 10000);
+    el.addEventListener('click', function () { if (el.parentNode) el.parentNode.removeChild(el); });
+  }
+  tick(); setInterval(tick, 1200);
 })();
