@@ -20178,7 +20178,7 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
       }
     }, [seed]);
     (0, import_react2.useEffect)(() => {
-      if (!saved.ready || !state.started || giftRef.current) return;
+      if (!saved.ready || !state.started || giftRef.current || true) return; /* gf: the 2,000-coin gift is retired; a new player starts at 500 */
       giftRef.current = true;
       let already = false;
       try {
