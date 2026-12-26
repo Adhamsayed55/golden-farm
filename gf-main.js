@@ -19885,7 +19885,7 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
           let o = readOrder2();
           if (!o || !o.kind) { const _n1 = rollOrder(cur, now); if (_n1) { _n1.at = now + ORDER_GAP; writeOrder2(_n1); } return; }
           if (!orderCanSupply(cur, o.kind, o.n)) { const _n5 = rollOrder(cur, now); if (_n5) { _n5.at = now + ORDER_GAP; writeOrder2(_n5); } else writeOrder2(null); return; }
-          if (now < (o.at || 0) && levelOf(cur.xp || 0) < 80) return;
+          if (now < (o.at || 0) - (levelOf(cur.xp || 0) >= 80 ? 1e5 : 0)) return;
           const have = cur.inv[o.kind] ?? 0;
           const _oCust = cur.customer && cur.customer.kind === "crop" && (cur.customer.expiresAt ?? 0) > now ? cur.customer.want : null;
           const _oKeep = _oCust && _oCust === o.kind ? Math.min(cur.customer.qty ?? 0, have) : 0;
@@ -19909,7 +19909,7 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
           let o = readOrder();
           if (!o || !o.kind) { const _o1 = rollOrder(cur, now); if (_o1) writeOrder(_o1); return; }
           if (!orderCanSupply(cur, o.kind, o.n)) { const _o5 = rollOrder(cur, now); if (_o5) writeOrder(_o5); else writeOrder(null); return; }
-          if (now < (o.at || 0) && levelOf(cur.xp || 0) < 80) return;
+          if (now < (o.at || 0) - (levelOf(cur.xp || 0) >= 80 ? 1e5 : 0)) return;
           const have = cur.inv[o.kind] ?? 0;
           const _oCust = cur.customer && cur.customer.kind === "crop" && (cur.customer.expiresAt ?? 0) > now ? cur.customer.want : null;
           const _oKeep = _oCust && _oCust === o.kind ? Math.min(cur.customer.qty ?? 0, have) : 0;
