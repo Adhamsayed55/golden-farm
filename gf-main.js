@@ -23993,3 +23993,20 @@ var ICON = {
   }
   tick(); setInterval(tick, 1200);
 })();
+
+/* ===== gf new: no visitors before the first harvest ===== */
+(function () {
+  if (window.__gfNew) return; window.__gfNew = 1;
+  var st = document.createElement('style'); st.id = 'gf-new-css';
+  st.textContent = 'body.gf-new .farm-customer,body.gf-new .farm-trader{display:none!important}';
+  document.head.appendChild(st);
+  function tick() {
+    try {
+      var s = JSON.parse(localStorage.getItem('golden-farm.v1') || 'null');
+      if (!s || !s.started) { document.body.classList.remove('gf-new'); return; }
+      if ((s.harvests || 0) < 1) document.body.classList.add('gf-new');
+      else document.body.classList.remove('gf-new');
+    } catch (e) { }
+  }
+  tick(); setInterval(tick, 1500);
+})();
