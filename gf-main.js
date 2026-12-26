@@ -24160,8 +24160,8 @@ var ICON = {
   var btn = null, panel = null;
   function style() {
     var st = document.createElement('style'); st.id = 'gf-jobs-css';
-    st.textContent = '#gf-jobs-btn{position:fixed;left:12px;top:128px;z-index:58;background:rgba(18,24,16,.88);color:#f4efe0;border:1px solid rgba(232,195,74,.55);border-radius:12px;padding:7px 11px;font:700 13px/1.2 system-ui;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.4)}' +
-      '#gf-jobs{position:fixed;left:12px;top:166px;z-index:59;width:min(88vw,320px);max-height:min(66vh,240px);overflow:auto;background:rgba(12,18,12,.96);border:1px solid rgba(232,195,74,.4);border-radius:14px;padding:10px 12px;color:#f4efe0;font:13px/1.5 system-ui;direction:rtl;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}' +
+    st.textContent = '#gf-jobs-btn{position:fixed;right:12px;top:96px;z-index:58;background:rgba(18,24,16,.88);color:#f4efe0;border:1px solid rgba(232,195,74,.55);border-radius:12px;padding:7px 11px;font:700 13px/1.2 system-ui;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.4)}' +
+      '#gf-jobs{position:fixed;right:12px;top:136px;z-index:59;width:min(88vw,320px);max-height:min(66vh,240px);overflow:auto;background:rgba(12,18,12,.96);border:1px solid rgba(232,195,74,.4);border-radius:14px;padding:10px 12px;color:#f4efe0;font:13px/1.5 system-ui;direction:rtl;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}' +
       '#gf-jobs.on{display:block}#gf-jobs h4{margin:0 0 6px;font-size:13px;color:#ffd45e}' +
       '#gf-jobs .row{display:flex;align-items:center;gap:6px;justify-content:space-between;padding:4px 0;border-top:1px solid rgba(255,255,255,.08)}' +
       '#gf-jobs .row:first-of-type{border-top:0}#gf-jobs .row b{font-weight:700}' +
