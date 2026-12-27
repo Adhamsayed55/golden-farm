@@ -20942,14 +20942,15 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       Snd.fanfare();
       buzz(25);
     };
-    const dordHelp = (d) => {
+    const dordHelp = (d, cust) => {
       try {
         const cur = stateRef.current;
-        const have = cur.inv[d.id] ?? 0;
-        const miss = Math.max(0, d.qty - have);
+        if (!d && !cust) return;
+        const have = d ? (cur.inv[d.id] ?? 0) : 0;
+        const miss = d ? Math.max(0, d.qty - have) : 0;
         const BLD = { bakery: ["الفرن البلدي", BAKERY_COST, 3], hive: ["المنحل", HIVE_COST, 4], dairy: ["مصنع الألبان", DAIRY_COST, 0] };
-        let make = "بتحتاج تزرعه في أرض فاضية، تستنى دوره، وبعدين تحصده.", need = [];
-        if (d.id === "cake") { make = "كيك عسل بيتعمل من " + ar2(CAKE_WHEAT) + " قمح + " + ar2(CAKE_HONEY) + " عسل."; need = ["bakery", "hive"]; }
+        let make = "", need = [];
+        if (!d) { } else if (d.id === "cake") { make = "كيك عسل بيتعمل من " + ar2(CAKE_WHEAT) + " قمح + " + ar2(CAKE_HONEY) + " عسل."; need = ["bakery", "hive"]; }
         else if (d.id === "bread") { make = "عيش بلدي بيتعمل من " + ar2(BAKE_WHEAT) + " قمح."; need = ["bakery"]; }
         else if (d.id === "cheese") { make = "جبنة بلدي بتتعمل من " + ar2(CHEESE_MILK) + " لبن."; need = ["dairy"]; }
         else if (d.id === "butter") { make = "زبدة بتتعمل من " + ar2(BUTTER_MILK) + " لبن."; need = ["dairy"]; }
@@ -20959,11 +20960,17 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         var oldc = document.getElementById("gf-dord-help"); if (oldc) oldc.remove();
         var c = document.createElement("div"); c.id = "gf-dord-help";
         c.setAttribute("style", "position:fixed;right:10px;bottom:92px;z-index:9600;max-width:min(330px,calc(100vw - 20px));background:rgba(18,24,16,.97);color:#f4efe0;border:1px solid rgba(232,195,74,.55);border-radius:14px;padding:10px 12px;font:600 12.5px/1.65 system-ui,-apple-system,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)");
-        var h = '<div style="font-weight:800;font-size:14px;margin-bottom:4px">\u{1F3AF} ' + d.name + ' — عايز ' + ar2(d.qty) + '</div>';
-        h += '<div style="opacity:.85">' + make + '</div>';
-        if (lack.length) h += '<div style="opacity:.85">ناقصك: ' + lack.join("، ") + ' — من تبويب الترقيات.</div>';
-        h += '<div style="opacity:.85">معاك ' + ar2(have) + ' من ' + ar2(d.qty) + ' — ناقصك ' + ar2(miss) + '.</div>';
-        h += '<div style="color:#ffd45e;font-weight:800">المكافأة +' + ar2(d.pay) + ' 💰</div>';
+        var h = d ? ('<div style="font-weight:800;font-size:14px;margin-bottom:4px">\u{1F3AF} ' + d.name + ' — عايز ' + ar2(d.qty) + '</div>') : '';
+        if (d) {
+          h += '<div style="opacity:.85">' + make + '</div>';
+          if (lack.length) h += '<div style="opacity:.85">ناقصك: ' + lack.join("، ") + ' — من تبويب الترقيات.</div>';
+          h += '<div style="opacity:.85">معاك ' + ar2(have) + ' من ' + ar2(d.qty) + ' — ناقصك ' + ar2(miss) + '.</div>';
+          h += '<div style="color:#ffd45e;font-weight:800">المكافأة +' + ar2(d.pay) + ' 💰</div>';
+        }
+        if (cust) {
+          h += '<div style="font-weight:800;font-size:13.5px;margin-bottom:2px">\u{1F64B} ' + cust.name + ' · عايز ' + ar2(cust.qty) + ' ' + itemName(cust.want) + '</div>';
+          h += '<div style="opacity:.85">«بيع الكل» بيسيبلوا حقه ومبيبيعش اللي هو عايزه.</div>';
+        }
         h += '<button type="button" style="margin-top:8px;background:#2c3a22;color:#eafff0;border:1px solid rgba(185,227,60,.4);border-radius:10px;padding:6px 14px;font:700 13px system-ui">تمام</button>';
         c.innerHTML = h;
         document.body.appendChild(c);
@@ -20971,6 +20978,19 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         Snd.error();
       } catch (e) { }
     };
+    try {
+      window.__gfDordHelp = dordHelp;
+      window.__gfOrderInfo = function () {
+        var s2 = stateRef.current;
+        if (!s2 || !s2.started) return null;
+        var now2 = Date.now(), day2 = dayIndex(now2);
+        var dd = dordOf(day2, s2);
+        var hv = (s2.inv && s2.inv[dd.id]) || 0;
+        var order = s2.dord === day2 ? null : { id: dd.id, name: dd.name, qty: dd.qty, pay: dd.pay, have: hv, miss: Math.max(0, dd.qty - hv) };
+        var c2 = s2.customer && s2.customer.kind === "crop" && (s2.customer.expiresAt || 0) > now2 ? s2.customer : null;
+        return { order: order, cust: c2 ? { name: c2.name, qty: c2.qty, want: c2.want } : null };
+      };
+    } catch (e) { }
     const claimDailyOrder = () => {
       const cur = stateRef.current;
       const day = dayIndex(Date.now());
@@ -22579,6 +22599,44 @@ react-router-dom/dist/index.mjs:
    *)
 */
 
+if (!window.__gfOrderChip) { window.__gfOrderChip = 1;
+  var ocEl = null, ocLast = '';
+  function ocStyle() {
+    if (document.getElementById('gf-oc-css')) return;
+    var st = document.createElement('style'); st.id = 'gf-oc-css';
+    st.textContent = '#gf-oc{position:fixed;left:12px;top:82px;z-index:59;display:none;align-items:center;background:rgba(18,24,16,.9);color:#f4efe0;border:1px solid rgba(232,195,74,.55);border-radius:12px;padding:6px 10px;font:700 12px/1.3 system-ui,-apple-system,sans-serif;direction:rtl;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);max-width:calc(100vw - 24px);text-align:right}'
+      + '#gf-oc b{color:#ffd45e;font-weight:800}#gf-oc i{font-style:normal;opacity:.6;margin:0 3px}';
+    document.head.appendChild(st);
+  }
+  function ocRender() {
+    try {
+      if (!window.__gfOrderInfo) return;
+      if (!ocEl) {
+        ocStyle();
+        ocEl = document.createElement('div'); ocEl.id = 'gf-oc';
+        ocEl.addEventListener('click', function () {
+          try { var inf = window.__gfOrderInfo(); if (inf && window.__gfDordHelp) window.__gfDordHelp(inf.order, inf.cust); } catch (e) { }
+        });
+        document.body.appendChild(ocEl);
+      }
+      var inf = window.__gfOrderInfo();
+      var hide = !inf || (!inf.order && !inf.cust) || document.body.classList.contains('gf-cardopen');
+      if (hide) { if (ocEl.style.display !== 'none') ocEl.style.display = 'none'; return; }
+      var A = function (n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); };
+      var html = '';
+      if (inf.order) {
+        html += '\u{1F3AF} ' + inf.order.name + ' \u00B7 ' + (inf.order.miss > 0 ? 'ناقص <b>' + A(inf.order.miss) + '</b>' : 'جاهز') + ' \u00B7 <b>+' + A(inf.order.pay) + '</b> \u{1F4B0}';
+      }
+      if (inf.cust) {
+        if (html) html += ' <i>|</i> ';
+        html += '\u{1F64B} ' + inf.cust.name + ' \u00B7 ' + A(inf.cust.qty);
+      }
+      if (html !== ocLast) { ocEl.innerHTML = html; ocLast = html; }
+      if (ocEl.style.display !== 'flex') ocEl.style.display = 'flex';
+    } catch (e) { }
+  }
+  ocRender(); setInterval(ocRender, 1500);
+}
 if (!window.__gfFishPad) { window.__gfFishPad = 1;
   var gfPadFish = function (ev) {
     var f = window.__gfFish;
