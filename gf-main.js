@@ -18607,6 +18607,7 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
     return out;
   }
   var DAY_MS = 4 * 60 * 1e3;
+  var DORD_MIN_MARGIN = 50; // an order must beat the plain market sale by at least this much
   var DORD_POOL = ["bread", "cheese", "butter", "cake", "honey", "milk", "wheat", "tomato", "potato", "corn", "onion", "carrot"];
   var dordOf = (day, s) => {
     const n = DORD_POOL.length;
@@ -18615,7 +18616,7 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
     const _isCropOrder = !!cropOf(id);
     const qty = (_isCropOrder ? Math.max(1, Math.min(8, Math.round(300 / Math.max(1, def.price || 1)))) : def.price >= 200 ? 1 : 2) + (day % 2);
     const price = def.price || 0;
-    const bonus = Math.min(80, Math.round(price * qty * 0.25));
+    const bonus = Math.min(80, Math.max(Math.round(price * qty * 0.25), DORD_MIN_MARGIN));
     const unit = s ? sellPriceOf(s, id, Date.now()) : price;
     return { id, qty, bonus, value: unit * qty, pay: unit * qty + bonus, name: def.name || id };
   };
