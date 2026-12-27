@@ -24294,7 +24294,7 @@ var ICON = {
       var _wheat = (s.inv && s.inv.wheat) || 0;
       var _hungry = !on && _wheat < (def.f || 1);
       var _next = on ? (' \xB7 \u0627\u0644\u0645\u0648\u0644\u0648\u062F ' + ar(def.c) + ' \u{1F4B0}')
-        : _hungry ? (' \xB7 \u062C\u0639\u0627\u0646\u0629 \u2014 \u0645\u062D\u062A\u0627\u062C\u0629 \u0642\u0645\u062D \u{1F33E}')
+        : _hungry ? (' \xB7 \u062C\u0639\u0627\u0646\u0629 \u2014 \u0645\u062D\u062A\u0627\u062C\u0629 ' + ar(def.f || 1) + ' \u0642\u0645\u062D \u{1F33E}')
         : (_due ? ' \xB7 \u0628\u0639\u062F ' + fmt(_due - now) : ' \xB7 \u062C\u0627\u0647\u0632 \u2014 \u{1F9FA} \u0644\u0645\u0651 \u0627\u0644\u0643\u0644');
       html += '<div class="row"><b>' + def.n + ' \u00D7 ' + ar(c[t]) + '</b>' +
         (on ? '<span style="opacity:.8">\u{1F423} ' + (left > 0 ? '\u0641\u0627\u0636\u0644 ' + fmt(left) : '\u0627\u0633\u062A\u0644\u0645') + '</span>' : '<span style="opacity:.8">\u{1F95A} \u0628\u062A\u0646\u062A\u062C</span>') +
