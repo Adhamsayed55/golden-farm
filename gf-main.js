@@ -20942,6 +20942,15 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       Snd.fanfare();
       buzz(25);
     };
+    const ensureDordQuote = (s2) => {
+      const day2 = dayIndex(Date.now());
+      if (s2 && s2.dordQuote && s2.dordQuote.day === day2) return s2.dordQuote;
+      const d2 = dordOf(day2, s2 || {});
+      const total2 = d2.pay + d2.qty * sellBonus(s2 || {}, sellPriceOf(s2 || {}, d2.id, Date.now()));
+      const q2 = { day: day2, id: d2.id, name: d2.name, qty: d2.qty, bonus: d2.bonus, pay: d2.pay, total: total2 };
+      try { if (s2 && s2.started) commit({ ...s2, dordQuote: q2 }); } catch (e) { }
+      return q2;
+    };
     const dordHelp = (d, cust) => {
       try {
         const cur = stateRef.current;
@@ -20960,7 +20969,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         var oldc = document.getElementById("gf-dord-help"); if (oldc) oldc.remove();
         var c = document.createElement("div"); c.id = "gf-dord-help";
         c.setAttribute("style", "position:fixed;right:10px;bottom:92px;z-index:9600;max-width:min(330px,calc(100vw - 20px));min-width:min(280px,calc(100vw - 20px));background:rgba(18,24,16,.97);color:#f4efe0;border:1px solid rgba(232,195,74,.55);border-radius:14px;padding:10px 12px;font:600 12.5px/1.65 system-ui,-apple-system,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)");
-        var h = d ? ('<div style="font-weight:800;font-size:14px;margin-bottom:4px">\u{1F3AF} ' + d.name + ' — عايز ' + ar2(d.qty) + '</div>') : '';
+        var h = d ? ('<div style="font-weight:800;font-size:14px;margin-bottom:4px">\u{1F3AF} ' + d.name + '</div>') : '';
         if (d) {
           h += '<div style="opacity:.85">' + make + '</div>';
           if (lack.length) h += '<div style="opacity:.85">ناقصك: ' + lack.join("، ") + ' — من تبويب الترقيات.</div>';
@@ -20984,7 +20993,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         var s2 = stateRef.current;
         if (!s2 || !s2.started) return null;
         var now2 = Date.now(), day2 = dayIndex(now2);
-        var dd = dordOf(day2, s2);
+        var dd = (s2.dordQuote && s2.dordQuote.day === day2) ? s2.dordQuote : dordOf(day2, s2);
         var hv = (s2.inv && s2.inv[dd.id]) || 0;
         var order = s2.dord === day2 ? null : { id: dd.id, name: dd.name, qty: dd.qty, pay: dd.pay, have: hv, miss: Math.max(0, dd.qty - hv) };
         var c2 = s2.customer && s2.customer.kind === "crop" && (s2.customer.expiresAt || 0) > now2 ? s2.customer : null;
@@ -20995,14 +21004,14 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       const cur = stateRef.current;
       const day = dayIndex(Date.now());
       if (cur.dord === day) return;
-      const d = dordOf(day, cur);
+      const d = ensureDordQuote(cur);
       const have = cur.inv[d.id] ?? 0;
       if (have < d.qty) {
         Snd.error();
         spawnFloat(66, 306, `محتاج ${ar2(d.qty)} ${d.name} لطلب اليوم`);
         return;
       }
-      const dayTotal = d.pay + d.qty * sellBonus(cur, sellPriceOf(cur, d.id, Date.now()));
+      const dayTotal = (d.total != null) ? d.total : (d.pay + d.qty * sellBonus(cur, sellPriceOf(cur, d.id, Date.now())));
       const inv = { ...cur.inv, [d.id]: have - d.qty };
       commit(bumpQuest({ ...cur, coins: cur.coins + dayTotal, inv, dord: day, msg: `طلب اليوم خلص: ${ar2(d.qty)} ${d.name} \u{1F3AF} (+${ar2(dayTotal)} كوينز)` }, "earn", dayTotal));
       Snd.fanfare();
@@ -21502,7 +21511,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
               (() => {
                 const dday = dayIndex(Date.now());
                 if (state.dord === dday) return;
-                const d = dordOf(dday, state);
+                const d = ensureDordQuote(state);
                 const have = state.inv[d.id] ?? 0;
                 out.unshift((0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-chip farm-jump", title: `طلب اليوم: ${ar2(d.qty)} ${d.name}`, onClick: () => { if (have >= d.qty) claimDailyOrder(); else dordHelp(d); }, children: `${have >= d.qty ? "\u{1F3AF}" : "\u23F3"} ${d.name} · ${have >= d.qty ? ar2(d.qty) : "ناقص " + ar2(d.qty - have)} · +${ar2(d.pay)}` }, "jd"));
               })();
