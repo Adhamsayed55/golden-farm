@@ -20039,7 +20039,7 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
             const sp = card.querySelector("span");
             let extra = "";
             if (locked > 0) extra += " \u00b7 \u0645\u062d\u062a\u0627\u062c \u0642\u0645\u062d \u0644\u0640 " + ar2(locked);
-            if (claimReady) extra += " \u00b7 \u0645\u0643\u0627\u0641\u0623\u0629 \u0627\u0644\u064a\u0648\u0645 " + ar2(gReward) + " \u{1F4B0} \u062c\u0627\u0647\u0632\u0629";
+            if (claimReady && gReward > 0) extra += " \u00b7 \u0645\u0643\u0627\u0641\u0623\u0629 \u0627\u0644\u064a\u0648\u0645 " + ar2(gReward) + " \u{1F4B0} \u062c\u0627\u0647\u0632\u0629";
             if (sp && extra) sp.textContent += extra;
           } catch (e) {}
           const close = () => { try { card.remove(); } catch (e) {} try { document.body.classList.remove("gf-cardopen"); } catch (e) {} };
