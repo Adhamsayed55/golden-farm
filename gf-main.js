@@ -20959,7 +20959,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         const lack = need.filter(function (k) { return !cur[k]; }).map(function (k) { return BLD[k][0] + " (" + ar2(BLD[k][1]) + " 💰" + (BLD[k][2] ? "، مستوى " + ar2(BLD[k][2]) : "") + ")"; });
         var oldc = document.getElementById("gf-dord-help"); if (oldc) oldc.remove();
         var c = document.createElement("div"); c.id = "gf-dord-help";
-        c.setAttribute("style", "position:fixed;right:10px;bottom:92px;z-index:9600;max-width:min(330px,calc(100vw - 20px));background:rgba(18,24,16,.97);color:#f4efe0;border:1px solid rgba(232,195,74,.55);border-radius:14px;padding:10px 12px;font:600 12.5px/1.65 system-ui,-apple-system,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)");
+        c.setAttribute("style", "position:fixed;right:10px;bottom:92px;z-index:9600;max-width:min(330px,calc(100vw - 20px));min-width:min(280px,calc(100vw - 20px));background:rgba(18,24,16,.97);color:#f4efe0;border:1px solid rgba(232,195,74,.55);border-radius:14px;padding:10px 12px;font:600 12.5px/1.65 system-ui,-apple-system,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)");
         var h = d ? ('<div style="font-weight:800;font-size:14px;margin-bottom:4px">\u{1F3AF} ' + d.name + ' — عايز ' + ar2(d.qty) + '</div>') : '';
         if (d) {
           h += '<div style="opacity:.85">' + make + '</div>';
