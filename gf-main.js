@@ -20941,6 +20941,35 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       Snd.fanfare();
       buzz(25);
     };
+    const dordHelp = (d) => {
+      try {
+        const cur = stateRef.current;
+        const have = cur.inv[d.id] ?? 0;
+        const miss = Math.max(0, d.qty - have);
+        const BLD = { bakery: ["الفرن البلدي", BAKERY_COST, 3], hive: ["المنحل", HIVE_COST, 4], dairy: ["مصنع الألبان", DAIRY_COST, 0] };
+        let make = "بتحتاج تزرعه في أرض فاضية، تستنى دوره، وبعدين تحصده.", need = [];
+        if (d.id === "cake") { make = "كيك عسل بيتعمل من " + ar2(CAKE_WHEAT) + " قمح + " + ar2(CAKE_HONEY) + " عسل."; need = ["bakery", "hive"]; }
+        else if (d.id === "bread") { make = "عيش بلدي بيتعمل من " + ar2(BAKE_WHEAT) + " قمح."; need = ["bakery"]; }
+        else if (d.id === "cheese") { make = "جبنة بلدي بتتعمل من " + ar2(CHEESE_MILK) + " لبن."; need = ["dairy"]; }
+        else if (d.id === "butter") { make = "زبدة بتتعمل من " + ar2(BUTTER_MILK) + " لبن."; need = ["dairy"]; }
+        else if (d.id === "honey") { make = "عسل نحل بيطلع من المنحل."; need = ["hive"]; }
+        else if (MILK_IDS.indexOf(d.id) >= 0) { make = "اللبن بيطلع من بقرة أو جاموسة أو ماعزة في الحظيرة."; }
+        const lack = need.filter(function (k) { return !cur[k]; }).map(function (k) { return BLD[k][0] + " (" + ar2(BLD[k][1]) + " 💰" + (BLD[k][2] ? "، مستوى " + ar2(BLD[k][2]) : "") + ")"; });
+        var oldc = document.getElementById("gf-dord-help"); if (oldc) oldc.remove();
+        var c = document.createElement("div"); c.id = "gf-dord-help";
+        c.setAttribute("style", "position:fixed;left:10px;right:10px;bottom:96px;z-index:9600;background:rgba(18,24,16,.97);color:#f4efe0;border:1px solid rgba(232,195,74,.55);border-radius:14px;padding:12px 13px;font:600 13px/1.75 system-ui,-apple-system,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)");
+        var h = '<div style="font-weight:800;font-size:14px;margin-bottom:4px">\u{1F3AF} ' + d.name + ' · ' + ar2(d.qty) + '</div>';
+        h += '<div style="opacity:.85">' + make + '</div>';
+        if (lack.length) h += '<div style="opacity:.85">ناقصك: ' + lack.join("، ") + ' — من تبويب الترقيات.</div>';
+        h += '<div style="opacity:.85">معاك ' + ar2(have) + '، وناقص ' + ar2(miss) + '.</div>';
+        h += '<div style="color:#ffd45e;font-weight:800">المكافأة +' + ar2(d.pay) + ' 💰</div>';
+        h += '<button type="button" style="margin-top:8px;background:#2c3a22;color:#eafff0;border:1px solid rgba(185,227,60,.4);border-radius:10px;padding:6px 14px;font:700 13px system-ui">تمام</button>';
+        c.innerHTML = h;
+        document.body.appendChild(c);
+        var b = c.querySelector("button"); if (b) b.addEventListener("click", function () { c.remove(); });
+        Snd.error();
+      } catch (e) { }
+    };
     const claimDailyOrder = () => {
       const cur = stateRef.current;
       const day = dayIndex(Date.now());
@@ -21454,7 +21483,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
                 if (state.dord === dday) return;
                 const d = dordOf(dday, state);
                 const have = state.inv[d.id] ?? 0;
-                out.unshift((0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-chip farm-jump", title: `طلب اليوم: ${ar2(d.qty)} ${d.name}`, onClick: claimDailyOrder, children: `${have >= d.qty ? "\u{1F3AF}" : "\u23F3"} ${ar2(d.qty)} ${d.name} · +${ar2(d.pay)}` }, "jd"));
+                out.unshift((0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-chip farm-jump", title: `طلب اليوم: ${ar2(d.qty)} ${d.name}`, onClick: () => { if (have >= d.qty) claimDailyOrder(); else dordHelp(d); }, children: `${have >= d.qty ? "\u{1F3AF}" : "\u23F3"} ${d.name} · ${have >= d.qty ? ar2(d.qty) : "ناقص " + ar2(d.qty - have)} · +${ar2(d.pay)}` }, "jd"));
               })();
               (() => {
                 const rows = questRows(state);
