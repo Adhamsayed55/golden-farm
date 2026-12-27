@@ -22669,6 +22669,33 @@ if (!window.__gfFishPad) { window.__gfFishPad = 1;
 }
 
 if (!window.__gfPlotPad) { window.__gfPlotPad = 1;
+  var gfPadTap = function (pad) {
+    return function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      var target = pad.__t;
+      if (!target || !target.isConnected) target = null;
+      try {
+        var x = ev.clientX, y = ev.clientY;
+        if (target && (typeof x !== "number" || typeof y !== "number")) { /* keyboard */ }
+        else if (typeof x === "number" && typeof y === "number") {
+          var ground2 = document.querySelector(".farm-ground");
+          var all = ground2 ? ground2.querySelectorAll(".farm-tile") : [];
+          var best = null, bestD = 1e9, bestHit = false;
+          for (var j = 0; j < all.length; j++) {
+            var r2 = all[j].getBoundingClientRect();
+            if (!r2.width) continue;
+            var inside = x >= r2.left && x <= r2.right && y >= r2.top && y <= r2.bottom;
+            var dx = x - (r2.left + r2.width / 2), dy = y - (r2.top + r2.height / 2);
+            var dd = dx * dx + dy * dy;
+            if (inside && (!bestHit || dd < bestD)) { best = all[j]; bestD = dd; bestHit = true; }
+            else if (!bestHit && dd < bestD) { best = all[j]; bestD = dd; }
+          }
+          if (best && !best.disabled) target = best;
+        }
+      } catch (e) { }
+      if (target && !target.disabled) target.click();
+    };
+  };
   var gfPlotTick = function () {
     var ground = document.querySelector(".farm-ground");
     var tiles = ground ? ground.querySelectorAll(".farm-tile") : null;
@@ -22685,11 +22712,17 @@ if (!window.__gfPlotPad) { window.__gfPlotPad = 1;
     for (var i = 0; i < tiles.length; i++) {
       var t = tiles[i], pad = layer.children[i];
       if (!pad) { pad = document.createElement("div"); pad.className = "gf-plotpad"; layer.appendChild(pad); }
-      if (pad.__t !== t) { pad.__t = t; pad.onclick = (function (tile) { return function (ev) { ev.preventDefault(); ev.stopPropagation(); tile.click(); }; })(t); }
+      if (pad.__t !== t) { pad.__t = t; pad.onclick = gfPadTap(pad); }
       var cs = getComputedStyle(t);
+      var ready2 = t.getAttribute("data-ready") === "true";
+      var g2 = ready2 ? 7 : 0;
+      var L2 = t.offsetLeft, T2 = t.offsetTop, W2 = t.offsetWidth, H2 = t.offsetHeight;
+      if (!isFinite(L2) || !isFinite(T2) || !W2 || !H2) { L2 = parseFloat(cs.left); T2 = parseFloat(cs.top); W2 = parseFloat(cs.width); H2 = parseFloat(cs.height); }
+      if (!isFinite(L2) || !isFinite(T2) || !isFinite(W2) || !isFinite(H2)) { L2 = 0; T2 = 0; W2 = 0; H2 = 0; g2 = 0; }
       pad.style.position = "absolute";
-      pad.style.left = cs.left; pad.style.top = cs.top;
-      pad.style.width = cs.width; pad.style.height = cs.height;
+      pad.style.left = (L2 - g2) + "px"; pad.style.top = (T2 - g2) + "px";
+      pad.style.width = (W2 + g2 * 2) + "px"; pad.style.height = (H2 + g2 * 2) + "px";
+      pad.style.zIndex = ready2 ? "2" : "1";
       pad.style.display = (cs.display === "none" || cs.visibility === "hidden") ? "none" : "block";
       pad.style.pointerEvents = t.disabled ? "none" : "auto";
     }

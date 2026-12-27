@@ -18607,6 +18607,7 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
     return out;
   }
   var DAY_MS = 4 * 60 * 1e3;
+  var DORD_MIN_MARGIN = 50; // an order must beat the plain market sale by at least this much
   var DORD_POOL = ["bread", "cheese", "butter", "cake", "honey", "milk", "wheat", "tomato", "potato", "corn", "onion", "carrot"];
   var dordOf = (day, s) => {
     const n = DORD_POOL.length;
@@ -18615,7 +18616,7 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
     const _isCropOrder = !!cropOf(id);
     const qty = (_isCropOrder ? Math.max(1, Math.min(8, Math.round(300 / Math.max(1, def.price || 1)))) : def.price >= 200 ? 1 : 2) + (day % 2);
     const price = def.price || 0;
-    const bonus = Math.min(80, Math.round(price * qty * 0.25));
+    const bonus = Math.min(80, Math.max(Math.round(price * qty * 0.25), DORD_MIN_MARGIN));
     const unit = s ? sellPriceOf(s, id, Date.now()) : price;
     return { id, qty, bonus, value: unit * qty, pay: unit * qty + bonus, name: def.name || id };
   };
@@ -18926,6 +18927,57 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
       if (rootEl) { rootEl.style.top = "46px"; rootEl.style.height = "calc(100vh - 46px)"; }
       setTimeout(function () { if (card.parentNode) drop(); }, 45e3);
     }, 500);
+  })();
+  (function () {
+    if (window.__gfPlotChip) return; window.__gfPlotChip = 1;
+    var DD = '٠١٢٣٤٥٦٧٨٩';
+    function arn(n) { return String(Math.round(n || 0)).replace(/[0-9]/g, function (d) { return DD[+d]; }); }
+    var st = document.createElement('style'); st.id = 'gf-plotbuy-css';
+    st.textContent = '#gf-plotbuy{position:fixed;left:12px;top:200px;z-index:57;display:none;background:rgba(18,24,16,.88);color:#f4efe0;border:1px solid rgba(232,195,74,.55);border-radius:12px;padding:7px 11px;font:700 13px/1.2 system-ui;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.4)}#gf-plotbuy.on{display:block}';
+    document.head.appendChild(st);
+    var btn = document.createElement('button'); btn.id = 'gf-plotbuy'; btn.type = 'button';
+    document.body.appendChild(btn);
+    function save() { try { return JSON.parse(localStorage.getItem('golden-farm.v1') || 'null'); } catch (e) { return null; } }
+    function tick() {
+      try {
+        var s = save(); if (!s || !s.started) { btn.classList.remove('on'); return; }
+        var now = Date.now();
+        var ripe = (s.plots || []).concat(s.plots2 || []).filter(function (p) { return p && p.status === 'growing' && readyAtPlot(p, s) <= now; }).length;
+        var car = document.getElementById('gf-car');
+        var busy = ripe > 0 || !!document.getElementById('gf-back') || (car && getComputedStyle(car).display !== 'none');
+        var n = (s.plots || []).length, tier = (s.landTier || 0), cap = maxPlotsOf(tier), lcost = LAND_COSTS[tier];
+        var mode = 'plot', cost = plotCost(n);
+        if (n >= cap) {
+          if (!s.land2) { mode = 'oasis'; cost = 700; }
+          else if (lcost !== void 0) { mode = 'land'; cost = lcost; }
+          else { btn.classList.remove('on'); return; }
+        }
+        if (busy || (s.coins | 0) < cost) { btn.classList.remove('on'); return; }
+        var label = mode === 'land' ? ('\u{1F3DE}\uFE0F \u0648\u0633\u0651\u0639 \u0627\u0644\u0623\u0631\u0636 ' + arn(cost) + ' \u{1F4B0}')
+          : mode === 'oasis' ? ('\u{1F334} \u0623\u0631\u0636 \u0627\u0644\u0646\u062E\u064A\u0644 ' + arn(cost) + ' \u{1F4B0}')
+          : ('\uFF0B \u0623\u0631\u0636 ' + arn(cost) + ' \u{1F4B0}');
+        btn.textContent = label;
+        btn.classList.add('on');
+      } catch (e) {}
+    }
+    btn.addEventListener('click', function () {
+      var s = save(); if (!s) return;
+      var n = (s.plots || []).length, tier = (s.landTier || 0), cap = maxPlotsOf(tier), lcost = LAND_COSTS[tier];
+      var mode = 'plot', cost = plotCost(n);
+      if (n >= cap) {
+        if (!s.land2) { mode = 'oasis'; cost = 700; }
+        else if (lcost !== void 0) { mode = 'land'; cost = lcost; }
+        else return;
+      }
+      if ((s.coins | 0) < cost) return;
+      var next;
+      if (mode === 'land') next = Object.assign({}, s, { coins: (s.coins | 0) - cost, landTier: tier + 1, msg: '\u0627\u0634\u062A\u0631\u064A\u062A \u0642\u0637\u0639\u0629 \u0623\u0631\u0636 \u0643\u0628\u064A\u0631\u0629 \u062C\u0646\u0628 \u0627\u0644\u0645\u0632\u0631\u0639\u0629 \u{1F3DE}\uFE0F' });
+      else if (mode === 'oasis') next = Object.assign({}, s, { coins: (s.coins | 0) - cost, land2: true, plots2: [{ status: 'empty', fast: true }, { status: 'empty', fast: true }, { status: 'empty', fast: true }, { status: 'empty', fast: true }], msg: '\u{1F334} \u0623\u0631\u0636 \u0627\u0644\u0646\u062E\u064A\u0644 \u0628\u0642\u062A \u0644\u064A\u0643 \u2014 \u0623\u0631\u0628\u0639 \u0642\u0637\u0639 \u0648\u0627\u0644\u0645\u062D\u0635\u0648\u0644 \u0628\u064A\u0646\u0645\u0648 \u0623\u0633\u0631\u0639' });
+      else next = Object.assign({}, s, { coins: (s.coins | 0) - cost, plots: (s.plots || []).concat([{ status: 'empty' }]), msg: '\u0648\u0633\u0639\u062A \u0645\u0632\u0631\u0639\u062A\u0643 \u0628\u0642\u0637\u0639\u0629 \u0623\u0631\u0636 \u062C\u062F\u064A\u062F\u0629 \u{1F331}' });
+      try { if (window.__gfCommit) window.__gfCommit(next); else localStorage.setItem('golden-farm.v1', JSON.stringify(next)); } catch (e) {}
+      tick();
+    });
+    tick(); setInterval(tick, 1500);
   })();
   function advance(s, now) {
     if (!s.started) return [s, false];
@@ -19905,7 +19957,10 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
           const have = cur.inv[o.kind] ?? 0;
           const _oCust = cur.customer && cur.customer.kind === "crop" && (cur.customer.expiresAt ?? 0) > now ? cur.customer.want : null;
           const _oKeep = _oCust && _oCust === o.kind ? Math.min(cur.customer.qty ?? 0, have) : 0;
-          if (have - _oKeep < o.n) return;
+          const _oDay = dayIndex(now);
+          const _oDord = dordOf(_oDay, cur);
+          const _oDKeep = (cur.dord !== _oDay && _oDord && _oDord.id === o.kind) ? Math.min(_oDord.qty ?? 0, have) : 0;
+          if (have - Math.min(have, _oKeep + _oDKeep) < o.n) return;
           const paid = o.pay + o.n * sellBonus(cur, sellPriceOf(cur, o.kind, now));
           const next = { ...cur, coins: cur.coins + paid, inv: { ...cur.inv, [o.kind]: have - o.n } };
           const o2 = rollOrder(next, now);
@@ -19929,7 +19984,10 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
           const have = cur.inv[o.kind] ?? 0;
           const _oCust = cur.customer && cur.customer.kind === "crop" && (cur.customer.expiresAt ?? 0) > now ? cur.customer.want : null;
           const _oKeep = _oCust && _oCust === o.kind ? Math.min(cur.customer.qty ?? 0, have) : 0;
-          if (have - _oKeep < o.n) return;
+          const _oDay = dayIndex(now);
+          const _oDord = dordOf(_oDay, cur);
+          const _oDKeep = (cur.dord !== _oDay && _oDord && _oDord.id === o.kind) ? Math.min(_oDord.qty ?? 0, have) : 0;
+          if (have - Math.min(have, _oKeep + _oDKeep) < o.n) return;
           const paid = o.pay + o.n * sellBonus(cur, sellPriceOf(cur, o.kind, now));
           const next = { ...cur, coins: cur.coins + paid, inv: { ...cur.inv, [o.kind]: have - o.n } };
           const o2 = rollOrder(next, now);
@@ -19978,7 +20036,7 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
           const gReward = STREAK_REWARDS[Math.min(gNext, STREAK_REWARDS.length) - 1] ?? STREAK_REWARDS[0];
           if (!crops && !piles && !locked && !claimReady) return;
           const st3 = document.createElement("style");
-          st3.textContent = "body.gf-cardopen #gf-away button:first-of-type{display:none!important}#gf-back{position:fixed;z-index:9800;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:86vw;display:flex;align-items:center;gap:10px;background:#1b2620;border:1px solid rgba(255,225,150,.45);border-radius:12px;padding:8px 12px;color:#f6eed6;font:700 12px/1.4 system-ui,-apple-system,sans-serif;direction:rtl;box-shadow:0 6px 18px rgba(0,0,0,.35)}#gf-back b{color:#ffe08a}#gf-back button{background:#ffe08a;color:#25301f;border:0;border-radius:8px;padding:3px 10px;font:700 12px system-ui;cursor:pointer}#gf-back button.gf-x{background:transparent;color:#f6eed6;border:1px solid rgba(255,255,255,.35);padding:3px 7px;margin-inline-start:2px}";
+          st3.textContent = "body.gf-cardopen #gf-away button:first-of-type{display:none!important}body.gf-cardopen #gf-ha,body.gf-cardopen #gf-call{display:none!important}#gf-back{position:fixed;z-index:9800;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:86vw;display:flex;align-items:center;gap:10px;background:#1b2620;border:1px solid rgba(255,225,150,.45);border-radius:12px;padding:8px 12px;color:#f6eed6;font:700 12px/1.4 system-ui,-apple-system,sans-serif;direction:rtl;box-shadow:0 6px 18px rgba(0,0,0,.35)}#gf-back b{color:#ffe08a}#gf-back button{background:#ffe08a;color:#25301f;border:0;border-radius:8px;padding:3px 10px;font:700 12px system-ui;cursor:pointer}#gf-back button.gf-x{background:transparent;color:#f6eed6;border:1px solid rgba(255,255,255,.35);padding:3px 7px;margin-inline-start:2px}";
           document.head.appendChild(st3);
           const card = document.createElement("div");
           card.id = "gf-back";
@@ -19988,7 +20046,7 @@ if (parsedSave) setValue((prev) => ({ ...prev, ...parsedSave }));
             const sp = card.querySelector("span");
             let extra = "";
             if (locked > 0) extra += " \u00b7 \u0645\u062d\u062a\u0627\u062c \u0642\u0645\u062d \u0644\u0640 " + ar2(locked);
-            if (claimReady) extra += " \u00b7 \u0645\u0643\u0627\u0641\u0623\u0629 \u0627\u0644\u064a\u0648\u0645 " + ar2(gReward) + " \u{1F4B0} \u062c\u0627\u0647\u0632\u0629";
+            if (claimReady && gReward > 0) extra += " \u00b7 \u0645\u0643\u0627\u0641\u0623\u0629 \u0627\u0644\u064a\u0648\u0645 " + ar2(gReward) + " \u{1F4B0} \u062c\u0627\u0647\u0632\u0629";
             if (sp && extra) sp.textContent += extra;
           } catch (e) {}
           const close = () => { try { card.remove(); } catch (e) {} try { document.body.classList.remove("gf-cardopen"); } catch (e) {} };
@@ -20884,18 +20942,76 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       Snd.fanfare();
       buzz(25);
     };
+    const ensureDordQuote = (s2) => {
+      const day2 = dayIndex(Date.now());
+      if (s2 && s2.dordQuote && s2.dordQuote.day === day2) return s2.dordQuote;
+      const d2 = dordOf(day2, s2 || {});
+      const total2 = d2.pay + d2.qty * sellBonus(s2 || {}, sellPriceOf(s2 || {}, d2.id, Date.now()));
+      const q2 = { day: day2, id: d2.id, name: d2.name, qty: d2.qty, bonus: d2.bonus, pay: d2.pay, total: total2 };
+      try { if (s2 && s2.started) commit({ ...s2, dordQuote: q2 }); } catch (e) { }
+      return q2;
+    };
+    const dordHelp = (d, cust) => {
+      try {
+        const cur = stateRef.current;
+        if (!d && !cust) return;
+        const have = d ? (cur.inv[d.id] ?? 0) : 0;
+        const miss = d ? Math.max(0, d.qty - have) : 0;
+        const BLD = { bakery: ["الفرن البلدي", BAKERY_COST, 3], hive: ["المنحل", HIVE_COST, 4], dairy: ["مصنع الألبان", DAIRY_COST, 0] };
+        let make = "", need = [];
+        if (!d) { } else if (d.id === "cake") { make = "كيك عسل بيتعمل من " + ar2(CAKE_WHEAT) + " قمح + " + ar2(CAKE_HONEY) + " عسل."; need = ["bakery", "hive"]; }
+        else if (d.id === "bread") { make = "عيش بلدي بيتعمل من " + ar2(BAKE_WHEAT) + " قمح."; need = ["bakery"]; }
+        else if (d.id === "cheese") { make = "جبنة بلدي بتتعمل من " + ar2(CHEESE_MILK) + " لبن."; need = ["dairy"]; }
+        else if (d.id === "butter") { make = "زبدة بتتعمل من " + ar2(BUTTER_MILK) + " لبن."; need = ["dairy"]; }
+        else if (d.id === "honey") { make = "عسل نحل بيطلع من المنحل."; need = ["hive"]; }
+        else if (MILK_IDS.indexOf(d.id) >= 0) { make = "اللبن بيطلع من بقرة أو جاموسة أو ماعزة في الحظيرة."; }
+        const lack = need.filter(function (k) { return !cur[k]; }).map(function (k) { return BLD[k][0] + " (" + ar2(BLD[k][1]) + " 💰" + (BLD[k][2] ? "، مستوى " + ar2(BLD[k][2]) : "") + ")"; });
+        var oldc = document.getElementById("gf-dord-help"); if (oldc) oldc.remove();
+        var c = document.createElement("div"); c.id = "gf-dord-help";
+        c.setAttribute("style", "position:fixed;right:10px;bottom:92px;z-index:9600;max-width:min(330px,calc(100vw - 20px));min-width:min(280px,calc(100vw - 20px));background:rgba(18,24,16,.97);color:#f4efe0;border:1px solid rgba(232,195,74,.55);border-radius:14px;padding:10px 12px;font:600 12.5px/1.65 system-ui,-apple-system,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)");
+        var h = d ? ('<div style="font-weight:800;font-size:14px;margin-bottom:4px">\u{1F3AF} ' + d.name + '</div>') : '';
+        if (d) {
+          h += '<div style="opacity:.85">' + make + '</div>';
+          if (lack.length) h += '<div style="opacity:.85">ناقصك: ' + lack.join("، ") + ' — من تبويب الترقيات.</div>';
+          h += '<div style="opacity:.85">معاك ' + ar2(have) + ' من ' + ar2(d.qty) + ' — ناقصك ' + ar2(miss) + '.</div>';
+          h += '<div style="color:#ffd45e;font-weight:800">المكافأة +' + ar2(d.total != null ? d.total : d.pay) + ' 💰</div>';
+        }
+        if (cust) {
+          h += '<div style="font-weight:800;font-size:13.5px;margin-bottom:2px">\u{1F64B} ' + cust.name + ' · عايز ' + ar2(cust.qty) + ' ' + itemName(cust.want) + '</div>';
+          h += '<div style="opacity:.85">«بيع الكل» بيسيبلوا حقه ومبيبيعش اللي هو عايزه.</div>';
+        }
+        h += '<button type="button" style="margin-top:8px;background:#2c3a22;color:#eafff0;border:1px solid rgba(185,227,60,.4);border-radius:10px;padding:6px 14px;font:700 13px system-ui">تمام</button>';
+        c.innerHTML = h;
+        document.body.appendChild(c);
+        var b = c.querySelector("button"); if (b) b.addEventListener("click", function () { c.remove(); });
+        Snd.error();
+      } catch (e) { }
+    };
+    try {
+      window.__gfDordHelp = dordHelp;
+      window.__gfOrderInfo = function () {
+        var s2 = stateRef.current;
+        if (!s2 || !s2.started) return null;
+        var now2 = Date.now(), day2 = dayIndex(now2);
+        var dd = (s2.dordQuote && s2.dordQuote.day === day2) ? s2.dordQuote : dordOf(day2, s2);
+        var hv = (s2.inv && s2.inv[dd.id]) || 0;
+        var order = s2.dord === day2 ? null : { id: dd.id, name: dd.name, qty: dd.qty, pay: (dd.total != null ? dd.total : dd.pay), have: hv, miss: Math.max(0, dd.qty - hv) };
+        var c2 = s2.customer && s2.customer.kind === "crop" && (s2.customer.expiresAt || 0) > now2 ? s2.customer : null;
+        return { order: order, cust: c2 ? { name: c2.name, qty: c2.qty, want: c2.want } : null };
+      };
+    } catch (e) { }
     const claimDailyOrder = () => {
       const cur = stateRef.current;
       const day = dayIndex(Date.now());
       if (cur.dord === day) return;
-      const d = dordOf(day, cur);
+      const d = ensureDordQuote(cur);
       const have = cur.inv[d.id] ?? 0;
       if (have < d.qty) {
         Snd.error();
         spawnFloat(66, 306, `محتاج ${ar2(d.qty)} ${d.name} لطلب اليوم`);
         return;
       }
-      const dayTotal = d.pay + d.qty * sellBonus(cur, sellPriceOf(cur, d.id, Date.now()));
+      const dayTotal = (d.total != null) ? d.total : (d.pay + d.qty * sellBonus(cur, sellPriceOf(cur, d.id, Date.now())));
       const inv = { ...cur.inv, [d.id]: have - d.qty };
       commit(bumpQuest({ ...cur, coins: cur.coins + dayTotal, inv, dord: day, msg: `طلب اليوم خلص: ${ar2(d.qty)} ${d.name} \u{1F3AF} (+${ar2(dayTotal)} كوينز)` }, "earn", dayTotal));
       Snd.fanfare();
@@ -21395,9 +21511,9 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
               (() => {
                 const dday = dayIndex(Date.now());
                 if (state.dord === dday) return;
-                const d = dordOf(dday, state);
+                const d = ensureDordQuote(state);
                 const have = state.inv[d.id] ?? 0;
-                out.unshift((0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-chip farm-jump", title: `طلب اليوم: ${ar2(d.qty)} ${d.name}`, onClick: claimDailyOrder, children: `${have >= d.qty ? "\u{1F3AF}" : "\u23F3"} ${ar2(d.qty)} ${d.name} · +${ar2(d.pay)}` }, "jd"));
+                out.unshift((0, import_jsx_runtime.jsx)("button", { type: "button", className: "farm-chip farm-jump", title: `طلب اليوم: ${ar2(d.qty)} ${d.name}`, onClick: () => { if (have >= d.qty) claimDailyOrder(); else dordHelp(d); }, children: `${have >= d.qty ? "\u{1F3AF}" : "\u23F3"} ${d.name} · ${have >= d.qty ? ar2(d.qty) : "ناقص " + ar2(d.qty - have)} · +${ar2(d.pay)}` }, "jd"));
               })();
               (() => {
                 const rows = questRows(state);
@@ -22359,7 +22475,15 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
       el.setAttribute("data-sel", sel);
       el.textContent = text;
       var fbar = document.getElementById("gf-focusbar");
-      el.style.bottom = ((fbar && document.body.classList.contains("gf-focus") ? Math.round(fbar.getBoundingClientRect().height) + 20 : 26) + (window.innerWidth > window.innerHeight && window.innerHeight < 560 ? 58 : 0)) + "px";
+      var bottomPx = (fbar && document.body.classList.contains("gf-focus") ? Math.round(fbar.getBoundingClientRect().height) + 20 : 26);
+      try {
+        var strip = document.querySelector(".farm-toolbar");
+        if (strip) {
+          var sr = strip.getBoundingClientRect();
+          if (sr.height && sr.top < window.innerHeight) bottomPx = Math.max(bottomPx, Math.round(window.innerHeight - sr.top) + 10);
+        }
+      } catch (e) { }
+      el.style.bottom = (bottomPx + (window.innerWidth > window.innerHeight && window.innerHeight < 560 ? 58 : 0)) + "px";
       requestAnimationFrame(function () { el.style.opacity = "1"; el.style.transform = "translate(-50%,0)"; });
       if (hideT) clearTimeout(hideT);
       hideT = setTimeout(hide, 9000);
@@ -22492,6 +22616,60 @@ react-router-dom/dist/index.mjs:
    *)
 */
 
+if (!window.__gfOrderChip) { window.__gfOrderChip = 1;
+  var ocEl = null, ocLast = '';
+  function ocStyle() {
+    if (document.getElementById('gf-oc-css')) return;
+    var st = document.createElement('style'); st.id = 'gf-oc-css';
+    st.textContent = '#gf-oc{position:fixed;left:12px;top:82px;z-index:59;display:none;align-items:center;background:rgba(18,24,16,.9);color:#f4efe0;border:1px solid rgba(232,195,74,.55);border-radius:12px;padding:6px 10px;font:700 12px/1.3 system-ui,-apple-system,sans-serif;direction:rtl;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);max-width:calc(100vw - 24px);text-align:right}'
+      + '#gf-oc b{color:#ffd45e;font-weight:800}#gf-oc i{font-style:normal;opacity:.6;margin:0 3px}';
+    document.head.appendChild(st);
+  }
+  function ocRender() {
+    try {
+      if (!window.__gfOrderInfo) return;
+      if (!ocEl) {
+        ocStyle();
+        ocEl = document.createElement('div'); ocEl.id = 'gf-oc';
+        ocEl.addEventListener('click', function () {
+          try { var inf = window.__gfOrderInfo(); if (inf && window.__gfDordHelp) window.__gfDordHelp(inf.order, inf.cust); } catch (e) { }
+        });
+        document.body.appendChild(ocEl);
+      }
+      var inf = window.__gfOrderInfo();
+      var hide = !inf || (!inf.order && !inf.cust) || document.body.classList.contains('gf-cardopen');
+      if (hide) { if (ocEl.style.display !== 'none') ocEl.style.display = 'none'; return; }
+      /* the chip shares the space with whatever is already at the top, it never sits under it */
+      var ocTop = 82;
+      try {
+        var ocObs = ["gf-car", "gf-back", "gf-away", "gf-alb", "gf-hanp", "gf-cfx", "gf-tip"];
+        for (var oi = 0; oi < ocObs.length; oi++) {
+          var oe = document.getElementById(ocObs[oi]);
+          if (!oe) continue;
+          var ocs = getComputedStyle(oe);
+          if (ocs.display === "none" || ocs.visibility === "hidden") continue;
+          var orr = oe.getBoundingClientRect();
+          if (!orr.width || !orr.height) continue;
+          if (orr.top <= 4 && orr.height >= window.innerHeight * 0.75) { if (ocEl.style.display !== 'none') ocEl.style.display = 'none'; return; }
+          if (orr.top < 300 && orr.bottom > ocTop) ocTop = Math.round(orr.bottom + 8);
+        }
+      } catch (e) { }
+      if (ocEl.style.top !== ocTop + "px") ocEl.style.top = ocTop + "px";
+      var A = function (n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); };
+      var html = '';
+      if (inf.order) {
+        html += '\u{1F3AF} ' + inf.order.name + ' \u00B7 ' + (inf.order.miss > 0 ? 'ناقص <b>' + A(inf.order.miss) + '</b>' : 'جاهز') + ' \u00B7 <b>+' + A(inf.order.pay) + '</b> \u{1F4B0}';
+      }
+      if (inf.cust) {
+        if (html) html += ' <i>|</i> ';
+        html += '\u{1F64B} ' + inf.cust.name + ' \u00B7 ' + A(inf.cust.qty);
+      }
+      if (html !== ocLast) { ocEl.innerHTML = html; ocLast = html; }
+      if (ocEl.style.display !== 'flex') ocEl.style.display = 'flex';
+    } catch (e) { }
+  }
+  ocRender(); setInterval(ocRender, 1500);
+}
 if (!window.__gfFishPad) { window.__gfFishPad = 1;
   var gfPadFish = function (ev) {
     var f = window.__gfFish;
@@ -22515,6 +22693,33 @@ if (!window.__gfFishPad) { window.__gfFishPad = 1;
 }
 
 if (!window.__gfPlotPad) { window.__gfPlotPad = 1;
+  var gfPadTap = function (pad) {
+    return function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      var target = pad.__t;
+      if (!target || !target.isConnected) target = null;
+      try {
+        var x = ev.clientX, y = ev.clientY;
+        if (target && (typeof x !== "number" || typeof y !== "number")) { /* keyboard */ }
+        else if (typeof x === "number" && typeof y === "number") {
+          var ground2 = document.querySelector(".farm-ground");
+          var all = ground2 ? ground2.querySelectorAll(".farm-tile") : [];
+          var best = null, bestD = 1e9, bestHit = false;
+          for (var j = 0; j < all.length; j++) {
+            var r2 = all[j].getBoundingClientRect();
+            if (!r2.width) continue;
+            var inside = x >= r2.left && x <= r2.right && y >= r2.top && y <= r2.bottom;
+            var dx = x - (r2.left + r2.width / 2), dy = y - (r2.top + r2.height / 2);
+            var dd = dx * dx + dy * dy;
+            if (inside && (!bestHit || dd < bestD)) { best = all[j]; bestD = dd; bestHit = true; }
+            else if (!bestHit && dd < bestD) { best = all[j]; bestD = dd; }
+          }
+          if (best && !best.disabled) target = best;
+        }
+      } catch (e) { }
+      if (target && !target.disabled) target.click();
+    };
+  };
   var gfPlotTick = function () {
     var ground = document.querySelector(".farm-ground");
     var tiles = ground ? ground.querySelectorAll(".farm-tile") : null;
@@ -22531,11 +22736,17 @@ if (!window.__gfPlotPad) { window.__gfPlotPad = 1;
     for (var i = 0; i < tiles.length; i++) {
       var t = tiles[i], pad = layer.children[i];
       if (!pad) { pad = document.createElement("div"); pad.className = "gf-plotpad"; layer.appendChild(pad); }
-      if (pad.__t !== t) { pad.__t = t; pad.onclick = (function (tile) { return function (ev) { ev.preventDefault(); ev.stopPropagation(); tile.click(); }; })(t); }
+      if (pad.__t !== t) { pad.__t = t; pad.onclick = gfPadTap(pad); }
       var cs = getComputedStyle(t);
+      var ready2 = t.getAttribute("data-ready") === "true";
+      var g2 = ready2 ? 7 : 0;
+      var L2 = t.offsetLeft, T2 = t.offsetTop, W2 = t.offsetWidth, H2 = t.offsetHeight;
+      if (!isFinite(L2) || !isFinite(T2) || !W2 || !H2) { L2 = parseFloat(cs.left); T2 = parseFloat(cs.top); W2 = parseFloat(cs.width); H2 = parseFloat(cs.height); }
+      if (!isFinite(L2) || !isFinite(T2) || !isFinite(W2) || !isFinite(H2)) { L2 = 0; T2 = 0; W2 = 0; H2 = 0; g2 = 0; }
       pad.style.position = "absolute";
-      pad.style.left = cs.left; pad.style.top = cs.top;
-      pad.style.width = cs.width; pad.style.height = cs.height;
+      pad.style.left = (L2 - g2) + "px"; pad.style.top = (T2 - g2) + "px";
+      pad.style.width = (W2 + g2 * 2) + "px"; pad.style.height = (H2 + g2 * 2) + "px";
+      pad.style.zIndex = ready2 ? "2" : "1";
       pad.style.display = (cs.display === "none" || cs.visibility === "hidden") ? "none" : "block";
       pad.style.pointerEvents = t.disabled ? "none" : "auto";
     }
@@ -24217,6 +24428,8 @@ var ICON = {
     }
     var c = counts(s), jobs = s.animalJobs || {}, inc = s.animalInc || {}, now = Date.now();
     var types = Object.keys(c);
+    var _wheat0 = (s.inv && s.inv.wheat) || 0; var _feedOf = function (a) { var d = M[a && a.type]; return (d && d.f) || 1; }; var _rdy = (s.animals || []).filter(function (a) { return a && a.readyAt && a.readyAt <= now && _wheat0 >= _feedOf(a); }).length; var _hng = (s.animals || []).filter(function (a) { return a && _wheat0 < _feedOf(a); }).length;
+    if (btn) { var _lbl = '\u{1F3E1} \u0634\u063A\u0644 \u0627\u0644\u062D\u0638\u064A\u0631\u0629'; var _parts = []; if (_rdy) _parts.push(ar(_rdy) + ' \u062C\u0627\u0647\u0632'); if (_hng) _parts.push(ar(_hng) + ' \u062C\u0639\u0627\u0646'); if (_parts.length) { _lbl += ' \xB7 ' + _parts.join(' \xB7 '); } else if (!(s.animals || []).length) { var _pick = null; ['chicken', 'duck', 'goat'].forEach(function (t) { var d = M[t]; if (d && lv(s.xp || 0) >= (d.lv || 1) && (!_pick || d.c < _pick.c)) _pick = d; }); _lbl = '\u{1F3E1} \u0627\u0628\u062F\u0623 \u062D\u0638\u064A\u0631\u062A\u0643' + (_pick && (s.coins | 0) >= _pick.c ? ' \xB7 ' + _pick.n + ' ' + ar(_pick.c) : ''); } btn.textContent = _lbl; btn.style.background = _rdy ? 'rgba(58,72,28,.96)' : (_hng ? 'rgba(74,54,20,.96)' : ''); btn.style.borderColor = _rdy ? 'rgba(185,227,60,.95)' : (_hng ? 'rgba(255,176,90,.9)' : ''); }
     var _cap = capOf(s), _have = (s.animals || []).length;
     var html = '<h4>\u{1F423} \u0634\u063A\u0644 \u0627\u0644\u062D\u0638\u064A\u0631\u0629 <span style="opacity:.6;font-size:11px;font-weight:400">\u00B7 ' + ar(_have) + ' \u0645\u0646 ' + ar(_cap) + '</span></h4>';
     if (_have >= _cap) html += '<div class="note" style="color:#ffb86b">\u0627\u0644\u062D\u0638\u064A\u0631\u0629 \u0645\u0644\u064A\u0627\u0646\u0629 \u2014 \u0627\u0644\u0645\u0648\u0644\u0648\u062F \u0628\u064A\u0633\u062A\u0646\u0649 \u0645\u0643\u0627\u0646</div>';
@@ -24229,20 +24442,26 @@ var ICON = {
         if (d.p) html += '<div class="note" style="margin:-2px 0 5px;font-size:12px;line-height:1.5"><b style="font-size:13px;color:#ffd45e">' + d.p + ' ' + ar(d.pp) + ' \u{1F4B0}</b><span style="opacity:.65"> · كل ' + ar(d.every) + ' ث · ' + ar(d.f) + ' \u{1F33E}</span></div>';
       });
     }
+    var _hd = [];
     types.forEach(function (t) {
       var def = M[t] || { n: t, every: 90 };
       var on = jobs[t] === 'breed';
+      _hd.push(def.n + ' ' + ar(def.every * INC / 60) + ' \u062F');
       var left = on && inc[t] ? Math.max(0, inc[t] - now) : 0;
       var _inv = (s.inv && def.k) ? (s.inv[def.k] | 0) : 0;
       var _due = 0;
       (s.animals || []).forEach(function (a) { if (a && a.type === t && a.readyAt && a.readyAt > now && (!_due || a.readyAt < _due)) _due = a.readyAt; });
-      var _next = on ? (' \xB7 \u0627\u0644\u0645\u0648\u0644\u0648\u062F ' + ar(def.c) + ' \u{1F4B0}') : (_due ? ' \xB7 \u0628\u0639\u062F ' + fmt(_due - now) : ' \xB7 \u062C\u0627\u0647\u0632');
+      var _wheat = (s.inv && s.inv.wheat) || 0;
+      var _hungry = !on && _wheat < (def.f || 1);
+      var _next = on ? (' \xB7 \u0627\u0644\u0645\u0648\u0644\u0648\u062F ' + ar(def.c) + ' \u{1F4B0}')
+        : _hungry ? (' \xB7 \u062C\u0639\u0627\u0646\u0629 \u2014 \u0645\u062D\u062A\u0627\u062C\u0629 ' + ar(def.f || 1) + ' \u0642\u0645\u062D \u{1F33E}')
+        : (_due ? ' \xB7 \u0628\u0639\u062F ' + fmt(_due - now) : ' \xB7 \u062C\u0627\u0647\u0632 \u2014 \u{1F9FA} \u0644\u0645\u0651 \u0627\u0644\u0643\u0644');
       html += '<div class="row"><b>' + def.n + ' \u00D7 ' + ar(c[t]) + '</b>' +
         (on ? '<span style="opacity:.8">\u{1F423} ' + (left > 0 ? '\u0641\u0627\u0636\u0644 ' + fmt(left) : '\u0627\u0633\u062A\u0644\u0645') + '</span>' : '<span style="opacity:.8">\u{1F95A} \u0628\u062A\u0646\u062A\u062C</span>') +
         '<button data-t="' + t + '" class="' + (on ? 'on' : '') + '">' + (on ? '\u062E\u0644\u064A\u0647\u0627 \u062A\u0646\u062A\u062C' : '\u062E\u0644\u064A\u0647\u0627 \u062A\u062D\u0636\u0646') + '</button></div>';
       if (def.p) html += '<div class="note" style="margin:-2px 0 5px;font-size:12px;line-height:1.5"><b style="font-size:13px;color:#ffd45e">' + def.p + ' ' + ar(def.pp) + ' \u{1F4B0}</b><span style="opacity:.65"> \xB7 \u0645\u0639\u0627\u0643 ' + ar(_inv) + _next + '</span></div>';
     });
-    if (types.length) html += '<div class="note">\u0627\u0644\u0644\u064A \u0628\u062A\u062D\u0636\u0646 \u0628\u062A\u0648\u0642\u0641 \u0625\u0646\u062A\u0627\u062C\u0647\u0627 \u0648\u0628\u062A\u062C\u064A\u0628 \u0645\u0648\u0644\u0648\u062F \u062C\u062F\u064A\u062F \u0628\u0639\u062F ' + INC + ' \u062F\u0648\u0631\u0627\u062A.</div>';
+    if (types.length) html += '<div class="note">\u0627\u0644\u0644\u064A \u0628\u062A\u062D\u0636\u0646 \u0628\u062A\u0648\u0642\u0641 \u0625\u0646\u062A\u0627\u062C\u0647\u0627\u060C \u0648\u0627\u0644\u0645\u0648\u0644\u0648\u062F \u0628\u0639\u062F: ' + _hd.join(' \xB7 ') + '.</div>';
     else html += '<div class="note">\u062F\u0648\u0633 \u0627\u0634\u062A\u0631\u064A\u060C \u0648\u0627\u0644\u062D\u064A\u0648\u0627\u0646 \u064A\u0628\u0642\u0649 \u0641\u064A \u0627\u0644\u062D\u0638\u064A\u0631\u0629 \u0639\u0644\u0649 \u0637\u0648\u0644.</div>';
     if (panel.innerHTML !== html) panel.innerHTML = html;
     Array.prototype.forEach.call(panel.querySelectorAll('button[data-buy]'), function (b) {
@@ -24272,3 +24491,40 @@ var ICON = {
 })();
 
 /* gf9 */
+
+/* ===== gf-layers: one paint order for the focus view =====
+   low -> high:  world + plot pads 0-10 | fixed chips and pills 9400 | focus bar 9600
+                 cards 9800 | full-screen modals 2147482000+
+   Any control that must be tappable sits in the fixed layer at 9400, never inside the
+   transformed world, because the world is a transformed containing block and loses to
+   every fixed overlay above it. */
+;(function(){try{
+  if (document.getElementById('gf-layer-css')) return;
+  var st = document.createElement('style'); st.id = 'gf-layer-css';
+  st.textContent = 'body.gf-focus .farm-hire-fab{display:none!important}'
+    + '#gf-hire{display:none;background:linear-gradient(180deg,#ffd45e,#f0b52e)!important;color:#26301c!important;border:1px solid rgba(0,0,0,.25)!important;font-weight:800!important}'
+    + '#gf-hire:active{transform:scale(.97)}';
+  (document.head || document.documentElement).appendChild(st);
+  var btn = document.createElement('button');
+  btn.id = 'gf-hire'; btn.type = 'button'; btn.textContent = '\u{1F468}\u200D\u{1F33E} \u0639\u064A\u0651\u0646 \u0645\u0632\u0627\u0631\u0639';
+  btn.addEventListener('click', function (ev) {
+    ev.preventDefault(); ev.stopPropagation();
+    var fab = document.querySelector('.farm-hire-fab');
+    if (fab) fab.click();
+  });
+  var bar = document.getElementById('gf-focusbar');
+  if (bar) bar.appendChild(btn); else document.body.appendChild(btn);
+  var tick = function () {
+    try {
+      var fab = document.querySelector('.farm-hire-fab');
+      if (!bar) { bar = document.getElementById('gf-focusbar'); if (bar && btn.parentNode !== bar) bar.appendChild(btn); }
+      var on = !!fab && document.body.classList.contains('gf-focus');
+      if (!on) { if (btn.style.display !== 'none') btn.style.display = 'none'; return; }
+      var m = /([0-9\u0660-\u0669]+)/.exec(fab.textContent || '');
+      var want = '\u{1F468}\u200D\u{1F33E} \u0639\u064A\u0651\u0646 \u0645\u0632\u0627\u0631\u0639' + (m ? ' ' + m[1] : '');
+      if (btn.__t !== want) { btn.__t = want; btn.textContent = want; }
+      if (btn.style.display !== 'inline-flex') btn.style.display = 'inline-flex';
+    } catch (e) { }
+  };
+  tick(); setInterval(tick, 700);
+}catch(e){}})();
