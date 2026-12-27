@@ -20974,7 +20974,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
           h += '<div style="opacity:.85">' + make + '</div>';
           if (lack.length) h += '<div style="opacity:.85">ناقصك: ' + lack.join("، ") + ' — من تبويب الترقيات.</div>';
           h += '<div style="opacity:.85">معاك ' + ar2(have) + ' من ' + ar2(d.qty) + ' — ناقصك ' + ar2(miss) + '.</div>';
-          h += '<div style="color:#ffd45e;font-weight:800">المكافأة +' + ar2(d.pay) + ' 💰</div>';
+          h += '<div style="color:#ffd45e;font-weight:800">المكافأة +' + ar2(d.total != null ? d.total : d.pay) + ' 💰</div>';
         }
         if (cust) {
           h += '<div style="font-weight:800;font-size:13.5px;margin-bottom:2px">\u{1F64B} ' + cust.name + ' · عايز ' + ar2(cust.qty) + ' ' + itemName(cust.want) + '</div>';
@@ -20995,7 +20995,7 @@ const plotsOf = (s, area) => area === "oasis" ? s.plots2 ?? [] : s.plots;
         var now2 = Date.now(), day2 = dayIndex(now2);
         var dd = (s2.dordQuote && s2.dordQuote.day === day2) ? s2.dordQuote : dordOf(day2, s2);
         var hv = (s2.inv && s2.inv[dd.id]) || 0;
-        var order = s2.dord === day2 ? null : { id: dd.id, name: dd.name, qty: dd.qty, pay: dd.pay, have: hv, miss: Math.max(0, dd.qty - hv) };
+        var order = s2.dord === day2 ? null : { id: dd.id, name: dd.name, qty: dd.qty, pay: (dd.total != null ? dd.total : dd.pay), have: hv, miss: Math.max(0, dd.qty - hv) };
         var c2 = s2.customer && s2.customer.kind === "crop" && (s2.customer.expiresAt || 0) > now2 ? s2.customer : null;
         return { order: order, cust: c2 ? { name: c2.name, qty: c2.qty, want: c2.want } : null };
       };
