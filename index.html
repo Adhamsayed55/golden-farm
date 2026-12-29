@@ -112,6 +112,8 @@
         #gf-rotate i { font-style: normal; font-weight: 500; font-size: 12.5px; opacity: .82; }
         #gf-rotate span { font-size: 42px; line-height: 1; animation: gfRot 2.4s ease-in-out infinite; }
         @keyframes gfRot { 0%, 35% { transform: rotate(0) } 65%, 100% { transform: rotate(90deg) } }
+        #gf-rotate-back { position: fixed; left: 8px; bottom: 56px; z-index: 59; display: none; width: 30px; height: 30px; border-radius: 50%; background: rgba(20,36,20,.72); border: 1px solid rgba(185,227,60,.42); color: #eaf3dc; font-size: 14px; line-height: 1; cursor: pointer; padding: 0; }
+        @media (max-width: 560px) and (hover: none) { body.gf-allow-portrait #gf-rotate-back { display: block; } }
         #gf-rotate button { margin-top: 8px; background: rgba(185,227,60,.16); border: 1px solid rgba(185,227,60,.55); color: #eaf3dc; border-radius: 10px; padding: 7px 14px; font: inherit; font-size: 12px; cursor: pointer; }
         @media (orientation: portrait) and (max-width: 560px) and (hover: none) {
             html body:not(.gf-allow-portrait) #gf-rotate { display: flex; }
@@ -120,11 +122,22 @@
 </head>
 <body>
     <div id="root"></div>
+<button id="gf-rotate-back" type="button" aria-label="لفّ الموبايل بالعرض" title="لفّ الموبايل">🔄</button>
 <div id="gf-rotate" role="dialog" aria-label="لفّ الموبايل بالعرض"><div><span>🔄</span><b>لفّ الموبايل بالعرض</b><i>المزرعة بتتلعب أحسن والموبايل مايل على جنب</i><button type="button" id="gf-rotate-skip">كمّل بالطولي</button></div></div>
 <script>
 (function () {
+  try { if (localStorage.getItem("gf_portrait_v1") === "1") document.body.classList.add("gf-allow-portrait"); } catch (e) {}
   var skip = document.getElementById("gf-rotate-skip");
-  if (skip) skip.addEventListener("click", function () { document.body.classList.add("gf-allow-portrait"); });
+  if (skip) skip.addEventListener("click", function () {
+    document.body.classList.add("gf-allow-portrait");
+    try { localStorage.setItem("gf_portrait_v1", "1"); } catch (e) {}
+  });
+  var back = document.getElementById("gf-rotate-back");
+  if (back) back.addEventListener("click", function () {
+    try { localStorage.removeItem("gf_portrait_v1"); } catch (e) {}
+    document.body.classList.remove("gf-allow-portrait");
+    try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {}); } catch (e) {}
+  });
   var asked = false;
   function lockLandscape() {
     if (asked) return; asked = true;
