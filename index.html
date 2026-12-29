@@ -136,6 +136,7 @@
   if (skip) skip.addEventListener("click", function () {
     document.body.classList.add("gf-allow-portrait");
     try { localStorage.setItem("gf_portrait_v1", "1"); } catch (e) {}
+    if (back0) back0.style.display = "block";
   });
   var back = document.getElementById("gf-rotate-back");
   if (back) back.addEventListener("click", function () {
